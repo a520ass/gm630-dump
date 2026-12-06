@@ -519,4 +519,3 @@ sismac 2 32772
 /sbin/insmod /kmodule/upload.ko
 /sbin/insmod /kmodule/upload_optimize.ko
 
-/usr/data/hefeng_r_start.sh
