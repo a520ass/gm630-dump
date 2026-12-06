@@ -1,0 +1,226 @@
+<%
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+</head>
+<body>
+<%
+IMPORT FILE "common_gch.gch";
+function getBasicGCHWPS(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_IDENTITY, FP_ERRORSTR)
+{
+var FP_INSTNUM  = 0;
+FP_ERRORSTR = applyOrNewOrDelInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+if("SUCC" != FP_ERRORSTR)
+{
+var FP_INDEX    = -1;
+var FP_IDENTITY = "";
+}
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+cover_hidden(FP_HANDLE, PARA, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+return FP_ERRORSTR;
+}
+var PARA1[2] =
+{
+"Enable",
+"WPSMode"
+};
+var PARA2[1] =
+{
+"WpsPIN"
+};
+create_form_start("fSubmit", "");
+createBasicHidden();
+var flag = 0;
+var WLAN_INSTNUM = 0;
+var wlanPortNum = getenv("wlanportnum");
+var FP_VIEWID = request("IF_VIEWID");
+var SSID_Exist = 0;
+var VIEWID_START = "IGD.LD1.WLAN1";
+for(var i = 1;i <= wlanPortNum; i++)
+{
+create_hidden_sep("WLAN_SSID"+WLAN_INSTNUM, "IGD.LD1.WLAN"+i);
+WLAN_INSTNUM = WLAN_INSTNUM + 1;
+if (FP_VIEWID == "IGD.LD1.WLAN"+i)
+{
+flag = 1;
+}
+if(SSID_Exist == 0)
+{
+VIEWID_START = "IGD.LD1.WLAN"+i;
+SSID_Exist = 1;
+}
+}
+create_hidden_sep("WLAN_INSTNUM", WLAN_INSTNUM);
+if (FP_VIEWID IS NULL)
+{
+FP_VIEWID = VIEWID_START;
+}
+create_hidden_sep("IF_VIEWID", FP_VIEWID);
+var FP_ACTION   = request("IF_ACTION");
+var TEMP_ACTION = FP_ACTION;
+if(FP_ACTION == "noaction")
+{
+FP_ACTION="apply";
+}
+log_gch("111FPACTION%s:"+FP_ACTION);
+var FP_INDEX    = getInstIndex("new");
+var FP_ERRORSTR = "SUCC";
+var FP_OBJNAME      = "OBJ_WPS_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 2;
+create_hidden_newpara(PARA1, FP_PARANUM);
+getBasicGCHWPS(FP_OBJNAME, FP_MULTIDISPLAY, PARA1, FP_PARANUM, FP_ACTION, FP_VIEWID+".WPS", FP_ERRORSTR);
+var WpsPIN   = request("WpsPIN");
+FP_ACTION = TEMP_ACTION;
+log_gch("222FPACTION%s:"+FP_ACTION);
+if(WpsPIN == "" && FP_ACTION == "apply")
+{
+FP_ACTION="noaction";
+}
+log_gch("333FPACTION%s:"+FP_ACTION);
+FP_OBJNAME      = "OBJ_WPSPIN_ID";
+FP_MULTIDISPLAY = 0;
+FP_PARANUM      = 1;
+create_hidden_newpara(PARA2, FP_PARANUM);
+FP_ERRORSTR = getBasicGCHWPS(FP_OBJNAME, FP_MULTIDISPLAY, PARA2, FP_PARANUM, FP_ACTION, FP_VIEWID, FP_ERRORSTR);
+getDisplayInstError(FP_ERRORSTR);
+create_form_end();
+IMPORT FILE "pon_net_wlan_wps_js.gch";
+%>
+<div id="div4"></div>
+<div id="t_warn" style="text-align:center;width:480px;display:none;">
+<div style="position:absolute; left:224px; height:30px;">
+<img src="img/info.gif"/>
+</div>
+<div class="space_0">
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&?wlan064;&?pub002;</li>
+</ul>
+</div>
+</div>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1"><font id="Fnt_RadioStatus">&?wlanwps001;</font></td>
+<td class="td2"><input name="" type="checkbox" id="Frm_RadioStatus" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_WPSMode">&?wlanwps002;</font></td>
+<td class="td2"><input name="wpsMode" type="radio" value=""id="ASET_TEXT_wpsMode0" value="0" onclick="onClickWpsMode(0)" />&?wlanwps004;</td>
+</tr>
+<tr>
+<td></td>
+<td class="td2"><input name="wpsMode" type="radio" value=""id="ASET_TEXT_wpsMode1" value="1" onclick="onClickWpsMode(1)" />&?wlanwps005;</td>
+</tr>
+<td class="td1" id="SSID_SET">&?wlan040;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_SSID_SET" onchange="ESSID_Choose()"/>
+<option value ="IGD.LD1.WLAN1" id="Frm_SSID_SET0">SSID1</option>
+<%
+if(getenv("Right") == 1)
+{
+%>
+<option value ="IGD.LD1.WLAN2" id="Frm_SSID_SET1">SSID2</option>
+<option value ="IGD.LD1.WLAN3" id="Frm_SSID_SET2">SSID3</option>
+<option value ="IGD.LD1.WLAN4" id="Frm_SSID_SET3">SSID4</option>
+<%
+}
+%>
+<option value ="IGD.LD1.WLAN5" id="Frm_SSID_SET4">SSID5</option>
+<option value ="IGD.LD1.WLAN6" id="Frm_SSID_SET5">SSID6</option>
+<option value ="IGD.LD1.WLAN7" id="Frm_SSID_SET6">SSID7</option>
+<option value ="IGD.LD1.WLAN8" id="Frm_SSID_SET7">SSID8</option>
+</select></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_wpsCode">&?wlanwps003;</font></td>
+<td class="td2"><input name="" type="text" id="Frm_wpsCode" /></td>
+</tr>
+</table>
+</body>
+</html>
+<script language="javascript">
+var instNum = getValue("WLAN_INSTNUM");
+var Num = 8;
+var instFlag = new Array(Num);
+for (var i=0; i<Num; i++)
+{
+instFlag[i] = 0;
+}
+var index = 0;
+for (var i=0; i<instNum; i++)
+{
+var viewName = getValue("WLAN_SSID"+i);
+switch(viewName)
+{
+case "IGD.LD1.WLAN1":
+{
+instFlag[0] = 1;
+break;
+}
+case "IGD.LD1.WLAN2":
+{
+instFlag[1] = 0;
+break;
+}
+case "IGD.LD1.WLAN3":
+{
+instFlag[2] = 0;
+break;
+}
+case "IGD.LD1.WLAN4":
+{
+instFlag[3] = 0;
+break;
+}
+case "IGD.LD1.WLAN5":
+{
+instFlag[4] = 1;
+break;
+}
+case "IGD.LD1.WLAN6":
+{
+instFlag[5] = 0;
+break;
+}
+case "IGD.LD1.WLAN7":
+{
+instFlag[6] = 0;
+break;
+}
+case "IGD.LD1.WLAN8":
+{
+instFlag[7] = 0;
+break;
+}
+default:
+break;
+}
+}
+<%
+if( getenv("Right") != 1 && getenv("CountryCode") == "201")
+{
+%>
+instFlag[1] = 0;
+<%
+}
+%>
+var ssidObj = getObj("Frm_SSID_SET");
+for (var i=0; i<Num; i++)
+{
+if (instFlag[i] == 0)
+{
+
+var ssidOptObj = getObj("Frm_SSID_SET"+i);
+ssidObj.removeChild(ssidOptObj);
+}
+}
+</script>

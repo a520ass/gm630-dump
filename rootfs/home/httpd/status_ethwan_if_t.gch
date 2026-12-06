@@ -1,0 +1,519 @@
+<%
+var IsVerifyEnable = 1;
+var IsCardUsed     = 0;
+var IsSimCard      = 0;
+var IsCardStatus   = 0;
+var IsTr069;
+var FP_HANDLE,IsOMCICreated;
+var FP_IDENTITY;
+var FP_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+var WANC_OBJNAME="OBJ_WANC_OMCI_HIDE";
+var WANCName_HIDDEN[16];
+var WANCName_HIDDEN_NUM = 0;
+var NameTmp;
+
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+IsOMCICreated=get_para(FP_HANDLE,"IsOMCICreated");
+IsTr069=get_para(FP_HANDLE,"IsRMSCreated");
+if(getenv("CountryCode") == 307){
+if(IsOMCICreated=="1" || IsTr069 == "1")
+{
+NameTmp=query_name(i);
+
+if(strstr(NameTmp,0,"VOIP")>=0)
+{
+WANCName_HIDDEN[WANCName_HIDDEN_NUM]=NameTmp;
+WANCName_HIDDEN_NUM++;
+
+}
+}
+}
+else
+{
+if(IsOMCICreated=="1")
+{
+NameTmp=query_name(i);
+
+if(strstr(NameTmp,0,"VOIP")>=0)
+{
+WANCName_HIDDEN[WANCName_HIDDEN_NUM]=NameTmp;
+WANCName_HIDDEN_NUM++;
+
+}
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+%>
+<%
+var PPP_NUM,PPP_OBJNAME,PPP_IDENTITY,PPP_HANDLE;
+var PPP_TransType,PPP_WANCName,PPP_IsNAT,PPP_StrServList;
+var PPP_IPAddress,PPP_ConnStatus,PPP_UpTime,PPP_DNS1,PPP_DNS2,PPP_DNS3,PPP_WorkIFMac,PPP_ConnError;
+var PPP_Mode,PPP_GateWay;
+var NUM =0;
+PPP_OBJNAME="OBJ_ETHWANCPPP_ID";
+PPP_NUM = query_list(PPP_OBJNAME, "IGD");
+for(var i=0;i<PPP_NUM;i++)
+{
+PPP_HANDLE = create_paralist();
+PPP_IDENTITY = query_identity(i);
+get_inst(PPP_HANDLE, PPP_OBJNAME, PPP_IDENTITY);
+PPP_Mode        = get_para(PPP_HANDLE, "IPMode");
+PPP_WANCName    = get_para(PPP_HANDLE, "WANCName");
+PPP_TransType   = get_para(PPP_HANDLE, "TransType");
+PPP_IsNAT       = get_para(PPP_HANDLE, "IsNAT");
+PPP_StrServList = get_para(PPP_HANDLE, "StrServList");
+var Found;
+for(var j=0;j<WANCName_HIDDEN_NUM;j++)
+{
+Found = 0;
+if(WANCName_HIDDEN[j]==PPP_WANCName)
+{
+Found = 1;
+break;
+}
+}
+if((1 == Found) || ("" == PPP_WANCName))
+{
+destroy_paralist(PPP_HANDLE);
+continue;
+}
+if(PPP_IsNAT=="1")
+{
+PPP_IsNAT="&?wan049;";
+}
+else
+{
+PPP_IsNAT="&?wan050;";
+}
+PPP_IPAddress  = get_para(PPP_HANDLE, "IPAddress");
+PPP_ConnStatus = get_para(PPP_HANDLE, "ConnStatus");
+PPP_DNS1       = get_para(PPP_HANDLE, "DNS1");
+PPP_DNS2       = get_para(PPP_HANDLE, "DNS2");
+PPP_DNS3       = get_para(PPP_HANDLE, "DNS3");
+PPP_GateWay    = get_para(PPP_HANDLE, "GateWay");
+if(PPP_ConnStatus=="Connected")
+{
+PPP_ConnStatus="&?wan051;";
+}
+else if(PPP_ConnStatus=="Demand")
+{
+PPP_ConnStatus="&?wan054;";
+}
+else if(PPP_ConnStatus=="Unconfigured")
+{
+PPP_ConnStatus = "&?wan081;";
+}
+else if(PPP_ConnStatus=="Connecting")
+{
+PPP_ConnStatus = "&?wan082;";
+}
+else if(PPP_ConnStatus=="Authenticating")
+{
+PPP_ConnStatus = "&?wan083;";
+}
+else if(PPP_ConnStatus=="PendingDisconnect")
+{
+PPP_ConnStatus = "&?wan084;";
+}
+else
+{
+PPP_ConnStatus="&?wan052;";
+}
+PPP_UpTime    = get_para(PPP_HANDLE, "UpTime");
+PPP_WorkIFMac = get_para(PPP_HANDLE, "WorkIFMac");
+PPP_ConnError = get_para(PPP_HANDLE, "ConnError");
+if(PPP_ConnError=="ERROR_NONE")
+{
+PPP_ConnError="";
+}
+else if(PPP_ConnError=="ERROR_ISP_TIME_OUT")
+{
+PPP_ConnError="&?wan069;";
+}
+else if(PPP_ConnError=="ERROR_USER_DISCONNECT")
+{
+PPP_ConnError="&?wan070;";
+}
+else if(PPP_ConnError=="ERROR_ISP_DISCONNECT")
+{
+PPP_ConnError="&?wan071;";
+}
+else if(PPP_ConnError=="ERROR_IDLE_DISCONNECT")
+{
+PPP_ConnError="&?wan072;";
+}
+else if(PPP_ConnError=="ERROR_FORCED_DISCONNECT")
+{
+PPP_ConnError="&?wan073;";
+}
+else if(PPP_ConnError=="ERROR_AUTHENTICATION_FAILURE")
+{
+PPP_ConnError="&?wan074;";
+}
+else if(PPP_ConnError=="ERROR_UNKNOWN")
+{
+PPP_ConnError="&?wan076;";
+}
+else if(PPP_ConnError=="ERROR_NOT_ENABLED_FOR_INTERNET")
+{
+PPP_ConnError="&?wan110;";
+}
+else
+{
+PPP_ConnError="&?wan076;";
+}
+if (PPP_Mode!="2")
+{
+NUM++;
+%>
+<!--PPPoE表单信息开始-->
+<div class="space_0">
+<table id="TestContent" class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?wan004;</td>
+<td class="tdright"><%=PPP_TransType;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan001;</td>
+<td class="tdright">
+<%
+if(PPP_WANCName!=""||PPP_WANCName!="NULL")
+{
+=encodeHTML(PPP_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan042;</td>
+<td class="tdright"><%=PPP_IsNAT;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan043;</td>
+<td class="tdright"><%=encodeHTML(PPP_IPAddress);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS1</td>
+<td class="tdright"><%=PPP_DNS1;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS2</td>
+<td class="tdright"><%=PPP_DNS2;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS3</td>
+<td class="tdright"><%=PPP_DNS3;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan077;</td>
+<td class="tdright"><%=PPP_WorkIFMac;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan037;</td>
+<td class="tdright"><%=PPP_GateWay;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan044;</td>
+<td class="tdright"><%=PPP_ConnStatus;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan068;</td>
+<td class="tdright"><%=PPP_ConnError;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan045;</td>
+<td class="tdright"><%=PPP_UpTime;%>&?wan053;</td>
+</tr>
+</table>
+</div>
+<!--PPPoE表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(PPP_HANDLE);
+}
+%>
+<!--static 和 dhcp-->
+<%
+var IP_NUM,IP_OBJNAME,IP_IDENTITY,IP_HANDLE;
+var IP_Addressingtype,IP_WANCName,IP_IsNAT,IP_StrServList;
+var IP_IPAddress,IP_SubnetMask,IP_GateWay,IP_ConnStatus,IP_RemainLeaseTime,IP_DNS1,IP_DNS2,IP_DNS3,IP_WorkIFMac;
+var IP_Mode;
+IP_OBJNAME="OBJ_ETHWANCIP_ID";
+IP_NUM = query_list(IP_OBJNAME, "IGD");
+for(var i=0;i<IP_NUM;i++)
+{
+IP_HANDLE = create_paralist();
+IP_IDENTITY = query_identity(i);
+get_inst(IP_HANDLE, IP_OBJNAME, IP_IDENTITY);
+IP_Mode           = get_para(IP_HANDLE,"IPMode");
+IP_Addressingtype = get_para(IP_HANDLE,"Addressingtype");
+IP_WANCName       = get_para(IP_HANDLE,"WANCName");
+IP_IsNAT          = get_para(IP_HANDLE, "IsNAT");
+IP_StrServList    = get_para(IP_HANDLE, "StrServList");
+var Found;
+for(var j=0;j<WANCName_HIDDEN_NUM;j++)
+{
+Found = 0;
+if(WANCName_HIDDEN[j] == IP_WANCName)
+{
+Found = 1;
+break;
+}
+}
+if((1 == Found) || ("" == IP_WANCName))
+{
+destroy_paralist(IP_HANDLE);
+continue;
+}
+if(IP_IsNAT=="1")
+{
+IP_IsNAT="&?wan049;";
+}
+else
+{
+IP_IsNAT="&?wan050;";
+}
+IP_IPAddress     = get_para(IP_HANDLE, "IPAddress");
+IP_SubnetMask    = get_para(IP_HANDLE, "SubnetMask");
+IP_GateWay       = get_para(IP_HANDLE, "GateWay");
+IP_RemainLeaseTime=get_para(IP_HANDLE, "RemainLeaseTime");
+IP_ConnStatus    = get_para(IP_HANDLE, "ConnStatus");
+IP_DNS1          = get_para(IP_HANDLE, "DNS1");
+IP_DNS2          = get_para(IP_HANDLE, "DNS2");
+IP_DNS3          = get_para(IP_HANDLE, "DNS3");
+IP_WorkIFMac     = get_para(IP_HANDLE, "WorkIFMac");
+if(IP_ConnStatus=="Connected")
+{
+IP_ConnStatus="&?wan051;";
+}
+else if (IP_ConnStatus=="Connecting")
+{
+IP_ConnStatus="&?wan082;";
+}
+else
+{
+IP_ConnStatus="&?wan052;";
+}
+if(IP_Addressingtype=="Static")
+{
+NUM++;
+%>
+<!--Static表单信息开始-->
+<div class="space_0">
+<table id="TestContent1"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?wan004;</td>
+<td class="tdright"><%=IP_Addressingtype;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan001;</td>
+<td class="tdright">
+<%
+if(IP_WANCName!=""||IP_WANCName!="NULL")
+{
+=encodeHTML(IP_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan042;</td>
+<td class="tdright"><%=IP_IsNAT;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan043;</td>
+<td class="tdright"><%=IP_IPAddress;%>/<%=IP_SubnetMask;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS1</td>
+<td class="tdright"><%=IP_DNS1;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS2</td>
+<td class="tdright"><%=IP_DNS2;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS3</td>
+<td class="tdright"><%=IP_DNS3;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan077;</td>
+<td class="tdright"><%=IP_WorkIFMac;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan037;</td>
+<td class="tdright"><%=IP_GateWay;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan044;</td>
+<td class="tdright"><%=IP_ConnStatus;%></td>
+</tr>
+</table>
+<!--Static表单信息结束-->
+</div>
+<div id="div4"></div>
+<%
+}
+else if(IP_Addressingtype=="DHCP" && IP_Mode !="2")
+{
+NUM++;
+%>
+<!--DHCP表单信息开始-->
+<div class="space_0">
+<table id="TestContent2"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?wan004;</td>
+<td class="tdright"><%=IP_Addressingtype;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan001;</td>
+<td class="tdright">
+<%
+if(IP_WANCName!=""||IP_WANCName!="NULL")
+{
+=encodeHTML(IP_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan042;</td>
+<td class="tdright"><%=IP_IsNAT;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan043;</td>
+<td class="tdright"><%=IP_IPAddress;%>/<%=IP_SubnetMask;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS1</td>
+<td class="tdright"><%=IP_DNS1;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS2</td>
+<td class="tdright"><%=IP_DNS2;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS3</td>
+<td class="tdright"><%=IP_DNS3;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan077;</td>
+<td class="tdright"><%=IP_WorkIFMac;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan037;</td>
+<td class="tdright"><%=IP_GateWay;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan044;</td>
+<td class="tdright"><%=IP_ConnStatus;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan047;</td>
+<td class="tdright"><%=IP_RemainLeaseTime;%>&?wan053;</td>
+</tr>
+</table>
+</div>
+<!--DHCP表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(IP_HANDLE);
+}
+%>
+<!--bridge-->
+<%
+var BRIDGE_NUM,BRIDGE_OBJNAME,BRIDGE_IDENTITY,BRIDGE_HANDLE;
+var BRIDGE_WANCName,BRIDGE_StrServList;
+var BRIDGE_IP_Mode;
+BRIDGE_OBJNAME="OBJ_ETHWANCBRIDGE_ID";
+BRIDGE_NUM = query_list(BRIDGE_OBJNAME, "IGD");
+for(var i=0;i<BRIDGE_NUM;i++)
+{
+BRIDGE_HANDLE = create_paralist();
+BRIDGE_IDENTITY = query_identity(i);
+get_inst(BRIDGE_HANDLE, BRIDGE_OBJNAME, BRIDGE_IDENTITY);
+BRIDGE_WANCName    = get_para(BRIDGE_HANDLE, "WANCName");
+BRIDGE_IP_Mode  = get_para(BRIDGE_HANDLE, "IPMode");
+BRIDGE_StrServList    = get_para(BRIDGE_HANDLE, "StrServList");
+if((BRIDGE_WANCName==IP_WANCName) || ("" == BRIDGE_WANCName))
+{
+destroy_paralist(BRIDGE_HANDLE);
+continue;
+}
+if(BRIDGE_IP_Mode!="2")
+{
+NUM++;
+%>
+<!--桥接表单信息开始-->
+<div class="space_0">
+<table id="TestContent3"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?wan004;</td>
+<td class="tdright"><Input type="text" class="uiNoBorder" style="text-align:left;" size=45 value="&?wan005;" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan001;</td>
+<td class="tdright">
+<%
+if(BRIDGE_WANCName!=""||BRIDGE_WANCName!="NULL")
+{
+=encodeHTML(BRIDGE_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+</table>
+</div>
+<!--桥接表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(BRIDGE_HANDLE);
+}
+if( NUM == 0)
+{
+%>
+<table class="infor" width="410" border="0" cellpadding="0" cellspacing="1">
+<tr>
+<td align="center">&?wan056;</td>
+</tr>
+</table>
+<%
+}
+%>
+<form id="fSubmit" method="post" action="">
+</form>
+<SCRIPT>
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</SCRIPT>

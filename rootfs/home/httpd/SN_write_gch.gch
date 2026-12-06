@@ -1,0 +1,50 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_ACTION, FP_OBJNAME, FP_HANDLE, FP_UserName, FP_ERRORSTR, FP_ERRORPARAM, FP_ERRORTYPE;
+var FP_Status, FP_Result, FP_RegisterStatus;
+var FP_PARANUM =4;
+var PARA[4] =
+{
+"Status",
+"Result",
+"UserName",
+"RegisterStatus"
+};
+FP_ACTION   = request("IF_ACTION");
+FP_OBJNAME = "OBJ_USER_REGISTER";
+
+create_form_start("fSubmit", "");
+create_hidden_sep("IF_ACTION", "");
+create_hidden_sep("IF_ERRORSTR", "SUCC");
+create_hidden_sep("IF_ERRORPARAM", "SUCC");
+create_hidden_sep("IF_ERRORTYPE", -1);
+create_hidden_sep("aUserName", "");
+if (FP_ACTION == "SNRegister")
+{
+FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "UserName", request("aUserName"));
+set_para(FP_HANDLE, "UserID", "");
+set_para(FP_HANDLE, "RegType", "3");
+set_inst(FP_HANDLE, "OBJ_SN_REGISTER" , "");
+}
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "");
+FP_UserName = get_para(FP_HANDLE,"UserName");
+destroy_paralist(FP_HANDLE);
+set_hidden("aUserName", FP_UserName);
+FP_ERRORSTR = get_cmret();
+if (FP_ERRORSTR != "SUCC")
+{
+if (FP_ERRORSTR != "FAIL")
+{
+var cmret = "cmret_"+FP_ERRORSTR;
+FP_ERRORSTR = load_string(cmret);
+}
+FP_ERRORPARAM = get_errorparam();
+FP_ERRORTYPE = get_cmret_type();
+set_hidden("IF_ERRORSTR", FP_ERRORSTR);
+set_hidden("IF_ERRORPARAM", FP_ERRORPARAM);
+set_hidden("IF_ERRORTYPE", FP_ERRORTYPE);
+}
+create_form_end();
+%>

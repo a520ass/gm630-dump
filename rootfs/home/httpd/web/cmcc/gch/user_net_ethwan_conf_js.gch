@@ -1,0 +1,2798 @@
+<script language="javascript">
+var PPP_PARA = new Array(
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"ConnStatus",
+"UserName",
+"Password",
+"MRU",
+"MTU",
+"ConnTrigger",
+"TransType",
+"AuthType",
+"IdleTime",
+"ConnError",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"EnableProxy",
+"MaxUser",
+"DSCP",
+"EnablePassThrough",
+"ValidWANRx",
+"ValidLANTx",
+"bitBind",
+"dhcpEnable",
+"HostTrigger",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"GuaNum",
+"PdNum",
+"IPv6CPExt",
+"PrefixSrc",
+"Prefix1",
+"Prefix1Len",
+"PrefixNum",
+"IsADSL"
+);
+var IP_PARA = new Array(
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"RemainLeaseTime",
+"ConnStatus",
+"Addressingtype",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"DSCP",
+"bitBind",
+"dhcpEnable",
+"MTU",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"GuaNum",
+"PdNum",
+"PrefixSrc",
+"Prefix1",
+"Prefix1Len",
+"PrefixNum",
+"IsADSL"
+);
+var BRIDGE_PARA = new Array(
+"Enable",
+"WANCName",
+"StrServList",
+"ServList",
+"VLANID",
+"Priority",
+"WBDMode",
+"LANDViewName",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"bitBind",
+"DSCP",
+"dhcpEnable",
+"IPMode",
+"MCVlANID",
+"IsADSL"
+);
+var SERVICELIST_PARA = new Array(
+"nouse",
+"INTERNET",
+"TR069",
+"TR069,INTERNET",
+"VOIP",
+"VOIP,INTERNET",
+"TR069,VOIP",
+"TR069,VOIP,INTERNET",
+"OTHER"
+);
+var Tr069WebConfigEnable = "<%=getenv("Tr069WebConfigEnable");%>";
+var RegisterPageLangType = "<%=getenv("RegisterPageLangType");%>";
+var stars = "**********************************************************************";
+<%
+var IsVerifyEnable = 1;
+var IsSimCard      = 0;
+var IsCardUsed     = 0;
+var IsCardStatus   = 0;
+%>
+var IsVerifyEnable = <%=IsVerifyEnable;%>;
+var IsSimCard  = <%=IsSimCard;%>;
+var IsCardUsed = <%=IsCardUsed;%>;
+var IsCardStatus = <%=IsCardStatus;%>;
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+var key = getValue("IF_INDEX");
+
+
+
+<%
+var IPV6SWITCH_HANDLE = create_paralist();
+get_inst(IPV6SWITCH_HANDLE, "OBJ_IPV6SWITCH_ID", "");
+var v6_Effect    = get_para(IPV6SWITCH_HANDLE,"Effect");
+if( ("GD" != getenv("RegisterPageLangType"))
+||( ("GD" == getenv("RegisterPageLangType"))
+&&(v6_Effect== 1 ||v6_Effect== "1")))
+{
+%>
+var protocollistobj = getObj("Frm_protocol");
+protocollistobj.options[1] = new Option("IPv6","IPv6");
+protocollistobj.options[2] = new Option("IPv4/v6","IPv4/v6");
+<%
+}
+destroy_paralist(IPV6SWITCH_HANDLE);
+%>
+pageGetValue();
+var wan_type=getValue("IF_TYPE");
+Select_WBDMode();
+var lanwlanportnum = <%=getenv("portnum");%> + <%=getenv("wlanportnum");%>;
+for(var i=1;i<=lanwlanportnum;i++)
+{
+if( getValue("Frm_bitBind_enable_"+i) !="0")
+{
+jslDisable("Frm_bitBind"+i);
+}else
+{
+jslEnable("Frm_bitBind"+i);
+}
+}
+if(key!="-1")
+{
+if(((getValue("ServList"+key) == 2)
+|| (getValue("ServList"+key) == 3)
+|| (getValue("ServList"+key) == 6)
+|| (getValue("ServList"+key) == 7))
+&& (Tr069WebConfigEnable == "1"))
+{
+
+jslEnable("Frm_WANCName0");
+}
+<%
+if(getenv("CountryCode") == "200" || getenv("CountryCode") == "213" )
+{
+%>
+if((getValue("ServList"+key) == 1) || (getValue("ServList"+key) == 8) || (getValue("ServList"+key) == 4) || (getValue("ServList"+key) == 5))
+{
+AddOptionJS();
+}
+<%
+}
+%>
+<%
+if(208 == getenv("CountryCode"))
+{
+%>
+var obj=getObj("Frm_WANCName0");
+var name=obj.options[obj.selectedIndex].text;
+if("2_VOICE_R_VID_45" == name || "3_Other_B_VID_43" == name)
+{
+DisableALL();
+}
+jslEnable("Frm_WANCName0", "help_button", "exit_button");
+<%
+}
+%>
+<%
+if(getenv("CountryCode") == "228" || getenv("CountryCode") == "215")
+{
+%>
+if((getValue("ServList"+key) != 2) && (getValue("ServList"+key) != 4) && (getValue("ServList"+key) != 6))
+{
+<%
+var lan_num = getenv("portnum");
+for(var i=1; i<=lan_num; i++)
+{
+%>
+jslEnable("Frm_bitBind<%=i;%>");
+<%
+}
+%>
+<%
+var wlan_port_num = getenv("wlanportnum");
+for (var i = 1; i <= wlan_port_num; i++)
+{
+var curBitBindIdx = integer(lan_num) + i;
+%>
+jslEnable("Frm_bitBind<%=curBitBindIdx;%>");
+<%
+}
+%>
+}
+<%
+}
+%>
+var wlanlanportnum = <%=getenv("portnum");%> + <%=getenv("wlanportnum");%>;
+for(var i=1;i<=wlanlanportnum;i++)
+{
+if(getChecked("Frm_bitBind"+i) == true)
+{
+jslEnable("Frm_bitBind"+i);
+}
+}
+jslEnable("Frm_WBDMode");
+}
+jslDiDisplay("TR_MaxUser");
+jslDiDisplay("protol_mode","IPv4_mode","IPv6_mode","TR_DHCPEnable","TR_nat","TR_DSCP0","TR_DSCP1","TR_EnableProxy","TR_MaxUser","TR_Passthrough");
+jslDiDisplay("TR_ConnTrigger","TR_IdleTime","TR_connect","TR_AuthType","TR_PRO","Btn_Delete");
+
+
+var wlanlanportnum = <%=getenv("portnum");%> + <%=getenv("wlanportnum");%>;
+for(var i=1;i<=wlanlanportnum;i++)
+{
+
+switch(i){
+case 7:
+case 8:
+case 10:
+case 11:
+case 12:
+jslDiDisplay("Frm_bitBind_label"+i);
+}
+
+}
+jslDiDisplay("Btn_Delete","Btn_Add","Btn_Cancel");
+jslEnDisplay("Btn_DoEdit");
+if("<%=getenv("ERROR");%>" == "Y"){
+jslDisable("Btn_DoEdit");
+}
+jslDiDisplay("TR_WBDMode");
+var objSelect=getObj("Frm_ServList");
+for (var i = 0; i < objSelect.options.length; i++) {
+if (objSelect.options[i].value == "1" || objSelect.options[i].text == "INTERNET") {
+objSelect.options[i].text = "拨号连接";
+break;
+}
+}
+}
+function AddOptionJS()
+{
+var wan_namenum = getValue("IF_INSTNUM");
+var key = getValue("IF_INDEX");
+var wan_type=getValue("IF_TYPE");
+var serlist = getValue("ServList"+key);
+var serclist_voip = 0;
+var obj = document.getElementById("Frm_ServList");
+var len = obj.length;
+while(len > 0)
+{
+obj.remove(0);
+len--;
+}
+for(var i=0; i< wan_namenum; i++)
+{
+var identity = getValue("IF_WANIDENTITY"+i);
+var WANNAME = getValue("IF_WANNAME"+i);
+var tem = WANNAME.lastIndexOf("VOIP");
+if(tem != -1)
+{
+serclist_voip = 1;
+}
+}
+if((serlist == 1) || (serlist == 8))
+{
+if("BRIDGE" == wan_type || serclist_voip == 1)
+{
+obj.options[0] = new Option("INTERNET",1);
+obj.options[1] = new Option("OTHER",8);
+if(serlist == 1)
+{
+obj.options[0].selected = "selected";
+}
+if(serlist == 8)
+{
+obj.options[1].selected = "selected";
+}
+}
+else
+{
+obj.options[0] = new Option("INTERNET",1);
+obj.options[1] = new Option("VOIP",4);
+obj.options[2] = new Option("VOIP_INTERNET",5);
+obj.options[3] = new Option("OTHER",8);
+if(serlist == 1)
+{
+obj.options[0].selected = "selected";
+}
+if(serlist == 8)
+{
+obj.options[3].selected = "selected";
+}
+}
+}
+if((serlist == 4) || (serlist == 5))
+{
+obj.options[0] = new Option("INTERNET",1);
+obj.options[1] = new Option("VOIP",4);
+obj.options[2] = new Option("VOIP_INTERNET",5);
+obj.options[3] = new Option("OTHER",8);
+if(serlist == 4)
+{
+obj.options[1].selected = "selected";
+}
+if(serlist == 5)
+{
+obj.options[2].selected = "selected";
+}
+}
+jslEnable("Frm_ServList", "Btn_DoEdit");
+}
+function Select_WBDMode()
+{
+var WBDMode = getValue("Frm_WBDMode");
+var key = getValue("IF_INDEX");
+if("2" != WBDMode)
+{
+jslDiDisplay("TR_VLANID");
+jslDisable("Frm_VLANID");
+setValue("Frm_VLANID","");
+
+}
+else
+{
+jslEnDisplay("TR_VLANID");
+jslEnable("Frm_VLANID");
+if("-1" != key)
+{
+jslSetValue("Frm_VLANID","VLANID"+key);
+}
+
+}
+}
+function refresh()
+{
+var link=getValue("Frm_WANCName0");
+var obj=getObj("Frm_WANCName0");
+var name=obj.options[obj.selectedIndex].text;
+setValue("IF_NAME",name);
+setValue("IF_ACTION","wanctype");
+setValue("IF_INDEX", link);
+setValue("IF_MULTIDISPLAY","0");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function deleteVOIPOptions(selectID)
+{
+var wdsIFArr = new Array();
+var ifObj = getObj(selectID);
+var j = 0;
+for ( var i=0; i<ifObj.options.length; i++ )
+{
+var optText = ifObj.options[i].text;
+var optVal = ifObj.options[i].value;
+if ( optText.match(/VOIP/i) != null )
+{
+wdsIFArr[j++] = optVal;
+}
+}
+for ( i=0; i<wdsIFArr.length; i++ )
+{
+deleteSelectOption(selectID, wdsIFArr[i]);
+}
+}
+function pageGetValue()
+{
+var pnum   = getportnum();
+var pcount = parseInt(pnum)+1;
+<%
+var errorimg=getenv("ERROR");
+%>
+var err="<%=errorimg;%>";
+if(err=="Y")
+{
+
+
+var msg = getmsg(193);
+ShowErrorForCom(null, null, msg);
+moveErrLayer(590,210);
+}
+var pwdStr = "";
+var key=getValue("IF_INDEX");
+var IPmode_temp = "";
+if(key != -1)
+{
+IPmode_temp = 	getValue("IPMode"+key);
+}
+var Protocol_temp = getValue("IF_PROTOCOL");
+var wan_type=getValue("IF_TYPE");
+if(wan_type==""||wan_type=="NULL")
+{
+wan_type="PPPoE";
+<%
+if((205 == getenv("CountryCode")) || (224 == getenv("CountryCode")))
+{
+%>
+if(Protocol_temp == "" || Protocol_temp == "NULL")
+{
+var protocol = document.getElementById("Frm_protocol");
+var i = 0;
+for(;i<protocol.length;i++)
+{
+if(protocol.options[i].value == "IPv4/v6")
+{
+wan_type="PPP_both";
+}
+}
+}
+<%
+}
+%>
+}
+switch(wan_type)
+{
+case "PPPoE":
+{
+setValue("Frm_protocol","IPv4");
+setValue("Frm_mode","PPPoE");
+jslDiDisplay("TABLE_static","TABLE_dhcp","IPv6_mode","TABLE_ipv6");
+jslEnDisplay("TABLE_pppoe","TR_VLANID","TR_DSCP0","TR_DSCP1","TR_PRO",
+"TR_WBDMode","TR_MTU","IPv4_mode");
+<%
+if(getenv("CountryCode") == "211")
+{
+%>
+jslDisable("Frm_ConnTrigger");
+<%
+}
+%>
+break;
+}
+case "Static":
+{
+setValue("Frm_protocol","IPv4");
+setValue("Frm_mode","Static");
+jslDiDisplay("TABLE_pppoe","TABLE_dhcp","IPv6_mode","TABLE_ipv6");
+jslEnDisplay("TABLE_static","TR_VLANID","TR_DSCP0","TR_DSCP1","TR_PRO",
+"TR_WBDMode","TR_MTU","IPv4_mode");
+break;
+}
+case "DHCP":
+{
+setValue("Frm_protocol","IPv4");
+setValue("Frm_mode","DHCP");
+jslDiDisplay("TABLE_pppoe","TABLE_static","IPv6_mode","TABLE_ipv6",
+"Btn_Release","Btn_Renew");
+jslEnDisplay("TABLE_dhcp","TR_VLANID","TR_DSCP0","TR_DSCP1","TR_PRO",
+"TR_WBDMode","TR_MTU","IPv4_mode");
+break;
+}
+case "BRIDGE":
+{
+if(Protocol_temp != "" && Protocol_temp != "NULL" && key == -1)
+{
+setValue("Frm_protocol",Protocol_temp);
+}
+else
+{
+if(IPmode_temp == "ipv6" || IPmode_temp == "IPv6" || IPmode_temp == "2")
+{
+setValue("Frm_protocol","IPv6");
+}
+else if(IPmode_temp == "ipv4/v6" || IPmode_temp == "IPv4/v6" || IPmode_temp == "3")
+{
+setValue("Frm_protocol","IPv4/v6");
+}
+else
+{
+setValue("Frm_protocol","IPv4");
+}
+}
+if(getValue("Frm_protocol") == "IPv4")
+{
+jslEnDisplay("IPv4_mode");
+jslDiDisplay("IPv6_mode");
+}
+else
+{
+jslEnDisplay("IPv6_mode");
+jslDiDisplay("IPv4_mode");
+}
+jslDiDisplay("TABLE_pppoe","TABLE_static","TR_MTU","TABLE_ipv6");
+jslEnDisplay( "TR_VLANID","TR_DSCP0","TR_DSCP1","TR_PRO","TR_WBDMode");
+setValue("Frm_IPv6mode","BRIDGE");
+setValue("Frm_mode","BRIDGE");
+break;
+}
+case "PPP":
+{
+setValue("Frm_protocol","IPv6");
+setValue("Frm_IPv6mode","PPP");
+jslEnDisplay("TABLE_ipv6","IPv6_mode","TR_MTU","TABLE_pppoe","TABLE_ipv6","TABLE_PPPExt");
+jslDiDisplay("IPv4_mode","TR_nat","TABLE_static","TABLE_dhcp",
+"TR_ConnTrigger","TR_IdleTime");
+break;
+}
+case "IP":
+{
+setValue("Frm_protocol","IPv6");
+setValue("Frm_IPv6mode","IP");
+jslEnDisplay("TABLE_ipv6","IPv6_mode","TR_MTU");
+jslDiDisplay("IPv4_mode","TR_nat","TABLE_pppoe","TABLE_static","TABLE_dhcp");
+break;
+}
+case "PPP_both":
+{
+setValue("Frm_protocol","IPv4/v6");
+setValue("Frm_IPv6mode","PPP");
+jslEnDisplay("TABLE_ipv6","IPv6_mode","TR_nat","TR_MTU","TABLE_pppoe",
+"TABLE_ipv6","TABLE_PPPExt");
+jslDiDisplay("TABLE_static","TABLE_dhcp","IPv4_mode","TR_ConnTrigger","TR_IdleTime");
+break;
+}
+case "IP_both":
+{
+setValue("Frm_protocol","IPv4/v6");
+setValue("Frm_IPv6mode","IP");
+jslEnDisplay("TABLE_ipv6","IPv6_mode","TR_nat","TABLE_dhcp","TR_MTU");
+jslDiDisplay("IPv4_mode","TABLE_pppoe","TABLE_static","Btn_Release","Btn_Renew");
+break;
+}
+default:
+break;
+}
+var protolmodify=getValue("Frm_protocol");
+var wanservlistobj = getObj("Frm_ServList");
+var serclist_tag  = 0;
+var serclist_voip = 0;
+var wannameobj = getObj("Frm_WANCName0");
+var wan_namenum = getValue("IF_INSTNUM");
+var j=0,k=0,q=0;
+var isTr069 = 0;
+for(var i=0; i< wan_namenum; i++)
+{
+var identity = getValue("IF_WANIDENTITY"+i);
+var WANNAME = getValue("IF_WANNAME"+i);
+var IsOMCICreated=getValue(WANNAME+"IsOMCICreated");
+if(WANNAME != "")
+{
+var tem_tr069 = WANNAME.lastIndexOf("TR069");
+if(tem_tr069 != -1)
+{
+serclist_tag = 1;
+isTr069 = 1;
+<%
+if(202 == getenv("CountryCode"))
+{
+%>
+continue;
+<%
+}
+%>
+}
+var tem_voice = WANNAME.lastIndexOf("VOIP");
+if(tem_voice != -1)
+{
+serclist_voip = 1;
+}
+
+if( (tem_voice!=-1)&&(IsOMCICreated=="1")&& (serclist_voip==1) )
+{
+continue;
+}
+if(1 == IsSimCard && 0 == isTr069 &&
+((0==IsCardStatus && 2 == IsCardUsed) || (1==IsCardStatus &&0 == IsVerifyEnable)))
+{
+continue;
+}
+else
+{
+var ipmode = getValue("IPMode"+i);
+<%
+if(getenv("Right") == "1")
+{
+%>
+if (protolmodify=="IPv4"&&ipmode=="ipv4")
+{
+wannameobj.options[j+1] = new Option(WANNAME,i);
+j++;
+}
+if (protolmodify=="IPv6"&&ipmode=="ipv6")
+{
+wannameobj.options[k+1] = new Option(WANNAME,i);
+k++;
+}
+if (protolmodify=="IPv4/v6"&&ipmode=="ipv4/v6")
+{
+wannameobj.options[q+1] = new Option(WANNAME,i);
+q++;
+}
+<%
+}
+%>
+isTr069 = 0;
+}
+}
+}
+
+for(var n = 0;n < wannameobj.options.length -1;n++)
+{
+for(var m = n+1;m<wannameobj.options.length;m++)
+{
+if(wannameobj.options[m].innerHTML == wannameobj.options[n].innerHTML)
+{
+wannameobj.options[m].hidden="true";
+}
+}
+}
+
+if(key=="-1")
+{
+jslEnDisplay("Btn_Add","Btn_Cancel");
+if(212 == <%=getenv("CountryCode");%>)
+{
+setValue("Frm_IdleTime","600");
+}
+else if(227 == <%=getenv("CountryCode");%>)
+{
+setValue("Frm_ConnTrigger","OnDemand");
+setValue("Frm_IdleTime","900");
+ConnTrigger();
+}
+else
+{
+setValue("Frm_IdleTime","1200");
+}
+setValue("Frm_MTU","1492");
+<%
+if(208 == getenv("CountryCode"))
+{
+%>
+setValue("Frm_MTU","1460");
+<%
+}
+%>
+setChecked("Frm_IsNAT",true);
+setChecked("Frm_DSCP0",false);
+jslDisable("Frm_DSCP1");
+setChecked("Frm_DHCPEnable",false);
+if(serclist_tag == 0 && serclist_voip == 0 && wan_type != "BRIDGE")
+{
+if(1 == IsSimCard  )
+{
+wanservlistobj.options[0] = new Option("TR069",2);
+wanservlistobj.options[1] = new Option("TR069_INTERNET",3);
+wanservlistobj.options[2] = new Option("TR069_VOIP",6);
+wanservlistobj.options[3] = new Option("TR069_VOIP_INTERNET",7);
+if((1 == IsVerifyEnable && 1==IsCardStatus)||(0==IsCardStatus && 2 != IsCardUsed))
+{
+wanservlistobj.options[4] = new Option("INTERNET",1);
+wanservlistobj.options[5] = new Option("VOIP",4);
+wanservlistobj.options[6] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[7] = new Option("OTHER",8);
+}
+}
+else
+{
+wanservlistobj.options[0] = new Option("TR069",2);
+wanservlistobj.options[1] = new Option("TR069_INTERNET",3);
+wanservlistobj.options[2] = new Option("TR069_VOIP",6);
+wanservlistobj.options[3] = new Option("TR069_VOIP_INTERNET",7);
+wanservlistobj.options[4] = new Option("INTERNET",1);
+wanservlistobj.options[5] = new Option("VOIP",4);
+wanservlistobj.options[6] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[7] = new Option("OTHER",8);
+}
+}
+else if(serclist_tag == 1 && serclist_voip == 0 && wan_type != "BRIDGE")
+{
+if(1 == IsSimCard)
+{
+if((1 == IsVerifyEnable && 1==IsCardStatus)||(0==IsCardStatus && 2 != IsCardUsed))
+{
+wanservlistobj.options[0] = new Option("INTERNET",1);
+wanservlistobj.options[1] = new Option("VOIP",4);
+wanservlistobj.options[2] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[3] = new Option("OTHER",8);
+}
+}
+else
+{
+wanservlistobj.options[0] = new Option("INTERNET",1);
+wanservlistobj.options[1] = new Option("VOIP",4);
+wanservlistobj.options[2] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[3] = new Option("OTHER",8);
+}
+}
+else if(serclist_tag == 0 && serclist_voip == 1 && wan_type != "BRIDGE")
+{
+if(1 == IsSimCard )
+{
+wanservlistobj.options[0] = new Option("TR069",2);
+wanservlistobj.options[1] = new Option("TR069_INTERNET",3);
+if((1 == IsVerifyEnable && 1==IsCardStatus)||(0==IsCardStatus && 2 != IsCardUsed))
+{
+wanservlistobj.options[2] = new Option("INTERNET",1);
+wanservlistobj.options[3] = new Option("OTHER",8);
+}
+}
+else
+{
+wanservlistobj.options[0] = new Option("INTERNET",1);
+wanservlistobj.options[1] = new Option("TR069",2);
+wanservlistobj.options[2] = new Option("TR069_INTERNET",3);
+wanservlistobj.options[3] = new Option("OTHER",8);
+}
+}
+else
+{
+if(1 == IsSimCard)
+{
+if((1 == IsVerifyEnable && 1==IsCardStatus)||(0==IsCardStatus && 2 != IsCardUsed))
+{
+wanservlistobj.options[0] = new Option("INTERNET",1);
+wanservlistobj.options[1] = new Option("OTHER",8);
+}
+}
+else
+{
+wanservlistobj.options[0] = new Option("INTERNET",1);
+wanservlistobj.options[1] = new Option("OTHER",8);
+}
+}
+Select_ServList();
+if ((wan_type == "PPP") || (wan_type == "PPP_both") && mode!="BRIDGE" )
+{
+Change_PPPExt(1);
+}
+else
+{
+Change_GUASrc();
+Change_Gatewayv6Src();
+Change_DNSv6Src();
+Change_PrefixSrc();
+}
+<%
+if(getenv("RegisterPageLangType") == "ZJ")
+{
+%>
+if(( wan_type == "PPP_both") || (wan_type == "IP_both") || ( wan_type == "PPP") || (wan_type == "IP"))
+{
+setValue("Frm_GUASrc", "AutoConfigured");
+setValue("Frm_Gatewayv6Src", "AutoConfigured");
+setValue("Frm_DNSv6Src", "DHCPv6");
+setValue("Frm_PrefixSrc", "PrefixDelegation");
+}
+<%
+}
+%>
+}
+else
+{
+jslDiDisplay("Btn_Add","Btn_Cancel");
+jslEnDisplay("Btn_DoEdit","Btn_Delete");
+if(1 == IsSimCard)
+{
+wanservlistobj.options[0] = new Option("TR069",2);
+wanservlistobj.options[1] = new Option("TR069_INTERNET",3);
+wanservlistobj.options[2] = new Option("TR069_VOIP",6);
+wanservlistobj.options[3] = new Option("TR069_VOIP_INTERNET",7);
+if((1 == IsVerifyEnable && 1==IsCardStatus)||(0==IsCardStatus && 2 != IsCardUsed))
+{
+wanservlistobj.options[4] = new Option("INTERNET",1);
+wanservlistobj.options[5] = new Option("VOIP",4);
+wanservlistobj.options[6] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[7] = new Option("OTHER",8);
+}
+}
+else
+{
+wanservlistobj.options[0] = new Option("TR069",2);
+wanservlistobj.options[1] = new Option("TR069_INTERNET",3);
+wanservlistobj.options[2] = new Option("TR069_VOIP",6);
+wanservlistobj.options[3] = new Option("TR069_VOIP_INTERNET",7);
+wanservlistobj.options[4] = new Option("INTERNET",1);
+wanservlistobj.options[5] = new Option("VOIP",4);
+wanservlistobj.options[6] = new Option("VOIP_INTERNET",5);
+wanservlistobj.options[7] = new Option("OTHER",8);
+}
+for(var i=0; i< wan_namenum; i++)
+{
+var identity = getValue("IF_WANIDENTITY"+i);
+var WANNAME = getValue("IF_WANNAME"+i);
+if(WANNAME == getValue("WANCName"+key))
+{
+setValue("Frm_WANCName0",i);
+}
+}
+var bitBind = getValue("bitBind"+key);
+var tem;
+if( pnum >= 1 )
+{
+for (var i = 1 ; i < pcount ; i++)
+{
+
+tem = bitBind.substring(i-1,i);
+if ("1" == tem)
+{
+setChecked("Frm_bitBind"+i,true);
+}
+else
+{
+setChecked("Frm_bitBind"+i,false);
+}
+}
+}
+var wlanportnum = pcount + <%=getenv("wlanportnum");%>;
+for(var j=pcount;j<wlanportnum;j++ )
+{
+
+tem = bitBind.substring(j-1,j);
+if ("1" == tem)
+{
+setChecked("Frm_bitBind"+j,true);
+}
+else
+{
+setChecked("Frm_bitBind"+j,false);
+}
+}
+jslSetValue("Frm_ServList","ServList"+key);
+var dhcpEnable = getValue("dhcpEnable"+key);
+if (dhcpEnable == "1")
+{
+setChecked("Frm_DHCPEnable", true);
+}
+else
+{
+setChecked("Frm_DHCPEnable", false);
+}
+var dscp=getValue("DSCP"+key);
+if(dscp=="-1")
+{
+jslDisable("Frm_DSCP1");
+setChecked("Frm_DSCP0",false);
+}
+else
+{
+setChecked("Frm_DSCP0",true);
+jslEnable("Frm_DSCP1");
+jslSetValue("Frm_DSCP1","DSCP"+key);
+}
+var mode=getValue("Frm_mode");
+if (mode!="BRIDGE")
+{
+jslSetValue("Frm_MTU","MTU"+key);
+}
+if(-1 == getValue("MCVlANID"+key))
+{
+setValue("Frm_MCVlANID","");
+}
+else
+{
+jslSetValue("Frm_MCVlANID","MCVlANID"+key);
+}
+var mode=getValue("Frm_mode");
+jslDisable("Frm_mode");
+var ServList = getObj("Frm_ServList");
+if(mode != "BRIDGE" && ServList != "2"&& ServList != "4")
+{
+if(getValue("IsNAT"+key)==1)
+{
+setChecked("Frm_IsNAT",true);
+}
+else
+{
+setChecked("Frm_IsNAT",false);
+}
+}
+jslSetValue("Frm_WBDMode","WBDMode"+key);
+jslSetValue("Frm_VLANID","VLANID"+key);
+jslSetValue("Frm_Priority","Priority"+key);
+switch(wan_type)
+{
+case "PPPoE":
+{
+jslSetValue("Frm_UserName","UserName"+key);
+jslSetValue("Frm_Password", "Password"+key,"GET");
+jslSetValue("Frm_AuthType","AuthType"+key);
+jslSetValue("Frm_ConnTrigger","ConnTrigger"+key);
+jslSetValue("Frm_IdleTime","IdleTime"+key);
+ConnTrigger();
+jslDisable("Frm_AuthType","Frm_ConnTrigger","Frm_IdleTime");
+break;
+}
+case "Static":
+{
+jslSetValue("Frm_IPAddress","IPAddress"+key);
+jslSetValue("Frm_SubnetMask","SubnetMask"+key);
+jslSetValue("Frm_GateWay","GateWay"+key);
+if(getValue("DNS1"+key)!="0.0.0.0")
+{
+jslSetValue("Frm_DNS1","DNS1"+key);
+}
+else
+{
+setValue("Frm_DNS1","");
+}
+if(getValue("DNS2"+key)!="0.0.0.0")
+{
+jslSetValue("Frm_DNS2","DNS2"+key);
+}
+else
+{
+setValue("Frm_DNS2","");
+}
+if(getValue("DNS3"+key)!="0.0.0.0")
+{
+jslSetValue("Frm_DNS3","DNS3"+key);
+}
+else
+{
+setValue("Frm_DNS3","");
+}
+jslDisable("Frm_IPAddress","Frm_SubnetMask","Frm_GateWay","Frm_DNS1",
+"Frm_DNS2","Frm_DNS3","Btn_DoEdit");
+break;
+}
+case "DHCP":
+{
+jslEnDisplay("Btn_Renew","Btn_Release");
+var status = getValue("IF_STATUS");
+if (status == "1")
+{
+var tem=getValue("IF_IDLE");
+if(tem=="dhcprelease"||tem=="dhcprenew"||tem=="edit")
+{
+setValue("IF_IDLE","");
+jslDisable("Btn_Renew","Btn_Release","Btn_Delete","Frm_WANCName0");
+setTimeout("refresh()", 2000);
+}
+else
+{
+var vstatus = getValue("ConnStatus"+key);
+if(vstatus == "Disconnected" || vstatus == "Connecting")
+{
+jslEnable("Btn_Renew");
+jslDisable("Btn_Release");
+}
+else if (vstatus == "Unconfigured")
+{
+jslDisable("Btn_Renew","Btn_Release");
+}
+else
+{
+jslEnable("Btn_Renew");
+jslEnable("Btn_Release");
+}
+}
+}
+else
+{
+jslDisable("Btn_Renew");
+jslDisable("Btn_Release");
+}
+jslDisable("Btn_DoEdit");
+break;
+}
+case "BRIDGE":
+{
+jslDisable("Btn_DoEdit");
+break;
+}
+case "PPP":
+{
+jslSetValue("Frm_UserName","UserName"+key);
+jslSetValue("Frm_Password", "Password"+key,"GET");
+jslSetValue("Frm_AuthType","AuthType"+key);
+jslDisable("Frm_AuthType");
+break;
+}
+case "IP":
+{
+jslDisable("Btn_DoEdit");
+break;
+}
+case "PPP_both":
+{
+jslSetValue("Frm_UserName","UserName"+key);
+jslSetValue("Frm_Password", "Password"+key,"GET");
+jslSetValue("Frm_AuthType","AuthType"+key);
+jslDisable("Frm_AuthType");
+break;
+}
+case "IP_both":
+{
+jslEnDisplay("Btn_Renew","Btn_Release");
+var status = getValue("IF_STATUS");
+if (status == "1")
+{
+var tem=getValue("IF_IDLE");
+if(tem=="dhcprelease"||tem=="dhcprenew"||tem=="edit")
+{
+setValue("IF_IDLE","");
+jslDisable("Btn_Renew","Btn_Release","Frm_WANCName0");
+setTimeout("refresh()", 2000);
+}
+else
+{
+var vstatus = getValue("ConnStatus"+key);
+if(vstatus == "Disconnected" || vstatus == "Connecting")
+{
+jslEnable("Btn_Renew");
+jslDisable("Btn_Release");
+}
+else if (vstatus == "Unconfigured")
+{
+jslDisable("Btn_Renew","Btn_Release");
+}
+else
+{
+jslEnable("Btn_Renew");
+jslEnable("Btn_Release");
+}
+}
+}
+else
+{
+jslDisable("Btn_Renew");
+jslDisable("Btn_Release");
+}
+jslDisable("Btn_DoEdit");
+break;
+}
+default:
+break;
+}
+if ((wan_type =="PPP" )|| (wan_type =="PPP_both"  )&& mode!="BRIDGE" )
+{
+Change_PPPExt();
+}
+if (protolmodify!="IPv4" &&mode!="BRIDGE")
+{
+jslSetValue("Frm_GUASrc","GUASrc"+key);
+if("::"!=getValue("GUA1"+key))
+{
+jslSetValue("Frm_GUA1","GUA1"+key);
+}
+else
+{
+setValue("Frm_GUA1","");
+}
+if ("0"==getValue("IsOutPreferredLft1"+key))
+{
+setValue("Frm_Gua1PrefixLen","");
+}
+else
+{
+jslSetValue("Frm_Gua1PrefixLen","IsOutPreferredLft1"+key);
+}
+Change_GUASrc();
+jslSetValue("Frm_Gatewayv6Src","Gatewayv6Src"+key);
+if("::"!=getValue("Gatewayv6"+key))
+{
+jslSetValue("Frm_Gatewayv6","Gatewayv6"+key);
+}
+else
+{
+setValue("Frm_Gatewayv6","");
+}
+Change_Gatewayv6Src();
+jslSetValue("Frm_DNSv6Src","DNSv6Src"+key);
+if("::"!=getValue("DNS1v6"+key))
+{
+jslSetValue("Frm_DNS1v6","DNS1v6"+key);
+}
+else
+{
+setValue("Frm_DNS1v6","");
+}
+if("::"!=getValue("DNS2v6"+key))
+{
+jslSetValue("Frm_DNS2v6","DNS2v6"+key);
+}
+else
+{
+setValue("Frm_DNS2v6","");
+}
+if("::"!=getValue("DNS3v6"+key))
+{
+jslSetValue("Frm_DNS3v6","DNS3v6"+key);
+}
+else
+{
+setValue("Frm_DNS3v6","");
+}
+Change_DNSv6Src();
+jslSetValue("Frm_PrefixSrc","PrefixSrc"+key);
+if("::"!=getValue("Prefix1"+key))
+{
+jslSetValue("Frm_Prefix1","Prefix1"+key);
+}
+else
+{
+setValue("Frm_Prefix1","");
+}
+if ("0"==getValue("Prefix1Len"+key))
+{
+setValue("Frm_Prefix1Len","");
+}
+else
+{
+jslSetValue("Frm_Prefix1Len","Prefix1Len"+key);
+}
+Change_PrefixSrc();
+jslDisable("Frm_GUASrc","Frm_GUA1","Frm_Gua1PrefixLen","Frm_Gatewayv6Src",
+"Frm_Gatewayv6","Frm_DNSv6Src","Frm_DNS1v6","Frm_DNS2v6","Frm_DNS3v6",
+"Frm_PrefixSrc", "Frm_Prefix1", "Frm_Prefix1Len"
+);
+}
+Select_ServList();
+<%
+var LanNum = getenv("portnum");
+for(var i=1; i<=LanNum; i++)
+{
+%>
+<%
+}
+%>
+jslDisable("Frm_mode",
+"Frm_IsNAT","Frm_ServList",
+"Frm_WBDMode","Frm_VLANID","Frm_Priority","Frm_MTU","Frm_VLANID","Frm_DSCP0",
+"Frm_DSCP1","Frm_protocol","Frm_MCVlANID");
+<%
+if(getenv("CountryCode") == "205")
+{
+%>
+jslEnable("Frm_MTU");
+<%
+}
+%>
+<%
+var lan_port_num = getenv("portnum");
+var wlan_port_num = getenv("wlanportnum");
+for (var i = 1; i <= wlan_port_num; i++)
+{
+var curBitBindIdx = integer(lan_port_num) + i;
+%>
+jslDisable("Frm_bitBind<%=curBitBindIdx;%>");
+<%
+}
+%>
+if (protolmodify!="IPv4")
+{
+jslDisable("Frm_IPv6mode");
+}
+if(wan_type=="PPPoE"||wan_type=="PPP"||wan_type=="PPP_both")
+{
+PPPoEPageAttrInfo();
+}
+else if(wan_type=="Static"||wan_type=="DHCP"||wan_type=="BRIDGE"||wan_type=="IP"||wan_type=="IP_both")
+{
+VLANIDAttrInfo();
+}
+else
+{
+}
+}
+return;
+}
+
+function VOIPtoVOICE(ServList_ID)
+{
+var ServText = "";
+var ServObj = getObj(ServList_ID);
+for ( var i=0; i<ServObj.options.length; i++ )
+{
+ServText = ServObj.options[i].text;
+if ( ServText.match(/VOIP/i) != null )
+{
+ServObj.options[i].text = ServText.replace(/VOIP/i,"VOICE");
+}
+}
+}
+function PPPoEPageAttrInfo()
+{
+var key=getValue("IF_INDEX");
+var usernameattr = getValue("IF_UsernameATTR"+key);
+if(usernameattr == "3")
+{
+jslDisable("Frm_UserName");
+}
+else
+{
+jslEnable("Frm_UserName");
+}
+var passwordattr = getValue("IF_PasswordATTR"+key);
+if(passwordattr == "3")
+{
+jslDisable("Frm_Password");
+}
+else
+{
+jslEnable("Frm_Password");
+}
+var vlanattr = getValue("IF_VlanIDATTR"+key);
+if(vlanattr == "3")
+{
+jslDisable("Frm_VLANID");
+}
+else
+{
+jslEnable("Frm_VLANID");
+}
+if(usernameattr == "3"&&passwordattr == "3"&&vlanattr == "3")
+{
+jslDisable("Btn_DoEdit");
+}
+else
+{
+jslEnable("Btn_DoEdit");
+}
+}
+function VLANIDAttrInfo()
+{
+var key=getValue("IF_INDEX");
+var vlanattr = getValue("IF_VlanIDATTR"+key);
+if(vlanattr == "3")
+{
+jslDisable("Frm_VLANID","Btn_DoEdit");
+}
+else
+{
+jslEnable("Frm_VLANID","Btn_DoEdit");
+}
+}
+function BtnEdit()
+{
+var key=getValue("IF_INDEX");
+var usernameattr = getValue("IF_UsernameATTR"+key);
+var passwordattr = getValue("IF_PasswordATTR"+key);
+var vlanattr = getValue("IF_VlanIDATTR"+key);
+if(usernameattr==3&&passwordattr==3&&vlanattr==3)
+{
+jslDisable("Btn_DoEdit");
+}
+else
+{
+jslEnable("Btn_DoEdit");
+}
+}
+function Change_mode()
+{
+var proto    = getValue("Frm_protocol");
+var mode=getValue("Frm_mode");
+setValue("IF_NAME","&?wan002;");
+if(isValInSelect(mode,"Frm_mode") == 1)
+{
+setValue("IF_TYPE", mode);
+setValue("IF_PROTOCOL", proto);
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+alert("no such mode!");
+}
+}
+function Change_Link()
+{
+var link=getValue("Frm_WANCName0");
+var proto=getValue("Frm_protocol");
+var modev4 =getValue("Frm_mode");
+var modev6 =getValue("Frm_IPv6mode");
+if(link=="-1")
+{
+if (proto=="IPv4")
+{
+setValue("IF_TYPE","PPPoE");
+}
+else if (proto=="IPv6")
+{
+setValue("IF_TYPE","PPP");
+}
+else if (proto=="IPv4/v6")
+{
+setValue("IF_TYPE","PPP_both");
+}
+else
+{
+}
+setValue("IF_INDEX", "-1");
+setValue("IF_ACTION","");
+setValue("IF_MULTIDISPLAY","-1");
+setValue("IF_NAME","&?wan002;");
+setValue("IF_PROTOCOL", proto);
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+var obj=getObj("Frm_WANCName0");
+var name=obj.options[obj.selectedIndex].text;
+setValue("IF_NAME",name);
+setValue("IF_ACTION","wanctype");
+setValue("IF_INDEX", link);
+setValue("IF_MULTIDISPLAY","0");
+if (proto=="IPv4")
+{
+setValue("IF_TYPE",modev4);
+}
+else if (proto=="IPv6")
+{
+setValue("IF_TYPE",modev6);
+}
+else if (proto=="IPv4/v6")
+{
+if (modev6=="PPP")
+{
+setValue("IF_TYPE","PPP_both");
+}
+else if (modev6=="IP")
+{
+setValue("IF_TYPE","IP_both");
+}
+else if ( modev6 == "BRIDGE" )
+{
+setValue("IF_TYPE","BRIDGE");
+}
+else
+{
+}
+}
+else
+{
+}
+setValue("IF_PROTOCOL", "");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function Change_Protocol()
+{
+var matches = new Array();
+matches["IPv4"] =  "PPPoE";
+matches["IPv6"] =  "PPP";
+matches["IPv4/v6"] =  "PPP_both";
+setValue("IF_NAME","&?wan002;");
+var protocol=getValue("Frm_protocol");
+setValue("IF_PROTOCOL", protocol);
+if(isValInSelect(protocol,"Frm_protocol") == 1)
+{
+setValue("IF_TYPE", matches[protocol]);
+setValue("IF_INDEX",-1);
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+alert("no such protocol!");
+}
+}
+function Change_IPv6mode()
+{
+var IPv6mode=getValue("Frm_IPv6mode");
+var proto=getValue("Frm_protocol");
+if (proto=="IPv4/v6")
+{
+if (IPv6mode=="PPP")
+{
+setValue("IF_TYPE", "PPP_both");
+}
+else if (IPv6mode=="IP")
+{
+setValue("IF_TYPE", "IP_both");
+}
+}
+if (proto=="IPv6")
+{
+setValue("IF_TYPE", IPv6mode);
+}
+if(IPv6mode == "BRIDGE")
+{
+setValue("IF_TYPE", "BRIDGE");
+setValue("IF_PROTOCOL", proto);
+}
+DisableALL();
+getObj("fSubmit").submit();
+}
+function Change_Dialup()
+{
+ConnTrigger();
+}
+function ConnTrigger()
+{
+var dailup=getValue("Frm_ConnTrigger");
+switch(dailup)
+{
+case "AlwaysOn":
+{
+jslDisable("Frm_IdleTime");
+jslDiDisplay("TR_connect");
+break;
+}
+case "OnDemand":
+{
+jslEnable("Frm_IdleTime");
+jslDiDisplay("TR_connect");
+break;
+}
+case "Manual":
+{
+var tem=getValue("IF_IDLE");
+if(tem=="pppconnect"||tem=="pppdisconnect"||tem=="edit")
+{
+setValue("IF_IDLE","");
+jslDisable("Btn_Connect","Btn_Disconnect","Frm_WANCName0");
+setTimeout("refresh()", 2000);
+}
+else
+{
+var pppoename;
+var pppoeobject;
+var status = getValue("IF_STATUS");
+if(status == "1")
+{
+var pppnum = getValue("IF_PPPNUM");
+for(var i=0;i<pppnum;i++)
+{
+var PPP_WANCName = getValue("IF_CONNNAME"+i);
+var PPP_ConnStatus = getValue("IF_CONNSTATUS"+i);
+pppoeobject = getObj("Frm_WANCName0");
+pppoename   = pppoeobject.options[pppoeobject.selectedIndex].text;
+if( PPP_WANCName == pppoename)
+{
+if( PPP_ConnStatus == "true")
+{
+jslDisable("Btn_Connect");
+jslEnable("Btn_Disconnect");
+}
+else
+{
+jslDisable("Btn_Disconnect");
+jslEnable("Btn_Connect");
+}
+}
+}
+}
+else
+{
+jslDisable("Btn_Disconnect");
+jslDisable("Btn_Connect");
+}
+}
+jslDisable("Frm_IdleTime");
+jslEnDisplay("TR_connect");
+break;
+}
+default:
+break;
+}
+var key=getValue("IF_INDEX");
+if(key==-1 || getValue("ConnTrigger"+key)!="Manual")
+{
+jslDiDisplay("TR_connect");
+}
+<%
+if(getenv("CountryCode") == "211")
+{
+%>
+jslDisable("Frm_IdleTime");
+<%
+}
+%>
+}
+function Change_DSCP()
+{
+if (getChecked("Frm_DSCP0")==true)
+{
+jslEnable("Frm_DSCP1");
+}
+else if (getChecked("Frm_DSCP0")==false)
+{
+jslDisable("Frm_DSCP1");
+}
+}
+function dispNAT()
+{
+var  mode    = getValue("Frm_mode");
+if(mode !== "BRIDGE")
+{
+jslEnDisplay("TR_nat");
+}
+else
+{
+jslDiDisplay("TR_nat");
+}
+}
+function clearBitBind()
+{
+
+var pnum   = getportnum();
+var pcount = parseInt(pnum)+1;
+if(pnum>=1)
+{
+for(var i=1; i<pcount; i++)
+{
+setChecked("Frm_bitBind"+i, false);
+}
+}
+var bitBindMax = pcount + <%=getenv("wlanportnum");%>;
+for(var j=pcount;j<bitBindMax;j++)
+{
+setChecked("Frm_bitBind"+j, false);
+}
+}
+function Select_ServList()
+{
+var ServList = getValue("Frm_ServList");
+var  mode    = getValue("Frm_mode");
+var modev6   = getValue("Frm_IPv6mode");
+var protol   = getValue("Frm_protocol");
+var key=getValue("IF_INDEX");
+if ( "-1" != key )
+{
+var hiddenServList = getValue("ServList"+key);
+if (mode!="BRIDGE" && ServList != "2" && protol != "IPv6"&& ServList != "4" && ServList != "6")
+{
+jslEnDisplay("TR_nat");
+if(getValue("IsNAT"+key)==1)
+{
+setChecked("Frm_IsNAT",true);
+}
+else
+{
+setChecked("Frm_IsNAT",false);
+}
+}
+else
+{
+jslDiDisplay("TR_nat");
+}
+}
+else
+{
+if (mode !== "BRIDGE" && "2" != ServList && protol!="IPv6"&&"4" != ServList && ServList != "6")
+{
+jslEnDisplay("TR_nat");
+setChecked("Frm_IsNAT", true);
+}
+else
+{
+jslDiDisplay("TR_nat");
+}
+var wan_type=getValue("IF_TYPE");
+if ( "8" == ServList )
+{
+if(wan_type != "BRIDGE")
+{
+setChecked("Frm_DHCPEnable", true);
+}
+else
+{
+setChecked("Frm_DHCPEnable", false);
+}
+}
+else
+{
+setChecked("Frm_DHCPEnable", true);
+}
+}
+var lanportnum = <%=getenv("portnum");%>;
+var lanportlinenum = (parseInt(lanportnum) + 3) / 4;
+var wlanportnum = <%=getenv("wlanportnum");%>;
+var wlanportlinenum = (parseInt(wlanportnum) + 3) / 4;
+if( "2" == ServList||"4" == ServList||"6" == ServList)
+{
+clearBitBind();
+for(var i = 0; i < lanportlinenum; i++)
+{
+jslDiDisplay("TR_bitBind"+i);
+}
+for(var j = i; j < parseInt(lanportlinenum) + parseInt(wlanportlinenum); j++)
+{
+jslDiDisplay("TR_bitBind"+j);
+}
+}
+else
+{
+for(var i = 0; i < lanportlinenum; i++)
+{
+jslEnDisplay("TR_bitBind"+i);
+}
+for(var j = i; j < parseInt(lanportlinenum) + parseInt(wlanportlinenum); j++)
+{
+jslEnDisplay("TR_bitBind"+j);
+}
+}
+if ( "2" == ServList ||"4" == ServList|| protol=="IPv6" ||  "6" == ServList)
+{
+jslDiDisplay("TR_DHCPEnable");
+}
+else
+{
+jslEnDisplay("TR_DHCPEnable");
+}
+if(ServList == "4" || protol == "IPv6")
+{
+jslDiDisplay("TR_DSCP0");
+jslDiDisplay("TR_DSCP1");
+setChecked("Frm_DSCP0",false);
+jslDisable("Frm_DSCP1");
+setValue("Frm_DSCP1", "");
+}
+else
+{
+jslEnDisplay("TR_DSCP0");
+jslEnDisplay("TR_DSCP1");
+}
+}
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(128, "&?error_128;");
+str[1]   = new Array(101, "&?error_101;");
+str[2]   = new Array(102, "&?error_102;");
+str[3]   = new Array(103, "&?error_103;");
+str[4]   = new Array(114, "&?error_114;");
+str[5]   = new Array(108, "&?error_108;");
+str[6]   = new Array(115, "&?error_115;");
+str[7]   = new Array(116, "&?error_116;");
+str[8]   = new Array(117, "&?error_117;");
+str[9]   = new Array(129, "&?error_129;");
+str[10]  = new Array(126, "&?error_126;");
+str[11]  = new Array(127, "&?error_127;");
+str[12]  = new Array(123, "&?error_123;");
+str[13]  = new Array(122, "&?error_122;");
+str[14]  = new Array(118, "&?error_118;");
+str[15]  = new Array(119, "&?error_119;");
+str[16]  = new Array(109, "&?error_109;");
+str[17]  = new Array(130, "&?error_130;");
+str[18]  = new Array(147, "&?error_147;");
+str[19]  = new Array(170, "&?error_170;");
+str[20]  = new Array(171, "&?error_171;");
+str[21]  = new Array(172, "&?error_172;");
+str[22]  = new Array(173, "&?error_173;");
+str[23]  = new Array(174, "&?error_174;");
+str[24]  = new Array(166, "&?error_166;");
+str[25]  = new Array(192, "&?error_192;");
+str[26]  = new Array(193, "当前尚未建立PPPoE类型wan连接!");
+return getMsgFormArray(str, arguments);
+}
+function pageCheckValue()
+{
+var msg="";
+var protol = getValue("Frm_protocol");
+var mode   = getValue("Frm_mode");
+var modev6 = getValue("Frm_IPv6mode");
+var vlan=getValue("Frm_VLANID");
+if ( "2" == getValue("Frm_WBDMode") )
+{
+if(Check_IntegerRange(vlan,1,4094,"Frm_VLANID","Fnt_VLANID")!=true)
+{
+return false;
+}
+}
+else
+{
+if ( "" != vlan )
+{
+if(Check_IntegerRange(vlan,0,4094,"Frm_VLANID","Fnt_VLANID")!=true)
+{
+return false;
+}
+}
+}
+if(getChecked("Frm_DSCP0")==true)
+{
+var vlan=getValue("Frm_DSCP1");
+if(Check_IntegerRange(vlan,0,63,"Frm_DSCP1","Fnt_DSCP1")!=true)
+{
+return false;
+}
+}
+var mode = getValue("Frm_mode");
+if(mode != "BRIDGE"|| protol != "IPv6")
+{
+var MTU = getValue("Frm_MTU");
+}
+var WANCID=getValue("Frm_MCVlANID");
+if(WANCID != "")
+{
+if(Check_IntegerRange(WANCID,0,4094,"Frm_MCVlANID","Fnt_MCVlANID")!=true)
+{
+return false;
+}
+}
+if((mode=="PPPoE" && protol == "IPv4")
+|| (modev6=="PPP" && protol == "IPv4/v6")
+|| (modev6=="PPP" && protol == "IPv6"))
+{
+var username = getValue("Frm_UserName");
+if(checkGenStringForASC(username)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(Check_StrLengthRange(username,1,64,"Frm_UserName","Fnt_UserName")!=true)
+{
+return false;
+}
+<% var ProxyMaxUser = get_config("ProxyMaxUser"); %>
+var  MaxUserNum =  <%  =ProxyMaxUser; %> ;
+var pass = getValue("Frm_Password");
+if(checkGenStringForASC(pass)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+var pass_range=checkStrLengthRange(pass,0,64);
+if(pass_range==-3)
+{
+msg =  getmsg(102,0,64);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+if((mode=="PPPoE" && protol == "IPv4"))
+{
+if(Check_IntegerRange(MTU,128,1492,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+if(mode=="PPPoE" && protol == "IPv4")
+{
+var idletime = getValue("Frm_IdleTime");
+if(getValue("Frm_ConnTrigger")=="OnDemand")
+{
+if(Check_IntegerRange(idletime,0,4294967295,"Frm_IdleTime","Fnt_IdleTime")!=true)
+{
+return false;
+}
+}
+}
+}
+if((modev6=="PPP" && protol == "IPv4/v6") || (modev6=="PPP" && protol == "IPv6") )
+{
+if(Check_IntegerRange(MTU,1280,1492,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+}
+}
+else if(mode=="Static")
+{
+if(Check_IntegerRange(MTU,128,1500,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+var ip = getValue("Frm_IPAddress");
+if(Check(ip,"Frm_IPAddress","Fnt_IPAddress")!=true)
+{
+return false;
+}
+else if(checkIpAddress(ip,"")!=true)
+{
+msg =  getmsg(108);
+ShowErrorForCom("Frm_IPAddress","Fnt_IPAddress",msg);
+return false;
+}
+var mask = getValue("Frm_SubnetMask");
+if(Check(mask,"Frm_SubnetMask","Fnt_SubnetMask")!=true)
+{
+return false;
+}
+else if(checkMaskAddress(mask)!=true)
+{
+msg =  getmsg(109);
+ShowErrorForCom("Frm_SubnetMask","Fnt_SubnetMask",msg);
+return false;
+}
+if(checkIPNet(ip,mask)!=true)
+{
+msg = getmsg(126);
+ShowErrorForCom("Frm_SubnetMask","Fnt_SubnetMask",msg);
+return false;
+}
+var gateway = getValue("Frm_GateWay");
+if(Check(gateway,"Frm_GateWay","Fnt_GateWay")!=true)
+{
+return false;
+}
+else if(checkGateway(gateway)== false)
+{
+msg =  getmsg(130);
+ShowErrorForCom("Frm_GateWay","Fnt_GateWay",msg);
+return false;
+}
+var DNS1=getValue("Frm_DNS1");
+if(DNS1!="")
+{
+if(Check_DNS(DNS1,"Frm_DNS1","Fnt_DNS1")!=true)
+{
+return false;
+}
+}
+var DNS2=getValue("Frm_DNS2");
+if(DNS2!="")
+{
+if(Check_DNS(DNS2,"Frm_DNS2","Fnt_DNS2")!=true)
+{
+return false;
+}
+}
+var DNS3=getValue("Frm_DNS3");
+if(DNS3!="")
+{
+if(Check_DNS(DNS3,"Frm_DNS3","Fnt_DNS3")!=true)
+{
+return false;
+}
+}
+if(Check_IntegerRange(MTU,128,1500,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+}
+else if( mode=="DHCP"&& protol == "IPv4")
+{
+if(Check_IntegerRange(MTU,576,1500,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+}
+else if( (modev6=="IP" && protol == "IPv4/v6") ||(modev6=="IP" && protol == "IPv6") )
+{
+if(Check_IntegerRange(MTU,1280,1500,"Frm_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+}
+else
+{
+}
+if (protol!="IPv4" && modev6 != "BRIDGE")
+{
+if( getValue("Frm_GUASrc") == "Static" )
+{
+if(CheckIPv6("Frm_GUA1", "Fnt_GUA1", "-1")!=true)
+{
+return false;
+}
+if (Check_IntegerRange(getValue("Frm_Gua1PrefixLen"),1,128,"Frm_Gua1PrefixLen","&?ipv6_p001;")!=true)
+{
+return false;
+}
+}
+if( getValue("Frm_Gatewayv6Src") == "Static" )
+{
+if(CheckIPv6("Frm_Gatewayv6", "Fnt_Gatewayv6", "-1")!=true)
+{
+return false;
+}
+}
+if( getValue("Frm_DNSv6Src") == "Static" )
+{
+if (getValue("Frm_DNS1v6")!="")
+{
+if ( checkIPV6Address( getValue("Frm_DNS1v6") ) != true )
+{
+msg =  getmsg(108);
+ShowErrorForCom("Frm_DNS1v6","Fnt_DNS1v6",msg);
+return false;
+}
+}
+if (getValue("Frm_DNS2v6")!="")
+{
+if ( checkIPV6Address( getValue("Frm_DNS2v6") ) != true )
+{
+msg =  getmsg(108);
+ShowErrorForCom("Frm_DNS2v6","Fnt_DNS2v6",msg);
+return false;
+}
+}
+if (getValue("Frm_DNS3v6")!="")
+{
+if ( checkIPV6Address( getValue("Frm_DNS3v6") ) != true )
+{
+msg =  getmsg(108);
+ShowErrorForCom("Frm_DNS3v6","Fnt_DNS3v6",msg);
+return false;
+}
+}
+}
+if(getValue("Frm_PrefixSrc") == "Static")
+{
+if(CheckIPv6("Frm_Prefix1", "Fnt_Prefix1", "-1")!=true)
+{
+return false;
+}
+if (Check_IntegerRange(getValue("Frm_Prefix1Len"),1,64,"Frm_Prefix1Len","&?ipv6_p001;")!=true)
+{
+return false;
+}
+}
+}
+return true;
+}
+function Check_DNS(value,Frm,Fnt)
+{
+if(checkIpAddress(value,"")!=true)
+{
+msg =  getmsg(108);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if(value=="0.0.0.0")
+{
+msg =  getmsg(108);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_StrLengthRange(value,min,max,Frm,Fnt)
+{
+var temp = checkStrLengthRange(value,min,max);
+if(temp==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(temp==-3)
+{
+msg =  getmsg(102,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var tem = checkIntegerRange(value,min,max);
+if(tem==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_MBS(value, scrValue, pcrValue, Frm,Fnt)
+{
+var tmpDeno = pcrValue - scrValue;
+var tmpMole = pcrValue * scrValue;
+var tmpMax = Math.floor(tmpMole/tmpDeno) + 1;
+if(scrValue >= pcrValue)
+{
+msg = getmsg(147);
+ShowErrorForCom(null,null,msg);
+return false;
+}
+var tem = checkIntegerRange(value,1,tmpMax);
+if(tem==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-3)
+{
+msg = getmsg(116, 1, tmpMax);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check(value,Frm,Fnt)
+{
+if(value=="")
+{
+msg =  getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+var number = getValue("IF_INSTNUM");
+var protol = getValue("Frm_protocol");
+var protocol_Num = 1;
+var mode;
+var pnum   = getportnum();
+var pcount = parseInt(pnum)+1;
+if (protol=="IPv4")
+{
+mode=getValue("Frm_mode");
+protocol_Num = 1 ;
+}
+else if (protol=="IPv6")
+{
+mode=getValue("Frm_IPv6mode");
+protocol_Num = 2 ;
+}
+else if (protol=="IPv4/v6")
+{
+mode=getValue("Frm_IPv6mode");
+if (mode=="PPP")
+{
+mode="PPP_both";
+}
+else if(mode=="IP")
+{
+mode="IP_both";
+}
+protocol_Num = 3 ;
+}
+var wanc_value=getValue("Frm_WANCName0");
+var index;
+if(wanc_value==-1)
+{
+index=number;
+}
+else
+{
+index=getValue("Frm_WANCName0");
+}
+switch(mode)
+{
+case "PPPoE":
+{
+HiddenMultiInstParaInit(PPP_PARA, index);
+for(var j=0; j<PPP_PARA.length; j++)
+{
+val = PPP_PARA[j];
+PPP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"1");
+setValue("TransType"+index,"PPPoE");
+setValue("IF_TYPE","PPPoE");
+setValue("ATMLinkType"+index,"EoA");
+jslSetValue("UserName"+index,"Frm_UserName");
+jslSetValue("Password"+index,"Frm_Password","SET");
+jslSetValue("AuthType"+index,"Frm_AuthType");
+jslSetValue("ConnTrigger"+index,"Frm_ConnTrigger");
+if(getValue("Frm_ConnTrigger")=="OnDemand")
+{
+jslSetValue("IdleTime"+index,"Frm_IdleTime");
+}
+break;
+}
+case "Static":
+{
+HiddenMultiInstParaInit(IP_PARA, index);
+for(var j=0; j<IP_PARA.length; j++)
+{
+val = IP_PARA[j];
+IP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"1");
+setValue("Addressingtype"+index,"Static");
+setValue("IF_TYPE","Static");
+setValue("ATMLinkType"+index,"EoA");
+jslSetValue("IPAddress"+index,"Frm_IPAddress");
+jslSetValue("SubnetMask"+index,"Frm_SubnetMask");
+jslSetValue("GateWay"+index,"Frm_GateWay");
+if( "" == getValue("DNS1"+index))
+{
+setValue("DNS1"+index,"0.0.0.0");
+}
+else
+{
+jslSetValue("DNS1"+index,"Frm_DNS1");
+}
+if( "" == getValue("DNS2"+index))
+{
+setValue("DNS2"+index,"0.0.0.0");
+}
+else
+{
+jslSetValue("DNS2"+index,"Frm_DNS2");
+}
+if( "" == getValue("DNS3"+index))
+{
+setValue("DNS3"+index,"0.0.0.0");
+}
+else
+{
+jslSetValue("DNS3"+index,"Frm_DNS3");
+}
+break;
+}
+case "DHCP":
+{
+HiddenMultiInstParaInit(IP_PARA, index);
+for(var j=0; j<IP_PARA.length; j++)
+{
+val = IP_PARA[j];
+IP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"1");
+setValue("Addressingtype"+index,"DHCP");
+setValue("IF_TYPE","DHCP");
+setValue("ATMLinkType"+index,"EoA");
+break;
+}
+case "BRIDGE":
+{
+HiddenMultiInstParaInit(BRIDGE_PARA, index);
+for(var j=0; j<BRIDGE_PARA.length; j++)
+{
+val = BRIDGE_PARA[j];
+BRIDGE_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,protocol_Num);
+setValue("IF_TYPE","BRIDGE");
+setValue("ATMLinkType"+index,"EoA");
+break;
+}
+case "PPP":
+{
+HiddenMultiInstParaInit(PPP_PARA, index);
+for(var j=0; j<PPP_PARA.length; j++)
+{
+val = PPP_PARA[j];
+PPP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"2");
+setValue("TransType"+index,"PPPoE");
+setValue("IF_TYPE","PPP");
+setValue("ATMLinkType"+index,"EoA");
+jslSetValue("UserName"+index,"Frm_UserName");
+jslSetValue("Password"+index,"Frm_Password","SET");
+jslSetValue("AuthType"+index,"Frm_AuthType");
+break;
+}
+case "IP":
+{
+HiddenMultiInstParaInit(IP_PARA, index);
+for(var j=0; j<IP_PARA.length; j++)
+{
+val = IP_PARA[j];
+IP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"2");
+setValue("Addressingtype"+index,"DHCP");
+setValue("IF_TYPE","IP");
+setValue("ATMLinkType"+index,"EoA");
+break;
+}
+case "PPP_both":
+{
+HiddenMultiInstParaInit(PPP_PARA, index);
+for(var j=0; j<PPP_PARA.length; j++)
+{
+val = PPP_PARA[j];
+PPP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"3");
+setValue("TransType"+index,"PPPoE");
+setValue("IF_TYPE","PPP_both");
+setValue("ATMLinkType"+index,"EoA");
+jslSetValue("UserName"+index,"Frm_UserName");
+jslSetValue("Password"+index,"Frm_Password","SET");
+jslSetValue("AuthType"+index,"Frm_AuthType");
+break;
+}
+case "IP_both":
+{
+HiddenMultiInstParaInit(IP_PARA, index);
+for(var j=0; j<IP_PARA.length; j++)
+{
+val = IP_PARA[j];
+IP_PARA[j] = "NULL";
+}
+setValue("IPMode"+index,"3");
+setValue("Addressingtype"+index,"DHCP");
+setValue("IF_TYPE","IP_both");
+setValue("ATMLinkType"+index,"EoA");
+break;
+}
+}
+if((protol=="IPv6" || protol=="IPv4/v6")&& mode !="BRIDGE")
+{
+if ( (mode == "PPP_both") || (mode == "PPP"))
+{
+{
+setValue("IPv6CPExt"+index,0);
+IPv6GUASrc(index);
+}
+}
+else
+{
+IPv6GUASrc(index);
+}
+setValue("GuaNum"+index, "1");
+setValue("PdNum"+index,  "1");
+}
+setValue("IF_INDEX",index);
+var ServList = getValue("Frm_ServList");
+if(mode!="BRIDGE" && ServList != "2" && protol !="IPv6"&& ServList != "4")
+{
+if(getChecked("Frm_IsNAT")==true)
+{
+setValue("IsNAT"+index, "1");
+}
+else
+{
+setValue("IsNAT"+index, "0");
+}
+}
+if (ServList != "2"&&ServList != "4")
+{
+var str = "";
+var tem = "";
+for(var i = 1 ; i < pcount ; i++)
+{
+if(getChecked("Frm_bitBind"+i) == true)
+{
+tem = 1;
+str = str + tem;
+}
+else
+{
+tem = 0;
+str = str + tem;
+}
+}
+var bitBindMax = pcount + <%=getenv("wlanportnum");%>;
+for(var k=pcount;k<bitBindMax;k++)
+{
+if(getChecked("Frm_bitBind"+k)== true)
+{
+tem = 1;
+str = str + tem;
+}
+else
+{
+tem = 0;
+str = str + tem;
+}
+}
+setValue("bitBind"+index,str);
+if (protol !="IPv6")
+{
+var dhcpEnable = getChecked("Frm_DHCPEnable");
+if (dhcpEnable == true)
+{
+setValue("dhcpEnable"+index, "1");
+}
+else
+{
+setValue("dhcpEnable"+index, "0");
+}
+}
+}
+if(mode!="BRIDGE")
+{
+jslSetValue("MTU"+index,"Frm_MTU");
+}
+var num = getValue("Frm_ServList");
+var StrService = SERVICELIST_PARA[num];
+setValue("StrServList"+index, StrService);
+if(getChecked("Frm_DSCP0")==true)
+{
+jslSetValue("DSCP"+index,"Frm_DSCP1");
+}
+else
+{
+setValue("DSCP"+index,"-1");
+}
+jslSetValue("WBDMode"+index,"Frm_WBDMode");
+if(getValue("Frm_WBDMode")=="2")
+{
+jslSetValue("Priority"+index,"Frm_Priority");
+}
+else
+{
+setValue("Priority"+index,"0");
+}
+if ( "" == getValue("Frm_VLANID") )
+{
+setValue("VLANID"+index,"0");
+}
+else
+{
+jslSetValue("VLANID"+index,"Frm_VLANID");
+}
+if(getValue("Frm_MCVlANID")=="")
+{
+setValue("MCVlANID"+index,"-1");
+}
+else
+{
+jslSetValue("MCVlANID"+index,"Frm_MCVlANID");
+}
+setValue("Enable"+index, "1");
+if((protol == "IPv6" || ServList == "2" || ServList == "4" || ServList == "6") && mode != "BRIDGE" )
+{
+setValue("IsNAT"+index, "0");
+}
+if(ServList == "2" || ServList == "4" || ServList == "6")
+{
+setValue("dhcpEnable"+index, "0");
+}
+setValue("IsADSL"+index, "0");
+}
+function pageAdd()
+{
+ReSetIpRmZero("Frm_IPAddress","Frm_SubnetMask","Frm_GateWay","Frm_DNS1","Frm_DNS2","Frm_DNS3");
+ReSetValueRmZero("Frm_IdleTime","Frm_Priority","Frm_MaxUser","Frm_VLANID","Frm_MTU","Frm_Gua1PrefixLen");
+if(pageCheckValue()==true)
+{
+pageSetValue();
+setValue("IF_ACTION","new");
+jslDisable("Frm_mode");
+if(getValue("Frm_mode")=="DHCP"
+||(getValue("Frm_IPv6mode")=="IP" && getValue("Frm_protocol")=="IPv4/v6"))
+{
+setValue("IF_IDLE","edit");
+}
+setValue("IF_MULTIDISPLAY","0");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+document.getElementById("fSubmit").submit();
+}
+function pageEdit()
+{
+ReSetIpRmZero("Frm_IPAddress","Frm_SubnetMask","Frm_GateWay","Frm_DNS1","Frm_DNS2","Frm_DNS3");
+ReSetValueRmZero("Frm_IdleTime","Frm_Priority","Frm_MaxUser","Frm_VLANID","Frm_MTU","Frm_Gua1PrefixLen");
+if(pageCheckValue()==true)
+{
+pageSetValue();
+setValue("IF_ACTION","apply");
+if((getValue("Frm_mode")=="PPPoE" && getValue("Frm_protocol")=="IPv4")
+||(getValue("Frm_mode")=="DHCP"&& getValue("Frm_protocol")=="IPv4")
+||(getValue("Frm_IPv6mode")=="IP" && getValue("Frm_protocol")=="IPv4/v6")
+||(getValue("Frm_IPv6mode")=="PPP" && getValue("Frm_protocol")=="IPv4/v6"))
+{
+setValue("IF_IDLE","edit");
+}
+setValue("IF_MULTIDISPLAY","0");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function pageDel()
+{
+if(1 == IsSimCard && 2 == IsCardUsed )
+{
+var serverlist = getValue("Frm_ServList");
+if((serverlist== "2")||(serverlist== "3")||(serverlist== "6")||(serverlist== "7"))
+{
+
+
+}
+}
+setValue("IF_INDEX",getValue("Frm_WANCName0"));
+setValue("IF_MODE",getValue("Frm_mode"));
+var proto=getValue("Frm_protocol");
+var modev4 =getValue("Frm_mode");
+var modev6 =getValue("Frm_IPv6mode");
+if (proto=="IPv4")
+{
+setValue("IF_MODE",modev4);
+}
+else if (proto=="IPv6")
+{
+setValue("IF_MODE",modev6);
+}
+else if (proto=="IPv4/v6")
+{
+if (modev6=="PPP")
+{
+setValue("IF_MODE","PPP_both");
+}
+else if (modev6=="IP")
+{
+setValue("IF_MODE","IP_both");
+}
+else
+{
+}
+}
+setValue("IF_ACTION","delete");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function PPP_connect()
+{
+setValue("IF_INDEX",getValue("Frm_WANCName0"));
+if (getValue("Frm_protocol")=="IPv4")
+{
+setValue("IF_MODE",getValue("Frm_mode"));
+}
+else if (getValue("Frm_protocol")=="IPv4/v6")
+{
+setValue("IF_MODE","PPP_both");
+}
+else
+{
+}
+setValue("IF_ACTION", "pppconnect");
+setValue("IF_IDLE","pppconnect");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function PPP_disconnect()
+{
+setValue("IF_INDEX",getValue("Frm_WANCName0"));
+if (getValue("Frm_protocol")=="IPv4")
+{
+setValue("IF_MODE",getValue("Frm_mode"));
+}
+else if (getValue("Frm_protocol")=="IPv4/v6")
+{
+setValue("IF_MODE","PPP_both");
+}
+else
+{
+}
+setValue("IF_ACTION", "pppdisconnect");
+setValue("IF_IDLE","pppdisconnect");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function dhcp_release()
+{
+setValue("IF_INDEX",getValue("Frm_WANCName0"));
+if (getValue("Frm_protocol")=="IPv4")
+{
+setValue("IF_MODE",getValue("Frm_mode"));
+}
+else if (getValue("Frm_protocol")=="IPv4/v6")
+{
+setValue("IF_MODE","IP_both");
+}
+else
+{
+}
+setValue("IF_ACTION", "dhcprelease");
+setValue("IF_IDLE","dhcprelease");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function dhcp_renew()
+{
+setValue("IF_INDEX",getValue("Frm_WANCName0"));
+if (getValue("Frm_protocol")=="IPv4")
+{
+setValue("IF_MODE",getValue("Frm_mode"));
+}
+else if (getValue("Frm_protocol")=="IPv4/v6")
+{
+setValue("IF_MODE","IP_both");
+}
+else
+{
+}
+setValue("IF_ACTION", "dhcprenew");
+setValue("IF_IDLE","dhcprenew");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function Change_EnableProxy()
+{
+if (getChecked("Frm_EnableProxy")==true)
+{
+jslEnable("Frm_MaxUser");
+}
+else if (getChecked("Frm_EnableProxy")==false)
+{
+var link=getValue("Frm_WANCName0");
+if(link=="-1")
+{
+setValue("Frm_MaxUser", "4");
+}
+else
+{
+var key=getValue("IF_INDEX");
+jslSetValue("Frm_MaxUser", "MaxUser"+key);
+}
+jslDisable("Frm_MaxUser");
+}
+}
+function Change_PrefixSrc()
+{
+if( getValue("Frm_PrefixSrc")=="Static")
+{
+jslEnDisplay("Tr_Prefix1");
+}
+else
+{
+jslDiDisplay("Tr_Prefix1");
+}
+}
+function Change_GUASrc()
+{
+if( getValue("Frm_GUASrc")=="Static")
+{
+jslEnDisplay("TR_GUA1");
+}
+else
+{
+jslDiDisplay("TR_GUA1");
+}
+}
+function Change_Gatewayv6Src()
+{
+if( getValue("Frm_Gatewayv6Src")=="Static")
+{
+jslEnDisplay("TR_Gatewayv6");
+}
+else
+{
+jslDiDisplay("TR_Gatewayv6");
+}
+}
+function Change_DNSv6Src()
+{
+if( getValue("Frm_DNSv6Src")=="Static")
+{
+jslEnDisplay("TR_DNS1v6", "TR_DNS2v6", "TR_DNS3v6");
+}
+else
+{
+jslDiDisplay("TR_DNS1v6", "TR_DNS2v6", "TR_DNS3v6");
+}
+}
+function CheckIPv6(Frm, Fnt, len)
+{
+var value=getValue(Frm);
+if (value=="")
+{
+msg =  getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if ("::"==value||checkIPV6Address(value) != true )
+{
+msg =  getmsg(108);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function DisableALLForTR069Disable()
+{
+var txtArrs = document.getElementsByTagName('input');
+for(var i=0; i<txtArrs.length; i++)
+{
+if(("hidden"!=txtArrs[i].type)
+&& ("help_info" != txtArrs[i].name))
+{
+txtArrs[i].disabled = true;
+}
+}
+var selectArrs = document.getElementsByTagName('select');
+for(var i=0; i<selectArrs.length; i++)
+{
+selectArrs[i].disabled = true;
+}
+}
+function Change_PPPExt(flag)
+{
+{
+jslEnDisplay("TABLE_ipv6");
+<%
+if( getenv("RegisterPageLangType") == "ZJ")
+{
+%>
+if( flag == 1)
+{
+setValue("Frm_GUASrc", "AutoConfigured");
+setValue("Frm_Gatewayv6Src", "AutoConfigured");
+setValue("Frm_DNSv6Src", "DHCPv6");
+setValue("Frm_PrefixSrc", "PrefixDelegation");
+}
+<%
+}
+%>
+Change_GUASrc();
+Change_Gatewayv6Src();
+Change_DNSv6Src();
+Change_PrefixSrc();
+}
+}
+function IPv6GUASrc(index)
+{
+jslSetValue("GUASrc"+index,"Frm_GUASrc");
+if( getValue("Frm_GUASrc") == "Static" )
+{
+if("" == getValue("Frm_GUA1"))
+{
+setValue("GUA1"+index,"::");
+setValue("IsOutPreferredLft1"+index,"0");
+}
+else
+{
+jslSetValue("GUA1"+index,"Frm_GUA1");
+jslSetValue("IsOutPreferredLft1"+index,"Frm_Gua1PrefixLen");
+}
+}
+jslSetValue("Gatewayv6Src"+index,"Frm_Gatewayv6Src");
+if( getValue("Frm_Gatewayv6Src") == "Static" )
+{
+if(""==getValue("Frm_Gatewayv6"))
+{
+setValue("Gatewayv6"+index,"::");
+}
+else
+{
+jslSetValue("Gatewayv6"+index,"Frm_Gatewayv6");
+}
+}
+jslSetValue("DNSv6Src"+index,"Frm_DNSv6Src");
+if( getValue("Frm_DNSv6Src") == "Static" )
+{
+if(""== getValue("Frm_DNS1v6"))
+{
+setValue("DNS1v6"+index,"::");
+}
+else
+{
+jslSetValue("DNS1v6"+index,"Frm_DNS1v6");
+}
+if(""== getValue("Frm_DNS2v6"))
+{
+setValue("DNS2v6"+index,"::");
+}
+else
+{
+jslSetValue("DNS2v6"+index,"Frm_DNS2v6");
+}
+if(""==getValue("Frm_DNS3v6"))
+{
+setValue("DNS3v6"+index,"::");
+}
+else
+{
+jslSetValue("DNS3v6"+index,"Frm_DNS3v6");
+}
+}
+jslSetValue("PrefixSrc"+index,"Frm_PrefixSrc");
+if( getValue("Frm_PrefixSrc") == "Static" )
+{
+if("" == getValue("Frm_Prefix1"))
+{
+setValue("Prefix1"+index,"::");
+setValue("Prefix1Len"+index,"0");
+}
+else
+{
+jslSetValue("Prefix1"+index,"Frm_Prefix1");
+jslSetValue("Prefix1Len"+index,"Frm_Prefix1Len");
+}
+}
+if(getValue("Frm_PrefixSrc") != "None" )
+{
+setValue("PrefixNum" + index, 1);
+}
+else
+{
+setValue("PrefixNum" + index, 0);
+}
+}
+function getportnum()
+{
+<%
+var port=getenv("portnum");
+%>
+var portnum = "<%=port;%>";
+return portnum;
+}
+</script>

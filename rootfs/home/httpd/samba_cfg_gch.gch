@@ -1,0 +1,21 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_SAMBACFG_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 11;
+var PARA[11] =
+{
+"NetbiosName",
+"WorkGroup",
+"MaxConn",
+"GuestOk",
+"EnableSmb",
+"AutoRun",
+"UserName",
+"AuthType",
+"PassWord",
+"ReadOnly",
+"Path"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

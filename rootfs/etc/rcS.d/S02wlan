@@ -1,0 +1,6 @@
+#!/bin/sh
+
+
+echo "mounting /dev/mtdblock8 to /wlan, wait ..."
+    ( /bin/mount -n -t jffs2 /dev/mtdblock8 /wlan ) ||   echo "  Mount failed" 
+

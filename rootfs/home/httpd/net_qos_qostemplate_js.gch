@@ -1,0 +1,150 @@
+<script language="javascript">
+var QOSBASIC_PARA = new Array(
+"Enable",
+"Mode",
+"MaxQCNum",
+"QPEnable",
+"QPAlgorithmName",
+"MaxQPNum",
+"QQEnable",
+"QQAlgorithmName",
+"QQBorrowEnable",
+"QQRate",
+"MaxQQNum",
+"DSCPRemarkEnable",
+"VlanprioRemarkMode"
+);
+var LeftList;
+var LeftButtonId = {
+VOIP:'btn_voip',
+IPTV:'btn_iptv',
+TR069:'btn_tr069',
+INTERNET:'btn_internet'
+};
+var RightButtonId = {
+0:'btn_firstPRI',
+1:'btn_secondPRI',
+2:'btn_thirdPRI',
+3:'btn_fourthPRI'
+};
+function indexof(list ,value)
+{
+for(var a in list)
+{
+if(list[a] == value)
+{
+return a;
+}
+}
+return -1;
+}
+function pageLoad(url)
+{
+moveErrLayer(590,110);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var mode = getValue("Mode").replace(/\s+/g,"");
+if ("OTHER" == mode)
+{
+LeftList = new Array();
+}
+else
+{
+LeftList = mode.split(",");
+}
+RefreshLeft();
+RefreshRight();
+}
+function RefreshLeft()
+{
+var index = LeftList.length;
+for (var i = 0; i < index; i++)
+{
+jslDiDisplay(LeftButtonId[LeftList[i]]);
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(QOSBASIC_PARA);
+if ( LeftList.length == 0)
+{
+setValue("Mode","OTHER");
+}
+else
+{
+setValue("Mode",LeftList.join(","));
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function RefreshRight()
+{
+var index = LeftList.length;
+ClearRightButtonValue();
+for (var i = 0; i < index; i++)
+{
+setValue(RightButtonId[i], LeftList[i]);
+}
+}
+function ActionLeftButton(typeName)
+{
+if(true == CheckList(typeName))
+{
+jslDiDisplay(LeftButtonId[typeName]);
+RefreshRight();
+}
+}
+function ActionRightButton(buttonId)
+{
+var value = getValue(buttonId);
+var index = indexof(LeftList, value);
+if ((null == value) || ('' == value))
+{
+return;
+}
+jslEnDisplay(LeftButtonId[value]);
+LeftList.splice(index, 1);
+RefreshRight();
+}
+function CheckList(typeName)
+{
+var index = LeftList.length;
+for (var i = 0; i < index; i++)
+{
+if ('INTERNET' == LeftList[i])
+{
+if (true == confirm("&?QosBasic_007;"))
+{
+LeftList.splice(index - 1, 0, typeName);
+return true;
+}
+return false;
+}
+}
+LeftList.push(typeName);
+return true;
+}
+function ClearRightButtonValue()
+{
+for (var a in RightButtonId)
+{
+setValue(RightButtonId[a], '');
+}
+}
+</script>

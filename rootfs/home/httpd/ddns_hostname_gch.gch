@@ -1,0 +1,63 @@
+<%
+IMPORT FILE "common_gch.gch";
+function setpara(handle, para_name, prefix)
+{
+set_para(handle, para_name, request(prefix + para_name));
+}
+function create_hidden_para(handle, PARA[], num, prefix)
+{
+for(var i = 0; i < num ; i ++)
+{
+="<INPUT type='hidden' name="+ prefix + PARA[i] +"   ID="+ prefix + PARA[i] +" value=''>\n";
+="<script language=javascript>Transfer_meaning('";
+=prefix + PARA[i];
+="','";
+=encodeJS(get_para(handle, PARA[i]));
+="');";
+="</script>\n";
+}
+}
+function hostname_func(FP_ACTION, FP_ERRORSTR)
+{
+var HOSTNAME_ACTION, HOSTNAME_IDENTITY, HOSTNAME_HANDLE, HOSTNAME_INDEX, HOSTNAME_OBJNAME, HOSTNAME_INSTNUM, HOSTNAME_PARANUM,HOSTNAME_ERRORSTR,HOSTNAME_ERRORPARAM;
+var HOSTNAME_ERRORTYPE;
+var PARA[2] =
+{
+"Name",
+"Status"
+};
+HOSTNAME_OBJNAME = "OBJ_DDNSHOSTNAME_ID";
+HOSTNAME_PARANUM = 2;
+HOSTNAME_IDENTITY = "IGD.DDNC1.Host1";
+HOSTNAME_INSTNUM = "";
+HOSTNAME_ACTION = FP_ACTION ;
+HOSTNAME_INDEX = 0;
+HOSTNAME_ERRORSTR = FP_ERRORSTR;
+var prefix = "hostname_";
+HOSTNAME_INSTNUM = query_list(HOSTNAME_OBJNAME, "IGD");
+
+if (HOSTNAME_ACTION == "apply")
+{
+if (HOSTNAME_INDEX >=0 )
+{
+HOSTNAME_HANDLE = create_paralist();
+for(var i=0; i< HOSTNAME_PARANUM; i++)
+{
+setpara(HOSTNAME_HANDLE, PARA[i], prefix);
+}
+HOSTNAME_IDENTITY = set_inst(HOSTNAME_HANDLE, HOSTNAME_OBJNAME, HOSTNAME_IDENTITY);
+}
+}
+
+HOSTNAME_HANDLE = create_paralist();
+
+if(HOSTNAME_INDEX >= 0)
+{
+get_inst(HOSTNAME_HANDLE, HOSTNAME_OBJNAME, HOSTNAME_IDENTITY);
+create_hidden_para(HOSTNAME_HANDLE, PARA, HOSTNAME_PARANUM, prefix);
+}
+
+destroy_paralist(HOSTNAME_HANDLE);
+return getDisplayInstError(HOSTNAME_ERRORSTR);
+}
+%>

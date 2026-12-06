@@ -1,0 +1,83 @@
+<%
+for(var i=1;i<=2;i++){
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_POSITION_ID", "IGD.GIS"+i);
+var Type = "";
+if(i==1){
+Type = "A";
+}
+else {
+Type = "B";
+}
+var Status  = get_para(FP_HANDLE,"Status");
+if(Status == "0"){
+Status = "&?bu_posinfo_013;";
+}
+else if(Status == "1"){
+Status = "&?bu_posinfo_012;";
+}
+var Long   = get_para(FP_HANDLE,"Long");
+var Lat  = get_para(FP_HANDLE,"Lat");
+var Altitudes  = get_para(FP_HANDLE,"Altitudes");
+var HorizError    = get_para(FP_HANDLE,"HorizError");
+var VertiError = get_para(FP_HANDLE,"VertiError");
+var GISInterface = get_para(FP_HANDLE,"GISInterface");
+var AreaCode = get_para(FP_HANDLE,"AreaCode");
+var GISLockTime = get_para(FP_HANDLE,"GISLockTime");
+var GISDigest  = get_para(FP_HANDLE,"GISDigest");
+%>
+<div class="space_0">
+<table class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<!--
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_011;</td>
+<td class="tdright"><%=Type;%></td>
+</tr>
+-->
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_007;</td>
+<td id="Frm_GISInterface" name="Frm_GISInterface" class="tdright"><%=encodeHTML(GISInterface);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_posinfo_001;</td>
+<td id="Frm_Status" name="Frm_Status" class="tdright"><%=encodeHTML(Status);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_002;</td>
+<td id="Frm_Long" name="Frm_Long" class="tdright"><%=encodeHTML(Long);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_posinfo_003;</td>
+<td id="Frm_Lat" name="Frm_Lat" class="tdright"><%=encodeHTML(Lat);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_004;</td>
+<td id="Frmltitudes" name="Frmltitudes" class="tdright"><%=encodeHTML(Altitudes);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_posinfo_005;</td>
+<td id="Frm_HorizError" name="Frm_HorizError" class="tdright"><%=encodeHTML(HorizError);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_006;</td>
+<td id="Frm_VertiError" name="Frm_VertiError" class="tdright"><%=encodeHTML(VertiError);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_posinfo_008;</td>
+<td id="FrmreaCode" name="FrmreaCode" class="tdright"><%=encodeHTML(AreaCode);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_posinfo_009;</td>
+<td id="Frm_GISLockTime" name="Frm_GISLockTime"  class="tdright"><%=encodeHTML(GISLockTime);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_posinfo_010;</td>
+<td id="Frm_GISDigest" name="Frm_GISDigest" class="tdright"><%=encodeHTML(GISDigest);%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<%
+destroy_paralist(FP_HANDLE);
+}
+%>

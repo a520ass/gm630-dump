@@ -1,0 +1,50 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "voip_protocal_gch.gch";
+IMPORT FILE "qos_localapp_tr069_queue_gch.gch";
+IMPORT FILE "qos_localapp_voip_netqos_gch.gch";
+IMPORT FILE "qos_qa_new_gch.gch";
+function qos_localpp_func(FP_ACTION, FP_INDEX, FP_ERRORSTR,FP_APPNAME,FP_QUEUENUM)
+{
+var FP_QA_INDEX = request("IF_QA_INDEX");
+if(FP_INDEX IS NULL)
+{
+FP_INDEX = "";
+}
+if(FP_APPNAME IS NULL)
+{
+FP_APPNAME = "";
+}
+if(FP_QUEUENUM IS NULL)
+{
+FP_QUEUENUM = "";
+}
+if(FP_ACTION IS NULL)
+{
+FP_ACTION = "";
+}
+if("" == FP_APPNAME && "" == FP_ACTION && "" == FP_QUEUENUM)
+{
+FP_APPNAME = "TR069";
+FP_ACTION = "";
+FP_QUEUENUM = "";
+}
+if("TR069" == FP_APPNAME)
+{
+FP_QUEUENUM = tr069_queue(FP_ACTION, FP_QUEUENUM);
+}
+else if("VOIP" == FP_APPNAME)
+{
+FP_QUEUENUM = voip_protocal(FP_ACTION, FP_QUEUENUM);
+FP_QUEUENUM = voip_netqos(FP_ACTION, FP_QUEUENUM);
+}
+else
+{
+FP_ERRORSTR = qos_setqa_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+create_hidden_sep("IF_APPNAME", FP_APPNAME);
+create_hidden_sep("IF_QUEUENUM", FP_QUEUENUM);
+create_hidden_sep("IF_QA_INDEX", FP_QA_INDEX);
+getDisplayInstError("SUCC");
+}
+%>

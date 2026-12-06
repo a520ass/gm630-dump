@@ -1,0 +1,122 @@
+#!/bin/sh
+
+
+
+echo "  Mounting ramdisk at /var and /usr/cpkTmp"
+mount -t tmpfs -o size=81920k tmpfs /var
+
+
+mount -t tmpfs -o size=35840k tmpfs /usr/cpkTmp
+
+mkdir -p /var/tmp
+mkdir -p /var/log
+mkdir -p /var/run
+
+START_WAN_EXCP_LOG=/db_excp/start_and_wan_operate.txt
+
+echo "  mounting /dev/mtdblock4 middleware to /db_excp, wait ..."
+    ( /bin/mount -n -t jffs2 /dev/mtdblock4 /db_excp ) ||   echo "  Mount failed"
+
+#
+#	Check for flash partition mtd5 and obtain its size
+#
+
+mtd5_valid=0
+if [ -x /bin/mtd_debug -a -e /dev/mtd5 ]; then
+  mtd5_size=`/bin/mtd_debug info /dev/mtd5 | \
+    grep '^mtd\.size' | \
+    sed -e 's/^mtd\.size \= \(.*\)\ (.*)/\1/'`
+  if [ -n "$mtd5_size" ]; then
+    if [ $mtd5_size -gt 0 ]; then
+      mtd5_valid=1
+    fi
+  fi
+fi
+
+#
+#	Check for a jffs2 filesystem on mtd5 and mount mtd5 to /userconfig
+#
+erase_mtd5=0
+if [ $mtd5_valid = "1" ]; then
+    echo "  Mounting /dev/mtdblock5 to /userconfig"
+    /bin/mount -n -t jffs2 -o sync /dev/mtdblock5 /userconfig
+      if [ $? = "0" ]; then
+      	echo "  Mount ok!"
+      else	
+        erase_mtd5=1 
+        echo "  Mount failed!!!!"
+        echo "  Mount failed!!!!" >> $START_WAN_EXCP_LOG
+      fi  
+fi
+
+#
+# If mtd5 needs erasing, do so and then mount it to /userconfig
+#
+if [ $mtd5_valid = "1" -a $erase_mtd5 = "1" ]; then
+    echo "  Eraseing & mounting /dev/mtdblock5 to /userconfig, wait ..."
+    /bin/mount -n -t jffs2 -o sync /dev/mtdblock5 /userconfig
+    mtd5_valid=0
+fi
+# /userconfig/cfg used by csp 
+mkdir -p /userconfig/cfg
+
+# store upload testspeed config
+if [ ! -f /userconfig/uploadConfig ]; then
+	touch /userconfig/uploadConfig
+	chmod 777 /userconfig/uploadConfig
+	echo "packet=18" > /userconfig/uploadConfig
+	echo "fly=290" >> /userconfig/uploadConfig
+fi
+
+osgi_partion=`cat /proc/mtd | grep osgi | sed -n '1p;1q' | cut -d ':' -f 1 | sed 's/mtd/mtdblock/g'`
+osgi1_partion=`cat /proc/mtd | grep osgi1 | sed -n '1p;1q' | cut -d ':' -f 1 | sed 's/mtd/mtdblock/g'`
+if [ -f /tagparam/osgi_set ];then
+	otarget=`cat /tagparam/osgi_set | grep 'partion:' | cut -d ':' -f 2`
+else
+	otarget=0
+fi
+if [ "${osgi_partion}" = "" -o "${osgi1_partion}" = ""  ]; then 
+	echo "not double osgi partion!"
+	exit 1 	
+fi
+
+echo "--------------- otarget is ${otarget} ---------------"
+
+if [ "${otarget}" = "1" ]; then 
+    echo "************************** mout ${osgi1_partion} *********************"
+	/bin/mount -t jffs2 -n /dev/${osgi1_partion} /usr/local/osgi
+else
+    echo "************************** mout ${osgi_partion} *********************"
+	/bin/mount -t jffs2 -n /dev/${osgi_partion} /usr/local/osgi
+fi
+/bin/mount -n -t jffs2 /dev/mtdblock11 /usr/data
+
+phapp_partion=`cat /proc/mtd | grep phoneapp | sed -n '1p;1q' | cut -d ':' -f 1 | sed 's/mtd/mtdblock/g'`
+phapp1_partion=`cat /proc/mtd | grep phoneapp1 | sed -n '1p;1q' | cut -d ':' -f 1 | sed 's/mtd/mtdblock/g'`
+if [ -f /tagparam/phapp_set ];then
+ptarget=`cat /tagparam/phapp_set | grep 'partion:' | cut -d ':' -f 2`
+else
+ptarget=0
+fi
+if [ "${phapp_partion}" = "" -o "${phapp1_partion}" = ""  ]; then 
+	echo "not double phoneapp partion!"
+	exit 1 	
+fi
+
+echo "--------------- ptarget is ${ptarget} ---------------"
+
+if [ "${ptarget}" = "1" ]; then
+    echo "************************** mout ${phapp1_partion} *********************"
+	/bin/mount -t jffs2 -n /dev/${phapp1_partion} /usr/local/upgrade_module
+else
+    echo "************************** mout ${phapp_partion} *********************"
+	/bin/mount -t jffs2 -n /dev/${phapp_partion} /usr/local/upgrade_module
+fi
+
+# overlay /bin
+echo "start to overlay /bin"
+mkdir /var/overlay
+
+mkdir -p /var/overlay/sbin && mkdir -p /var/overlay/work/sbin
+mount -t overlay overlay -o lowerdir=/sbin,upperdir=/var/overlay/sbin,workdir=/var/overlay/work/sbin /sbin
+

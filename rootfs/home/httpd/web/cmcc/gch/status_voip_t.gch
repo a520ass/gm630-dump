@@ -1,0 +1,68 @@
+<%
+var FP_IDENTITY    = "";
+var FP_INSTNUM     = 0;
+var FP_HANDLE      = "";
+var AuthUserName   = "";
+var RegStatus      = "";
+var DigestUserName = "";
+var TelephoneNum   = "";
+%>
+<div id="status_voip_data">
+<table class="table_dev" id="VOIP_Table" >
+<caption><b>&?subm_004;</b></caption>
+<%
+FP_INSTNUM   = query_list( "OBJ_VOIPVPLINE_ID", "IGD");
+for(var i = 0; i < FP_INSTNUM; i++)
+{
+if (i > 0) query_list( "OBJ_VOIPVPLINE_ID", "IGD");
+FP_IDENTITY  = query_identity(i);
+FP_HANDLE    = create_paralist();
+get_inst(FP_HANDLE, "OBJ_VOIPVPLINE_ID", FP_IDENTITY);
+RegStatus    = get_para(FP_HANDLE,"IsOnline");
+destroy_paralist(FP_HANDLE);
+if (getenv("VoIPProtocal") == "SIP")
+{
+query_list( "OBJ_VOIPSIPLINE_ID", "IGD");
+FP_IDENTITY  = query_identity(i);
+FP_HANDLE    = create_paralist();
+get_inst(FP_HANDLE, "OBJ_VOIPSIPLINE_ID", FP_IDENTITY);
+AuthUserName    = get_para(FP_HANDLE,"AuthUserName");
+DigestUserName  = get_para(FP_HANDLE,"DigestUserName");
+destroy_paralist(FP_HANDLE);
+}
+if ("" == AuthUserName)
+{
+TelephoneNum = DigestUserName;
+}
+else
+{
+TelephoneNum = AuthUserName;
+}
+%>
+<tr>
+<td class="td_title">&?item_087;</td>
+<%
+if(RegStatus == "1")
+{
+%>
+<td class="td_content">&?Up;</td>
+<%
+}
+else
+{
+%>
+<td class="td_content">&?Down;</td>
+<%
+}
+if (getenv("VoIPProtocal") == "SIP")
+{
+%>
+<td class="td_title">&?sv06;</td>
+<td class="td_content"><%=straddbr(TelephoneNum, 32);%></td>
+</tr>
+<%
+}
+}
+%>
+</table>
+</div>

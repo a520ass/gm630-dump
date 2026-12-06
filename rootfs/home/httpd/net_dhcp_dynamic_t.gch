@@ -1,0 +1,79 @@
+<%
+IMPORT FILE "host_gch.gch";
+if(getenv("CountryCode") == 212)
+{
+IMPORT FILE "net_dhcp_dynamic_FJ_js.gch";
+}
+else
+{
+IMPORT FILE "net_dhcp_dynamic_js.gch";
+}
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1"><font id="Fnt_BasicIPAddr">&?dhcp_b000;</font></td>
+<td class="td2"><input type="text" class="inputId" name="Frm_BasicIPAddr" id="Frm_BasicIPAddr" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_SubnetMask">&?dhcp_b002;</font></td>
+<td class="td2"><input type="text" class="inputId"  id="Frm_SubnetMask" name="Frm_SubnetMask" size="15" /></td>
+</tr>
+<tr>
+<td class="td1">&nbsp;</td>
+<td class="td2">&nbsp;</td>
+</tr>
+<tr>
+<td class="td1">&?dhcp_d001;</td>
+<td class="td2"><input type="checkbox"  id="Frm_ServerEnable" name="Frm_ServerEnable" value="" /></td>
+</tr>
+<tr>
+<td class="td1">&?e8_dhcp_001;</td>
+<td class="td2"><input type="checkbox"  id="Frm_tEnableOpt125" name="Frm_tEnableOpt125" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_LeaseTime">&?dhcp_d004;</font></td>
+<td class="td2">
+<select id="Frm_LeaseTime" name="Frm_LeaseTime" >
+<option value="minute">&?pdf13;</option>
+<option value="hour">&?pdf14;</option>
+<option value="day">&?pdf15;</option>
+<option value="week">&?pdf16;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_MinAddress">&?dhcp_d002;</font></td>
+<td class="td2"><input type="text" class="inputId"  id="Frm_MinAddress" name="Frm_MinAddress" size="15" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_MaxAddress">&?dhcp_d003;</font></td>
+<td class="td2"><input type="text" class="inputId"  id="Frm_MaxAddress" name="Frm_MaxAddress" size="15" /></td>
+</tr>
+<tr style="display:none">
+<td class="td1"><font id="Fnt_IPRouters">&?dhcp_d010;</font></td>
+<td class="td2"><input type="text" class="inputId" name="Frm_IPRouters" id="Frm_IPRouters" /></td>
+</tr>
+<tr>
+<td colspan="2" class="td2" style="padding-left:50px;">&?dhcp_d012;</td>
+</tr>
+</table>
+<div id="div4"></div>
+<div class="space_0">
+<table id="TestContent1">
+<tr>
+<td witch="410px">&?dhcp_d005;</td>
+</tr>
+</table>
+</div>
+<div class="space_0">
+<table id="Dhcp_Table"  class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?dhcp_d006;</td>
+<td>&?wan035;</td>
+<td>&?wan047;</td>
+<td>&?dena002;</td>
+<td>&?dhcp_d014;</td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>

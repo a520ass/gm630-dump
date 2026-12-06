@@ -1,0 +1,97 @@
+<script language="javascript">
+var VOIP_LOGSTATE = new Array(
+"LineNumber",
+"LogState"
+);
+function getmsg(id)
+{
+var str = new Array();
+str[0] = new Array(101, "&?error_101;");
+str[1] = new Array(102, "&?error_102;");
+str[2] = new Array(103, "&?error_103;");
+str[3] = new Array(118, "&?error_118;");
+str[4] = new Array(119, "&?error_119;");
+str[5] = new Array(122, "&?error_122;");
+str[6] = new Array(1006, "&?ponerror_006;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+moveErrLayer("550","100");
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+}
+function pageGetValue()
+{
+}
+function pageSetValue()
+{
+var statevalue;
+HiddenParaInit(VOIP_LOGSTATE);
+jslSetValue("LineNumber", "Frm_LineNumber");
+var state = document.getElementsByName("Frm_Logstate");
+for( var i = 0;i<state.length;i++)
+{
+if(state[i].checked == true)
+{
+statevalue = state[i].value;
+}
+}
+setValue("LogState", statevalue);
+}
+function pageCheckValue()
+{
+var state = document.getElementsByName("Frm_Logstate");
+var msg, statevalue;
+for( var i = 0;i<state.length;i++)
+{
+if(state[i].checked == true)
+{
+statevalue = state[i].value;
+}
+}
+if(statevalue!=0 && statevalue!=1 && statevalue!=2)
+{
+msg = getmsg(1006);
+ShowErrorForCom("Frm_Logstate","Fnt_Logstate",msg);
+return false;
+}
+return true;
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function ChangeSelect()
+{
+if (getValue("Frm_LineNumber") == "255")
+{
+jslEnable("Frm_Logstate3");
+}
+else
+{
+if(document.getElementById("Frm_Logstate3").checked == true)
+{
+document.getElementById("Frm_Logstate1").checked = true;
+document.getElementById("Frm_Logstate3").checked = false;
+}
+jslDisable("Frm_Logstate3");
+}
+}
+</script>

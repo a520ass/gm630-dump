@@ -1,0 +1,130 @@
+<script language="javascript">
+var PON_PARA = new Array(
+"Password",
+"temp"
+);
+function checkString(value)
+{
+var length = value.length;
+for(var j = 0 ;j < length; j++)
+{
+var xx = value.charCodeAt(j);
+if(!(xx >= 0 && xx <= 255))
+{
+return false;
+}
+}
+return true;
+}
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(114, "&?error_114;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(123, "&?error_123;");
+str[8]   = new Array(1006, "&?1006;");
+str[9]   = new Array(009, "&?ponerror_009;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+if (errstr != "SUCC")
+{
+var errpara = getValue("IF_ERRORPARAM");
+if (errpara != "SUCC")
+{
+if (document.getElementById("Fnt"+errpara) == null)
+{
+msg = getmsg(122);
+ShowErrorForCom(null, null, msg);
+}
+else
+{
+msg = getmsg(118, "Fnt"+errpara);
+ShowErrorForCom("Frm"+errpara, null, msg);
+}
+}
+else
+{
+msg = getmsg(122);
+ShowErrorForCom(null, null, msg);
+}
+}
+pageGetValue();
+}
+function pageGetValue()
+{
+jslSetValue("Frm_PonPwd","Password");
+}
+function setFont(id,text)
+{
+document.getElementById(id).innerHTML = text;
+}
+function pageCheckValue()
+{
+var msg = "";
+var Password = getValue("Frm_PonPwd");
+if(checkString(Password) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_PonPwd","Fnt_PonPwd",msg);
+return false;
+}
+if(Password == "NULL")
+{
+msg = getmsg(1006);
+ShowErrorForCom("Frm_PonPwd","Fnt_PonPwd",msg);
+return false;
+}
+var ckresult = checkStrLengthRange(Password, 1, 10);
+if (ckresult == -3)
+{
+msg = getmsg(102,1,10);
+ShowErrorForCom("Frm_PonPwd","Fnt_PonPwd",msg);
+return false;
+}
+if(ckresult == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_PonPwd","Fnt_PonPwd",msg);
+return false;
+}
+for(var i=0;i<Password.length;i++)
+{
+if(Password.charCodeAt(i) == 32)
+{
+msg = getmsg(009);
+ShowErrorForCom("Frm_PonPwd","Fnt_PonPwd",msg);
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(PON_PARA);
+jslSetValue("Password","Frm_PonPwd");
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+getObj("fSubmit").submit();
+}
+</script>

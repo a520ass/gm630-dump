@@ -1,0 +1,10 @@
+<%
+if(getenv("hidden_menu") == "upgrade")
+{
+header("Location: /getpage.gch?pid=1001&hidden=upgrade");
+}
+else
+{
+header("Location: /");
+}
+%>

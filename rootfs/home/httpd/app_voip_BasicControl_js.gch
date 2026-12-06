@@ -1,0 +1,309 @@
+<script language="javascript">
+var vpCallTimer_PARA = new Array(
+"CfnrTimer",
+"AlertingTimer",
+"CallWaitingTimer",
+"ProceedingTimer",
+"BusyToneTimer",
+"HaulToneTimer",
+"DhlTimer",
+"CallerTimer",
+"VoiceMessageTimer"
+);
+var DMTimer_PARA = new Array(
+"StartTimer",
+"ShortTimer",
+"LongTimer"
+);
+var SICTime_PARA = new Array(
+"HookLow",
+"HookHigh",
+"FlashLowMin",
+"FlashLowMax",
+"FlashHighFix",
+"DialHighMin",
+"DialHighFix",
+"DialLowMin",
+"DialLowMax",
+"RingCeaseFix",
+"PreHookHigh"
+);
+var TimerArr = new Array(
+"ShortTimer",
+"LongTimer",
+"AlertingTimer",
+"HaulToneTimer",
+"BusyToneTimer",
+"StartTimer"
+);
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(134, "&?error_134;");
+str[2]   = new Array(115, "&?error_115;");
+str[3]   = new Array(116, "&?error_116;");
+str[4]   = new Array(117, "&?error_117;");
+str[5]   = new Array(118, "&?error_118;");
+str[6]   = new Array(119, "&?error_119;");
+str[7]   = new Array(122, "&?error_122;");
+str[8]   = new Array(102, "&?error_102;");
+str[9]   = new Array(103, "&?error_103;");
+str[10]  = new Array(566, "&?error_e566;");
+str[11]  = new Array(167, "&?error_167;");
+str[12]  = new Array(918, "&?error_918;");
+str[13]  = new Array(1006, "&?error_1006;");
+str[14]  = new Array(1007, "&?error_1007;");
+return getMsgFormArray(str, arguments);
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(580,40);
+pageGetValue();
+}
+function getInput(id, value, classID)
+{
+return ("<input type=\"text\" id=\""+id+"\"  class=\""+ classID +"\" value=\""+value+"\" >");
+}
+function FlashLowDisplay()
+{
+var lineNum = getValue("IF_INSTNUM");
+for(var i = 0; i < lineNum; i++)
+{
+var inttmp =  parseInt(i) + parseInt(1);
+var FlashLowMinTemp = parseInt(getValue("FlashLowMin"+i))*10;
+var FlashLowMaxTemp = parseInt(getValue("HookLow"+i))*10;
+if(lineNum > 1)
+{
+var newline = getObj("TBL_FlashLow").insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", "td6");
+tdl.setAttribute("class", "td6");
+tdl.setAttribute("id", "Fnt_Phone" + i);
+tdl.innerHTML ="<B>&?voip040;"+ inttmp +"</B>";
+}
+var newline = getObj("TBL_FlashLow").insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", "td6");
+tdl.setAttribute("class", "td6");
+tdl.setAttribute("id", "Fnt_FlashLowMin" + i);
+tdl.innerHTML =" &?voip034;";
+var tdl = newline.insertCell(-1);
+tdl.innerHTML =getInput(("Frm_FlashLowMin"+i),FlashLowMinTemp, "inputId")
++"&?voip038;";
+tdl.setAttribute("className", "td2");
+tdl.setAttribute("class", "td2");
+var newline = getObj("TBL_FlashLow").insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", "td6");
+tdl.setAttribute("class", "td6");
+tdl.setAttribute("id", "Fnt_FlashLowMax" + i);
+tdl.innerHTML ="&?voip035;";
+var tdl = newline.insertCell(-1);
+tdl.innerHTML = getInput(("Frm_HookLow"+i), FlashLowMaxTemp, "inputId")
++ "&?voip038;";
+tdl.setAttribute("className", "td2");
+tdl.setAttribute("class", "td2");
+}
+}
+function pageGetValue()
+{
+for(var i=0; i< TimerArr.length; i++)
+{
+var ParaId = TimerArr[i];
+var ParaValue = parseInt(parseInt(getValue(TimerArr[i]))/100);
+setValue("Frm_"+ ParaId, ParaValue);
+}
+FlashLowDisplay();
+}
+function pageSetValue()
+{
+HiddenParaInit(vpCallTimer_PARA);
+HiddenParaInit(DMTimer_PARA);
+var lineNum = getValue("IF_INSTNUM");
+for(var i = 0; i < lineNum; i++)
+{
+HiddenMultiInstParaInit(SICTime_PARA,i);
+}
+for(var i=0; i< TimerArr.length; i++)
+{
+var ParaId = TimerArr[i];
+var ParaValue = parseInt(parseInt(getValue("Frm_"+ ParaId))*100);
+setValue(ParaId, ParaValue);
+}
+for(var i = 0; i < lineNum; i++)
+{
+var FlashLowMinVal = parseInt(parseInt(getValue("Frm_FlashLowMin"+i))/10);
+setValue("FlashLowMin"+i,FlashLowMinVal);
+var HookLowVal = parseInt(parseInt(getValue("Frm_HookLow"+i))/10);
+setValue("HookLow"+i,HookLowVal);
+}
+}
+function pageSubmit()
+{
+ReSetValueRmZero("Frm_ShortTimer","Frm_LongTimer","Frm_AlertingTimer",
+"Frm_HaulToneTimer","Frm_BusyToneTimer","Frm_StartTimer");
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function INTParaCheck(FrmParaID, FntParaID, minValue, maxValue)
+{
+var ParaValue = getValue(FrmParaID);
+var msg;
+var CheResult = checkIntegerRange(ParaValue,minValue,maxValue);
+if(CheResult == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else if(CheResult == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else if(CheResult == -3)
+{
+msg = getmsg(116,minValue, maxValue);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else
+{
+}
+}
+
+function check10times(value1,value2)
+{
+if(!(value1%value2))
+return true;
+else
+return false;
+}
+function pageCheckValue()
+{
+var msg = "";
+var ShortTimer_Result;
+var LongTimer_Result;
+var StartTimer_Result;
+var AlertingTimer_Result;
+var HaulToneTimer_Result;
+var BusyToneTimer_Result;
+ShortTimer_Result = INTParaCheck("Frm_ShortTimer","Fnt_ShortTimer",0,42949672);
+if(ShortTimer_Result == -1)
+{
+return false;
+}
+LongTimer_Result = INTParaCheck("Frm_LongTimer","Fnt_LongTimer",0,42949672);
+if(LongTimer_Result == -1)
+{
+return false;
+}
+StartTimer_Result = INTParaCheck("Frm_StartTimer","Fnt_StartTimer",10,20);
+if(StartTimer_Result == -1)
+{
+return false;
+}
+AlertingTimer_Result = INTParaCheck("Frm_AlertingTimer","Fnt_AlertingTimer",1,42949672);
+if(AlertingTimer_Result == -1)
+{
+return false;
+}
+HaulToneTimer_Result = INTParaCheck("Frm_HaulToneTimer","Fnt_HaulToneTimer",1,42949672);
+if(HaulToneTimer_Result == -1)
+{
+return false;
+}
+BusyToneTimer_Result = INTParaCheck("Frm_BusyToneTimer","Fnt_BusyToneTimer",1,42949672);
+if(BusyToneTimer_Result == -1)
+{
+return false;
+}
+
+var slctimeNum=getValue("IF_INSTNUM");
+var FlashLowMin_Result;
+var FlashLowMax_Result;
+for(var  i=0;i<slctimeNum;i++)
+{
+
+if(!check10times(getValue("Frm_FlashLowMin"+i),10))
+{
+msg = getmsg(1006);
+ShowErrorForCom("Frm_FlashLowMin"+i,"Fnt_FlashLowMin"+i,msg);
+return false;
+}
+FlashLowMin_Result = checkIntegerRange(getValue("Frm_FlashLowMin"+i),30,300);
+if(FlashLowMin_Result == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_FlashLowMin"+i,"Fnt_FlashLowMin"+i,msg);
+return false;
+}
+else if(FlashLowMin_Result == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_FlashLowMin"+i,"Fnt_FlashLowMin"+i,msg);
+return false;
+}
+else if(FlashLowMin_Result == -3)
+{
+msg = getmsg(116,30,300);
+ShowErrorForCom("Frm_FlashLowMin"+i,"Fnt_FlashLowMin"+i,msg);
+return false;
+}
+
+if(!check10times(getValue("Frm_HookLow"+i),10))
+{
+msg = getmsg(1006);
+ShowErrorForCom("Frm_HookLow"+i,"Fnt_FlashLowMax"+i,msg);
+return false;
+}
+FlashLowMax_Result = checkIntegerRange(getValue("Frm_HookLow"+i),200,2550);
+if(FlashLowMax_Result == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_HookLow"+i,"Fnt_FlashLowMax"+i,msg);
+return false;
+}
+else if(FlashLowMax_Result == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_HookLow"+i,"Fnt_FlashLowMax"+i,msg);
+return false;
+}
+else if(FlashLowMax_Result == -3)
+{
+msg = getmsg(116,200,2550);
+ShowErrorForCom("Frm_HookLow"+i,"Fnt_FlashLowMax"+i,msg);
+return false;
+}
+var min = parseInt(getValue("Frm_FlashLowMin"+i),10);
+var max = parseInt(getValue("Frm_HookLow"+i),10);
+if(min >= max)
+{
+msg = getmsg(1007);
+ShowError("Frm_FlashLowMin"+i,msg);
+return false;
+}
+}
+return true;
+}
+</script>

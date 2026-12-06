@@ -1,0 +1,64 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_ERRORSTR     = "SUCC";
+var FP_OBJNAME      = "OBJ_VLANBIND_ID";
+var FP_PARANUM      = 2;
+var FP_MULTIDISPLAY = 1;
+var FP_HANDLE, FP_IDENTITY;
+var lanportnum = getenv("portnum");
+var wlanportnum = getenv("wlanportnum");
+var FP_INSTNUM      = integer(lanportnum) + integer(wlanportnum);
+var PARA[2] =
+{
+"Mode",
+"VLAN"
+};
+var FP_IDENTITY_LIST[8] =
+{
+"IGD.LD1.ETH1", "IGD.LD1.ETH2", "IGD.LD1.ETH3", "IGD.LD1.ETH4",
+"IGD.LD1.WLAN1", "IGD.LD1.WLAN2", "IGD.LD1.WLAN3", "IGD.LD1.WLAN4"
+};
+var FP_IDENTITY_LIST_NEW[20];
+var FP_ACTION       = request("IF_ACTION");
+var FP_INDEX        = integer(getInstIndex(-1));
+var idx = 0;
+for (var i=1; i<=lanportnum; i++)
+{
+FP_IDENTITY = "IGD.LD1.ETH"+i;
+FP_IDENTITY_LIST_NEW[idx] = FP_IDENTITY;
+idx++;
+}
+for (var j=1; j<=wlanportnum; j++)
+{
+FP_IDENTITY = "IGD.LD1.WLAN"+j;
+FP_IDENTITY_LIST_NEW[idx] = FP_IDENTITY;
+idx++;
+}
+create_form_start("fSubmit", "");
+createSubmitHidden(FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_INDEX);
+if (FP_ACTION == "apply")
+{
+if (0 <= FP_INDEX && FP_INDEX < FP_INSTNUM)
+{
+FP_IDENTITY = FP_IDENTITY_LIST_NEW[FP_INDEX];
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+setpara(FP_HANDLE, PARA[i]);
+}
+FP_IDENTITY = set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+FP_ERRORSTR = getNewInstError(FP_ERRORSTR);
+}
+}
+for (var i=0; i<=FP_INSTNUM; i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = FP_IDENTITY_LIST_NEW[i];
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_multiinstpara(FP_HANDLE, PARA, i, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+FP_ERRORSTR = getDisplayInstError(FP_ERRORSTR);
+set_hidden("IF_INSTNUM", FP_INSTNUM);
+create_form_end();
+%>

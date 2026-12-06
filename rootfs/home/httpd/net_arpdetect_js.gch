@@ -1,0 +1,114 @@
+<script language="javascript">
+var ARPDETECT_PARA = new Array(
+"ArpEnable",
+"Timeout",
+"ArpAging"
+);
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslPostToViewCheckBox("Frm_ArpDetectEnable", "ArpEnable");
+jslSetValue("Frm_ArpDetecttime", "Timeout");
+jslSetValue("Frm_ArpAging", "ArpAging");
+EnablerpDetect();
+}
+function pageSetValue()
+{
+HiddenParaInit(ARPDETECT_PARA);
+jslViewToPostCheckBox("ArpEnable", "Frm_ArpDetectEnable");
+jslSetValue("ArpAging", "Frm_ArpAging");
+if ( getChecked("Frm_ArpDetectEnable") == true )
+{
+jslSetValue("Timeout", "Frm_ArpDetecttime");
+}
+else
+{
+}
+}
+function pageCheckValue()
+{
+if (getDisabled("Frm_ArpDetecttime") == false)
+{
+var ArpDetecttime = getValue("Frm_ArpDetecttime");
+if(Check_IntegerRange(ArpDetecttime,60,900,"Frm_ArpDetecttime","Fnt_ArpDetecttime")!=true)
+{
+return false;
+}
+}
+var ArpAging = getValue("Frm_ArpAging");
+if(Check_IntegerRange(ArpAging,60,900,"Frm_ArpAging","Fnt_ArpAging")!=true)
+{
+return false;
+}
+return true;
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function EnablerpDetect()
+{
+if ( getChecked("Frm_ArpDetectEnable") == true )
+{
+jslEnable("Frm_ArpDetecttime");
+}
+else
+{
+jslDisable("Frm_ArpDetecttime");
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var tem = checkIntegerRange(value,min,max);
+if(tem==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+</script>

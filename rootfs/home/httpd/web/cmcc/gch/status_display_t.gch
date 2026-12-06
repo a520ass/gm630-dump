@@ -1,0 +1,118 @@
+<%
+IMPORT FILE "web/cmcc/gch/status_display_js.gch";
+%>
+<div id="status-display-outline" class="status-display">
+<div id="status-display-outline-bg" class="status-block-bg" align="center">
+<img src="/img/status-display-bg.png">
+<script type="text/javascript">
+function imgLoad(url, callback) {
+var img = new Image();
+img.src = url;
+var timer = setInterval(function() {
+if (img.complete) {
+callback(img);
+clearInterval(timer);
+}
+}, 50);
+}
+imgLoad("/img/status-display-bg.png", function() {
+if ($("#status-display-outline-bg").height() > 0) {
+$("#status-display-outline").height($("#status-display-outline-bg").height());
+} else if ($("img#status-display-bg").height() > 0) {
+("#status-display-outline").height($("img#status-display-bg").height());
+}
+});
+</script>
+<div id="status-subject-group">
+<ul>
+<li id="btn-gxkd" class="btn-selected-bg" onclick=""></li>
+<li id="btn-wdwg" class="btn-selected-bg-Hidden" onclick=""></li>
+<li id="btn-zdsb" class="btn-selected-bg-Hidden" onclick=""></li>
+</ul>
+</div>
+</div>
+<div id="status-block-speed" align="center" style="display:none;">
+<div>
+<span class="status_tips">上 </span><span class="status_up_speed" id="stup_speed"></span> <span class="status_tips">Kbps</span>
+</div>
+<div style="padding-top: 12px;">
+<span class="status_tips">下 </span><span class="status_down_speed" id="stdn_speed"></span> <span class="status_tips">Kbps</span>
+</div>
+</div>
+<div id="status-block-ssid" align="center" style="display:none;">
+<div>
+<%
+var FP_HANDLE;
+var WLAN_CONFIG_OBJNAME = "OBJ_WLANCONFIG_ID";
+var FP_WLAN_NUM = query_list("OBJ_WLANCONFIG_ID", "IGD");
+var FP_WLAN_IDENTITY;
+var enable24;
+var enable5;
+if( FP_WLAN_NUM > 0 && FP_WLAN_NUM != 888)
+{
+for( var i=0; i<FP_WLAN_NUM; i++)
+{
+FP_WLAN_IDENTITY = query_identity(i);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, WLAN_CONFIG_OBJNAME, FP_WLAN_IDENTITY);
+if(i == 0)
+{
+enable24=get_para(FP_HANDLE,"Enable");
+}
+if(i == 4)
+{
+enable5=get_para(FP_HANDLE,"Enable");
+}
+destroy_paralist(FP_HANDLE);
+}
+}
+if(enable24==1)
+{
+%>
+<span class="status_tips">SSID 2.4G</span><span class="status_wifi_on">(开)</span>
+<%
+}
+else
+{
+%>
+<span class="status_tips">SSID 2.4G</span><span class="status_wifi_off">(关)</span>
+<%
+}
+%>
+</div>
+<div style="padding-top: 12px;">
+<%
+if(getenv("wlanportnum") == 8)
+{
+if(enable5==1)
+{
+%>
+<span class="status_tips">SSID 5G</span><span class="status_wifi_on">(开)</span>
+<%
+}
+else
+{
+%>
+<span class="status_tips">SSID 5G</span><span class="status_wifi_off">(关)</span>
+<%
+}
+}
+%>
+</div>
+</div>
+<div id="status-block-los" align="center">
+<div>
+<img src="/img/pon_conn_off.png"><span class="status_tips">未连接到光网络</span>
+</div>
+</div>
+<%
+var FP_OBJNAME = "OBJ_SgwDev_ID";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD");
+var num = get_para(FP_HANDLE, "sdevNum");
+destroy_paralist(FP_HANDLE);
+%>
+<div id="status-block-clientnum" align="center">
+<span id="client_on_num" class="status_tips" style="padding-left:4px; padding-top:2px;"><%=num;%></span>
+</div>
+</div>

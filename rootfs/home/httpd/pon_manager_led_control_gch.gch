@@ -1,0 +1,11 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_LED_CONTROL_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 1;
+var PARA[1] =
+{
+"LedControl"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

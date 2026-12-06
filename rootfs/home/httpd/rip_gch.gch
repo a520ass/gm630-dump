@@ -1,0 +1,15 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_RIP_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 5;
+var PARA[5] =
+{
+"RipEnabled",
+"RipSend",
+"RipProtocol",
+"RipAuthType",
+"RipAuthKey"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

@@ -1,0 +1,35 @@
+<%
+IMPORT FILE "common_gch.gch";
+function igmpproxy(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_IGMPPROXYC_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 2;
+var PARA[2] =
+{
+"ProxyEnable",
+"nouse"
+};
+return getOldFunctionGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, 1, FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+function igmgproxyWAN(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_IGMPPROXY_ID";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 2;
+var PARA[2] =
+{
+"WanType",
+"WanCID"
+};
+return getOldFunctionGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, 0, FP_ERRORSTR);
+}
+create_form_start("fSubmit", "");
+createBasicHidden();
+var FP_ACTION    = request("IF_ACTION");
+var FP_ERRORSTR = "SUCC";
+var FP_INDEX = request("IF_INDEX");
+FP_ERRORSTR = igmpproxy(FP_ACTION,FP_INDEX , FP_ERRORSTR);
+FP_ERRORSTR = igmgproxyWAN(FP_ACTION, FP_INDEX , FP_ERRORSTR);
+create_form_end();
+%>

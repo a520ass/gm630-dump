@@ -1,0 +1,544 @@
+<%
+var Flag = request("flag");
+if((Flag == "N/A") || (Flag == "NULL") || (Flag IS NULL))
+{
+Flag = 0;
+}
+%>
+<script language="javascript">
+var ajaxObjDiag = new AJAXObj();
+var OK = "0";
+var NOK = "1";
+var flag = <%=Flag;%>;
+var xmlDoc2;
+var BLKTYPE_PARA= new Array
+{
+"Mac",
+"InetAcc_dev",
+"StgAcc_dev"
+};
+var DevData = new Array();
+var HTML_Device=
+[
+{
+"type" : "lan",
+"data" :
+{
+"HTML_HeaderID" : "myTab_lan",
+"HTML_BodyID" : "LanContent",
+"HTML_TabName" : "有线设备",
+"CurrMac" : "",
+"CurrIndex" : 0,
+"Num" : 0
+}
+},
+{
+"type" : "24G",
+"data" :
+{
+"HTML_HeaderID" : "myTab_24G",
+"HTML_BodyID" : "Content24G",
+"HTML_TabName" : "2.4G无线设备",
+"CurrMac" : "",
+"CurrIndex" : 1,
+"Num" : 0
+}
+},
+{
+"type" : "5G",
+"data" :
+{
+"HTML_HeaderID" : "myTab_5G",
+"HTML_BodyID" : "Content5G",
+"HTML_TabName" : "5G无线设备",
+"CurrMac" : "",
+"CurrIndex" : 2,
+"Num" : 0
+}
+}
+];
+function EscapSperialChs(text)
+{
+return text.replace(/[<>"&']/g, function(match, pos, originalText){
+switch(match){
+case "<": return "&#60;";
+case ">":return "&#62;";
+case "&":return "&#38;";
+case "'":return "&#39;";
+case "\"":return "&#34;";
+}
+});
+}
+function set_out_inner(i,img_id1,img_id2)
+{
+HiddenParaInit(BLKTYPE_PARA);
+//var MAC=xmlDoc2.getXMLNodeValue("macAddr"+i);
+var MAC = DevData[i].macAddr;
+setValue("Mac",MAC);
+var ouu;
+var	inn;
+var	bl;
+//设置外网控制开关状态
+if(1==img_id1)
+{
+document.getElementById("cheout_on"+i).style.display="none";
+document.getElementById("cheout_off"+i).style.display="block";
+ouu=1;
+inn=getsw(i,"chein_on");
+}
+else if(2==img_id1)
+{
+document.getElementById("cheout_off"+i).style.display="none";
+document.getElementById("cheout_on"+i).style.display="block";
+ouu=2;
+inn=getsw(i,"chein_on");
+}
+//设置存储控制开关状态
+else if(3==img_id1)
+{
+document.getElementById("chein_on"+i).style.display="none";
+document.getElementById("chein_off"+i).style.display="block";
+inn=0;
+ouu=getsw_out(i,"cheout_on");
+}
+else
+{
+document.getElementById("chein_off"+i).style.display="none";
+document.getElementById("chein_on"+i).style.display="block";
+inn=1;
+ouu=getsw_out(i,"cheout_on");
+}
+//生成blocktype值
+var bl=(ouu<<1)|inn;
+DevData[i].InetAccDev = ouu;
+DevData[i].StgAccDev = inn;
+//DisableALL();
+//setValue("BlockType",bl);
+setValue("IF_ACTION", "new");
+setValue("IF_INDEX", "-1");
+//getObj("fSubmit").submit();
+var session_token = getValue("_SESSION_TOKEN_USER");
+var jqxhr=$.post("status_term_blktype_gch.gch",
+{
+"Mac" : MAC,
+//"BlockType": bl,
+"InetAcc_dev":ouu,
+"StgAcc_dev":inn,
+"IF_ACTION": "new",
+"IF_INDEX": "-1",
+"_SESSION_TOKEN_USER": session_token
+},
+function(data, status) {
+});
+jqxhr.error(function() { })
+jqxhr.success(function() {  })
+}
+function usbonoffshow(i,onoff)
+{
+if(0==onoff)
+{
+document.getElementById("chein_on"+i).style.display="none";
+document.getElementById("chein_off"+i).style.display="block";
+}
+else
+{
+document.getElementById("chein_off"+i).style.display="none";
+document.getElementById("chein_on"+i).style.display="block";
+}
+}
+function getsw(i,sw)
+{
+var y;
+if(document.getElementById(sw+i).style.display=="none")
+{
+y=0;
+}
+else
+{
+y=1;
+}
+return y;
+}
+function getsw_out(i,sw)
+{
+var y;
+if(document.getElementById(sw+i).style.display=="none")
+{
+y=1;
+}
+else
+{
+y=2;
+}
+return y;
+}
+$(document).ready(function(){
+ajaxDiagRequest();
+setInterval("ajaxDiagRequest()", 2000);
+//ajaxDiagRequest();
+});
+function pageLoad(url)
+{
+//document.getElementById("fSubmit").action = url;
+//ajaxDiagRequest();
+}
+function getObjbyType(type)
+{
+var Obj = "";
+$.each(HTML_Device, function(index, value){
+if(value.type == type)
+{
+Obj = value.data;
+return false;
+}
+});
+return Obj;
+}
+function DiagnoseOver(xmlDoc2)
+{
+var InfoNum = xmlDoc2.getXMLNodeValue("infonum");
+var type = "";
+var valid = 1;
+var HTML_HeaderID = "";
+var HTML_BodyID = "";
+var CSS_Class = "dropdown";
+var HTML_TabName = "";
+var Obj = "";
+initArray();
+for(var i=0;i<InfoNum;i++)
+{
+var devName=xmlDoc2.getXMLNodeValue("devName"+i);
+if(devName == "")
+{
+devName="anonymous";
+}
+devName=EscapSperialChs(devName);
+var port=xmlDoc2.getXMLNodeValue("port"+i);
+var ipAddr=xmlDoc2.getXMLNodeValue("ipAddr"+i);
+var macAddr=xmlDoc2.getXMLNodeValue("macAddr"+i);
+var strus=xmlDoc2.getXMLNodeValue("strus"+i);
+var strds=xmlDoc2.getXMLNodeValue("strds"+i);
+var out=xmlDoc2.getXMLNodeValue("InetAcc_dev"+i);
+var inner=xmlDoc2.getXMLNodeValue("StgAcc_dev"+i);
+type = "";
+if(parseInt(port)>=1&&parseInt(port)<=4)
+{
+type = "lan";
+}
+else if(parseInt(port)>=5&&parseInt(port)<=8)
+{
+type = "24G";
+}
+else if(parseInt(port)>=9&&parseInt(port)<=12)
+{
+type = "5G";
+}
+Obj = getObjbyType(type);
+Obj.Num++;
+HTML_HeaderID = Obj.HTML_HeaderID;
+HTML_BodyID = Obj.HTML_BodyID;
+HTML_TabName = Obj.HTML_TabName+Obj.Num;
+DevData.push({
+"devName" : devName,
+"port" : port,
+"ipAddr" : ipAddr,
+"macAddr" : macAddr,
+"strus" : strus,
+"strds" : strds,
+"InetAccDev" : out,
+"StgAccDev" : inner,
+"type" : type,
+"valid" : valid,
+"HTML_HeaderID" : HTML_HeaderID,
+"HTML_BodyID" : HTML_BodyID,
+"CSS_Class" : CSS_Class,
+"HTML_TabName" : HTML_TabName
+});
+}
+$.each(HTML_Device, function(index, value){
+var isExist = false;
+$.each(DevData, function(pos, obj){
+if(obj.type == value.type){
+isExist = true;
+//break循环
+return false;
+}
+});
+if(isExist == false){
+DevData.push({
+"devName" : "--",
+"port" : "--",
+"ipAddr" : "--",
+"macAddr" : "--",
+"strus" : "--",
+"strds" : "--",
+"InetAccDev" : "--",
+"StgAccDev" : "--",
+"type" : value.type,
+"valid" : 0,
+"HTML_HeaderID" : value.data.HTML_HeaderID,
+"HTML_BodyID" : value.data.HTML_BodyID,
+"CSS_Class" : "active",
+"HTML_TabName" : value.data.HTML_TabName
+});
+}
+});
+//更新索引和Class
+updateDevice();
+showDeviceInfo(DevData);
+}
+//更新索引和Class
+function updateDevice()
+{
+$.each(HTML_Device, function(index, value){
+$.each(DevData, function(pos, obj){
+//找到匹配的设备
+if( value.type == obj.type && value.data.CurrMac == obj.macAddr ){
+value.data.CurrIndex = pos;
+obj.CSS_Class = "active";
+return false;
+}
+});
+});
+$.each(HTML_Device, function(index, value){
+var index = value.data.CurrIndex;
+if((index>=0) && (index < DevData.length)){
+if(value.data.CurrMac == DevData[index].macAddr && value.type == DevData[index].type)
+{
+return true;
+}
+}
+//更新索引
+$.each(DevData, function(pos, obj){
+if( value.type == obj.type){
+value.data.CurrIndex = pos;
+value.data.CurrMac = obj.macAddr;
+obj.CSS_Class = "active";
+return false;
+}
+});
+});
+}
+function clearHTMLHeader()
+{
+$.each(HTML_Device, function(index, value){
+var HTML_HeaderID = value.data.HTML_HeaderID;
+$("#"+HTML_HeaderID).html("");
+});
+}
+function initArray()
+{
+DevData = [];
+$.each(HTML_Device, function(index, value){
+value.data.Num = 0;
+});
+}
+function showDeviceInfo(DevData)
+{
+//清空头部
+clearHTMLHeader();
+$.each(DevData, function(index, obj){
+var newLi="<li class="+obj.CSS_Class+"><a href='' onclick=\"showDevInfo("+index+")\"  data-toggle='tab' style='font-size:9px;'>"
++obj.HTML_TabName+"</a></li>";
+var HTML_HeaderID = obj.HTML_HeaderID;
+$("#"+HTML_HeaderID).append(newLi);
+});
+$.each(HTML_Device, function(index, obj){
+var CurrIndex = obj.data.CurrIndex;
+var str1=1;
+var str2=2;
+var str3=3;
+var str4=4;
+var NetSpeed = "--";
+var InternetOK = "";
+var StoreOK = "";
+if(DevData[CurrIndex].valid && DevData[CurrIndex].CSS_Class == "active")
+{
+NetSpeed = "上"+"<span style='color:#00BFFF; size:7px;'>"
++DevData[CurrIndex].strus+"</span>"
++"kbps/"+"下"+"<span style='color:#32CD32; size:7px;'>"
++DevData[CurrIndex].strds+"</span>"+"kbps";
+//外网访问 打开
+if(DevData[CurrIndex].InetAccDev == 2){
+InternetOK = "<div><img id=cheout_on"+CurrIndex+ " style='display:block; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+CurrIndex
++","+str1+","+str2+")'/>"
++"<img id=cheout_off"+CurrIndex+ " style='display:none; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+CurrIndex
++","+str2+","+str1+")'/></div></td>";
+}
+//外网访问 关闭
+else {
+InternetOK = "<div><img id=cheout_on"+CurrIndex+ " style='display:none; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+CurrIndex
++","+str1+","+str2+")'/>"
++"<img id=cheout_off"+CurrIndex+ " style='display:block; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+CurrIndex
++","+str2+","+str1+")'/></div></td>";
+}
+//存储访问 打开
+if(DevData[CurrIndex].StgAccDev == 1){
+StoreOK = "<td><div><img id=chein_on"+CurrIndex+ " style='display:block; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+CurrIndex
++","+str3+","+str4+")'/>"
++"<img id=chein_off"+CurrIndex+ " style='display:none; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+CurrIndex
++","+str4+","+str3+")'/></div></td>";
+}
+//存储访问 关闭
+else {
+StoreOK = "<td><div><img id=chein_on"+CurrIndex+ " style='display:none; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+CurrIndex
++","+str3+","+str4+")'/>"
++"<img id=chein_off"+CurrIndex+ " style='display:block; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+CurrIndex
++","+str4+","+str3+")'/></div></td>";
+}
+}
+else {
+NetSpeed = "--";
+InternetOK = "<div><img style='display:block; margin:auto;' src='/img/sw_off.png' </div></td>";
+StoreOK = "<td><div><img style='display:block; margin:auto;' src='/img/sw_off.png' </div></td>";
+}
+var Row="<table class='tab-pane fade active in' ><tr><td>"
++"设备名"+"</td><td>"
++"IP地址"+"</td><td>"
++"MAC地址"+"</td><td>"
++"当前网速"+"</td><td>"
++"外网访问"+"</td><td>"
++"存储访问"+"</td></tr><tr><td>"
++DevData[CurrIndex].devName+"</td><td>"
++DevData[CurrIndex].ipAddr+"</td><td>"
++DevData[CurrIndex].macAddr+"</td><td>"
++NetSpeed+"</td><td>"
++InternetOK
++StoreOK
++"</tr></table>";
+var HTML_BodyID = obj.data.HTML_BodyID;
+$("#"+HTML_BodyID).html(Row);
+});
+}
+function showDevInfo(index)
+{
+var HTML_BodyID = "";
+//更新索引和mac
+$.each(HTML_Device, function(idx, obj){
+if(obj.type == DevData[index].type)
+{
+obj.data.CurrMac = DevData[index].macAddr;
+obj.data.CurrIndex = index;
+obj.data.CSS_Class = "active";
+HTML_BodyID = obj.data.HTML_BodyID;
+return false;
+}
+});
+var str1=1;
+var str2=2;
+var str3=3;
+var str4=4;
+var NetSpeed = "--";
+var InternetOK = "";
+var StoreOK = "";
+if(DevData[index].valid)
+{
+NetSpeed = "上"+"<span style='color:#00BFFF; size:7px;'>"
++DevData[index].strus+"</span>"
++"kbps/"+"下"+"<span style='color:#32CD32; size:7px;'>"
++DevData[index].strds+"</span>"+"kbps";
+//外网访问 打开
+if(DevData[index].InetAccDev == 2){
+InternetOK = "<div><img id=cheout_on"+index+ " style='display:block; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+index
++","+str1+","+str2+")'/>"
++"<img id=cheout_off"+index+ " style='display:none; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+index
++","+str2+","+str1+")'/></div></td>";
+}
+//外网访问 关闭
+else {
+InternetOK = "<div><img id=cheout_on"+index+ " style='display:none; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+index
++","+str1+","+str2+")'/>"
++"<img id=cheout_off"+index+ " style='display:block; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+index
++","+str2+","+str1+")'/></div></td>";
+}
+//存储访问 打开
+if(DevData[index].StgAccDev == 1){
+StoreOK = "<td><div><img id=chein_on"+index+ " style='display:block; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+index
++","+str3+","+str4+")'/>"
++"<img id=chein_off"+index+ " style='display:none; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+index
++","+str4+","+str3+")'/></div></td>";
+}
+//存储访问 关闭
+else {
+StoreOK = "<td><div><img id=chein_on"+index+ " style='display:none; margin:auto;' src='/img/sw_on.png' onclick='set_out_inner("+index
++","+str3+","+str4+")'/>"
++"<img id=chein_off"+index+ " style='display:block; margin:auto;' src='/img/sw_off.png' onclick='set_out_inner("+index
++","+str4+","+str3+")'/></div></td>";
+}
+}
+else {
+NetSpeed = "--";
+InternetOK = "<div><img style='display:block; margin:auto;' src='/img/sw_off.png' </div></td>";
+StoreOK = "<td><div><img style='display:block; margin:auto;' src='/img/sw_off.png' </div></td>";
+}
+var Row="<table class='tab-pane fade active in' ><tr><td>"
++"设备名"+"</td><td>"
++"IP地址"+"</td><td>"
++"MAC地址"+"</td><td>"
++"当前网速"+"</td><td>"
++"外网访问"+"</td><td>"
++"存储访问"+"</td></tr><tr><td>"
++DevData[index].devName+"</td><td>"
++DevData[index].ipAddr+"</td><td>"
++DevData[index].macAddr+"</td><td>"
++NetSpeed+"</td><td>"
++InternetOK
++StoreOK
++"</tr></table>";
+$("#"+HTML_BodyID).html(Row);
+}
+function ajaxDiagRequest()
+{
+var devURL = "status_terminal_info_gch.gch";
+ajaxObjDiag.post(devURL, updatePageDiag);
+}
+function updatePageDiag()
+{
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+xmlDoc2 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+}
+else
+{
+if (xmlDoc2.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+}
+else
+{
+DiagnoseOver(xmlDoc2);
+if(flag == 1 || flag == "1"){
+doTimeout(0,500);
+doTimeout(0,1000);
+//清除标识
+flag = 0;
+}
+}
+}
+}
+else if ( 0 != ajaxObjDiag.getStatus() )
+{
+}
+}
+else
+{
+}
+}
+function doTimeout(dev_i,time) {
+function usbonoffshow(index){
+if(getDisplay("chein_on"+index))
+{
+document.getElementById("chein_on"+index).style.display="none";
+document.getElementById("chein_off"+index).style.display="block";
+}
+else {
+document.getElementById("chein_off"+index).style.display="none";
+document.getElementById("chein_on"+index).style.display="block";
+}
+}
+window.setTimeout(function(){usbonoffshow(dev_i);} ,time);
+}
+</script>

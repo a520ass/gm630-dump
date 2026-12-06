@@ -1,0 +1,30 @@
+<script language="javascript">
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(118, "&?error_118;");
+str[1]   = new Array(119, "&?error_119;");
+str[2]   = new Array(122, "&?error_122;");
+str[3]   = new Array(3, "&?pro_hltmode_005;");
+return getMsgFormArray(str, arguments)
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+if( getValue("flag") == "1" )
+{
+msg = getmsg(3);
+ShowNote("&?NotRep;", msg);
+}
+}
+function ChangeModeSubmit()
+{
+jslDisable("Submit1");
+setValue("IF_ACTION", "hltmodechange");
+setValue("flag", "1");
+getObj("fSubmit").submit();
+}
+</SCRIPT>

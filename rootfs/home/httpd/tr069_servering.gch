@@ -1,0 +1,13 @@
+<%
+var message = "业务下发过程中，请稍后使用业务。";
+%>
+<HTML>
+<HEAD><TITLE>Please wait ...</TITLE>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+</HEAD>
+<BODY>
+<CENTER><H1><%=message;%></H1></CENTER>
+</BODY>
+</HTML>

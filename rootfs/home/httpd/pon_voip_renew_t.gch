@@ -1,0 +1,18 @@
+<%
+IMPORT FILE "pon_voip_renew_gch.gch";
+IMPORT FILE "pon_voip_renew_js.gch";
+%>
+<table id="Operation" class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?Logout06;</td>
+<td class="td2"><font id="Fnt_LineNumber">&?Logout05;</font></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Logstate">&?Logout04;</font></td>
+<td class="td2">
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate1" value="0" >&?Logout01;
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate2" value="1">&?Logout02;
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate3" value="2" >&?Logout03;
+</td>
+</tr>
+</table>

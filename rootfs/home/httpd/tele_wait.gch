@@ -1,0 +1,53 @@
+<%
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+IMPORT FILE "registerLang.gch";
+var e8_register_034 = getRegisterLang("e8_register_034");
+var e8_register_038 = getRegisterLang("e8_register_038");
+var e8_register_022 = getRegisterLang("e8_register_022");
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles.css" TYPE="text/css" />
+<title><%=e8_register_034;%></title>
+</head>
+<body>
+<%
+var FP_INSTNUM  = query_list("OBJ_BRGRP_ID", "IGD");
+var FP_IDENTITY = "";
+var IPAddr = "";
+if(FP_INSTNUM != 888 && FP_INSTNUM>=1)
+{
+FP_IDENTITY = query_identity(0);
+}
+var GET_HANDLE = create_paralist();
+if("" != FP_IDENTITY)
+{
+get_inst(GET_HANDLE, "OBJ_BRGRP_ID", FP_IDENTITY);
+IPAddr = get_para(GET_HANDLE, "IPAddr");
+}
+destroy_paralist(GET_HANDLE);
+%>
+<CENTER><H1><%=e8_register_038;%></H1></CENTER>
+<table width="100%" border="0">
+<tr>
+<td height="20" colspan="2" align="center" >
+<a href="javascript:back()" name="registerout" id="registerout"><font color="#000000" ><u><H3><%=e8_register_022;%><H3></u></font>
+</td>
+</tr>
+</table>
+</body>
+<script language = "javascript">
+function back()
+{
+var HostIPAddr = "<%=IPAddr;%>";
+HostIPAddr = "http:\/\/"+HostIPAddr+"\/";
+document.location.href=HostIPAddr+"getpage.gch?pid=1001";
+}
+</script>
+</HTML>

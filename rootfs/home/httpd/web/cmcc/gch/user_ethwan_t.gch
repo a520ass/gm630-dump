@@ -1,0 +1,11 @@
+﻿<body>
+<div id=div4></div>
+<div>
+<img src="/img/warn_icon.png"/>
+<span>请在宽带师傅指导下配置，否则会导致无法上网。</span>
+</div>
+<div id=div4></div>
+<%
+IMPORT FILE "web/cmcc/gch/user_net_ethwan_conf_t.gch";
+%>
+</body>

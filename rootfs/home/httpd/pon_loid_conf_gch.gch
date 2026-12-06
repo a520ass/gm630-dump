@@ -1,0 +1,17 @@
+<%
+IMPORT FILE "common_gch.gch";
+create_form_start("fSubmit", "");
+var FP_IDENTITY, FP_OBJNAME,FP_MULTIDISPLAY,FP_PARANUM;
+var PARA[3] =
+{
+"PonLoid",
+"LoidPasswd",
+"LoidState"
+};
+FP_OBJNAME = "OBJ_PON_LOID_ID";
+FP_PARANUM = 3;
+FP_IDENTITY = "";
+FP_MULTIDISPLAY = 0;
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+create_form_end();
+%>

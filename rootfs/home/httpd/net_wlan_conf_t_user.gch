@@ -1,0 +1,23 @@
+
+<%
+IMPORT FILE "wlan_config.gch";
+IMPORT FILE "net_wlan_conf_js_user.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?wlan001;</td>
+<td class="td2"><input name="" type="checkbox" value=""id="Frm_RadioStatus"  checked="checked" onclick="Wireless_switch()"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_TxPower">&?wlan017;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_TxPower">
+<option value ="100%">100%</option>
+<option value ="80%">80%</option>
+<option value ="60%">60%</option>
+<option value ="40%">40%</option>
+<option value ="20%">20%</option>
+</select></td>
+</tr>
+</table>
+<div id="div4"></div>

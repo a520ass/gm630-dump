@@ -1,0 +1,171 @@
+<script language="javascript">
+var CLIENT_PARA = new Array(
+"Enable",
+"Hidden",
+"Status",
+"LastError",
+"Interface",
+"DomainName",
+"Service",
+"Username",
+"Password",
+"Offline",
+"HostNumber"
+);
+var SERVICE_PARA = new Array(
+"Name",
+"Server",
+"ServerPort",
+"Request",
+"UpdateInterval",
+"RetryInterval",
+"MaxRetries"
+);
+var SERVER_PARA = new Array(
+"dipc","phddns","dyndns","DtDNS","No-IP"
+);
+
+
+function getmsg(id)
+{
+
+var str      = new Array();
+
+return getMsgFormArray(str, arguments)
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+pageGetValue();
+}
+function pageGetValue()
+{
+var pwdStr = "";
+jslPostToViewCheckBox("DDNSCfgEnabled_Value", "Enable");
+jslSetValue("DDNSUsername_text", "Username");
+setValue("DDNSPassword_password", (getValue("Password")));
+if(getValue("Password") == "AA==")
+{
+pwdStr = "";
+}
+else
+{
+pwdStr = (getValue("Password"));
+}
+document.getElementById("DDNSPassword_password").value = pwdStr;
+jslDoShowComboBox("DDNSWANInterface_select", "Interface");
+var service=getValue("Service");
+var name=getValue("IF_NAME");
+if(service==""&&name=="NULL")
+{
+setValue("Frm_Name","dipc");
+}
+else if(service==""&&name!="NULL")
+{
+setValue("Frm_Name",name);
+}
+else
+{
+jslSetValue("Frm_Name", "Service");
+}
+<%
+var  DDNS_INSTNUM = query_list("OBJ_DDNSSERVICE_ID", "IGD");
+for(var i=0;i<DDNS_INSTNUM;i++)
+{
+var DDNS_HANDLE = create_paralist();
+var DDNS_IDENTITY = query_identity(i);
+get_inst(DDNS_HANDLE, "OBJ_DDNSSERVICE_ID", DDNS_IDENTITY);
+var Name = get_para(DDNS_HANDLE, "Name");
+%>
+if("<%=Name;%>"==getValue("Frm_Name"))
+{
+<%
+var Server = get_para(DDNS_HANDLE, "Server");
+%>
+setValue("DDNSProvider_text", "<%=Server;%>");
+}
+<%
+destroy_paralist(DDNS_HANDLE);
+}
+%>
+jslSetValue("ServicePort_text", "ServerPort0");
+jslSetValue("DDNSDomainName_text", "DomainName");
+if(getValue("Frm_Name")=="dyndns")
+{
+jslEnDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+document.getElementById("Fnt_DDNSDomainName_text").innerHTML="&?ddns007;";
+}
+else if(getValue("Frm_Name")=="dipc")
+{
+jslEnDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+document.getElementById("Fnt_DDNSDomainName_text").innerHTML="&?ddns007;";
+}
+else if(getValue("Frm_Name")=="DtDNS")
+{
+jslDiDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+}
+else if(getValue("Frm_Name")=="No-IP")
+{
+jslDiDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+}
+else if(getValue("Frm_Name")=="phddns")
+{
+jslEnDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+document.getElementById("Fnt_DDNSDomainName_text").innerHTML="&?ddns007;";
+}
+else
+{
+jslDiDisplay("DDNSDomainName_text","Fnt_DDNSDomainName_text");
+}
+jslSetValue("DDNSHostName_text", "hostname_Name");
+}
+function pageSetValue()
+{
+HiddenParaInit(CLIENT_PARA);
+HiddenParaInit(SERVICE_PARA);
+jslViewToPostCheckBox("Enable","DDNSCfgEnabled_Value");
+jslSetValue("Server", "DDNSProvider_text");
+jslSetValue("Username", "DDNSUsername_text");
+jslSetValue("Password", "DDNSPassword_password");
+jslSetValue("Interface", "DDNSWANInterface_select");
+
+
+jslSetValue("DomainName", "DDNSDomainName_text");
+jslSetValue("ServerPort", "ServicePort_text");
+for(var i=0; i<SERVER_PARA.length; i++)
+{
+if(getValue("Frm_Name") == SERVER_PARA[i])
+{
+setValue("IFservice_INDEX", i);
+break;
+}
+}
+jslSetValue("hostname_Name", "DDNSHostName_text");
+}
+function pageCheckValue()
+{
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

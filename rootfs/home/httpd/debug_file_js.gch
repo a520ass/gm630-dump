@@ -1,0 +1,53 @@
+<script language="javascript">
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGet();
+}
+function pageSetValue()
+{
+}
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(175, "&?error_175;");
+str[1]   = new Array(118, "&?error_118;");
+str[2]   = new Array(122, "&?error_122;");
+return getMsgFormArray(str, arguments);
+}
+function pageCheck()
+{
+return true;
+}
+function pageSubmit()
+{
+ReSetIpRmZero("Frm_Path");
+if(pageCheck()==true)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION","new");
+setValue("IF_INDEX",getObj("Frm_Interface").value);
+setValue("IF_CONTENT",getObj("textarea_1").value);
+setValue("IF_PATH",getObj("Frm_Path").value);
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function refresh()
+{
+getObj("fSubmit").submit();
+}
+function pageGet()
+{
+setValue("Frm_Interface",getValue("IF_INDEX"));
+setValue("Frm_Path",getValue("IF_PATH"));
+}
+</script>

@@ -1,0 +1,14 @@
+<%
+%>
+<HTML>
+<HEAD>
+<meta http-equiv="refresh" content="0 URL=/gotoshop_getURL.gch">
+<script type="text/javascript">
+function gotoUrl()
+{
+window.location.href = "/gotoshop_getURL.gch";
+}
+setTimeout("gotoUrl()",100);
+</script>
+</HEAD>
+</HTML>

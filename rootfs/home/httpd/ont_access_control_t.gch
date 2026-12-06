@@ -1,0 +1,12 @@
+<%
+IMPORT FILE "ont_access_control_gch.gch";
+IMPORT FILE "ont_access_control_js.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?ont_acl_004;</td>
+<td class="td2">
+<input id="Frm_Wifi_Enable" name="Frm_Wifi_Enable" type="checkbox" value="" />
+</td>
+</tr>
+</table>

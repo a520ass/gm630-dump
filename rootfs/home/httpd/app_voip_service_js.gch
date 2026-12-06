@@ -1,0 +1,461 @@
+<script language="javascript">
+var vpcallfeature_PARA = new Array(
+"CallWaitingEnable",
+"AntiPole",
+"CallForwardUnconditionalEnable",
+"CallForwardUnconditionalNumber",
+"CallForwardOnBusyEnable",
+"CallForwardOnBusyNumber",
+"CallForwardOnNoAnswerEnable",
+"CallForwardOnNoAnswerNumber",
+"SoftSwitchUnconditionalEnable",
+"SoftSwitchOnBusyEnable",
+"SoftSwitchOnNoReachable",
+"OneNumber",
+"CidDisplayEnable",
+"CallerIDEnable",
+"CallerIDNameEnable",
+"CallerIDName",
+"MWIEnable",
+"MessageWaiting",
+"CallHoldFlag",
+"3WayTalking",
+"DoNotDisturbEnable",
+"AnonymousCallBlockEnable",
+"TTYDevice",
+"CallTransfer",
+"HotLine",
+"HLNumber",
+"ConfUri",
+"MCIDEnable"
+);
+var vpPhyInterface_PARA = new Array(
+"TermID",
+"Type",
+"IsOnline",
+"IsBusy",
+"UnregisterBusyTone"
+);
+var LineTotalNum = getValue("IF_INSTNUM");
+var VPCALL_OBJNAME = "OBJ_VOIPVPCALLFEATURE_ID_";
+var VPPHY_OBJNAME = "OBJ_VOIPVPPHYINTERFACE_ID_";
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(580,40);
+showTable();
+}
+function getInput(id, value, size)
+{
+return ("<input type=\"text\" id=\""+id
++"\"  size=\""+ size
++"\" value=\""+ HTMLEnCode(value)
++"\">");
+}
+function getOption(id)
+{
+return ("<select id=\""+id+"\" name=\""+id+"\" class=\"list_8\" onchange=\"\">"
++"<option value=\"0\" >&?voip033;</option><option value=\"1\" >&?srvc11;</option>"
++"<option value=\"2\" >&?srvc13;</option>"
++"</select>");
+}
+function getCheckbox(id,value)
+{
+if(value == 1)
+{
+return ("<input type=\"checkbox\" name=\"checkbox\" id=\""+id+"\"   checked >");
+}
+else
+{
+return ("<input type=\"checkbox\" id=\""+id+"\">");
+}
+}
+function getCheckboxReverse(id,value)
+{
+if(value == 0)
+{
+return ("<input type=\"checkbox\" name=\"checkbox\" id=\""+id+"\"   checked >");
+}
+else
+{
+return ("<input type=\"checkbox\" id=\""+id+"\">");
+}
+}
+function Enable_Input(i)
+{
+if(getChecked("Frm_CallForwardUnconditionalEnable" + i) == true)
+{
+jslEnable("Frm_CallForwardUnconditionalNumber" + i);
+}
+else
+{
+jslDisable("Frm_CallForwardUnconditionalNumber" + i);
+}
+if(getChecked("Frm_CallForwardOnBusyEnable" + i) == true)
+{
+jslEnable("Frm_CallForwardOnBusyNumber" + i);
+}
+else
+{
+jslDisable("Frm_CallForwardOnBusyNumber" + i);
+}
+if(getChecked("Frm_CallForwardOnNoAnswerEnable" + i) == true)
+{
+jslEnable("Frm_CallForwardOnNoAnswerNumber" + i);
+}
+else
+{
+jslDisable("Frm_CallForwardOnNoAnswerNumber" + i);
+}
+}
+function Update_Input()
+{
+for(var i = 0; i < LineTotalNum; i++)
+{
+Enable_Input(i);
+}
+}
+function getCheckboxClick(id,value)
+{
+if(value == 1)
+{
+return ("<input type=\"checkbox\" name=\"checkbox\" id=\""+id+"\"   checked  onclick=\"Update_Input()\">");
+}
+else
+{
+return ("<input type=\"checkbox\" id=\""+id+"\"  onclick=\"Update_Input()\">");
+}
+}
+function AddSpaceLine(TBLName, LineClass, LineNum)
+{
+for( var i=0; i < LineNum; i++)
+{
+var newline = getObj(TBLName).insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", LineClass);
+tdl.setAttribute("class", LineClass);
+var tdl = newline.insertCell(-1);
+tdl.innerHTML = "<br>";
+}
+}
+function CreateDiffTypeLine(TBLName, Row1class, Row2class, ParaType, ShowVal, ParaID, ParaVal, Disp)
+{
+var innerHTMLTemp= "";
+switch(ParaType)
+{
+case "getCheckboxClick":
+{
+innerHTMLTemp = getCheckboxClick(ParaID, getValue(ParaVal)) + " "+ ShowVal;
+break;
+}
+case "getInput":
+{
+if( ShowVal == "&?voip047;")
+{
+innerHTMLTemp = " "+ShowVal+" " + getInput(ParaID,getValue(ParaVal),"15");
+}
+else
+{
+innerHTMLTemp = " "+ShowVal+" " + getInput(ParaID,getValue(ParaVal),"22");
+}
+break;
+}
+case "getOption":
+{
+innerHTMLTemp = ShowVal+ " " + getOption(ParaID);
+break;
+}
+case "getCheckbox":
+{
+innerHTMLTemp = getCheckbox(ParaID,getValue(ParaVal)) + " " + ShowVal;
+break;
+}
+case "getCheckboxReverse":
+{
+innerHTMLTemp = getCheckboxReverse(ParaID,getValue(ParaVal)) + " "+ ShowVal;
+break;
+}
+default:
+break;
+}
+var newline = getObj(TBLName).insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", Row1class);
+tdl.setAttribute("class", Row1class);
+var tdr = newline.insertCell(-1);
+tdr.innerHTML = innerHTMLTemp;
+tdr.setAttribute("className", Row2class);
+tdr.setAttribute("class", Row2class);
+if(Disp == "0")
+{
+tdl.style.display  ="none";
+tdr.style.display  ="none";
+}
+else
+{
+tdl.style.display  ="";
+tdr.style.display  ="";
+}
+}
+function addline(index)
+{
+var i = index;
+var inttmp =  parseInt(index) + parseInt(1);
+var newline = getObj("Siptype_Table").insertRow(-1);
+var tdl=newline.insertCell(-1);
+tdl.setAttribute("className", "td1_3");
+tdl.setAttribute("class", "td1_3");
+tdl.setAttribute("id", "Fnt_Phnoe" + i);
+var tdl=newline.insertCell(-1);
+if(LineTotalNum > 1)
+{
+tdl.innerHTML ="<B>&?media_11;"+inttmp+"</B>";
+}
+tdl.setAttribute("className", "td1_11");
+tdl.setAttribute("class", "td1_11");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckboxClick",
+"&?srvc23;", "Frm_CallForwardUnconditionalEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardUnconditionalEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getInput",
+"&?srvc26;", "Frm_CallForwardUnconditionalNumber"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardUnconditionalNumber"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckboxClick",
+"&?srvc24;", "Frm_CallForwardOnBusyEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnBusyEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getInput",
+"&?srvc26;", "Frm_CallForwardOnBusyNumber"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnBusyNumber"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckboxClick",
+"&?srvc25;", "Frm_CallForwardOnNoAnswerEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnNoAnswerEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getInput",
+"&?srvc26;", "Frm_CallForwardOnNoAnswerNumber"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnNoAnswerNumber"+index,
+"1");
+AddSpaceLine("Siptype_Table", "td22", 1);
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getOption",
+"&?voip032;", "Frm_HotLine"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_HotLine"+index,
+"1");
+jslSetValue("Frm_HotLine"+index,"OBJ_VOIPVPCALLFEATURE_ID_HotLine"+index);
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getInput",
+"&?srvc19;", "Frm_HLNumber"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_HLNumber"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?srvc12;", "Frm_AnonymousCallBlockEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_AnonymousCallBlockEnable"+index,
+"0");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?srvc14;", "Frm_DoNotDisturbEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_DoNotDisturbEnable"+index,
+"0");
+AddSpaceLine("Siptype_Table", "td22", 1);
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?voip045;", "Frm_3WayTalking"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_3WayTalking"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getInput",
+"&?voip047;", "Frm_ConfUri"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_ConfUri"+index,
+"1");
+AddSpaceLine("Siptype_Table", "td22", 1);
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?srvc20;", "Frm_CallWaitingEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallWaitingEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?srvc21;", "Frm_CidDisplayEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CidDisplayEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckboxReverse",
+"&?srvc22;", "Frm_CallerIDEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallerIDEnable"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?voip031;", "Frm_AntiPole"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_AntiPole"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?voip051;", "Frm_CallHoldFlag"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallHoldFlag"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?voip052;", "Frm_CallTransfer"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_CallTransfer"+index,
+"1");
+CreateDiffTypeLine("Siptype_Table", "td22", "td1_11", "getCheckbox",
+"&?voip053;", "Frm_MCIDEnable"+index,
+"OBJ_VOIPVPCALLFEATURE_ID_MCIDEnable"+index,
+"1");
+AddSpaceLine("Siptype_Table", "td22", 1);
+}
+function showTable()
+{
+for(var i = 0; i < LineTotalNum; i++)
+{
+addline(i);
+Enable_Input(i);
+}
+}
+function pageSetValue()
+{
+var vpcallfeatureVal;
+var vpPhyInterfaceVal;
+for(var index=0; index<LineTotalNum; index++)
+{
+MyHiddenMultiInstParaInit(VPCALL_OBJNAME, vpcallfeature_PARA, index);
+MyHiddenMultiInstParaInit(VPPHY_OBJNAME, vpPhyInterface_PARA, index);
+}
+for(var k=0;k<LineTotalNum;k++)
+{
+for(var j=0; j< vpcallfeature_PARA.length; j++)
+{
+vpcallfeatureVal = vpcallfeature_PARA[j];
+setValue("OBJ_VOIPVPCALLFEATURE_ID_"+vpcallfeatureVal+ k, "NULL");
+}
+for(var j=0; j< vpPhyInterface_PARA.length; j++)
+{
+vpPhyInterfaceVal = vpPhyInterface_PARA[j];
+setValue("OBJ_VOIPVPPHYINTERFACE_ID_"+vpPhyInterfaceVal+ k, "NULL");
+}
+}
+for(var i=0;i<LineTotalNum;i++)
+{
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardUnconditionalNumber"+ i,
+"Frm_CallForwardUnconditionalNumber"+ i);
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnBusyNumber"+ i,
+"Frm_CallForwardOnBusyNumber"+ i);
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnNoAnswerNumber"+ i,
+"Frm_CallForwardOnNoAnswerNumber"+ i);
+if(getChecked("Frm_CallForwardUnconditionalEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardUnconditionalEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardUnconditionalEnable" + i, 0);
+}
+if(getChecked("Frm_CallForwardOnBusyEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnBusyEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnBusyEnable" + i, 0);
+}
+if(getChecked("Frm_CallForwardOnNoAnswerEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnNoAnswerEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallForwardOnNoAnswerEnable" + i, 0);
+}
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_HLNumber"+ i, "Frm_HLNumber"+ i);
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_HotLine"+ i, "Frm_HotLine"+ i);
+if(getChecked("Frm_3WayTalking" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_3WayTalking" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_3WayTalking" + i, 0);
+}
+jslSetValue("OBJ_VOIPVPCALLFEATURE_ID_ConfUri"+ i, "Frm_ConfUri"+ i);
+if(getChecked("Frm_AnonymousCallBlockEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_AnonymousCallBlockEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_AnonymousCallBlockEnable" + i, 0);
+}
+if(getChecked("Frm_CallWaitingEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallWaitingEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallWaitingEnable" + i, 0);
+}
+if(getChecked("Frm_CidDisplayEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CidDisplayEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CidDisplayEnable" + i, 0);
+}
+if(getChecked("Frm_CallerIDEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallerIDEnable" + i, 0);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallerIDEnable" + i, 1);
+}
+if(getChecked("Frm_AntiPole" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_AntiPole" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_AntiPole" + i, 0);
+}
+if(getChecked("Frm_CallHoldFlag" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallHoldFlag" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallHoldFlag" + i, 0);
+}
+if(getChecked("Frm_CallTransfer" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallTransfer" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_CallTransfer" + i, 0);
+}
+if(getChecked("Frm_MCIDEnable" + i) == true)
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_MCIDEnable" + i, 1);
+}
+else
+{
+setValue("OBJ_VOIPVPCALLFEATURE_ID_MCIDEnable" + i, 0);
+}
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+pageSetValue();
+DisableALL();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function MyHiddenMultiInstParaInit(objname, arr, index)
+{
+var val;
+for(var i=0; i<arr.length; i++)
+{
+val = objname + arr[i];
+setValue(val+index, "NULL");
+}
+}
+</script>

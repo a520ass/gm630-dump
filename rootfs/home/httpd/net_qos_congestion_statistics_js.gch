@@ -1,0 +1,91 @@
+<script language="javascript">
+var index ="";
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+showTable();
+}
+function getNameValue(id, size, value)
+{
+return ("<input type=\"text\" class=\"uiNoBorder\" size=\"" + size +"\" value=\""
++ HTMLEnCode(value) + "\"  id=\"" + id + "\"  readonly>");
+}
+function addline(index)
+{
+var newline = getObj("TestContent1").insertRow(-1);
+var number = getValue("IF_INSTNUM");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_QueueNum", 4, "");
+setValue("Line_" + index +"_QueueNum", getValue("QueueNum" + index));
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_QEnable", 4, "");
+setValue("Line_" + index +"_QEnable", getValue("QEnable" + index));
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_OutputPackets", 10, "");
+setValue("Line_" + index +"_OutputPackets", getValue("OutputPackets"  + index));
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_DroppedPackets", 10, "");
+setValue("Line_" + index +"_DroppedPackets", getValue("DroppedPackets" + index));
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_OutputBytes", 12, "");
+setValue("Line_" + index +"_OutputBytes", getValue("OutputBytes"    + index));
+newline.insertCell(-1).innerHTML = getNameValue("Line_" + index +"_DroppedBytes", 12, "");
+setValue("Line_" + index +"_DroppedBytes", getValue("DroppedBytes"   + index));
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("TestContent1").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 3;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function pageBack()
+{
+<%
+var CurrentVersion = getenv("CountryCode");
+if(CurrentVersion == 217)
+{
+%>
+getObj("fSubmit").action = getURL("e8_net_qos_basic_new_t.gch");
+<%
+}
+else
+{
+%>
+getObj("fSubmit").action = getURL("net_qos_congestion_t.gch");
+<%
+}
+%>
+disableAllButton();
+getObj("fSubmit").submit();
+}
+function refresh()
+{
+disableAllButton();
+getObj("fSubmit").submit();
+}
+function reset()
+{
+disableAllButton();
+setValue("IF_ACTION", "reset");
+getObj("fSubmit").submit();
+}
+function disableAllButton()
+{
+jslDisable("reset", "refresh", "Btn_Back");
+}
+</script>

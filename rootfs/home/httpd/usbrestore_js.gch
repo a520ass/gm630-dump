@@ -1,0 +1,55 @@
+<script language="javascript">
+function pageLoad(url)
+{
+moveErrLayer(580,95);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+if ( true == getValue("RstEnable" ))
+{
+setChecked("Frm_RstEnable", 1);
+}
+else
+{
+setChecked("Frm_RstEnable", 0);
+}
+}
+function pageSetValue()
+{
+if (getChecked("Frm_RstEnable"))
+{
+setValue("RstEnable", 1);
+}
+else
+{
+setValue("RstEnable", 0);
+}
+}
+function pageCheckValue()
+{
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

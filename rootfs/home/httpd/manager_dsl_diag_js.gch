@@ -1,0 +1,143 @@
+<script language="javascript">
+var ATM_OAM_PARA = new Array(
+"Diagnostics_state",
+"Diagnostics_mode",
+"Number_of_repetitions",
+"Timeout",
+"Success_count",
+"Failure_count",
+"Average_response_time",
+"Minimum_response_time",
+"Maximum_response_time",
+"TestPVC"
+);
+
+
+function getmsg(id)
+{
+
+var str     = new Array();
+str[0]   = new Array(118, "&?error_118;");
+str[1]   = new Array(119, "&?error_119;");
+str[2]   = new Array(122, "&?error_122;");
+str[3]   = new Array(100, "&?error_100;");
+
+return getMsgFormArray(str, arguments);
+}
+
+var freshurl = "";
+
+var cancurl  = "";
+
+var time = "<%=request("time");%>";
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+freshurl = url;
+cancurl  = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+if("SUCC" == errstr)
+{
+<%
+var val = request("TestPVC");
+if( val IS NOT NULL)
+{
+%>
+if(parseInt(time) < 3)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+time = parseInt(time) + 1;
+setTimeout("rollSubmit()", 2000);
+}
+<%
+}
+%>
+}
+pageGetValue();
+}
+function pageGetValue()
+{
+var str = "";
+jslSetValue("Frm_Diagnostics_mode", "Diagnostics_mode");
+if(getValue("TestPVC") != "" && getValue("TestPVC") != "NULL")
+{
+jslSetValue("Frm_PVC", "TestPVC");
+}
+<%
+var val = request("TestPVC");
+if( val!="NULL"&&val IS NOT NULL)
+{
+%>
+if(parseInt(time) < 3)
+{
+str = "&?dslloop9;"+ "\n";
+}
+else
+{
+str = "&?dslloop8;" + getValue("Number_of_repetitions") + "\n";
+str = str + "&?dslloop3;" + getValue("Success_count") + "\n";
+str = str + "&?dslloop4;" + getValue("Failure_count") + "\n";
+str = str + "&?dslloop5;" + getValue("Average_response_time") + "&?wlan013;" + "\n";
+str = str + "&?dslloop6;" + getValue("Minimum_response_time") + "&?wlan013;" + "\n";
+str = str + "&?dslloop7;" + getValue("Maximum_response_time") + "&?wlan013;" + "\n";
+}
+var errstr = getValue("IF_ERRORSTR");
+
+if (errstr != "SUCC")
+{
+str = "";
+}
+<%
+}
+%>
+setValue("Result", str);
+}
+function pageSetValue()
+{
+HiddenParaInit(ATM_OAM_PARA);
+setValue("Diagnostics_state", "Requested");
+setValue("Number_of_repetitions","1");
+setValue("Timeout", "1000");
+jslSetValue("Diagnostics_mode", "Frm_Diagnostics_mode");
+jslSetValue("TestPVC", "Frm_PVC");
+}
+function pageCheckValue()
+{
+var msg = "";
+if(getValue("Frm_PVC") == null || getValue("Frm_PVC") == "" )
+{
+msg = getmsg(100);
+ShowErrorForCom("Frm_PVC","Fnt_PVC",msg);
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").action = cancurl;
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").action = cancurl + "&time=0";
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function rollSubmit()
+{
+freshurl = freshurl + "&TestPVC=" + getValue("TestPVC")+ "&time=" + time;
+getObj("fSubmit").action = freshurl;
+getObj("fSubmit").submit();
+}
+</script>

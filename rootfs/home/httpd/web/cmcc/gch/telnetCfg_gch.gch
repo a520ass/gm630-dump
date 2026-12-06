@@ -1,0 +1,22 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "common_gch.gch";
+var xmlStr = "";
+var FP_OBJNAME      = "OBJ_TSERVER_CONF_ID";
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE,"TS_Enable",request("TS_Enable"));
+set_para(FP_HANDLE,"Wan_Enable",0);
+set_para(FP_HANDLE,"Lan_Enable",0);
+set_inst(FP_HANDLE, FP_OBJNAME, "IGD.AU1");
+undoDBSave();
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD.AU1");
+var TS_Enable = get_para(FP_HANDLE, "TS_Enable");
+destroy_paralist(FP_HANDLE);
+xmlStr += getXMLNodeEntity("TS_Enable", TS_Enable);
+
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

@@ -1,0 +1,72 @@
+<%
+var FP_HANDLE, FP_OBJNAME;
+var srvcStat,srvcBind;
+FP_OBJNAME = "OBJ_ServQry_ID";
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "");
+srvcStat = get_para(FP_HANDLE, "Result");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" id="TABLE_SERVICE" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?ps1;</td>
+<td class="tdright"><font id="Fnt_SrvcStat"></font></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<form id="fSubmit" method="post" action="">
+</form>
+<SCRIPT language="javascript">
+function setFontText(id,text)
+{
+document.getElementById(id).innerHTML = text;
+}
+function srvcGet()
+{
+var srvcStat = "<%=srvcStat;%>";
+switch (srvcStat)
+{
+case "99":
+{
+setFontText("Fnt_SrvcStat", "&?ps2;");
+break;
+}
+case "0":
+{
+setFontText("Fnt_SrvcStat", "&?ps3;");
+break;
+}
+case "1":
+{
+setFontText("Fnt_SrvcStat", "&?ps4;");
+break;
+}
+case "2":
+{
+setFontText("Fnt_SrvcStat", "&?ps5;");
+break;
+}
+default :
+{
+setFontText("Fnt_SrvcStat", "");
+break;
+}
+}
+}
+function pageGetValues()
+{
+srvcGet();
+}
+function pageLoad(url)
+{
+document.getElementById("fSubmit").action = url;
+pageGetValues();
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+document.getElementById("fSubmit").submit();
+}
+</SCRIPT> 

@@ -1,0 +1,49 @@
+<script language="javascript">
+var MONITORCONFIG_PARA = new Array(
+"Enable",
+"ServerUrl",
+"TftpPort",
+"MonitorNumberOfEntries"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(580,180);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslPostToViewCheckBox("Frm_Enable", "Enable");
+if(true == getChecked("Frm_Enable"))
+{
+jslEnable("Frm_Enable");
+}
+else
+{
+jslDisable("Frm_Enable");
+jslDisable("Btn_Submit","Btn_Cancel");
+}
+jslSetValue("Frm_ServerUrl", "ServerUrl");
+jslSetValue("Frm_TftpPort", "TftpPort");
+}
+function pageSetValue()
+{
+HiddenParaInit(MONITORCONFIG_PARA);
+jslViewToPostCheckBox("Enable", "Frm_Enable");
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+</script>

@@ -1,0 +1,38 @@
+<HTML>
+<HEAD><TITLE>Please wait ...</TITLE>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+</HEAD>
+<body>
+<div align="center" id="rebooting">
+<H1>终端正在重启，请等待。</H1>
+</div>
+<div align="center" id="finishing1">
+<H1>终端升级成功，可正常使用业务，谢谢您的耐心等待。</H1>
+</div>
+<div align="center" id="finishing2" >
+<H1>设备版本已升级完成，可正常使用业务。</H1>
+</div>
+<script type="text/javascript">
+if(document.location.search == "?flag=relocation")
+{
+document.getElementById("rebooting").style.display="none";
+document.getElementById("finishing1").style.display="none";
+document.getElementById("finishing2").style.display="";
+}
+else
+{
+document.getElementById("finishing1").style.display="none";
+document.getElementById("finishing2").style.display="none";
+setTimeout("refreshpage()", 150000);
+}
+function refreshpage()
+{
+document.getElementById("rebooting").style.display="none";
+document.getElementById("finishing1").style.display="";
+document.getElementById("finishing2").style.display="none";
+}
+</script>
+</body>
+</HTML>

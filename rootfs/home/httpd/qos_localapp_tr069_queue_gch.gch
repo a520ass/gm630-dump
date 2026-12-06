@@ -1,0 +1,24 @@
+<%
+IMPORT FILE "common_gch.gch";
+function tr069_queue(FP_ACTION, FP_QUEUENUM)
+{
+var FP_OBJNAME = "OBJ_TR069_QUEUE";
+var FP_HANDLE = create_paralist();
+if("apply" == FP_ACTION)
+{
+set_para(FP_HANDLE, "QueueNum", FP_QUEUENUM);
+set_inst(FP_HANDLE, FP_OBJNAME, "0");
+}
+else
+{
+get_inst(FP_HANDLE, FP_OBJNAME, "0");
+FP_QUEUENUM = get_para(FP_HANDLE, "QueueNum");
+destroy_paralist(FP_HANDLE);
+}
+if(FP_QUEUENUM IS NULL)
+{
+FP_QUEUENUM = "";
+}
+return FP_QUEUENUM;
+}
+%>

@@ -1,0 +1,560 @@
+<%
+var FP_IDENTITY = "";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName          = get_para(FP_HANDLE,"ModelName");
+var HardwareVer        = get_para(FP_HANDLE,"HardwareVer");
+var SoftwareVer        = get_para(FP_HANDLE,"SoftwareVer");
+destroy_paralist(FP_HANDLE);
+var WlanSta = -1;
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_WLANCONFIG_ID", "IGD.LD1.WLAN1");
+WlanSta = get_para(FP_HANDLE,"RadioStatus");
+destroy_paralist(FP_HANDLE);
+var EthSta = "";
+var InstNum = query_list("OBJ_PON_ETH_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_PON_ETH_ID", FP_IDENTITY);
+EthSta += get_para(FP_HANDLE, "Status") + "+";
+destroy_paralist(FP_HANDLE);
+}
+var PotsSta = "";
+InstNum = query_list("OBJ_VPLINE_STATE_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_VPLINE_STATE_ID", FP_IDENTITY);
+PotsSta += get_para(FP_HANDLE, "CallState") + "+";
+destroy_paralist(FP_HANDLE);
+}
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_PON_OPTICALPARA_ID", "");
+var RxPower = integer(get_para(FP_HANDLE,"RxPower"));
+var TxPower = integer(get_para(FP_HANDLE,"TxPower"));
+var Temp    = integer(get_para(FP_HANDLE,"Temp"));
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+if(getenv("ponmode") == "EPON")
+{
+get_inst(FP_HANDLE, "OBJ_LOS_INFO_ID", "");
+}
+else if(getenv("ponmode") == "GPON")
+{
+get_inst(FP_HANDLE, "OBJ_GPON_LOS_INFO_ID", "");
+}
+var LosInfo = get_para(FP_HANDLE, "LosInfo");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_PON_LOID_ID", "");
+var LoidState = get_para(FP_HANDLE, "LoidState");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_USER_REGISTER", "");
+var Status = get_para(FP_HANDLE, "Status");
+var Result = get_para(FP_HANDLE, "Result");
+destroy_paralist(FP_HANDLE);
+var IpAddr,ServiceList,ExtSta;
+var PPPWanSta = "";
+InstNum = query_list("OBJ_ETHWANCPPP_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_ETHWANCPPP_ID", FP_IDENTITY);
+IpAddr = get_para(FP_HANDLE, "IPAddress");
+ServiceList = get_para(FP_HANDLE, "StrServList");
+ExtSta = get_para(FP_HANDLE, "ConnStatus");
+destroy_paralist(FP_HANDLE);
+PPPWanSta += IpAddr + "-" + ServiceList + "-" + ExtSta + "+";
+}
+var IPWanSta = "";
+InstNum = query_list("OBJ_ETHWANCIP_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_ETHWANCIP_ID", FP_IDENTITY);
+IpAddr = get_para(FP_HANDLE, "IPAddress");
+ServiceList = get_para(FP_HANDLE, "StrServList");
+ExtSta = get_para(FP_HANDLE, "Addressingtype");
+destroy_paralist(FP_HANDLE);
+IPWanSta += IpAddr + "-" + ServiceList + "-" + ExtSta + "+";
+}
+var BrgWanSta = "";
+InstNum = query_list("OBJ_ETHWANCBRIDGE_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_ETHWANCBRIDGE_ID", FP_IDENTITY);
+ServiceList = get_para(FP_HANDLE, "StrServList");
+destroy_paralist(FP_HANDLE);
+BrgWanSta += ServiceList + "+";
+}
+var VoipSta = "";
+InstNum = query_list("OBJ_VOIPSIPLINE_ID", "IGD");
+for(var i=0;i<InstNum;i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_VOIPSIPLINE_ID", FP_IDENTITY);
+VoipSta = VoipSta + get_para(FP_HANDLE, "RegStatus") + "+";
+destroy_paralist(FP_HANDLE);
+}
+%>
+<div class="login_frame">
+<div style="height:40px;text-align:center">
+<a href="javascript:back();" name="registerout" id="registerout"><font style="font-size:120%" color="#000000"><u>返回注册页面</u></font></a>
+</div>
+<table class="login_content">
+<tr class="trborder">
+<td align="center" colspan=2><font>硬件信息</font></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端厂家信息</td>
+<td class="tdright">ZTE</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端硬件信息</td>
+<td class="tdright"><%=ModelName+" "+HardwareVer;%></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端CPU</td>
+<td class="tdright">正常</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端内存</td>
+<td class="tdright">正常</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端无线功能</td>
+<td id="TD_WlanSta" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端网口状态</td>
+<td class="tdright">
+<table class="inner_table">
+<tr id="TR_EthName"></tr>
+<tr id="TR_EthSta"></tr>
+</table>
+</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端语音口状态</td>
+<td class="tdright">
+<table class="inner_table">
+<tr id="TR_PotsName"></tr>
+<tr id="TR_PotsSta"></tr>
+</table>
+</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">收光状态</td>
+<td id="TD_RxPower" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">发光状态</td>
+<td id="TD_TxPower" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">光模块温度</td>
+<td id="TD_Temp" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">家庭网络二层丢帧率</td>
+<td id="TD_L2Lost" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">家庭网络二层时延</td>
+<td id="TD_L2Delay" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">家庭网络二层抖动</td>
+<td id="TD_L2Shake" class="tdright"></td>
+</tr>
+</table>
+<div style="height:20px">
+</div>
+<table class="login_content">
+<tr class="trborder">
+<td align="center" colspan=2><font>业务信息</font></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">终端软件信息</td>
+<td class="tdright"><%=SoftwareVer;%></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">OLT注册状态</td>
+<td id="TD_OltSta" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">ITMS注册状态</td>
+<td id="TD_ItmsSta" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">ITMS下发状态</td>
+<td id="TD_ItmsServ" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">管理地址</td>
+<td id="TD_MgrIp" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">宽带拨号状态</td>
+<td id="TD_InternetSta" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">宽带IP地址</td>
+<td id="TD_InternetIp" class="tdright"></td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">语音注册状态</td>
+<td class="tdright">
+<table class="inner_table">
+<tr id="TR_VoipName"></tr>
+<tr id="TR_VoipSta"></tr>
+</table>
+</td>
+</tr>
+<tr class="trborder">
+<td class="tdleft">语音IP地址</td>
+<td id="TD_VoipIp" class="tdright"></td>
+</tr>
+</table>
+</div>
+<script language="javascript">
+var WlanSta = <%=WlanSta;%>;
+var EthSta = "<%=EthSta;%>";
+var PotsSta = "<%=PotsSta;%>";
+var RxPower = <%=RxPower;%>;
+var TxPower = <%=TxPower;%>;
+var Temp = <%=Temp;%>;
+var LosInfo = <%=LosInfo;%>;
+var LoidState = <%=LoidState;%>;
+var Status = <%=Status;%>;
+var Result = <%=Result;%>;
+var PPPWanSta = "<%=PPPWanSta;%>";
+var IPWanSta = "<%=IPWanSta;%>";
+var BrgWanSta = "<%=BrgWanSta;%>";
+var VoipSta = "<%=VoipSta;%>";
+var DetectResultStr = "<%=getenv("L2DetectResult");%>";
+switch(WlanSta)
+{
+case -1:
+WlanSta = "无WiFi功能";
+break;
+case 1:
+WlanSta = "开启";
+break;
+default:
+WlanSta = "未开启";
+}
+document.getElementById("TD_WlanSta").innerHTML = WlanSta;
+var ethStatus = EthSta.split("+");
+for(var i=0;i<ethStatus.length-1;i++)
+{
+var nameCell = document.getElementById("TR_EthName").insertCell(-1);
+var valueCell = document.getElementById("TR_EthSta").insertCell(-1);
+nameCell.className = "inner_td";
+nameCell.innerHTML = "LAN"+(i+1);
+valueCell.className = "inner_td";
+switch(ethStatus[i])
+{
+case "0":
+valueCell.innerHTML = "连接";
+break;
+case "1":
+valueCell.innerHTML = "未连接";
+break;
+case "3":
+valueCell.innerHTML = "禁用";
+break;
+default:
+valueCell.innerHTML = "错误";
+}
+}
+var potsStatus = PotsSta.split("+");
+for(var i=0;i<potsStatus.length-1;i++)
+{
+var nameCell = document.getElementById("TR_PotsName").insertCell(-1);
+var valueCell = document.getElementById("TR_PotsSta").insertCell(-1);
+nameCell.className = "inner_td";
+nameCell.innerHTML = "线路"+(i+1);
+valueCell.className = "inner_td";
+switch(potsStatus[i])
+{
+case "Idle":
+valueCell.innerHTML = "空闲";
+break;
+default:
+valueCell.innerHTML = "占用";
+}
+}
+if(LosInfo == 1)
+{
+RxPower = "收光无光";
+}
+else if(RxPower<-270000)
+{
+RxPower = "收光过低";
+}
+else if(RxPower>-80000)
+{
+RxPower = "收光过强";
+}
+else
+{
+RxPower = "收光正常";
+}
+document.getElementById("TD_RxPower").innerHTML = RxPower;
+if(TxPower > 0)
+{
+TxPower = "发光正常";
+}
+else
+{
+TxPower = "发光异常";
+}
+document.getElementById("TD_TxPower").innerHTML = TxPower;
+document.getElementById("TD_Temp").innerHTML = (Temp/1000.0).toFixed(1) + "&#8451;";
+if(DetectResultStr != "")
+{
+DetectResultStr += "-";
+}
+var L2Detect = DetectResultStr.split("-");
+var L2Lost = "";
+var L2Delay = "";
+var L2Shake = "";
+for(var i=0;i<L2Detect.length-1;i++)
+{
+var result = L2Detect[i].split(":");
+var L2Mac = "";
+for(var j=0;j<6;j++)
+{
+L2Mac += result[j] + ":";
+}
+L2Mac = L2Mac.toUpperCase();
+if(i>0)
+{
+L2Lost += "-<br>";
+L2Delay += "-<br>";
+L2Shake += "-<br>";
+}
+L2Lost += L2Mac + result[6]+"%";
+L2Delay += L2Mac + result[7]+"毫秒";
+L2Shake += L2Mac + result[8]+"毫秒";
+}
+document.getElementById("TD_L2Lost").innerHTML = L2Lost;
+document.getElementById("TD_L2Delay").innerHTML = L2Delay;
+document.getElementById("TD_L2Shake").innerHTML = L2Shake;
+switch(LoidState)
+{
+case 2:
+LoidState = "已注册";
+break;
+default:
+LoidState = "未注册";
+}
+document.getElementById("TD_OltSta").innerHTML = LoidState;
+switch(Status)
+{
+case 99:
+Status = "未注册";
+break;
+case 0:
+Status = "已注册";
+break;
+default:
+Status = "注册失败";
+}
+document.getElementById("TD_ItmsSta").innerHTML = Status;
+switch(Result)
+{
+case 99:
+Result = "未下发";
+break;
+case 1:
+Result = "已下发";
+break;
+default:
+Result = "下发失败";
+}
+document.getElementById("TD_ItmsServ").innerHTML = Result;
+var MgrIp = "";
+var InternetSta = "";
+var InternetIp = "";
+var VoipIp = "";
+var pppWan = PPPWanSta.split("+");
+var ipWan = IPWanSta.split("+");
+var brgWan = BrgWanSta.split("+");
+getMgtWanInfo();
+getInternetWanInfo();
+getVoipWanInfo();
+document.getElementById("TD_MgrIp").innerHTML = MgrIp
+document.getElementById("TD_InternetSta").innerHTML = InternetSta;
+document.getElementById("TD_InternetIp").innerHTML = InternetIp;
+document.getElementById("TD_VoipIp").innerHTML = VoipIp;
+var voipStatus = VoipSta.split("+");
+for(var i=0;i<voipStatus.length-1;i++)
+{
+var nameCell = document.getElementById("TR_VoipName").insertCell(-1);
+var valueCell = document.getElementById("TR_VoipSta").insertCell(-1);
+nameCell.className = "inner_td";
+nameCell.innerHTML = "线路"+(i+1);
+valueCell.className = "inner_td";
+switch(voipStatus[i])
+{
+case "200":
+valueCell.innerHTML = "注册正常";
+break;
+case "408":
+case "503":
+valueCell.innerHTML = "注册超时";
+break;
+case "403":
+case "404":
+valueCell.innerHTML = "账号密码错误";
+break;
+default:
+valueCell.innerHTML = "注册失败";
+}
+}
+function getMgtWanInfo()
+{
+for(var i=0;i<ipWan.length-1;i++)
+{
+var wanInfo = ipWan[i].split("-");
+if(wanInfo[1].search(/tr069/i)!=-1)
+{
+MgrIp = wanInfo[0];
+if(MgrIp == "0.0.0.0")
+{
+MgrIp = "未获取管理地址";
+}
+return;
+}
+}
+for(var i=0;i<pppWan.length-1;i++)
+{
+var wanInfo = pppWan[i].split("-");
+if(wanInfo[1].search(/tr069/i)!=-1)
+{
+MgrIp = wanInfo[0];
+if(MgrIp == "0.0.0.0")
+{
+MgrIp = "未获取管理地址";
+}
+return;
+}
+}
+MgrIp = "未获取管理地址";
+}
+function getInternetWanInfo()
+{
+for(var i=0;i<pppWan.length-1;i++)
+{
+var wanInfo = pppWan[i].split("-");
+if(wanInfo[1].search(/internet/i)!=-1)
+{
+InternetSta = wanInfo[2];
+InternetIp = wanInfo[0];
+if(InternetSta != "Connected" || InternetIp == "0.0.0.0")
+{
+InternetIp = "未获取宽带地址";
+}
+switch(InternetSta)
+{
+case "Demand":
+case "Unconfigured":
+case "Disconnected":
+InternetSta = "路由模式-空闲未拨号";
+break;
+case "Connected":
+InternetSta = "路由模式-拨号成功";
+break;
+case "Connecting":
+case "Authenticating":
+InternetSta = "路由模式-拨号中";
+break;
+default:
+InternetSta = "路由模式-拨号失败";
+}
+return;
+}
+}
+for(var i=0;i<ipWan.length-1;i++)
+{
+var wanInfo = ipWan[i].split("-");
+if(wanInfo[1].search(/internet/i)!=-1)
+{
+InternetSta = wanInfo[2];
+switch(InternetSta)
+{
+case "DHCP":
+InternetSta = "路由模式-DHCP获取";
+break;
+case "Static":
+InternetSta = "路由模式-静态配置";
+break;
+}
+InternetIp = wanInfo[0];
+if(InternetIp == "0.0.0.0")
+{
+InternetIp = "未获取宽带地址";
+}
+return;
+}
+}
+for(var i=0;i<brgWan.length-1;i++)
+{
+if(brgWan[i].search(/internet/i)!=-1)
+{
+InternetSta = "桥接模式";
+InternetIp = "请在电脑上查看";
+return;
+}
+}
+InternetSta = "未配置";
+InternetIp = "未获取宽带地址";
+}
+function getVoipWanInfo()
+{
+for(var i=0;i<ipWan.length-1;i++)
+{
+var wanInfo = ipWan[i].split("-");
+if(wanInfo[1].search(/voip/i)!=-1 || wanInfo[1].search(/voice/i)!=-1)
+{
+VoipIp = wanInfo[0];
+if(VoipIp == "0.0.0.0")
+{
+VoipIp = "未获取宽带地址";
+}
+return;
+}
+}
+for(var i=0;i<pppWan.length-1;i++)
+{
+var wanInfo = pppWan[i].split("-");
+if(wanInfo[1].search(/voip/i)!=-1 || wanInfo[1].search(/voice/i)!=-1)
+{
+VoipIp = wanInfo[0];
+if(VoipIp == "0.0.0.0")
+{
+VoipIp = "未获取宽带地址";
+}
+return;
+}
+}
+VoipIp = "未获取宽带地址";
+}
+function back()
+{
+var HostIPAddr = "<%=getenv("Br0IPAddr");%>";
+HostIPAddr = "http:\/\/"+HostIPAddr+"\/";
+document.location.href=HostIPAddr+"register.gch?fNum=1&isRegister=1";
+}
+</script>

@@ -1,0 +1,17 @@
+<%
+IMPORT FILE "pon_pwd_conf_gch.gch";
+IMPORT FILE "pon_net_ponpwd_js.gch";
+%>
+<div class="space_0">
+<table id="ponloid"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td class="td1"><font id="Fnt_PonPwd">&?ponloid0012;</font></td>
+<td class="td2"><input name="Frm_PonPwd" id="Frm_PonPwd" type="text" value="" class="inputId" /></td>
+</tr>
+<tr>
+<td class="td1">&nbsp;</td>
+<td class="td2">&nbsp;</td>
+</tr>
+</table>
+</div>

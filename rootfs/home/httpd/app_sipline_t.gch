@@ -1,0 +1,136 @@
+<%
+IMPORT FILE "common_gch.gch";
+function VoipSIPLine(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_VOIPSIPLINE_ID";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 6;
+var PARA[6] =
+{
+"AuthUserName",
+"AuthPassword",
+"DigestUserName",
+"DisplayName",
+"RegStatus",
+"DNSStatus"
+};
+var MASK_PARA[6] =
+{
+NULL,
+"**********************************************************************",
+NULL,
+NULL,
+NULL,
+NULL
+};
+create_hidden_newpara(PARA, FP_PARANUM);
+var FP_INSTNUM  = 0;
+var FP_IDENTITY = "";
+if(1 == FP_MULTIDISPLAY && (FP_ACTION == "apply" || FP_ACTION == "delete"))
+{
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+if (FP_INSTNUM != 888 && FP_INSTNUM > 0 && FP_INDEX >= 0)
+{
+FP_IDENTITY = query_identity(FP_INDEX);
+}
+}
+FP_ERRORSTR = applyOrNewOrDelInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+if("SUCC" != FP_ERRORSTR)
+{
+FP_INDEX    = -1;
+FP_IDENTITY = "";
+}
+if (FP_MULTIDISPLAY == 0)
+{
+displaySingleInst(FP_OBJNAME, PARA, FP_PARANUM);
+}
+else if (FP_MULTIDISPLAY == 1)
+{
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for (var i=0; i<FP_INSTNUM; i++)
+{
+var FP_HANDLE = create_paralist();
+FP_IDENTITY   = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+filter_create_hidden_multiinstpara(FP_HANDLE, PARA, MASK_PARA, i, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+}
+getDisplayInstError(FP_ERRORSTR);
+return FP_ERRORSTR;
+}
+function VoipVPLine(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME = "OBJ_VOIPVPLINE_ID";
+var FP_PARANUM = 2;
+var FP_MULTIDISPLAY = 1;
+var PARA[2] =
+{
+"TermID",
+"Enable"
+};
+create_hidden_newpara(PARA, FP_PARANUM);
+return getBasicGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = request("IF_INDEX");
+var FP_ERRORSTR = "SUCC";
+var LineNum = query_list("OBJ_VOIPVPLINE_ID", "IGD");
+create_form_start("fSubmit", "");
+createBasicHidden();
+create_hidden_sep("IF_INSTNUM", LineNum);
+create_hidden_sep("IF_INDEX", "");
+FP_ERRORSTR = VoipSIPLine(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = VoipVPLine(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+IMPORT FILE "app_sipline_js.gch";
+%>
+<table id="TestContent"  class="table" width="480px" border="0">
+<tr id="TR_Enable">
+<td id="Fnt_Enable" class="td1">&?voip041;</td>
+<td  class="td2"><input id="Frm_Enable" value="" type="checkbox" disabled="true"/></td>
+</tr>
+<tr>
+<td id="Fnt_AuthUserName" class="td1">&?va05;</td>
+<td  class="td2"><input id="Frm_AuthUserName" type="text" disabled="true" class="inputId" /></td>
+</tr>
+<tr>
+<td id="Fnt_AuthPassword" class="td1">&?va02;</td>
+<td  class="td2"><input id="Frm_AuthPassword" type="password" disabled="true" class="inputId" autocomplete="off"/></td>
+</tr>
+<tr>
+<td id="Fnt_DigestUserName" class="td1">&?va06;</td>
+<td  class="td2"><input id="Frm_DigestUserName" type="text" disabled="true" class="inputId" /></td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td  class="td2">
+<input type="button" class="button2" value="&?btn003;" id="modify" style="display:none" onclick="ModifySubmit()" />
+<input name="back" type="button" id="back" value="&?btn004;"  class="button2" onclick="back4add()" style="display:none"/>
+</td>
+</tr>
+</table>
+<div>
+<table id="Sipline_Table" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797" width="450">
+<tr class="h2_s title_1">
+<%
+if(integer(LineNum) > 0)
+{
+%>
+<td width="45" id="TD_Enable">&?voip041;</td>
+<td width="160">&?va05;</td>
+<td width="200">&?va06;</td>
+<%
+}
+else
+{
+%>
+<td width="160">&?va05;</td>
+<td width="245">&?va06;</td>
+<%
+}
+%>
+<td width="45"><div style="width: 45px;">&?va04;</div></td>
+</tr>
+</table>
+</div>

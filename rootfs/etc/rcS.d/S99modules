@@ -1,0 +1,522 @@
+#!/bin/sh
+# add user-defined startup scripts here
+
+#qos
+/sbin/insmod /kmodule/qos_mod.ko
+
+#wan bridge and xpon dev
+/sbin/insmod /kmodule/wan_bridge.ko
+
+# reg
+/sbin/insmod /kmodule/zx_ponreg.ko
+
+#/sbin/insmod /kmodule/tagparam_mod.ko
+
+#/sbin/insmod /kmodule/usb_led.ko
+test -e /kmodule/peripheral.ko  && insmod /kmodule/peripheral.ko
+
+CPUTYPE_FILE=/proc/capability/cputype
+current_cputype=`cat $CPUTYPE_FILE | grep 'cputype' | sed -e 's/^cputype: /\1/'`
+if [ -n "$current_cputype" ] ; then
+	if [ $current_cputype -eq 1 ] || [ $current_cputype -eq 2 ]; then
+		# platform ko
+		/sbin/insmod /kmodule/plat-zxylzb_12x.ko
+		# tm sdk
+		/sbin/insmod /kmodule/tm_127128.ko
+	else
+		if [ $current_cputype -eq 3 ] || [ $current_cputype -eq 4 ]; then
+			# platform ko
+			/sbin/insmod /kmodule/plat-zxic_128s.ko
+			# tm sdk
+			/sbin/insmod /kmodule/tm_128s.ko
+		else
+			echo "/proc/capability/cputype read Error!"
+		fi
+	fi
+else
+	echo "/proc/capability/cputype read failed!"
+fi		
+
+ifconfig pon up
+
+#yingzhaoping for iprt
+/sbin/insmod /kmodule/iprt.ko
+#yingzhaoping for ffe
+/sbin/insmod /kmodule/ffe.ko
+# ethdrv
+#chizi for ethdrv
+/sbin/insmod /kmodule/netdriver.ko
+ifconfig sw up
+
+#lhc add for EPON&GPON版本合一，需要根据pon模式动态装载驱动
+PON_MODE_FILE=/proc/capability/ponmode
+pon_mode=`cat $PON_MODE_FILE | grep 'ponmode' | sed -e 's/^ponmode: /\1/'`
+if [ -n "$pon_mode" ] ; then
+	if [ $pon_mode -eq 8 ]; then
+		ifconfig omci up
+		if [ -n "$current_cputype" ] ; then
+			#if [ $current_cputype -eq 1 ] || [ $current_cputype -eq 2 ]; then
+			#	# gponmac sdk
+			#	/sbin/insmod /kmodule/zte_gpon_127128.ko
+			#else
+			#	if [ $current_cputype -eq 3 ] || [ $current_cputype -eq 4 ]; then
+			#		# gponmac sdk
+			#		/sbin/insmod /kmodule/zte_gpon_128s.ko
+			#	else
+			#		echo "/proc/capability/cputype read Error!"
+			#	fi
+			#fi
+			/sbin/insmod /kmodule/zte_gpon_12x_12xs.ko
+		else
+			echo "/proc/capability/cputype read failed!"
+		fi
+
+		# gpondrv
+		/sbin/insmod /kmodule/gpondrv.ko
+	else
+		if [ $pon_mode -eq 4 ] ; then
+			ifconfig oam up
+			
+			if [ -n "$current_cputype" ] ; then
+				#if [ $current_cputype -eq 1 ] || [ $current_cputype -eq 2 ]; then
+				#	# eponmac sdk
+				#	/sbin/insmod /kmodule/eponmac_127128.ko
+				#else
+				#	if [ $current_cputype -eq 3 ] || [ $current_cputype -eq 4 ]; then
+				#		# eponmac sdk
+				#		/sbin/insmod /kmodule/eponmac_128s.ko
+				#	else
+				#		echo "/proc/capability/cputype read Error!"
+				#	fi
+				#fi
+				/sbin/insmod /kmodule/eponmac_12x_12xs.ko
+			else
+				echo "/proc/capability/cputype read failed!"
+			fi
+
+			# epondrv
+			/sbin/insmod /kmodule/epondrv.ko
+		else
+			echo "/proc/capability/ponmode read Error!"
+		fi
+	fi
+else
+	echo "/proc/capability/ponmode read failed!"
+fi
+
+# multicast
+/sbin/insmod /kmodule/multicast.ko
+
+# switch 
+/sbin/insmod /kmodule/switch.ko
+
+# optical
+/sbin/insmod /kmodule/optical.ko
+
+# NFC driver
+#/sbin/insmod /kmodule/nfc_drv.ko
+
+# DSP driver
+/sbin/insmod /kmodule/kudp.ko
+/sbin/insmod /kmodule/voip_codec.ko
+/sbin/insmod /kmodule/dsp_dev.ko
+
+ifconfig idm0 up
+ifconfig idm1 up
+
+#ptp driver
+#/sbin/insmod  /kmodule/ptpdrv.ko
+
+
+#usb redir driver
+#/sbin/insmod  /kmodule/redirusb.ko
+
+#rtsp
+/sbin/insmod  /kmodule/rtsp_alg.ko
+
+
+# reg
+/sbin/insmod /kmodule/GN25L95.ko
+
+GN25L95_USERCONFIG_BACKUP=/userconfig/GN25L95_datas_backup
+if [ ! -d $GN25L95_USERCONFIG_BACKUP ]
+then
+    echo " bobtest create $GN25L95_USERCONFIG_BACKUP"
+    mkdir -p $GN25L95_USERCONFIG_BACKUP
+fi
+
+GN25L95_MCU_CHIP_SELECT=1
+GN25L95_FILE_CHIP_SELECT=/userconfig/GN25L95_datas_backup/BOB_CHIP_SELECT
+if [ ! -f $GN25L95_FILE_CHIP_SELECT ]; then
+    echo " bobtest create $GN25L95_FILE_CHIP_SELECT"
+    /bin/bobtest GET_BOB_CHIP_SELECT
+fi
+if [ -f $GN25L95_FILE_CHIP_SELECT ]; then
+    GN25L95_MCU_CHIP_SELECT=`cat $GN25L95_FILE_CHIP_SELECT | grep 'current' | sed -e 's/^current \: /\1/'`
+fi
+
+if [ $GN25L95_MCU_CHIP_SELECT -eq 1 ]; then
+GN25L95_MCU_MODE_SELECT=1
+GN25L95_FILE_MCU_MODE=/userconfig/GN25L95_datas_backup/GN25L95_MCU_MODE
+if [ ! -f $GN25L95_FILE_MCU_MODE ]; then
+echo " bobtest create $GN25L95_FILE_MCU_MODE"
+/bin/bobtest GET_GN25L95_MCU_MODE
+fi
+if [ -f $GN25L95_FILE_MCU_MODE ]; then
+GN25L95_MCU_MODE_SELECT=`cat $GN25L95_FILE_MCU_MODE | grep 'GN25L95_MCU_MODE' | sed -e 's/^GN25L95_MCU_MODE \: /\1/'`
+fi
+
+if [ $GN25L95_MCU_MODE_SELECT -eq 1 ]; then
+    
+    GN25L95_USR_CFG_TYPE_FILE=/userconfig/flag_type   
+    if [ ! -f $GN25L95_USR_CFG_TYPE_FILE ]; then
+        echo " bobtest create $GN25L95_USR_CFG_TYPE_FILE"
+    	echo "current : 0" > $GN25L95_USR_CFG_TYPE_FILE
+    fi
+	GN25L95_USERCONFIG_REGIONCODE_FLAG=`cat $GN25L95_USR_CFG_TYPE_FILE | grep 'current' | sed -e 's/^current \: /\1/'`
+    
+    GN25L95_USR_CFG_CP_FLAG=/userconfig/GN25L95_datas_backup/GN25L95_CP_FLAG    
+    if [ ! -f $GN25L95_USR_CFG_CP_FLAG ]; then
+    	echo "current : 0" > $GN25L95_USR_CFG_CP_FLAG
+    fi
+   
+    if [ $pon_mode -eq 8 ]; then
+        echo "GPON MCU MODE"
+        ETC_GN25L95_FILE_A2_LOWER_TXT=/etc/GPON_GN25L95_datas/A2_Lower.txt
+        ETC_GN25L95_FILE_A2_TABLE_2_TXT=/etc/GPON_GN25L95_datas/A2_Table_2.txt
+        ETC_GN25L95_FILE_MODUALTION_LUT_TXT=/etc/GPON_GN25L95_datas/Modualtion_LUT.txt	
+        ETC_GN25L95_FILE_BIAS_LUT_TXT=/etc/GPON_GN25L95_datas/Bias_LUT.txt
+        ETC_GN25L95_FILE_APD_LUT_TXT=/etc/GPON_GN25L95_datas/APD_LUT.txt
+    else
+        echo "EPON MCU MODE"
+        ETC_GN25L95_FILE_A2_LOWER_TXT=/etc/EPON_GN25L95_datas/A2_Lower.txt
+        ETC_GN25L95_FILE_A2_TABLE_2_TXT=/etc/EPON_GN25L95_datas/A2_Table_2.txt
+        ETC_GN25L95_FILE_MODUALTION_LUT_TXT=/etc/EPON_GN25L95_datas/Modualtion_LUT.txt	
+        ETC_GN25L95_FILE_BIAS_LUT_TXT=/etc/EPON_GN25L95_datas/Bias_LUT.txt	
+    fi
+	
+    USER_GN25L95_FILE_A2_LOWER_TXT=/GN25L95_datas/A2_Lower.txt	
+    USER_GN25L95_FILE_A2_TABLE_2_TXT=/GN25L95_datas/A2_Table_2.txt
+    USER_GN25L95_FILE_MODUALTION_LUT_TXT=/GN25L95_datas/Modualtion_LUT.txt
+    USER_GN25L95_FILE_BIAS_LUT_TXT=/GN25L95_datas/Bias_LUT.txt
+    USER_GN25L95_FILE_APD_LUT_TXT=/GN25L95_datas/APD_LUT.txt
+
+    USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP=/userconfig/GN25L95_datas_backup/A2_Lower.txt
+    USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP=/userconfig/GN25L95_datas_backup/A2_Table_2.txt
+    USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP=/userconfig/GN25L95_datas_backup/Modualtion_LUT.txt
+    USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP=/userconfig/GN25L95_datas_backup/Bias_LUT.txt
+    USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP=/userconfig/GN25L95_datas_backup/APD_LUT.txt
+    GN25L95_DIR=/GN25L95_datas
+    
+    if [ $GN25L95_USERCONFIG_REGIONCODE_FLAG -eq 0 ]; then
+        #regioncode=0, init state
+        if [ -d $GN25L95_USERCONFIG_BACKUP ]
+        then
+            if [ ! -s $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP ]; then
+                if [ -s $USER_GN25L95_FILE_A2_LOWER_TXT ]; then
+                    cp -f $USER_GN25L95_FILE_A2_LOWER_TXT $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                else
+                    cp -f $ETC_GN25L95_FILE_A2_LOWER_TXT $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                fi
+            fi 
+            if [ ! -s $USER_GN25L95_FILE_A2_LOWER_TXT ]; then
+                cp -f $ETC_GN25L95_FILE_A2_LOWER_TXT $USER_GN25L95_FILE_A2_LOWER_TXT
+            fi
+            if [ ! -s $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP ]; then
+                if [ -s $USER_GN25L95_FILE_A2_TABLE_2_TXT ]; then
+                    echo "cp source file /GN25L95_datas to /userconfig/GN25L95_datas_backup regioncode=0!"
+                    cp -f $USER_GN25L95_FILE_A2_TABLE_2_TXT $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                else
+                    echo "copy file /etc/GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                    cp -f $ETC_GN25L95_FILE_A2_TABLE_2_TXT $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                fi
+            fi
+            if [ ! -s $USER_GN25L95_FILE_A2_TABLE_2_TXT ]; then
+                echo "copy file /etc/GN25L95_datas to /GN25L95_datas !"
+                cp -f $ETC_GN25L95_FILE_A2_TABLE_2_TXT $USER_GN25L95_FILE_A2_TABLE_2_TXT
+            fi
+            if [ ! -s $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP ]; then
+                if [ -s $USER_GN25L95_FILE_MODUALTION_LUT_TXT ]; then
+                    cp -f $USER_GN25L95_FILE_MODUALTION_LUT_TXT $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                else
+                    cp -f $ETC_GN25L95_FILE_MODUALTION_LUT_TXT $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                fi
+            fi
+            if [ ! -s $USER_GN25L95_FILE_MODUALTION_LUT_TXT ]; then
+                cp -f $ETC_GN25L95_FILE_MODUALTION_LUT_TXT $USER_GN25L95_FILE_MODUALTION_LUT_TXT
+            fi
+            if [ ! -s $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP ]; then
+                if [ -s $USER_GN25L95_FILE_BIAS_LUT_TXT ]; then
+                    cp -f $USER_GN25L95_FILE_BIAS_LUT_TXT $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                else
+                    cp -f $ETC_GN25L95_FILE_BIAS_LUT_TXT $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                fi
+            fi
+            if [ ! -s $USER_GN25L95_FILE_BIAS_LUT_TXT ]; then
+                cp -f $ETC_GN25L95_FILE_BIAS_LUT_TXT $USER_GN25L95_FILE_BIAS_LUT_TXT
+            fi
+            if [ $pon_mode -eq 8 ]; then
+            if [ ! -s $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP ]; then
+                if [ -s $USER_GN25L95_FILE_APD_LUT_TXT ]; then
+                    cp -f $USER_GN25L95_FILE_APD_LUT_TXT $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                else
+                    cp -f $ETC_GN25L95_FILE_APD_LUT_TXT $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                fi
+            fi
+            if [ ! -s $USER_GN25L95_FILE_APD_LUT_TXT ]; then
+                cp -f $ETC_GN25L95_FILE_APD_LUT_TXT $USER_GN25L95_FILE_APD_LUT_TXT
+            fi
+            fi
+        fi
+    else
+        #regioncode != 0,such as : henan=332
+        if [ $pon_mode -eq 8 ]; then
+            ETC_GN25L95_FILE_A2_LOWER_TXT_NEW=/etc/GPON_GN25L95_datas_new/A2_Lower.txt
+            ETC_GN25L95_FILE_A2_TABLE_2_TXT_NEW=/etc/GPON_GN25L95_datas_new/A2_Table_2.txt
+            ETC_GN25L95_FILE_MODUALTION_LUT_TXT_NEW=/etc/GPON_GN25L95_datas_new/Modualtion_LUT.txt
+            ETC_GN25L95_FILE_BIAS_LUT_TXT_NEW=/etc/GPON_GN25L95_datas_new/Bias_LUT.txt
+            ETC_GN25L95_FILE_APD_LUT_TXT_NEW=/etc/GPON_GN25L95_datas_new/APD_LUT.txt
+        else
+            ETC_GN25L95_FILE_A2_LOWER_TXT_NEW=/etc/EPON_GN25L95_datas_new/A2_Lower.txt
+            ETC_GN25L95_FILE_A2_TABLE_2_TXT_NEW=/etc/EPON_GN25L95_datas_new/A2_Table_2.txt
+            ETC_GN25L95_FILE_MODUALTION_LUT_TXT_NEW=/etc/EPON_GN25L95_datas_new/Modualtion_LUT.txt
+            ETC_GN25L95_FILE_BIAS_LUT_TXT_NEW=/etc/EPON_GN25L95_datas_new/Bias_LUT.txt	
+        fi
+        GN25L95_USERCONFIG_BACKUP_CP_FLAG=`cat $GN25L95_USR_CFG_CP_FLAG | grep 'current' | sed -e 's/^current \: /\1/'`
+       
+        if [ $GN25L95_USERCONFIG_BACKUP_CP_FLAG -eq 0 ]; then      
+            #backup /GN25L95_datas to /userconfig/GN25L95_datas_backup or backup  /userconfig/GN25L95_datas_backup to /GN25L95_datas
+            if [ -d $GN25L95_USERCONFIG_BACKUP ]
+            then               
+                if [ ! -s $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP ]; then
+                    if [ ! -s $USER_GN25L95_FILE_A2_LOWER_TXT ]; then
+                        cp -f $ETC_GN25L95_FILE_A2_LOWER_TXT_NEW $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                    else
+                        cp -f $USER_GN25L95_FILE_A2_LOWER_TXT $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                    fi
+                else
+                    if [ ! -s $USER_GN25L95_FILE_A2_LOWER_TXT ]; then
+                        cp -f $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP $USER_GN25L95_FILE_A2_LOWER_TXT
+                    fi				
+                fi               
+                if [ ! -s $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP ]; then
+                    if [ ! -s $USER_GN25L95_FILE_A2_TABLE_2_TXT ]; then
+                        echo "cp source file /etc/GN25L95_datas_new to /userconfig/GN25L95_datas_backup cp_flag is 0 !"
+                        cp -f $ETC_GN25L95_FILE_A2_TABLE_2_TXT_NEW $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                    else
+                        echo "backup file /GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                        cp -f $USER_GN25L95_FILE_A2_TABLE_2_TXT $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                    fi
+                else
+                    if [ ! -s $USER_GN25L95_FILE_A2_TABLE_2_TXT ]; then
+                        echo "backup file /userconfig/GN25L95_datas_backup to /GN25L95_datas !"
+                        cp -f $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP $USER_GN25L95_FILE_A2_TABLE_2_TXT
+                    fi					
+                fi              
+                if [ ! -s $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP ]; then
+                    if [ ! -s $USER_GN25L95_FILE_MODUALTION_LUT_TXT ]; then
+                        cp -f $ETC_GN25L95_FILE_MODUALTION_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                    else
+                        cp -f $USER_GN25L95_FILE_MODUALTION_LUT_TXT $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                    fi
+                else
+                    if [ ! -s $USER_GN25L95_FILE_MODUALTION_LUT_TXT ]; then
+                        cp -f $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP $USER_GN25L95_FILE_MODUALTION_LUT_TXT
+                    fi							
+                fi              
+                if [ ! -s $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP ]; then
+                    if [ ! -s $USER_GN25L95_FILE_BIAS_LUT_TXT ]; then
+                        cp -f $ETC_GN25L95_FILE_BIAS_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                    else
+                        cp -f $USER_GN25L95_FILE_BIAS_LUT_TXT $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                    fi
+                else
+                    if [ ! -s $USER_GN25L95_FILE_BIAS_LUT_TXT ]; then
+                        cp -f $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP $USER_GN25L95_FILE_BIAS_LUT_TXT
+                    fi						
+                fi 
+                if [ $pon_mode -eq 8 ]; then
+                if [ ! -s $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP ]; then
+                    if [ ! -s $USER_GN25L95_FILE_APD_LUT_TXT ]; then
+                        cp -f $ETC_GN25L95_FILE_APD_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                    else
+                        cp -f $USER_GN25L95_FILE_APD_LUT_TXT $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                    fi
+                else
+                    if [ ! -s $USER_GN25L95_FILE_APD_LUT_TXT ]; then
+                        cp -f $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP $USER_GN25L95_FILE_APD_LUT_TXT
+                    fi					
+                fi
+                fi
+                if [ -f $GN25L95_USR_CFG_CP_FLAG ]; then
+               	    echo "current : 1" > $GN25L95_USR_CFG_CP_FLAG
+                fi
+            fi
+        else
+            echo "GN25L95_datas_backup have datas !"
+            if [ -d $GN25L95_USERCONFIG_BACKUP ]
+            then
+                if [ ! -s $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP ]; then                   
+                    if [ -s $USER_GN25L95_FILE_A2_LOWER_TXT ]; then     
+                        cp -f $USER_GN25L95_FILE_A2_LOWER_TXT $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                    else
+                        cp -f $ETC_GN25L95_FILE_A2_LOWER_TXT_NEW $USERCONFIG_GN25L95_FILE_A2_LOWER_TXT_BACKUP
+                    fi
+                fi
+                if [ ! -s $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP ]; then
+                    if [ -s $USER_GN25L95_FILE_A2_TABLE_2_TXT ]; then
+                        echo "cp source file /GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                        cp -f $USER_GN25L95_FILE_A2_TABLE_2_TXT $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                    else
+                        echo "cp source file /etc/GN25L95_datas_new to /userconfig/GN25L95_datas_backup !"
+                        cp -f $ETC_GN25L95_FILE_A2_TABLE_2_TXT_NEW $USERCONFIG_GN25L95_FILE_A2_TABLE_2_TXT_BACKUP
+                    fi
+                fi
+                if [ ! -s $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP ]; then
+                    if [ -s $USER_GN25L95_FILE_MODUALTION_LUT_TXT ]; then
+                        cp -f $USER_GN25L95_FILE_MODUALTION_LUT_TXT $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                    else
+                        cp -f $ETC_GN25L95_FILE_MODUALTION_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_MODUALTION_LUT_TXT_BACKUP
+                    fi
+                fi
+                if [ ! -s $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP ]; then
+                    if [ -s $USER_GN25L95_FILE_BIAS_LUT_TXT ]; then
+                        cp -f $USER_GN25L95_FILE_BIAS_LUT_TXT $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                    else
+                        cp -f $ETC_GN25L95_FILE_BIAS_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_BIAS_LUT_TXT_BACKUP
+                    fi
+                fi
+                if [ $pon_mode -eq 8 ]; then
+                if [ ! -s $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP ]; then
+                    if [ -s $USER_GN25L95_FILE_APD_LUT_TXT ]; then
+                        cp -f $USER_GN25L95_FILE_APD_LUT_TXT $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                    else
+                        cp -f $ETC_GN25L95_FILE_APD_LUT_TXT_NEW $USERCONFIG_GN25L95_FILE_APD_LUT_TXT_BACKUP
+                    fi
+                fi
+                fi
+            fi
+        fi
+    fi
+	
+/bin/bobtest write_all_datas_to_GN25L95
+
+if [ $pon_mode -eq 4 ]; then
+    /bin/bobtest emac_int_mask_open
+fi
+
+echo "write_all_datas_to_GN25L95 finish!!!"
+else
+  echo "select GN25L95 mode is EEPROM."
+fi
+
+else
+ZX279511_MCU_MODE_SELECT=1
+ZX279511_FILE_MCU_MODE=/userconfig/GN25L95_datas_backup/ZX279511_MCU_MODE
+if [ ! -f $ZX279511_FILE_MCU_MODE ]; then
+    echo " bobtest create $ZX279511_FILE_MCU_MODE"
+    /bin/bobtest GET_GN25L95_MCU_MODE
+fi
+
+if [ -f $ZX279511_FILE_MCU_MODE ]; then
+    ZX279511_MCU_MODE_SELECT=`cat $ZX279511_FILE_MCU_MODE | grep 'GN25L95_MCU_MODE' | sed -e 's/^GN25L95_MCU_MODE \: /\1/'`
+fi
+
+if [ $ZX279511_MCU_MODE_SELECT -eq 1 ]; then
+
+    GN25L95_USR_CFG_TYPE_FILE=/userconfig/flag_type   
+    if [ ! -f $GN25L95_USR_CFG_TYPE_FILE ]; then
+        echo " bobtest create $GN25L95_USR_CFG_TYPE_FILE"
+    	echo "current : 0" > $GN25L95_USR_CFG_TYPE_FILE
+    fi
+    GN25L95_USERCONFIG_REGIONCODE_FLAG=`cat $GN25L95_USR_CFG_TYPE_FILE | grep 'current' | sed -e 's/^current \: /\1/'`
+    
+    GN25L95_USR_CFG_CP_FLAG=/userconfig/GN25L95_datas_backup/GN25L95_CP_FLAG    
+    if [ ! -f $GN25L95_USR_CFG_CP_FLAG ]; then
+    	echo "current : 0" > $GN25L95_USR_CFG_CP_FLAG
+    fi
+	
+    USER_ZX279511_FILE_CFG=/GN25L95_datas/ZX279511.ini
+	ETC_ZX279511_FILE_CFG=/etc/GPON_GN25L95_datas/ZX279511.ini
+    USERCONFIG_ZX279511_FILE_CFG=/userconfig/GN25L95_datas_backup/ZX279511.ini
+
+    if [ $GN25L95_USERCONFIG_REGIONCODE_FLAG -eq 0 ]; then
+        #regioncode=0, init state
+        if [ -d $GN25L95_USERCONFIG_BACKUP ]
+        then
+            if [ ! -s $USERCONFIG_ZX279511_FILE_CFG ]; then
+                if [ -s $USER_ZX279511_FILE_CFG ]; then
+                    echo "cp source file /GN25L95_datas to /userconfig/GN25L95_datas_backup regioncode=0!"
+                    cp -f $USER_ZX279511_FILE_CFG $USERCONFIG_ZX279511_FILE_CFG
+                else
+                    echo "copy file /etc/GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                    cp -f $ETC_ZX279511_FILE_CFG $USERCONFIG_ZX279511_FILE_CFG
+                fi
+            fi
+            if [ ! -s $USER_ZX279511_FILE_CFG ]; then
+                echo "copy file /etc/GN25L95_datas to /GN25L95_datas !"
+                cp -f $ETC_ZX279511_FILE_CFG $USER_ZX279511_FILE_CFG
+            fi
+        fi
+    else
+        #regioncode != 0,such as : henan=332
+		ETC_ZX279511_FILE_CFG_NEW=/etc/GPON_GN25L95_datas_new/ZX279511.ini
+        GN25L95_USERCONFIG_BACKUP_CP_FLAG=`cat $GN25L95_USR_CFG_CP_FLAG | grep 'current' | sed -e 's/^current \: /\1/'`
+       
+        if [ $GN25L95_USERCONFIG_BACKUP_CP_FLAG -eq 0 ]; then      
+            #backup /GN25L95_datas to /userconfig/GN25L95_datas_backup or backup  /userconfig/GN25L95_datas_backup to /GN25L95_datas
+            if [ -d $GN25L95_USERCONFIG_BACKUP ]
+            then                           
+                if [ ! -s $USERCONFIG_ZX279511_FILE_CFG ]; then
+                    if [ ! -s $USER_ZX279511_FILE_CFG ]; then
+                        echo "cp source file /etc/GN25L95_datas_new to /userconfig/GN25L95_datas_backup cp_flag is 0 !"
+                        cp -f $ETC_ZX279511_FILE_CFG_NEW $USERCONFIG_ZX279511_FILE_CFG
+                    else
+                        echo "backup file /GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                        cp -f $USER_ZX279511_FILE_CFG $USERCONFIG_ZX279511_FILE_CFG
+                    fi
+                else
+                    if [ ! -s $USER_ZX279511_FILE_CFG ]; then
+                        echo "backup file /userconfig/GN25L95_datas_backup to /GN25L95_datas !"
+                        cp -f $USERCONFIG_ZX279511_FILE_CFG $USER_ZX279511_FILE_CFG
+                    fi					
+                fi              
+
+                if [ -f $GN25L95_USR_CFG_CP_FLAG ]; then
+               	    echo "current : 1" > $GN25L95_USR_CFG_CP_FLAG
+                fi
+            fi
+        else
+            echo "GN25L95_datas_backup have datas !"
+            if [ -d $GN25L95_USERCONFIG_BACKUP ]
+            then
+                if [ ! -s $USERCONFIG_ZX279511_FILE_CFG ]; then
+                    if [ -s $USER_ZX279511_FILE_CFG ]; then
+                        echo "cp source file /GN25L95_datas to /userconfig/GN25L95_datas_backup !"
+                        cp -f $USER_ZX279511_FILE_CFG $USERCONFIG_ZX279511_FILE_CFG
+                    else
+                        echo "cp source file /etc/GN25L95_datas_new to /userconfig/GN25L95_datas_backup !"
+                        cp -f $ETC_ZX279511_FILE_CFG_NEW $USERCONFIG_ZX279511_FILE_CFG
+                    fi
+                fi
+            fi
+        fi
+    fi
+	
+    /bin/bobtest write_all_datas_to_GN25L95
+    echo "write_all_datas_to_GN25L95 finish!!!"
+    
+else
+  echo "select ZX279511 mode is EEPROM."
+fi
+
+fi
+# check vid
+sismac 2 32772
+
+#download---by qhr
+/sbin/insmod /kmodule/download.ko
+/sbin/insmod /kmodule/upload.ko
+/sbin/insmod /kmodule/upload_optimize.ko
+
+/usr/data/hefeng_r_start.sh

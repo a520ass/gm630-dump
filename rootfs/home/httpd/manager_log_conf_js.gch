@@ -1,0 +1,88 @@
+<script language="javascript">
+var USERIF_PARA = new Array(
+"LogEnable",
+"LogLevel",
+"ServiceIp",
+"ServiceEnable"
+);
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(134, "&?error_134;");
+str[2]   = new Array(118, "&?error_118;");
+str[3]   = new Array(119, "&?error_119;");
+str[4]   = new Array(122, "&?error_122;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+str[7]   = new Array(102, "&?error_102;");
+str[8]   = new Array(103, "&?error_103;");
+str[9]   = new Array(108, "&?error_108;");
+str[10]   = new Array(155, "&?error_155;");
+str[11]   = new Array(156, "&?error_156;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(570,40);
+pageGetValue();
+}
+function pageGetValue()
+{
+if(getValue("IF_INDEX") == "NULL")
+{
+setValue("IF_INDEX", "0");
+}
+var logEnable = getValue("LogEnable");
+if(logEnable == "1")
+{
+setChecked("Frm_LogEnable", true);
+}
+else
+{
+setChecked("Frm_LogEnable", false);
+}
+jslSetValue("Frm_LogLevel","LogLevel");
+LogChangeEnable();
+}
+function pageSetValue()
+{
+HiddenParaInit(USERIF_PARA);
+if (getChecked("Frm_LogEnable") == true)
+{
+setValue("LogEnable","1");
+}
+else
+{
+setValue("LogEnable","0");
+}
+jslSetValue("LogLevel","Frm_LogLevel");
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function LogChangeEnable()
+{
+if(getObj("Frm_LogEnable").checked == true)
+{
+jslEnable("Frm_LogLevel");
+}
+else
+{
+jslDisable("Frm_LogLevel");
+}
+}
+</script>

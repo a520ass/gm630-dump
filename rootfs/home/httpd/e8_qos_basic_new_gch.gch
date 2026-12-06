@@ -1,0 +1,54 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "e8_qos_qb_new_gch.gch";
+IMPORT FILE "qos_qq_new_gch.gch";
+IMPORT FILE "qos_localapp_new_gch.gch";
+IMPORT FILE "qos_qa_new_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = request("IF_INDEX");
+var FP_ERRORSTR = "SUCC";
+var FP_APPNAME = request("IF_APPNAME");
+var FP_QUEUENUM = request("IF_QUEUENUM");
+var FP_QQ_INSTNUM= request("IF_QQ_INSTNUM");
+var FP_QA_INDEX = request("IF_QA_INDEX");
+var N_FP_ACTION = "";
+var A_FP_ACTION = "apply";
+if(FP_ACTION IS NULL)
+{
+FP_ACTION = "";
+}
+if(FP_QA_INDEX IS NULL)
+{
+FP_QA_INDEX = "";
+}
+create_form_start("fSubmit", "");
+
+createHigherHidden(FP_INDEX);
+
+if( FP_ACTION == "QB_apply")
+{
+qos_qb_func(A_FP_ACTION, 0, FP_ERRORSTR);
+}
+else
+{
+qos_qb_func(N_FP_ACTION, 0, FP_ERRORSTR);
+}
+if(FP_ACTION == "Local_apply")
+{
+qos_localpp_func(A_FP_ACTION, FP_QA_INDEX, FP_ERRORSTR,FP_APPNAME,FP_QUEUENUM);
+}
+else
+{
+qos_localpp_func(N_FP_ACTION, FP_QA_INDEX, FP_ERRORSTR,FP_APPNAME,FP_QUEUENUM);
+}
+if(FP_ACTION == "QQ_apply")
+{
+qos_qq_func(A_FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+else
+{
+qos_qq_func(N_FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+qos_qa_func(N_FP_ACTION, 0, FP_ERRORSTR);
+create_form_end();
+%>

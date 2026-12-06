@@ -1,0 +1,32 @@
+<%
+IMPORT FILE "pon_voip_renew_gch.gch";
+IMPORT FILE "pon_voip_siprenew_js.gch";
+%>
+<table id="Operation" class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?Logout06;</td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_LineNumber" onchange=ChangeSelect();>
+<%
+var FP_INSTNUM   = 0;
+FP_INSTNUM = query_list("OBJ_VOIPSIPLINE_ID", "IGD");
+for(var i = 0; i < FP_INSTNUM; i++)
+{
+%>
+<option value="<%=i;%>">&?Logout07;<%=i+1;%></option>
+<%
+}
+%>
+<option value="255">&?Logout05;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Logstate">&?Logout04;</font></td>
+<td class="td2">
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate1" value="0" >&?Logout01;
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate2" value="1">&?Logout02;
+<input type="radio" name="Frm_Logstate" id="Frm_Logstate3" value="2" disabled=false>&?Logout03;
+</td>
+</tr>
+</table>

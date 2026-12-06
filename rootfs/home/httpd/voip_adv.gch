@@ -1,0 +1,29 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "voip_voiceproc_gch.gch";
+IMPORT FILE "v_rtpadv_gch.gch";
+IMPORT FILE "voip_vpdtmf_gch.gch";
+IMPORT FILE "voip_faxt38_gch.gch";
+IMPORT FILE "voip_rtp_gch.gch";
+IMPORT FILE "voip_rtpred_gch.gch";
+IMPORT FILE "voip_faxmodemrptctrl_gch.gch";
+IMPORT FILE "voip_vpcodec_gch.gch";
+IMPORT FILE "voip_fix_gch.gch";
+create_form_start("fSubmit", "");
+
+createBasicHidden();
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = 0;
+var FP_ERRORSTR = "SUCC";
+
+FP_ERRORSTR = vpdtmf_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = rtpadv_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = voiceproc_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = rtp_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = rtpred_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = faxmodemrptctrl_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = faxt38_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = vpcodec_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = vofix_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+%>

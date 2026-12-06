@@ -1,0 +1,43 @@
+<script language="javascript">
+var URL_BASIC_PARA = new Array(
+"IsWanSrvCntl",
+"IpFilterTarget",
+"UrlFilterTarget",
+"UrlFilterEnable",
+"SrvCntlTarget",
+"DefaultPolicy",
+"MacFilterTarget",
+"MacFilterEnable",
+"IpFilterInPolicy",
+"IpFilterInEnable",
+"IpFilterOutPolicy",
+"IpFilterOutEnable"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var msg = "";
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pagegetvalue();
+}
+function pagegetvalue()
+{
+jslPostToViewCheckBox("Frm_InEnable","IpFilterInEnable");
+jslPostToViewCheckBox("Frm_OutEnable","IpFilterOutEnable");
+jslSetValue("Frm_InPolicy","IpFilterInPolicy");
+jslSetValue("Frm_OutPolicy","IpFilterOutPolicy");
+}
+function Change_Params()
+{
+HiddenParaInit(URL_BASIC_PARA);
+jslViewToPostCheckBox("IpFilterInEnable", "Frm_InEnable");
+jslViewToPostCheckBox("IpFilterOutEnable", "Frm_OutEnable");
+jslSetValue("IpFilterInPolicy", "Frm_InPolicy");
+jslSetValue("IpFilterOutPolicy", "Frm_OutPolicy");
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>

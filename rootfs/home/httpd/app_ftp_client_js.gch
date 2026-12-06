@@ -1,0 +1,670 @@
+<script language="javascript">
+var xmlhttp;
+var tempStr = "";
+var g_open   = 0;
+var g_path   = "/mnt/";
+var g_file   = "";
+var paths = new Array();
+var files = new Array();
+var FTP_PARA = new Array(
+"ServerUrl",
+"ServerPort",
+"UserName",
+"DownloadFilePath",
+"SaveAsPath",
+"UserPass"
+);
+var stateStr     = new Array();
+stateStr[0]  = new Array(0, "&?pftp5;");
+stateStr[1]  = new Array(1, "&?pftp6;");
+stateStr[2]  = new Array(2, "&?pftp7;");
+stateStr[3]  = new Array(3, "&?pftp8;");
+stateStr[4]  = new Array(5, "&?pftp9;");
+stateStr[5]  = new Array(6, "&?pftp10;");
+stateStr[6]  = new Array(7, "&?pftp11;");
+stateStr[7]  = new Array(8, "&?pftp15;");
+stateStr[8]  = new Array(9, "&?pftp12;");
+stateStr[9]  = new Array(10, "&?pftp13;");
+stateStr[10] = new Array(11, "&?pftp14;");
+stateStr[11] = new Array(12, "&?pftp20;");
+function getmsg(id)
+{
+var str     = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(134, "&?error_134;");
+str[2]   = new Array(118, "&?error_118;");
+str[3]   = new Array(119, "&?error_119;");
+str[4]   = new Array(122, "&?error_122;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+str[7]   = new Array(102, "&?error_102;");
+str[8]   = new Array(103, "&?error_103;");
+str[9]   = new Array(115, "&?error_115;");
+str[10]  = new Array(551, "&?error_e551;");
+str[11]  = new Array(197, "&?error_197;");
+str[12]  = new Array(114, "&?error_114;");
+str[13]  = new Array(901, "&?error_901;");
+str[14]  = new Array(1971, "&?error_1971;");
+return getMsgFormArray(str, arguments);  
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+if(getValue("ServerPort") != 0)
+{
+for(var i =0 ; i < stateStr.length; i ++)
+{
+if(stateStr[i][0] == getValue("DownloadState"))
+{
+getObj("Frm_DownloadState").innerHTML = stateStr[i][1];
+}
+}
+}
+if(getValue("DownFlag") == 1)
+{
+DownLoad_Ctl();
+}
+if(getValue("ServerPort") == 0)
+{
+getObj("Frm_DownloadState").innerHTML = "";
+setValue("Frm_ServerPort",    "");
+}
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var tem = checkIntegerRange(value,min,max);
+if(tem==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_CharRange(value,min,max,Frm,Fnt)
+{
+if(checkStrLengthRange(value, min, max) != true)
+{
+msg = getmsg(102,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_FilePath(paramid, errnum)
+{
+var strcheck = "[\":*?<>|]";
+var tmpfrmid = "Frm_"+paramid;
+var tmpfntid = "Fnt_"+paramid;
+var FilePath = getValue(tmpfrmid);
+if(FilePath.match(strcheck) != null)
+{
+msg = getmsg(551);
+ShowErrorForCom(tmpfrmid, tmpfntid,msg);
+return false;
+}
+var length = FilePath.length;
+for(var j = 0 ;j < length; j++)
+{
+var xx = FilePath.charCodeAt(j);
+if(xx == 92)
+{
+msg = getmsg(551);
+ShowErrorForCom(tmpfrmid, tmpfntid,msg);
+return false;
+}
+}
+var char_first = FilePath.substr(0, 1);
+var len= FilePath.length;
+var char_end = FilePath.substr(len-1, 1);
+if(char_first != "/")
+{
+msg = getmsg(errnum);
+ShowErrorForCom(tmpfrmid, tmpfntid, msg);
+return false;
+}
+if(char_end == "/")
+{
+msg = getmsg(errnum);
+ShowErrorForCom(tmpfrmid, tmpfntid, msg);
+return false;
+}
+return true;
+}
+function pageCheckValue()
+{
+var value = "";
+for(var i = 0; i < FTP_PARA.length; i++)
+{
+if((getChecked("Frm_HiddenName") == true ) &&
+(FTP_PARA[i] == "UserName" || FTP_PARA[i] == "UserPass"))
+{
+continue;
+}
+value = getValue("Frm_"+FTP_PARA[i]);
+if(value == "")
+{
+msg = getmsg(101);
+if (FTP_PARA[i] == "DownloadFilePath")
+{
+msg += getmsg(901);
+}
+ShowErrorForCom("Frm_"+FTP_PARA[i], "Fnt_"+FTP_PARA[i], msg);
+return false;
+}
+}
+if(checkGenStringForASC(getValue("Frm_ServerUrl")) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_ServerUrl","Fnt_ServerUrl",msg);
+return false;
+}
+value = getValue("Frm_ServerUrl");
+if(checkStrLengthRange(value, 1, 64) != true)
+{
+msg = getmsg(102,1,64);
+ShowErrorForCom("Frm_ServerUrl","Fnt_ServerUrl",msg);
+return false;
+}
+value = getValue("Frm_ServerPort");
+if(Check_IntegerRange(value,1,65535,"Frm_ServerPort","Fnt_ServerPort")!=true)
+{
+return false;
+}
+if(getChecked("Frm_HiddenName") == false )
+{
+if(checkGenStringForASC(getValue("Frm_UserName")) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+value = getValue("Frm_UserName");
+if(checkStrLengthRange(value, 1, 64) != true)
+{
+msg = getmsg(102,1,64);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(checkGenStringForASC(getValue("Frm_UserPass")) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserPass","Fnt_UserPass",msg);
+return false;
+}
+value = getValue("Frm_UserPass");
+if(checkStrLengthRange(value, 1, 64) == -3)
+{
+msg = getmsg(102,1,64);
+ShowErrorForCom("Frm_UserPass","Fnt_UserPass",msg);
+return false;
+}
+}
+if(Check_FilePath("DownloadFilePath",197) != true)
+{
+return false;
+}
+value = getValue("Frm_SaveAsPath");
+if(Check_CharRange(value,1,256, "Frm_SaveAsPath", "Fnt_SaveAsPath") != true)
+{
+return false;
+}
+if(Check_FilePath("SaveAsPath",1971) != true)
+{
+return false;
+}
+return true;
+}
+function pageGetValue()
+{
+var state = getValue("DownloadState");
+for(var i = 0; i < FTP_PARA.length-1; i ++)
+{
+jslSetValue("Frm_"+FTP_PARA[i], FTP_PARA[i]);
+}
+jslSetValue("Frm_UserPass","UserPass","GET")
+if( getValue("UserName") == "" && getValue("UserPass") == "" && getValue("ServerPort") != 0)
+{
+setChecked("Frm_HiddenName",true);
+jslDisable("Frm_UserName","Frm_UserPass");
+setValue("Frm_UserName","Anonymous");
+}
+else
+{
+setChecked("Frm_HiddenName",false);
+jslEnable("Frm_UserName","Frm_UserPass");
+}
+if(state == "10")
+{
+jslDisable("Btn_StartDown","Frm_Browse");
+jslEnable("Btn_StopDown");
+}
+else
+{
+jslDisable("Btn_StopDown");
+jslEnable("Btn_StartDown","Frm_Browse");
+}
+}
+function pageSetValue()
+{
+for(var i = 0; i < FTP_PARA.length-1; i ++)
+{
+if((FTP_PARA[i] == "UserName") && (getChecked("Frm_HiddenName") == true))
+{
+setValue(FTP_PARA[i], "");
+}
+else
+{
+jslSetValue(FTP_PARA[i], "Frm_" + FTP_PARA[i]);
+}
+}
+jslSetValue("UserPass","Frm_UserPass","SET");
+}
+function pageStartDown()
+{
+if ( pageCheckValue() == true )
+{
+pageSetValue();
+setValue("DownloadCtl", "0");
+setValue("DownFlag",    "1");
+setValue("IF_ACTION",   "apply");
+jslDisable("Btn_StartDown","Frm_Browse");
+getObj("fSubmit").submit();
+}
+}
+function pageRefreshDown()
+{
+setValue("IF_ACTION",   "refresh");
+jslDisable("Btn_RefreshDown");
+getObj("fSubmit").submit();
+}
+function pageCancelDown()
+{
+jslSetValue("UserPass","Frm_UserPass","SET");
+setValue("DownloadCtl", "1");
+setValue("IF_ACTION",   "apply");
+jslDisable("Btn_StopDown");
+getObj("fSubmit").submit();
+}
+function loadXMLDoc(url)
+{
+xmlhttp=null;
+if (url.search("#") != -1)
+{
+url=EncodeUrl(url);
+}
+if (window.XMLHttpRequest)
+{  
+xmlhttp=new XMLHttpRequest();
+}
+else if (window.ActiveXObject)
+{  
+xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+}
+if (xmlhttp!=null)
+{
+xmlhttp.onreadystatechange=state_Change;
+xmlhttp.open("GET",url,true);
+xmlhttp.send(null);
+}
+else
+{
+alert("Your browser does not support XMLHTTP.");
+}
+}
+function prepareOpenNewDiv(str)
+{
+var msg = "";
+disableAllButtons();
+g_open = "1";
+if(str.charAt(0) == '|')
+{
+msg = getmsg(547);
+ShowErrorForCom("", "", msg);
+return;
+}
+g_path = str.substring(0, str.indexOf("|"));
+if(g_path.length > 0)
+{
+if(g_path.charAt(g_path.length - 1) != '/')
+{
+g_path = g_path + "/";
+}
+}
+g_file = str.substring(str.indexOf("|") + 1, str.length);
+if(g_file.length > 0)
+{
+if(g_file.charAt(g_file.length - 1) != '/')
+{
+g_file = g_file + "/";
+}
+}
+}
+function prepareCloseNewDiv()
+{
+g_file = "";
+g_open = "0";
+files.length = 0;
+paths.length = 0;
+enableAllButton();
+var state = getValue("DownloadState");
+if(state == "10")
+{
+jslDisable("Btn_StartDown","Frm_Browse");
+jslEnable("Btn_StopDown");
+}
+else
+{
+jslDisable("Btn_StopDown");
+jslEnable("Btn_StartDown","Frm_Browse");
+}
+}
+function state_Change()
+{
+if (xmlhttp.readyState==4)
+{  
+if (xmlhttp.status==200)
+{  
+if(g_open == "0")
+{
+openNewDiv("newdiv", xmlhttp.responseText);
+}
+}
+else
+{
+alert("Problem retrieving data:" + xmlhttp.statusText);
+}
+}
+}
+function docEle()
+{
+return document.getElementById(arguments[0]) || false;
+}
+
+function newDivCenter()
+{
+newDiv.style.top = (document.body.scrollTop + document.body.clientHeight/2 - newDivHeight/2) + "px";
+newDiv.style.left = (document.body.scrollLeft + document.body.clientWidth/2 - newDivWidth/2) + "px";
+}
+function getPathOrFile()
+{
+var pathStr = "";
+pathStr = tempStr.substring(0, tempStr.indexOf("/"));
+tempStr = tempStr.substring(tempStr.indexOf("/")+1, tempStr.length);
+return pathStr;
+}
+function setPath()
+{
+g_path = "";
+for(var i = 1; i < paths.length; i++)
+{
+g_path = g_path  + "/" + paths[i];
+}
+setValue("Frm_SaveAsPath", g_path);
+}
+function changeDir(hierarchy)
+{
+
+if(hierarchy == paths.length - 1)
+{
+return;
+}
+var url = "queryDir?";
+g_path = "/mnt";
+for(var i = 1; i <= hierarchy; i++)
+{
+g_path = g_path + "/" + paths[i];
+}
+g_path = g_path + "/";
+url = url + g_path;
+prepareCloseNewDiv();
+loadXMLDoc(url);
+}
+function cdDir(hierarchy)
+{
+var url = "queryDir?";
+g_path = "/mnt";
+for(var i = 1; i < paths.length; i++)
+{
+g_path = g_path + "/" + paths[i];
+}
+g_path = g_path + "/";
+g_path = g_path + files[hierarchy] + "/";
+url = url + g_path;
+prepareCloseNewDiv();
+loadXMLDoc(url);
+}
+function getHref(id, strmethod, str)
+{
+return ("<a" + ' ' + "href=\"javascript:void(0)\" class=\"hreftext\" onmouseup=\""+ strmethod + "\" id=\""
++ id + "\">" + str + "</a>&nbsp;&nbsp;");
+}
+function popNewDiv(divID)
+{
+
+var newDiv = document.createElement("div");
+newDiv.id = divID;
+newDiv.style.position = "absolute";
+newDiv.style.zIndex = "9999";
+newDivWidth = 500;
+newDivHeight = 200;
+newDiv.style.width = newDivWidth + "px";
+newDiv.style.height = newDivHeight + "px";
+newDiv.style.top = "250px";
+newDiv.style.left = "190px";
+newDiv.style.background = "#EFEFEF";
+newDiv.style.borderStyle = "solid";
+newDiv.style.borderWidth = "4px";
+newDiv.style.borderColor = "#527ea1";
+newDiv.style.padding = "5px";
+newDiv.style.overflow = "auto";
+newDiv.style.lineHeight = "18px"
+document.body.appendChild(newDiv);
+if(document.all)
+{
+window.attachEvent("onscroll",newDivCenter);
+}
+else
+{
+window.addEventListener('scroll',newDivCenter,false);
+}
+}
+function showFile(divID)
+{
+var newDiv = document.getElementById(divID);
+tempStr = g_file;
+if(g_file.length > 0)
+{
+var file = "file";
+while(tempStr.length != 0)
+{
+var fileStr = getPathOrFile();
+if(fileStr.length == 0)
+{
+return;
+}
+files.push(fileStr);
+hierarchy = files.length - 1;
+strmethod = "cdDir(" + hierarchy + ")";
+var newFile = document.createElement(file + hierarchy);
+newFile.innerHTML = getHref(file + hierarchy, strmethod, fileStr);
+newFile.innerHTML = "<p>" + newFile.innerHTML + "</p>";
+newDiv.appendChild(newFile);
+}
+}
+}
+function showPath(divID)
+{
+var path     = "path";
+var newDiv   = document.getElementById(divID);
+var num = 0;
+var pathStr = "&?dir01;";
+tempStr      = g_path;
+paths.length = 0;
+var newPath  = document.createElement(path);
+paths.push(pathStr);
+var hierarchy = 0;
+var strmethod = "changeDir(" + hierarchy + ")";
+newPath.innerHTML = getHref(path, strmethod, pathStr);
+newDiv.appendChild(newPath);
+tempStr = tempStr.substring(5, tempStr.length);
+while(tempStr.length != 0)
+{
+pathStr = getPathOrFile();
+if(pathStr.length == 0)
+{
+return;
+}
+paths.push(pathStr);
+hierarchy = paths.length - 1;
+strmethod = "changeDir(" + hierarchy + ")";
+newPath    = document.createElement(path + hierarchy);
+newPath.innerHTML = getHref(path + hierarchy, strmethod, pathStr);
+newDiv.appendChild(newPath);
+}
+var newLine    = document.createElement("e");
+newLine.innerHTML = "<br " + ' ' + "style=line-height:30px" + ' ' + "/>";
+newDiv.appendChild(newLine);
+var newSelect = document.createElement("button");
+newSelect.className = "button";
+newSelect.innerHTML = "&?dms009;";
+newSelect.onclick = function()
+{
+if(document.all)
+{
+window.detachEvent("onscroll",newDivCenter);
+}
+else
+{
+window.removeEventListener('scroll',newDivCenter,false);
+}
+document.body.removeChild(docEle(divID));
+setPath();
+prepareCloseNewDiv();
+return false;
+}
+newDiv.appendChild(newSelect);
+var newNbsp    = document.createElement("e");
+newNbsp.innerHTML = "&nbsp;&nbsp;";
+newDiv.appendChild(newNbsp);
+}
+function showQuit(divID)
+{
+var newQuit = document.createElement("button");
+newQuit.className = "button";
+newQuit.innerHTML = "&?dms008;";
+newQuit.onclick = function()
+{
+if(document.all)
+{
+window.detachEvent("onscroll", newDivCenter);
+}
+else
+{
+window.removeEventListener('scroll', newDivCenter, false);
+}
+document.body.removeChild(docEle(divID));
+prepareCloseNewDiv();
+return false;
+}
+var newDiv = document.getElementById(divID);
+newDiv.appendChild(newQuit);
+}
+function openNewDiv(divID, str)
+{
+prepareOpenNewDiv(str);
+if (docEle(divID))
+{
+document.body.removeChild(docEle(divID));
+}
+
+popNewDiv(divID);
+
+if(g_path != "/mnt" && g_path != "/mnt/")
+{
+showPath(divID);
+}
+
+showQuit(divID);
+var newBr    = document.createElement("d");
+newBr.innerHTML = "<br/>";
+document.getElementById(divID).appendChild(newBr);
+
+var newHR=document.createElement("hr_b");
+newHR.innerHTML = "<hr>";
+document.getElementById(divID).appendChild(newHR);
+
+showFile(divID);
+}
+function disableAllButtons()
+{
+jslDisable("Frm_Browse", "Btn_StartDown", "Btn_RefreshDown", "Btn_StopDown");
+}
+function enableAllButton()
+{
+jslEnable("Frm_Browse", "Btn_StartDown", "Btn_RefreshDown", "Btn_StopDown");
+}
+function jslEnany()
+{
+if(getChecked("Frm_HiddenName") == true)
+{
+setValue("Frm_UserName", "Anonymous");
+setValue("Frm_UserPass", "");
+jslDisable("Frm_UserName","Frm_UserPass");
+}
+else
+{
+jslEnable("Frm_UserName","Frm_UserPass");
+setValue("Frm_UserName", "");
+}
+}
+function DownLoad_Ctl()
+{
+var state_ctl = getValue("DownloadState");
+if( state_ctl == 11)
+{
+var downloadctl = confirm("&?pftp19;");
+if(downloadctl == true)
+{
+if ( pageCheckValue() == true )
+{
+pageSetValue();
+setValue("DownloadCtl", "2");
+setValue("IF_ACTION",   "apply");
+jslDisable("Btn_StartDown","Frm_Browse");
+getObj("fSubmit").submit();
+}
+}
+else
+{
+setValue("DownFlag", "0");
+}
+}
+else
+{
+setValue("DownFlag", "0");
+}
+}
+function EncodeUrl(str)
+{
+var aa=str.split("#");
+str=aa.join("%23");
+return str;
+}
+</script>

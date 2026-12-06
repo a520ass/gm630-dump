@@ -1,0 +1,119 @@
+<script language="javascript">
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+%>
+var SN_PARA = new Array(
+"aUserName"
+);
+function pageLoad()
+{
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+jslDisable("Frm_UserName");
+}
+function checkNull(value)
+{
+if(value == "" || value == null)
+return false;
+else
+return true;
+}
+function pageCheckValue()
+{
+var msg = "SN" + "&?error_101;";
+if(checkNull(getValue("Frm_UserName")) != true)
+{
+alert(msg);
+return false;
+}
+return true;
+}
+function SNReg()
+{
+if(pageCheckValue() == true)
+{
+setValue("IF_ACTION","SNRegister");
+jslSetValue("aUserName","Frm_UserName");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function ProcessRet(errstr, errpara)
+{
+var errtype=getValue("IF_ERRORTYPE");
+var msg = "";
+if (errstr != "SUCC")
+{
+if(errpara != "SUCC")
+{
+var param = document.getElementById("Fnt"+errpara);
+if ( param== null)
+{
+alert("&?cmret_001;");
+}
+else
+{
+msg = "&?cmret_101;" + param + "&?cmret_102;";
+alert(msg);
+}
+}
+else
+{
+if (errstr == "FAIL")
+{
+errstr = "&?cmret_001;";
+}
+if (errtype == "0")
+{
+alert(errstr);
+}
+else if(errtype == "1")
+{
+alert(errstr);
+}
+else if(errtype == "2")
+{
+}
+else
+{
+alert(errstr);
+}
+}
+}
+}
+function pageCancel()
+{
+if(confirm("&?e8_sninterface002;"))
+{
+if (navigator.userAgent.indexOf("MSIE") > 0)
+{
+if (navigator.userAgent.indexOf("MSIE 6.0") > 0)
+{
+window.opener = null; window.close();
+}
+else
+{
+window.open('', '_top'); window.top.close();
+}
+}
+else if (navigator.userAgent.indexOf("Firefox") > 0)
+{
+window.location.href = 'about:blank ';
+}
+else
+{
+window.opener = null;
+window.open('', '_self', '');
+window.close();
+}
+}
+else
+{
+}
+}
+</script>

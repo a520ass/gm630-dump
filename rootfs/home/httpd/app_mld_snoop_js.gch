@@ -1,0 +1,73 @@
+<script language="javascript">
+var IGMPSNOOP_PARA = new Array(
+"MldEnable","MldMtoU"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var tem1 = getValue("MldEnable");
+var tem2 = getValue("MldMtoU");
+if (tem1 == 1)
+{
+getObj("Frm_Enable").checked = true;
+}
+else
+{
+getObj("Frm_Enable").checked = false;
+}
+DoChange();
+if (tem2 == 1)
+{
+getObj("Frm_Enable_increase").checked = true;
+}
+else
+{
+getObj("Frm_Enable_increase").checked = false;
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(IGMPSNOOP_PARA);
+if (getObj("Frm_Enable").checked == true)
+{
+setValue("MldEnable",1);
+setValue("MldMtoU",1);
+}
+else
+{
+setValue("MldEnable",0);
+setValue("MldMtoU",0);
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function DoChange()
+{
+if(getChecked("Frm_Enable")==true)
+{
+jslEnable("Fnt_Enable_increase", "Frm_Enable_increase");
+}
+else
+{
+setChecked("Frm_Enable_increase", false);
+jslDisable("Fnt_Enable_increase", "Frm_Enable_increase");
+}
+}
+</script>

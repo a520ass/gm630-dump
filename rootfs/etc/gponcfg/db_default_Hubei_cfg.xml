@@ -1,0 +1,2356 @@
+<DB>
+<Tbl name="CMCCOSGIInfo" RowCount="2">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.OSGIINFO1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="Up"/>
+        <DM name="Reset" val="0"/>
+        <DM name="Name" val="OSGi"/>
+        <DM name="Vendor" val="Apache"/>
+        <DM name="Version" val="5.4.0"/>
+        <DM name="Type" val="OSGi"/>
+        <DM name="AccDefult" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.OSGIINFO2"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="Up"/>
+        <DM name="Reset" val="0"/>
+        <DM name="Name" val="JVM"/>
+        <DM name="Vendor" val="SUN"/>
+        <DM name="Version" val="1.8.0"/>
+        <DM name="Type" val="JVM"/>
+        <DM name="AccDefult" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WAND" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1"/>
+        <DM name="WANDType" val="4"/>
+        <DM name="WANCDCapcity" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="WANDCommCfg" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WDCommCfg"/>
+        <DM name="WDViewName" val="IGD.WD1"/>
+        <DM name="EnabledForInternet" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="WANCEXT" RowCount="3">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WANC_EXT1"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="DhcpEnable" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WANC_EXT2"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="DhcpEnable" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WANC_EXT3"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="DhcpEnable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WANCD" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1"/>
+        <DM name="WANDViewName" val="IGD.WD1"/>
+        <DM name="WANCCapcity" val="16"/>
+        <DM name="LinkType" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="RealIFName" val="pon0"/>
+        <DM name="Enabled" val="1"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WANC" RowCount="3">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="WANCDViewName" val="IGD.WD1.WCD1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="WANCType" val="1"/>
+        <DM name="ConnType" val="1"/>
+        <DM name="TriggerEnable" val="0"/>
+        <DM name="LANDViewName" val=""/>
+        <DM name="WANCName" val="1_TR069_R_VID_46"/>
+        <DM name="WANCNameExt" val=""/>
+        <DM name="StrServList" val="TR069"/>
+        <DM name="ServList" val="2"/>
+        <DM name="WorkIFMac" val="1C:25:E1:EE:01:50"/>
+        <DM name="DNSOverrideAllowed" val="0"/>
+        <DM name="DNS1" val="0.0.0.0"/>
+        <DM name="DNS2" val="0.0.0.0"/>
+        <DM name="DNS3" val="0.0.0.0"/>
+        <DM name="IsNAT" val="0"/>
+        <DM name="IsForward" val="0"/>
+        <DM name="IsDefGW" val="0"/>
+        <DM name="IsDefGW6" val="0"/>
+        <DM name="DSCP" val="-1"/>
+        <DM name="DSCP6" val="-1"/>
+        <DM name="TC" val="-1"/>
+        <DM name="VLANID" val="46"/>
+        <DM name="MCVLANID" val="-1"/>
+        <DM name="Priority" val="7"/>
+        <DM name="WBDMode" val="2"/>
+        <DM name="HideListView" val="0"/>
+        <DM name="IPMode" val="3"/>
+        <DM name="IsDel" val="0"/>
+        <DM name="UpstreamWAN" val="0"/>
+        <DM name="IsOMCICreated" val="0"/>
+        <DM name="IsRMSCreated" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="WANCDViewName" val="IGD.WD1.WCD1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="WANCType" val="0"/>
+        <DM name="ConnType" val="1"/>
+        <DM name="TriggerEnable" val="0"/>
+        <DM name="LANDViewName" val=""/>
+        <DM name="WANCName" val="2_INTERNET_R_VID_41"/>
+        <DM name="WANCNameExt" val=""/>
+        <DM name="StrServList" val="INTERNET"/>
+        <DM name="ServList" val="1"/>
+        <DM name="WorkIFMac" val="1C:25:E1:EE:01:51"/>
+        <DM name="DNSOverrideAllowed" val="0"/>
+        <DM name="DNS1" val="0.0.0.0"/>
+        <DM name="DNS2" val="0.0.0.0"/>
+        <DM name="DNS3" val="0.0.0.0"/>
+        <DM name="IsNAT" val="1"/>
+        <DM name="IsForward" val="1"/>
+        <DM name="IsDefGW" val="1"/>
+        <DM name="IsDefGW6" val="1"/>
+        <DM name="DSCP" val="-1"/>
+        <DM name="DSCP6" val="-1"/>
+        <DM name="TC" val="-1"/>
+        <DM name="VLANID" val="41"/>
+        <DM name="MCVLANID" val="-1"/>
+        <DM name="Priority" val="0"/>
+        <DM name="WBDMode" val="2"/>
+        <DM name="HideListView" val="0"/>
+        <DM name="IPMode" val="3"/>
+        <DM name="IsDel" val="0"/>
+        <DM name="UpstreamWAN" val="0"/>
+        <DM name="IsOMCICreated" val="0"/>
+        <DM name="IsRMSCreated" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="WANCDViewName" val="IGD.WD1.WCD1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="WANCType" val="1"/>
+        <DM name="ConnType" val="1"/>
+        <DM name="TriggerEnable" val="0"/>
+        <DM name="LANDViewName" val=""/>
+        <DM name="WANCName" val="3_VOIP_R_VID_47"/>
+        <DM name="WANCNameExt" val=""/>
+        <DM name="StrServList" val="VOIP"/>
+        <DM name="ServList" val="4"/>
+        <DM name="WorkIFMac" val="1C:25:E1:EE:01:52"/>
+        <DM name="DNSOverrideAllowed" val="0"/>
+        <DM name="DNS1" val="0.0.0.0"/>
+        <DM name="DNS2" val="0.0.0.0"/>
+        <DM name="DNS3" val="0.0.0.0"/>
+        <DM name="IsNAT" val="0"/>
+        <DM name="IsForward" val="0"/>
+        <DM name="IsDefGW" val="0"/>
+        <DM name="IsDefGW6" val="0"/>
+        <DM name="DSCP" val="-1"/>
+        <DM name="DSCP6" val="-1"/>
+        <DM name="TC" val="-1"/>
+        <DM name="VLANID" val="47"/>
+        <DM name="MCVLANID" val="-1"/>
+        <DM name="Priority" val="6"/>
+        <DM name="WBDMode" val="2"/>
+        <DM name="HideListView" val="0"/>
+        <DM name="IPMode" val="3"/>
+        <DM name="IsDel" val="0"/>
+        <DM name="UpstreamWAN" val="0"/>
+        <DM name="IsOMCICreated" val="0"/>
+        <DM name="IsRMSCreated" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WANCIP" RowCount="2">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="IPAddress" val="0.0.0.0"/>
+        <DM name="SubnetMask" val="0.0.0.0"/>
+        <DM name="GateWay" val="0.0.0.0"/>
+        <DM name="Addressingtype" val="0"/>
+        <DM name="DNS1" val="0.0.0.0"/>
+        <DM name="DNS2" val="0.0.0.0"/>
+        <DM name="DNS3" val="0.0.0.0"/>
+        <DM name="MTU" val="1492"/>
+        <DM name="IPoEName" val=""/>
+        <DM name="IPoEPassword" val=""/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="IPAddress" val="0.0.0.0"/>
+        <DM name="SubnetMask" val="0.0.0.0"/>
+        <DM name="GateWay" val="0.0.0.0"/>
+        <DM name="Addressingtype" val="0"/>
+        <DM name="DNS1" val="0.0.0.0"/>
+        <DM name="DNS2" val="0.0.0.0"/>
+        <DM name="DNS3" val="0.0.0.0"/>
+        <DM name="MTU" val="1492"/>
+        <DM name="IPoEName" val=""/>
+        <DM name="IPoEPassword" val=""/>
+    </Row>
+</Tbl>
+<Tbl name="WANCPPP" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="UserName" val=""/>
+        <DM name="Password" val=""/>
+        <DM name="ConnTrigger" val="0"/>
+        <DM name="AuthType" val="0"/>
+        <DM name="IdleTime" val="1200"/>
+        <DM name="AutoDisconnTime" val="0"/>
+        <DM name="WarnDisconnTime" val="0"/>
+        <DM name="MaxMRU" val="1492"/>
+        <DM name="MTU" val="1492"/>
+        <DM name="EchoTime" val="30"/>
+        <DM name="EchoRetry" val="20"/>
+        <DM name="PPPoEACName" val=""/>
+        <DM name="PPPoEServiceName" val=""/>
+        <DM name="EnableProxy" val="0"/>
+        <DM name="MaxUser" val="4"/>
+        <DM name="EnablePassThrough" val="0"/>
+        <DM name="PassThroughViewName" val=""/>
+        <DM name="ValidWANRx" val="0"/>
+        <DM name="ValidLANTx" val="1"/>
+        <DM name="HostTrigger" val="1"/>
+        <DM name="TtyDialNum" val=""/>
+        <DM name="TtyAPN" val=""/>
+        <DM name="TtyPDPType" val="0"/>
+        <DM name="PPPEncapsType" val="0"/>
+        <DM name="EncapsID" val=""/>
+        <DM name="GUATrigger" val="0"/>
+        <DM name="DNSv6Trigger" val="0"/>
+        <DM name="PrefixTrigger" val="0"/>
+        <DM name="AFTRTrigger" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WANCServList" RowCount="29">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WANCSL1"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="3"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WANCSL2"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="4"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WANCSL3"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="8"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.WANCSL4"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="11"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.WANCSL5"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="14"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.WANCSL6"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="15"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.WANCSL7"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Application" val="16"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.WANCSL8"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="1"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="8">
+        <DM name="ViewName" val="IGD.WANCSL9"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="2"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="9">
+        <DM name="ViewName" val="IGD.WANCSL10"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="3"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="10">
+        <DM name="ViewName" val="IGD.WANCSL11"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="4"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="11">
+        <DM name="ViewName" val="IGD.WANCSL12"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="5"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="12">
+        <DM name="ViewName" val="IGD.WANCSL13"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="6"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="13">
+        <DM name="ViewName" val="IGD.WANCSL14"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="9"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="14">
+        <DM name="ViewName" val="IGD.WANCSL15"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="10"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="15">
+        <DM name="ViewName" val="IGD.WANCSL16"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="11"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="16">
+        <DM name="ViewName" val="IGD.WANCSL17"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="12"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="17">
+        <DM name="ViewName" val="IGD.WANCSL18"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="13"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="18">
+        <DM name="ViewName" val="IGD.WANCSL19"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="14"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="19">
+        <DM name="ViewName" val="IGD.WANCSL20"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="15"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="20">
+        <DM name="ViewName" val="IGD.WANCSL21"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="16"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="21">
+        <DM name="ViewName" val="IGD.WANCSL22"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Application" val="19"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="22">
+        <DM name="ViewName" val="IGD.WANCSL23"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="3"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="23">
+        <DM name="ViewName" val="IGD.WANCSL24"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="7"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="24">
+        <DM name="ViewName" val="IGD.WANCSL25"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="11"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="25">
+        <DM name="ViewName" val="IGD.WANCSL26"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="14"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="26">
+        <DM name="ViewName" val="IGD.WANCSL27"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="15"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="27">
+        <DM name="ViewName" val="IGD.WANCSL28"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="16"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+    <Row No="28">
+        <DM name="ViewName" val="IGD.WANCSL29"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Application" val="19"/>
+        <DM name="IsDel" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="L2BAvailIF" RowCount="15">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.L2BAvailIF2"/>
+        <DM name="AvailInterfaceKey" val="2"/>
+        <DM name="InterfaceType" val="0"/>
+        <DM name="InterfaceReference" val="IGD.LD1.ETH1"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.L2BAvailIF3"/>
+        <DM name="AvailInterfaceKey" val="3"/>
+        <DM name="InterfaceType" val="0"/>
+        <DM name="InterfaceReference" val="IGD.LD1.ETH2"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.L2BAvailIF4"/>
+        <DM name="AvailInterfaceKey" val="4"/>
+        <DM name="InterfaceType" val="0"/>
+        <DM name="InterfaceReference" val="IGD.LD1.ETH3"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.L2BAvailIF5"/>
+        <DM name="AvailInterfaceKey" val="5"/>
+        <DM name="InterfaceType" val="0"/>
+        <DM name="InterfaceReference" val="IGD.LD1.ETH4"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.L2BAvailIF6"/>
+        <DM name="AvailInterfaceKey" val="6"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN2"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.L2BAvailIF7"/>
+        <DM name="AvailInterfaceKey" val="7"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN3"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.L2BAvailIF8"/>
+        <DM name="AvailInterfaceKey" val="8"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN4"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.L2BAvailIF9"/>
+        <DM name="AvailInterfaceKey" val="1"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN1"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="8">
+        <DM name="ViewName" val="IGD.L2BAvailIF11"/>
+        <DM name="AvailInterfaceKey" val="10"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN6"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="9">
+        <DM name="ViewName" val="IGD.L2BAvailIF12"/>
+        <DM name="AvailInterfaceKey" val="11"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN7"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="10">
+        <DM name="ViewName" val="IGD.L2BAvailIF13"/>
+        <DM name="AvailInterfaceKey" val="12"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN8"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="11">
+        <DM name="ViewName" val="IGD.L2BAvailIF14"/>
+        <DM name="AvailInterfaceKey" val="9"/>
+        <DM name="InterfaceType" val="1"/>
+        <DM name="InterfaceReference" val="IGD.LD1.WLAN5"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="12">
+        <DM name="ViewName" val="IGD.L2BAvailIF15"/>
+        <DM name="AvailInterfaceKey" val="13"/>
+        <DM name="InterfaceType" val="2"/>
+        <DM name="InterfaceReference" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="13">
+        <DM name="ViewName" val="IGD.L2BAvailIF16"/>
+        <DM name="AvailInterfaceKey" val="14"/>
+        <DM name="InterfaceType" val="2"/>
+        <DM name="InterfaceReference" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+    <Row No="14">
+        <DM name="ViewName" val="IGD.L2BAvailIF17"/>
+        <DM name="AvailInterfaceKey" val="15"/>
+        <DM name="InterfaceType" val="2"/>
+        <DM name="InterfaceReference" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="X_ZTE_PortAttr" val=""/>
+    </Row>
+</Tbl>
+<Tbl name="E8OPT60S" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT60S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT60S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="31"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT60S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="32"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT60S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT60S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT60S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="31"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT60S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="32"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT60S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="SubValueFrmHGW" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="E8OPT125S" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT125S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT125S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT125S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT125S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT125S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT125S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT125S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT125S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Type" val="2"/>
+        <DM name="WANCID" val=""/>
+        <DM name="EnterpriseCode" val="0"/>
+        <DM name="DataLen" val="0"/>
+        <DM name="OptionData" val=""/>
+        <DM name="SubOptCode" val="0"/>
+        <DM name="SubOptData" val=""/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="MultiWancConf" RowCount="3">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.MultiWancConf1"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="IpVersion" val="3"/>
+        <DM name="Mvlan" val="-1"/>
+        <DM name="Mpri" val="0"/>
+        <DM name="PortMask" val="255"/>
+        <DM name="VlanPortMask" val="0"/>
+        <DM name="TagFlag" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.MultiWancConf2"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="IpVersion" val="3"/>
+        <DM name="Mvlan" val="-1"/>
+        <DM name="Mpri" val="0"/>
+        <DM name="PortMask" val="287"/>
+        <DM name="VlanPortMask" val="0"/>
+        <DM name="TagFlag" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.MultiWancConf3"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="IpVersion" val="3"/>
+        <DM name="Mvlan" val="-1"/>
+        <DM name="Mpri" val="0"/>
+        <DM name="PortMask" val="255"/>
+        <DM name="VlanPortMask" val="0"/>
+        <DM name="TagFlag" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="PortBinding" RowCount="6">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.Binding1"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.ETH1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.Binding2"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.ETH2"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.Binding3"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.ETH3"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.Binding4"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.ETH4"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.Binding5"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.WLAN1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.Binding6"/>
+        <DM name="WANViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="LANViewName" val="IGD.LD1.WLAN5"/>
+    </Row>
+</Tbl>
+<Tbl name="UserIF" RowCount="1">
+    <Row No="0">
+        <DM name="Timeout" val="5"/>
+        <DM name="Language" val="2"/>
+    </Row>
+</Tbl>
+<Tbl name="MultiCastCustomConf" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.MCCUSTOM1"/>
+        <DM name="PortName" val="eth0"/>
+        <DM name="Mvlan" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="LAND" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1"/>
+        <DM name="LANDName" val="LAN"/>
+        <DM name="Name" val="br0"/>
+        <DM name="Enable" val="1"/>
+        <DM name="IPAddr" val="192.168.1.1"/>
+        <DM name="NetMask" val="255.255.255.0"/>
+        <DM name="IPv6Addr" val="fe80::1"/>
+        <DM name="IPv6PrefLen" val="64"/>
+        <DM name="IPv6GUAAddr" val="::"/>
+        <DM name="IPv6GUAPrefLen" val="128"/>
+        <DM name="AddressingType" val="1"/>
+        <DM name="HelloTime" val="10"/>
+        <DM name="ForwardDelay" val="15"/>
+        <DM name="MAXAge" val="20"/>
+        <DM name="AgeingTime" val="300"/>
+        <DM name="RootPathCost" val="0"/>
+        <DM name="MAC" val="00:00:00:00:00:00"/>
+        <DM name="Status" val="1"/>
+        <DM name="STPEnable" val="0"/>
+        <DM name="IGMPSNPEnable" val="0"/>
+        <DM name="IfMtoU" val="1"/>
+        <DM name="IfQrySend" val="1"/>
+        <DM name="IfSendWan" val="0"/>
+        <DM name="UnregisMode" val="0"/>
+        <DM name="GrpTimeout" val="360"/>
+        <DM name="LeaveMode" val="1"/>
+        <DM name="IgmpQueryVersion" val="2"/>
+        <DM name="GrpMLDTimeout" val="360"/>
+        <DM name="ArpStolenEnable" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="RouteSYSRT" RowCount="1">
+    <Row No="0">
+        <DM name="Display" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WDInfo" RowCount="1">
+    <Row No="0">
+        <DM name="WDType" val="0"/>
+        <DM name="BackupWDType" val="0"/>
+        <DM name="MultiWDMode" val="2"/>
+        <DM name="Reserve1" val="0"/>
+        <DM name="Reserve2" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="DevAuthInfo" RowCount="2">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.AU1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="IsOnline" val="0"/>
+        <DM name="AppID" val="1"/>
+        <DM name="User" val="CMCCAdmin"/>
+        <DM name="Pass" val="aDm8H%MdA"/>
+        <DM name="Level" val="1"/>
+        <DM name="Extra" val=""/>
+        <DM name="ExtraInt" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.AU2"/>
+        <DM name="Enable" val="1"/>
+        <DM name="IsOnline" val="0"/>
+        <DM name="AppID" val="1"/>
+        <DM name="User" val="user"/>
+        <DM name="Pass" val="useradmin"/>
+        <DM name="Level" val="2"/>
+        <DM name="Extra" val=""/>
+        <DM name="ExtraInt" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="FalsifyDefend" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.FalsifyDefend"/>
+        <DM name="CurFalsifyInfo" val="0"/>
+        <DM name="PonSetInfoType" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="EthGlobalConf" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.ETHCONF"/>
+        <DM name="AgingTime" val="60"/>
+        <DM name="MulFloodEn" val="1"/>
+        <DM name="Mtu" val="2000"/>
+        <DM name="BpduCtrl" val="1"/>
+        <DM name="MirrorEn" val="0"/>
+        <DM name="MirrorDirect" val="0"/>
+        <DM name="SMirrorPort" val="0"/>
+        <DM name="DMirrorPort" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="MultiCastGlobalConf" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.MCGLOBAL"/>
+        <DM name="IgmpMode" val="1"/>
+        <DM name="LeaveMode" val="0"/>
+        <DM name="AgingTime" val="300"/>
+        <DM name="QueryTime" val="100"/>
+        <DM name="FloodEnable" val="1"/>
+        <DM name="IgmpV1Enable" val="1"/>
+        <DM name="IgmpV2Enable" val="1"/>
+        <DM name="IgmpV3Enable" val="1"/>
+        <DM name="MldV1Enable" val="1"/>
+        <DM name="MldV2Enable" val="1"/>
+        <DM name="WancID" val=""/>
+        <DM name="MldMode" val="1"/>
+        <DM name="NonFastLeaveMode" val="1"/>
+        <DM name="IfIgmpSendQry" val="1"/>
+        <DM name="IfIgmpMtoU" val="1"/>
+        <DM name="IgmpQryVer" val="2"/>
+        <DM name="IfMldSendQry" val="1"/>
+        <DM name="IfMldMtoU" val="1"/>
+        <DM name="AddMacVlanMode" val="0"/>
+        <DM name="CTCEnalbe" val="0"/>
+        <DM name="MulticastMode" val="1"/>
+        <DM name="IGMPQryMtoU" val="1"/>
+        <DM name="MLDQryMtoU" val="1"/>
+        <DM name="Version" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="MultiCastAbility" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.MCABILITY"/>
+        <DM name="MaxNodeNum" val="1024"/>
+    </Row>
+</Tbl>
+<Tbl name="DHCPSHostCfg" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.HostCfg"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="Configurable" val="1"/>
+        <DM name="ServerEnable" val="1"/>
+        <DM name="RelayEnable" val="0"/>
+        <DM name="PoolName" val="defaultpool"/>
+        <DM name="MinAddress" val="192.168.1.2"/>
+        <DM name="MaxAddress" val="192.168.1.254"/>
+        <DM name="ReservedAddresses" val=""/>
+        <DM name="SubnetMask" val="255.255.255.0"/>
+        <DM name="DnsServerSource" val="0"/>
+        <DM name="DNSServers1" val="192.168.1.1"/>
+        <DM name="DNSServers2" val="0.0.0.0"/>
+        <DM name="DNSServers3" val="0.0.0.0"/>
+        <DM name="DomainName" val=""/>
+        <DM name="IPRouters" val="192.168.1.1"/>
+        <DM name="LeaseTime" val="86400"/>
+        <DM name="UseAllocatedWAN" val=""/>
+        <DM name="AssociatedConnection" val=""/>
+        <DM name="PassthroughLease" val="0"/>
+        <DM name="PassthroughCSP_MACAddress" val=""/>
+        <DM name="AllowedCSP_MACAddresses" val=""/>
+        <DM name="DHCPConditionalServing" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="DHCPSComm" RowCount="1">
+    <Row No="0">
+        <DM name="RebootNakFlag" val="0"/>
+        <DM name="AdminFlag" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="PortControl" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.PortControl1"/>
+        <DM name="PortValue" val="80"/>
+        <DM name="IPv6PortValue" val="80"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="WEB"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.PortControl2"/>
+        <DM name="PortValue" val="21"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="FTP"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.PortControl3"/>
+        <DM name="PortValue" val="22"/>
+        <DM name="PortEnable" val="1"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="SSH"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.PortControl4"/>
+        <DM name="PortValue" val="23"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="TELNET"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.PortControl5"/>
+        <DM name="PortValue" val="443"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="HTTPS"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.PortControl6"/>
+        <DM name="PortValue" val="161"/>
+        <DM name="PortEnable" val="1"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val="SNMP"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="0"/>
+        <DM name="PortValue" val="0"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val=""/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="0"/>
+        <DM name="PortValue" val="0"/>
+        <DM name="PortEnable" val="0"/>
+        <DM name="RedirectPort" val="0"/>
+        <DM name="ServName" val=""/>
+    </Row>
+</Tbl>
+<Tbl name="PINGDiag" RowCount="4">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.PINGDIAG.CFG1"/>
+        <DM name="HaveResult" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.PINGDIAG.CFG2"/>
+        <DM name="HaveResult" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.PINGDIAG.CFG3"/>
+        <DM name="HaveResult" val="1"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.PINGDIAG.CFG4"/>
+        <DM name="HaveResult" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="PortPriority" RowCount="4">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.PortPriority1"/>
+        <DM name="Name" val="pt"/>
+        <DM name="PortPriority" val="0"/>
+        <DM name="Mode" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.PortPriority2"/>
+        <DM name="Name" val="portmapp"/>
+        <DM name="PortPriority" val="1"/>
+        <DM name="Mode" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.PortPriority3"/>
+        <DM name="Name" val="upnp"/>
+        <DM name="PortPriority" val="2"/>
+        <DM name="Mode" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.PortPriority4"/>
+        <DM name="Name" val="dmzmapp"/>
+        <DM name="PortPriority" val="3"/>
+        <DM name="Mode" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="LoopbackGlobalConf" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LOOPBACK.GLOBAL"/>
+        <DM name="DMACAddr" val="ff:ff:ff:ff:ff:ff"/>
+        <DM name="EtherType" val="65530"/>
+        <DM name="SendInterval" val="5000"/>
+        <DM name="Standard" val="0"/>
+        <DM name="CheckInterval" val="15"/>
+        <DM name="RenewTime" val="300"/>
+        <DM name="VlanTag" val="untagged"/>
+        <DM name="Enable" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="FWBase" RowCount="1">
+    <Row No="0">
+        <DM name="IsWanSrvCntl" val="0"/>
+        <DM name="MacFilterEnable" val="0"/>
+        <DM name="MacFilterTarget" val="0"/>
+        <DM name="IpFilterTarget" val="0"/>
+        <DM name="UrlFilterTarget" val="0"/>
+        <DM name="UrlFilterEnable" val="0"/>
+        <DM name="SrvCntlTarget" val="1"/>
+        <DM name="DefaultPolicy" val="0"/>
+        <DM name="IsClockValid" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="FWLevel" RowCount="1">
+    <Row No="0">
+        <DM name="Level" val="3"/>
+        <DM name="AntiAttack" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="MultiCastMvlanConf" RowCount="0">
+</Tbl>
+<Tbl name="OPTICAL" RowCount="1">
+    <Row No="0">
+        <DM name="comp1" val="0"/>
+        <DM name="comp2" val="0"/>
+        <DM name="comp3" val="0"/>
+        <DM name="comp4" val="0"/>
+        <DM name="comp5" val="0"/>
+        <DM name="Tcomp1" val="0"/>
+        <DM name="Tcomp2" val="0"/>
+        <DM name="Tcomp3" val="0"/>
+        <DM name="Tcomp4" val="0"/>
+        <DM name="Tcomp5" val="0"/>
+        <DM name="Rcomp1" val="0"/>
+        <DM name="Rcomp2" val="0"/>
+        <DM name="Rcomp3" val="0"/>
+        <DM name="Rcomp4" val="0"/>
+        <DM name="Rcomp5" val="0"/>
+        <DM name="OptiCompensateCtrl" val="0"/>
+        <DM name="Convenecontrl" val="0"/>
+        <DM name="ReadConvenecontrl" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="UserIF" RowCount="1">
+    <Row No="0">
+        <DM name="Timeout" val="5"/>
+        <DM name="Language" val="2"/>
+    </Row>
+</Tbl>
+<Tbl name="L3Forwarding6" RowCount="1">
+    <Row No="0">
+        <DM name="DefRTInterface" val=""/>
+        <DM name="RTSum" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="DevIPv6Ctrl" RowCount="1">
+    <Row No="0">
+        <DM name="Enable" val="1"/>
+        <DM name="AcceptDad" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="L3Forwarding" RowCount="1">
+    <Row No="0">
+        <DM name="DefRTInterface" val=""/>
+        <DM name="RTSum" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVoiceProfile" RowCount="1">
+    <Row No="0">
+        <DM name="EndRemoveFlag" val="3"/>
+        <DM name="DigitMapLongMatch" val="1"/>
+        <DM name="ServerType" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPSIP" RowCount="1">
+    <Row No="0">
+        <DM name="LinkTestInterval" val="60"/>
+        <DM name="QueueNum" val="2"/>
+        <DM name="RegisterExpires" val="7200"/>
+        <DM name="DeRegister" val="0"/>
+        <DM name="PAssertedID" val="0"/>
+        <DM name="RegisterRetryInterval" val="30"/>
+        <DM name="DSCPMark" val="26"/>
+        <DM name="EventSubscription" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVMediaCfg" RowCount="4">
+    <Row No="0">
+        <DM name="MediaVEnable" val="1"/>
+        <DM name="MediaVType" val="1"/>
+        <DM name="MediaVCodec" val="1"/>
+        <DM name="MediaVPV" val="0"/>
+        <DM name="MediaVPT" val="20"/>
+        <DM name="MediaVCR" val="8000"/>
+        <DM name="MediaVPri" val="3"/>
+        <DM name="MediaEntryID" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="MediaVEnable" val="1"/>
+        <DM name="MediaVType" val="1"/>
+        <DM name="MediaVCodec" val="4"/>
+        <DM name="MediaVPV" val="8"/>
+        <DM name="MediaVPT" val="20"/>
+        <DM name="MediaVCR" val="8000"/>
+        <DM name="MediaVPri" val="2"/>
+        <DM name="MediaEntryID" val="2"/>
+    </Row>
+    <Row No="2">
+        <DM name="MediaVEnable" val="1"/>
+        <DM name="MediaVType" val="1"/>
+        <DM name="MediaVCodec" val="8"/>
+        <DM name="MediaVPV" val="18"/>
+        <DM name="MediaVPT" val="20"/>
+        <DM name="MediaVCR" val="8000"/>
+        <DM name="MediaVPri" val="4"/>
+        <DM name="MediaEntryID" val="3"/>
+    </Row>
+    <Row No="3">
+        <DM name="MediaVEnable" val="1"/>
+        <DM name="MediaVType" val="1"/>
+        <DM name="MediaVCodec" val="16"/>
+        <DM name="MediaVPV" val="9"/>
+        <DM name="MediaVPT" val="20"/>
+        <DM name="MediaVCR" val="8000"/>
+        <DM name="MediaVPri" val="1"/>
+        <DM name="MediaEntryID" val="4"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPFMediaCfg" RowCount="3">
+    <Row No="0">
+        <DM name="MediaFEnable" val="1"/>
+        <DM name="MediaFType" val="6"/>
+        <DM name="MediaFCodec" val="33554432"/>
+        <DM name="MediaFPV" val="255"/>
+        <DM name="MediaFPT" val="4294967295"/>
+        <DM name="MediaFCR" val="8000"/>
+        <DM name="MediaFPri" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="MediaFEnable" val="0"/>
+        <DM name="MediaFType" val="1"/>
+        <DM name="MediaFCodec" val="1"/>
+        <DM name="MediaFPV" val="0"/>
+        <DM name="MediaFPT" val="20"/>
+        <DM name="MediaFCR" val="8000"/>
+        <DM name="MediaFPri" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="MediaFEnable" val="1"/>
+        <DM name="MediaFType" val="1"/>
+        <DM name="MediaFCodec" val="4"/>
+        <DM name="MediaFPV" val="8"/>
+        <DM name="MediaFPT" val="20"/>
+        <DM name="MediaFCR" val="8000"/>
+        <DM name="MediaFPri" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPSIPServer" RowCount="1">
+    <Row No="0">
+        <DM name="ProxyServer1" val="ims.hb.chinamobile.com"/>
+        <DM name="RegistrarServer1" val="ims.hb.chinamobile.com"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPSLCTIMECfg" RowCount="1">
+    <Row No="0">
+        <DM name="HookLowTime" val="40"/>
+        <DM name="FlashLowMinTime" val="5"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVPDTMF" RowCount="1">
+    <Row No="0">
+        <DM name="DTMFMethod" val="2"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPDTMFADVCfg" RowCount="1">
+    <Row No="0">
+        <DM name="DigitOnDura" val="10"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPTONEPatternCfg" RowCount="240">
+    <Row No="72">
+        <DM name="ViewName" val="IGD.SV.VS1.VP1.VT.TP73"/>
+        <DM name="EntryID" val="73"/>
+        <DM name="Frequency1" val="350"/>
+        <DM name="Power1" val="100"/>
+        <DM name="Frequency2" val="0"/>
+        <DM name="Power2" val="0"/>
+        <DM name="Frequency3" val="0"/>
+        <DM name="Power3" val="0"/>
+        <DM name="Frequency4" val="0"/>
+        <DM name="Power4" val="0"/>
+        <DM name="ToneUp" val="300"/>
+        <DM name="ToneDown" val="0"/>
+        <DM name="ReptitionCount" val="2"/>
+        <DM name="Duration" val="300"/>
+        <DM name="NextEntryID" val="74"/>
+    </Row>
+    <Row No="73">
+        <DM name="ViewName" val="IGD.SV.VS1.VP1.VT.TP74"/>
+        <DM name="EntryID" val="74"/>
+        <DM name="Frequency1" val="450"/>
+        <DM name="Power1" val="100"/>
+        <DM name="Frequency2" val="0"/>
+        <DM name="Power2" val="0"/>
+        <DM name="Frequency3" val="0"/>
+        <DM name="Power3" val="0"/>
+        <DM name="Frequency4" val="0"/>
+        <DM name="Power4" val="0"/>
+        <DM name="ToneUp" val="500"/>
+        <DM name="ToneDown" val="1000"/>
+        <DM name="ReptitionCount" val="1"/>
+        <DM name="Duration" val="1500"/>
+        <DM name="NextEntryID" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVoiceProcCfg" RowCount="1">
+    <Row No="0">
+        <DM name="ReceiveGain" val="150"/>
+        <DM name="TransmitGain" val="150"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPSROfficePrefix" RowCount="3">
+    <Row No="0">
+        <DM name="Prefix" val=""/>
+        <DM name="Office" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="Prefix" val=""/>
+        <DM name="Office" val="2"/>
+    </Row>
+    <Row No="2">
+        <DM name="Prefix" val=""/>
+        <DM name="Office" val="3"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPDMTimerCfg" RowCount="1">
+    <Row No="0">
+        <DM name="ShortTimer" val="500"/>
+        <DM name="LongTimer" val="1600"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPRTPCfg" RowCount="1">
+    <Row No="0">
+        <DM name="DSCPMark" val="46"/>
+        <DM name="QueueNum" val="2"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPFaxT38Cfg" RowCount="1">
+    <Row No="0">
+        <DM name="Enable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVPNP" RowCount="1">
+    <Row No="0">
+        <DM name="NpFxoPrefix" val=""/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPVPNPPrefix" RowCount="1">
+    <Row No="0">
+        <DM name="Range" val="0-9"/>
+        <DM name="MinNum" val="1"/>
+        <DM name="MaxNum" val="30"/>
+        <DM name="NumRem" val="0"/>
+        <DM name="PosRem" val="0"/>
+        <DM name="DefPort" val="2"/>
+        <DM name="BakPort" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="VOIPVPCallFeature" RowCount="1">
+    <Row No="0">
+        <DM name="CallWaitingEnable" val="1"/>
+        <DM name="CallHoldFlag" val="1"/>
+        <DM name="3WayTalking" val="1"/>
+        <DM name="AntiPole" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="VOIPVTCCfg" RowCount="1">
+    <Row No="0">
+        <DM name="DTMFTestTimer" val="200"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPH248MainCfg" RowCount="1">
+    <Row No="0">
+        <DM name="RestartIntervalMin" val="0"/>
+        <DM name="RestartInterval" val="3000"/>
+        <DM name="HeartBeatInterval" val="9000"/>
+        <DM name="PendingTimerInit" val="50"/>
+        <DM name="MaxRetranCount" val="3"/>
+        <DM name="PhysicalTermIDStart" val="0"/>
+        <DM name="RegMsgRetranTimer" val="400"/>
+        <DM name="TotalRetranTime" val="2500"/>
+        <DM name="ReRegTimerMin" val="100"/>
+        <DM name="ReRegTimerMax" val="30000"/>
+        <DM name="HeartBeatFailMax" val="3"/>
+        <DM name="QueueNum" val="2"/>
+        <DM name="PhysicalTermIDConfigMethod" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="VoIPH248SubCfg" RowCount="1">
+    <Row No="0">
+        <DM name="DigitMapLongTimer" val="1600"/>
+        <DM name="DigitMapShortTimer" val="500"/>
+        <DM name="DigitMapStartTimer" val="1500"/>
+        <DM name="InterCtrl" val="524288"/>
+    </Row>
+</Tbl>
+<Tbl name="OMCICFG" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.OMCI"/>
+        <DM name="LogSwitch" val="0"/>
+        <DM name="extend1" val="0"/>
+        <DM name="extend2" val="0"/>
+        <DM name="extend3" val="0"/>
+        <DM name="extend4" val="0"/>
+        <DM name="extend5" val="0"/>
+        <DM name="extend6" val="0"/>
+        <DM name="extend7" val="0"/>
+        <DM name="continfo1" val="0"/>
+        <DM name="continfo2" val="0"/>
+        <DM name="continfo3" val="0"/>
+        <DM name="continfo4" val="0"/>
+        <DM name="continfo5" val="0"/>
+        <DM name="continfo6" val="0"/>
+        <DM name="continfo7" val="0"/>
+        <DM name="continfo8" val="0"/>
+        <DM name="extend8" val="0"/>
+        <DM name="extend9" val="0"/>
+        <DM name="extend10" val="0"/>
+        <DM name="extend11" val="0"/>
+        <DM name="extend12" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WLANBase" RowCount="2">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.WLANBase1"/>
+        <DM name="CardMode" val="1"/>
+        <DM name="BandWidth" val="0"/>
+        <DM name="CountryCode" val="0"/>
+        <DM name="11nMode" val="1"/>
+        <DM name="SGIEnabled" val="1"/>
+        <DM name="QosType" val="1"/>
+        <DM name="11acMode" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.LD1.WLANBase2"/>
+        <DM name="CardMode" val="7"/>
+        <DM name="BandWidth" val="3"/>
+        <DM name="CountryCode" val="0"/>
+        <DM name="11nMode" val="1"/>
+        <DM name="SGIEnabled" val="1"/>
+        <DM name="QosType" val="1"/>
+        <DM name="11acMode" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="WLANCfg" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.WLAN1"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="ESSID" val="CMCC-SSID1"/>
+        <DM name="ESSIDPrefix" val="CMCC-"/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.LD1.WLAN2"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="CMCC_share"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="0"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="8"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.LD1.WLAN3"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID3"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.LD1.WLAN4"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID4"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.LD1.WLAN5"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="ESSID" val="CMCC-SSID5"/>
+        <DM name="ESSIDPrefix" val="CMCC-"/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="2"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.LD1.WLAN6"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID6"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="2"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.LD1.WLAN7"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID7"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="2"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.LD1.WLAN8"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID8"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="2"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="40"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WLANCfg5GBak" RowCount="4">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.WLANBak5"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="0"/>
+        <DM name="Enable" val="1"/>
+        <DM name="ESSID" val="CMCC-SSID5"/>
+        <DM name="ESSIDPrefix" val="CMCC-"/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="32"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+        <DM name="BakValid" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.LD1.WLANBak6"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="0"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID6"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="32"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+        <DM name="BakValid" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.LD1.WLANBak7"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="0"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID7"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="32"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+        <DM name="BakValid" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.LD1.WLANBak8"/>
+        <DM name="LANDViewName" val="IGD.LD1"/>
+        <DM name="InstExist" val="0"/>
+        <DM name="Enable" val="0"/>
+        <DM name="ESSID" val="SSID8"/>
+        <DM name="ESSIDPrefix" val=""/>
+        <DM name="Priority" val="0"/>
+        <DM name="ACLPolicy" val="0"/>
+        <DM name="BeaconType" val="6"/>
+        <DM name="ESSIDHideEnable" val="0"/>
+        <DM name="BeaconEnabled" val="1"/>
+        <DM name="WEPAuthMode" val="2"/>
+        <DM name="WEPLevel" val="1"/>
+        <DM name="WEPKeyIndex" val="1"/>
+        <DM name="WPAEncryptType" val="2"/>
+        <DM name="WPAAuthMode" val="0"/>
+        <DM name="11iEncryptType" val="2"/>
+        <DM name="11iAuthMode" val="0"/>
+        <DM name="WPAGroupRekey" val="0"/>
+        <DM name="WPAEAPServerIp" val="192.168.1.1"/>
+        <DM name="WPAEAPSecret" val="12345678"/>
+        <DM name="MaxUserNum" val="32"/>
+        <DM name="VapIsolationEnable" val="0"/>
+        <DM name="BasicEncryptionModes" val="0"/>
+        <DM name="LocalSetEnable" val="0"/>
+        <DM name="BakValid" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="WLANWPS" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.LD1.WLAN1.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.LD1.WLAN2.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.LD1.WLAN3.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.LD1.WLAN4.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.LD1.WLAN5.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN5"/>
+        <DM name="Enable" val="1"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.LD1.WLAN6.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN6"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.LD1.WLAN7.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN7"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.LD1.WLAN8.WPS"/>
+        <DM name="WLANViewName" val="IGD.LD1.WLAN8"/>
+        <DM name="Enable" val="0"/>
+        <DM name="WPSMode" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="FWALG" RowCount="1">
+    <Row No="0">
+        <DM name="IsSIPAlg" val="1"/>
+        <DM name="IsFTPAlg" val="1"/>
+        <DM name="IsH323Alg" val="1"/>
+        <DM name="IsRTSPAlg" val="1"/>
+        <DM name="IsL2TPAlg" val="1"/>
+        <DM name="IsPPTPAlg" val="1"/>
+        <DM name="IsTFTPAlg" val="1"/>
+        <DM name="IsSNMPAlg" val="0"/>
+        <DM name="IsIPSECAlg" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="SNTP" RowCount="1">
+    <Row No="0">
+        <DM name="iZoneIndex" val="26"/>
+        <DM name="sPosixTimeZoneName" val="GMT+08:00"/>
+    </Row>
+</Tbl>
+<Tbl name="RIPIf" RowCount="6">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.RIPIf1"/>
+        <DM name="IfId" val="IGD.LD1"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.RIPIf2"/>
+        <DM name="IfId" val="IGD.LD1.ETH1"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.RIPIf3"/>
+        <DM name="IfId" val="IGD.LD1.ETH2"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.RIPIf4"/>
+        <DM name="IfId" val="IGD.LD1.ETH3"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.RIPIf5"/>
+        <DM name="IfId" val="IGD.LD1.ETH4"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.RIPIf6"/>
+        <DM name="IfId" val="IGD.LD1.WLAN1"/>
+        <DM name="IfRipStatus" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="UsbBakRst" RowCount="1">
+    <Row No="0">
+        <DM name="RstEnable" val="0"/>
+        <DM name="BakDir" val="config_backup"/>
+        <DM name="BakFileName" val="cmcc_128g.cfg"/>
+    </Row>
+</Tbl>
+<Tbl name="PDTCTUSERINFO" RowCount="1">
+    <Row No="0">
+        <DM name="tForcePushFlg" val="0"/>
+        <DM name="ExclusiveBindEnable" val="0"/>
+        <DM name="ItmsRegTimeOut" val="12000"/>
+        <DM name="UnconfigAlarmFlag" val="1"/>
+        <DM name="RegMode" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="QOSBasic" RowCount="1">
+    <Row No="0">
+        <DM name="Enable" val="0"/>
+        <DM name="Mode" val="0"/>
+        <DM name="MaxQCNum" val="30"/>
+        <DM name="QPEnable" val="1"/>
+        <DM name="QPAlgorithmName" val="1"/>
+        <DM name="MaxQPNum" val="10"/>
+        <DM name="QQEnable" val="1"/>
+        <DM name="QQAlgorithmName" val="1"/>
+        <DM name="QQBorrowEnable" val="1"/>
+        <DM name="QQRate" val="0"/>
+        <DM name="MaxQQNum" val="8"/>
+        <DM name="DSCPRemarkEnable" val="0"/>
+        <DM name="VlanprioRemarkEnable" val="0"/>
+        <DM name="QQDwrrNum" val="7"/>
+        <DM name="ConsiderAtmQosEnable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="MgtServer" RowCount="1">
+    <Row No="0">
+        <DM name="URL" val="http://RMS.hb.chinamobile.com:5481"/>
+        <DM name="UserName" val="cpe"/>
+        <DM name="Password" val="cpe"/>
+        <DM name="PeriodicInformEnable" val="1"/>
+        <DM name="PeriodicInformInterval" val="43200"/>
+        <DM name="ParameterKey" val=""/>
+        <DM name="ConnectionRequestURL" val="58000"/>
+        <DM name="ConnectionRequestUsername" val="RMS"/>
+        <DM name="ConnectionRequestPassword" val="RMS"/>
+        <DM name="UpgradesManaged" val="0"/>
+        <DM name="Event" val=""/>
+        <DM name="DefaultWan" val=""/>
+        <DM name="SessionRetryTimes" val="30:30:30:30:30:30:30:30:30:30:60:300:600:3600"/>
+        <DM name="SupportCertAuth" val="0"/>
+        <DM name="Tr069Enable" val="1"/>
+        <DM name="MWSURL" val="http://0.0.0.0:9090"/>
+        <DM name="InfoStat" val="0"/>
+        <DM name="InfoDescption" val="3"/>
+        <DM name="AcsStat" val="0"/>
+        <DM name="AcsDescption" val="0"/>
+        <DM name="BoolMode" val="3"/>
+    </Row>
+</Tbl>
+<Tbl name="QosCvpA" RowCount="1">
+    <Row No="0">
+        <DM name="VlanprioRemarkMode" val="0"/>
+        <DM name="ModeName" val="TR069,VOIP,IPTV,INTERNET"/>
+    </Row>
+</Tbl>
+<Tbl name="QOSShaper" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.QOS.QS1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="Status" val="1"/>
+        <DM name="Interface" val="WAN"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="ShapingBurstSize" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="QOSQueue" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.QOS.QQ1"/>
+        <DM name="QueueKey" val="1"/>
+        <DM name="QueueNum" val="1"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.QOS.QQ2"/>
+        <DM name="QueueKey" val="2"/>
+        <DM name="QueueNum" val="2"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.QOS.QQ3"/>
+        <DM name="QueueKey" val="3"/>
+        <DM name="QueueNum" val="3"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.QOS.QQ4"/>
+        <DM name="QueueKey" val="4"/>
+        <DM name="QueueNum" val="4"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.QOS.QQ5"/>
+        <DM name="QueueKey" val="5"/>
+        <DM name="QueueNum" val="5"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.QOS.QQ6"/>
+        <DM name="QueueKey" val="6"/>
+        <DM name="QueueNum" val="6"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.QOS.QQ7"/>
+        <DM name="QueueKey" val="7"/>
+        <DM name="QueueNum" val="7"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.QOS.QQ8"/>
+        <DM name="QueueKey" val="8"/>
+        <DM name="QueueNum" val="8"/>
+        <DM name="Enable" val="1"/>
+        <DM name="Status" val="1"/>
+        <DM name="QueueBufferLength" val="0"/>
+        <DM name="Weight" val="0"/>
+        <DM name="QueueInterface" val="WAN"/>
+        <DM name="SchedulerAlgorithm" val="SP"/>
+        <DM name="ShapingRate" val="0"/>
+        <DM name="DropAlgorithm" val="DT"/>
+        <DM name="Rate" val="0"/>
+        <DM name="Burst" val="0"/>
+        <DM name="Ceil" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="Tr069Queue" RowCount="1">
+    <Row No="0">
+        <DM name="QueueNum" val="1"/>
+        <DM name="DSCPMark" val="-1"/>
+        <DM name="VlanPriorityReMark" val="-1"/>
+    </Row>
+</Tbl>
+<Tbl name="MobileAppInfo" RowCount="1">
+    <Row No="0">
+        <DM name="DpMgtURL" val="189cube.com"/>
+        <DM name="DpPort" val="12112"/>
+        <DM name="SpMgtURL" val="211.137.55.53"/>
+        <DM name="SpPort" val="9070"/>
+        <DM name="ForceHbEnable" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="IPV4RESENABLE" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.IPV4RESENABLE1"/>
+        <DM name="Enable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="FTPServerCfg" RowCount="1">
+    <Row No="0">
+        <DM name="FtpEnable" val="0"/>
+        <DM name="FtpWanEnable" val="0"/>
+        <DM name="FtpLanEnable" val="0"/>
+        <DM name="ServerPort" val="21"/>
+        <DM name="LanServerPort" val="21"/>
+        <DM name="UserCfg" val="0"/>
+        <DM name="Ftp_Sprtwl_Mode" val="1"/>
+        <DM name="FtpAnon" val="0"/>
+        <DM name="WanID0" val=""/>
+        <DM name="WanID1" val=""/>
+        <DM name="WanID2" val=""/>
+        <DM name="WanID3" val=""/>
+        <DM name="WanID4" val=""/>
+        <DM name="WanID5" val=""/>
+        <DM name="WanID6" val=""/>
+        <DM name="WanID7" val=""/>
+        <DM name="MaxClient" val="5"/>
+        <DM name="MaxPerIp" val="5"/>
+        <DM name="MaxRate" val="24576000"/>
+    </Row>
+</Tbl>
+<Tbl name="SambaCfg" RowCount="1">
+    <Row No="0">
+        <DM name="MaxConn" val="3"/>
+        <DM name="NetbiosName" val="smbshare"/>
+        <DM name="WorkGroup" val="workgroup"/>
+        <DM name="AuthType" val="1"/>
+        <DM name="EnableSmb" val="1"/>
+        <DM name="EnableSmbLan" val="1"/>
+        <DM name="EnableSmbWan" val="0"/>
+        <DM name="AutoRun" val="0"/>
+        <DM name="GuestOk" val="0"/>
+        <DM name="UserCfg" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="TelnetUser" RowCount="2">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.TelnetUser1"/>
+        <DM name="Type" val="LAN"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.TelnetUser2"/>
+        <DM name="Type" val="WAN"/>
+    </Row>
+</Tbl>
+<Tbl name="TelnetCfg" RowCount="1">
+    <Row No="0">
+        <DM name="TS_Enable" val="0"/>
+        <DM name="Wan_Enable" val="0"/>
+        <DM name="Lan_Enable" val="0"/>
+        <DM name="TS_Port" val="23"/>
+        <DM name="Max_Con_Num" val="5"/>
+        <DM name="ProcType" val="0"/>
+        <DM name="Lan_EnableAfterOlt" val="1"/>
+        <DM name="WanWebLinkToTS" val="1"/>
+        <DM name="ProcFlag" val="0"/>
+        <DM name="TSLan_Port" val="23"/>
+        <DM name="TS_Sprtwl_Mode" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="PPPTimePlc" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.PPPTimePlc1"/>
+        <DM name="IntervalCnt" val="5"/>
+        <DM name="TimePlc" val="60;60;60;60;60;"/>
+    </Row>
+</Tbl>
+<Tbl name="DNSPlcCfg" RowCount="1">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.DNSPlcCfg1"/>
+        <DM name="DpiDNSSwitch" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="DSSCfg" RowCount="3">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.DSSCfg"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="IsAuto" val="0"/>
+        <DM name="GuaSrc" val="7"/>
+        <DM name="GuaNum" val="1"/>
+        <DM name="Gua1" val="::"/>
+        <DM name="GuaPrefixLen" val="0"/>
+        <DM name="Gua2" val="::"/>
+        <DM name="Gua2PrefixLen" val="0"/>
+        <DM name="Gua3" val="::"/>
+        <DM name="Gua3PrefixLen" val="0"/>
+        <DM name="DnsV6Src" val="7"/>
+        <DM name="Dns1V6" val="::"/>
+        <DM name="Dns2V6" val="::"/>
+        <DM name="Dns3V6" val="::"/>
+        <DM name="GatewayV6Src" val="7"/>
+        <DM name="GatewayV6" val="::"/>
+        <DM name="IsPd" val="0"/>
+        <DM name="PdNum" val="0"/>
+        <DM name="PrefixNum" val="1"/>
+        <DM name="IsPdAddr" val="0"/>
+        <DM name="LLA" val="::"/>
+        <DM name="PrefixEnable" val="0"/>
+        <DM name="PrefixSrc" val="3"/>
+        <DM name="GuaAlias" val=""/>
+        <DM name="PrefixAlias" val=""/>
+        <DM name="DomainName" val=""/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCPPP1.DSSCfg"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="IsAuto" val="0"/>
+        <DM name="GuaSrc" val="7"/>
+        <DM name="GuaNum" val="1"/>
+        <DM name="Gua1" val="::"/>
+        <DM name="GuaPrefixLen" val="0"/>
+        <DM name="Gua2" val="::"/>
+        <DM name="Gua2PrefixLen" val="0"/>
+        <DM name="Gua3" val="::"/>
+        <DM name="Gua3PrefixLen" val="0"/>
+        <DM name="DnsV6Src" val="7"/>
+        <DM name="Dns1V6" val="::"/>
+        <DM name="Dns2V6" val="::"/>
+        <DM name="Dns3V6" val="::"/>
+        <DM name="GatewayV6Src" val="7"/>
+        <DM name="GatewayV6" val="::"/>
+        <DM name="IsPd" val="0"/>
+        <DM name="PdNum" val="0"/>
+        <DM name="PrefixNum" val="1"/>
+        <DM name="IsPdAddr" val="0"/>
+        <DM name="LLA" val="::"/>
+        <DM name="PrefixEnable" val="1"/>
+        <DM name="PrefixSrc" val="3"/>
+        <DM name="GuaAlias" val=""/>
+        <DM name="PrefixAlias" val=""/>
+        <DM name="DomainName" val=""/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.DSSCfg"/>
+        <DM name="WANCViewName" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="IsAuto" val="0"/>
+        <DM name="GuaSrc" val="7"/>
+        <DM name="GuaNum" val="1"/>
+        <DM name="Gua1" val="::"/>
+        <DM name="GuaPrefixLen" val="0"/>
+        <DM name="Gua2" val="::"/>
+        <DM name="Gua2PrefixLen" val="0"/>
+        <DM name="Gua3" val="::"/>
+        <DM name="Gua3PrefixLen" val="0"/>
+        <DM name="DnsV6Src" val="7"/>
+        <DM name="Dns1V6" val="::"/>
+        <DM name="Dns2V6" val="::"/>
+        <DM name="Dns3V6" val="::"/>
+        <DM name="GatewayV6Src" val="7"/>
+        <DM name="GatewayV6" val="::"/>
+        <DM name="IsPd" val="0"/>
+        <DM name="PdNum" val="0"/>
+        <DM name="PrefixNum" val="1"/>
+        <DM name="IsPdAddr" val="0"/>
+        <DM name="LLA" val="::"/>
+        <DM name="PrefixEnable" val="0"/>
+        <DM name="PrefixSrc" val="3"/>
+        <DM name="GuaAlias" val=""/>
+        <DM name="PrefixAlias" val=""/>
+        <DM name="DomainName" val=""/>
+    </Row>
+</Tbl>
+<Tbl name="PrefixCfg" RowCount="3">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.PrefixCfg1"/>
+        <DM name="Prefix" val="::"/>
+        <DM name="PrefixLen" val="0"/>
+        <DM name="Autoconf" val="1"/>
+        <DM name="Onlink" val="1"/>
+        <DM name="PreferLifetime" val="4294967295"/>
+        <DM name="ValidLifetime" val="4294967295"/>
+        <DM name="Delegation" val="3"/>
+        <DM name="WorkIfID" val="IGD.LD1"/>
+        <DM name="BindWANCID" val="IGD.WD1.WCD1.WCIP1"/>
+        <DM name="Origin" val="2"/>
+        <DM name="WANMask" val="::"/>
+        <DM name="WANMaskLen" val="0"/>
+        <DM name="LANMask" val="::"/>
+        <DM name="LANMaskLen" val="0"/>
+        <DM name="Enable" val="0"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.PrefixCfg2"/>
+        <DM name="Prefix" val="::"/>
+        <DM name="PrefixLen" val="0"/>
+        <DM name="Autoconf" val="1"/>
+        <DM name="Onlink" val="1"/>
+        <DM name="PreferLifetime" val="4294967295"/>
+        <DM name="ValidLifetime" val="4294967295"/>
+        <DM name="Delegation" val="3"/>
+        <DM name="WorkIfID" val="IGD.LD1"/>
+        <DM name="BindWANCID" val="IGD.WD1.WCD1.WCPPP1"/>
+        <DM name="Origin" val="2"/>
+        <DM name="WANMask" val="::"/>
+        <DM name="WANMaskLen" val="0"/>
+        <DM name="LANMask" val="::"/>
+        <DM name="LANMaskLen" val="0"/>
+        <DM name="Enable" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.PrefixCfg3"/>
+        <DM name="Prefix" val="::"/>
+        <DM name="PrefixLen" val="0"/>
+        <DM name="Autoconf" val="1"/>
+        <DM name="Onlink" val="1"/>
+        <DM name="PreferLifetime" val="4294967295"/>
+        <DM name="ValidLifetime" val="4294967295"/>
+        <DM name="Delegation" val="3"/>
+        <DM name="WorkIfID" val="IGD.LD1"/>
+        <DM name="BindWANCID" val="IGD.WD1.WCD1.WCIP2"/>
+        <DM name="Origin" val="2"/>
+        <DM name="WANMask" val="::"/>
+        <DM name="WANMaskLen" val="0"/>
+        <DM name="LANMask" val="::"/>
+        <DM name="LANMaskLen" val="0"/>
+        <DM name="Enable" val="0"/>
+    </Row>
+</Tbl>
+<Tbl name="E8OPT16S" RowCount="8">
+    <Row No="0">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT16S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="1">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT16S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="2">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT16S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="3">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP1.E8OPT16S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="4">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT16S1"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="5">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT16S2"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="6">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT16S3"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+    <Row No="7">
+        <DM name="ViewName" val="IGD.WD1.WCD1.WCIP2.E8OPT16S4"/>
+        <DM name="Enable" val="0"/>
+        <DM name="SubType" val="34"/>
+        <DM name="SubValue" val="0"/>
+        <DM name="SubMode" val="2"/>
+        <DM name="StaticRecord" val="1"/>
+    </Row>
+</Tbl>
+<Tbl name="BucpeCounter" RowCount="1">
+    <Row No="0">
+        <DM name="SuccessTask" val="0"/>
+        <DM name="FailTask" val="0"/>
+        <DM name="FailInform" val="0"/>
+        <DM name="SuccessInform" val="0"/>
+        <DM name="FailResult" val="0"/>
+        <DM name="SuccessResult" val="0"/>
+    </Row>
+</Tbl>
+</DB>

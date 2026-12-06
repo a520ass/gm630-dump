@@ -1,0 +1,47 @@
+<%
+var mac     = getenv("SHOPMAC");
+var token   = getenv("ACCESS_TOKEN");
+var tmp_url = getenv("SHOPURL");
+var goshop_mark = getenv("GOSHOP");
+if("succ" == goshop_mark || "error" == goshop_mark)
+{
+unsetenv("GOSHOP");
+unsetenv("SHOPMAC");
+unsetenv("ACCESS_TOKEN");
+unsetenv("SHOPURL");
+unsetenv("SHOPRES");
+}
+if("error" == goshop_mark)
+{
+%>
+去商城出错
+<%
+}
+else
+{
+%>
+<head>
+<script type="text/javascript">
+function gotoUrl()
+{
+var url = "gotoshop_getURL.gch";
+<%
+if("succ" == goshop_mark)
+{
+%>
+var js_ser   = '<%=tmp_url;%>';
+var js_token = '<%=token;%>';
+var js_mac   = new String('<%=mac;%>').replace(/:/g,'');
+url = "https://" + js_ser + "/appmarket?token=" + js_token + "&MAC=" + js_mac;
+<%
+}
+%>
+window.location.href = url;
+}
+setTimeout("gotoUrl()",3000);
+</script>
+</head>
+<body>正在获取数据中...</body>
+<%
+}
+%>

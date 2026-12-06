@@ -1,0 +1,118 @@
+<script language="javascript">
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(114, "&?error_114;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(122, "&?error_122;");
+str[6]   = new Array(009, "&?ponerror_009;");
+
+return getMsgFormArray(str, arguments);
+}
+function checkString(value)
+{
+var length = value.length;
+for(var j = 0 ;j < length; j++)
+{
+var xx = value.charCodeAt(j);
+if(!(xx >= 0 && xx <= 255))
+{
+return false;
+}
+}
+return true;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+var msg;
+if (errstr != "SUCC")
+{
+var errpara = getValue("IF_ERRORPARAM");
+if (errpara != "SUCC")
+{
+if (document.getElementById("Fnt"+errpara) == null)
+{
+msg = getmsg(122);
+ShowErrorForCom(null, null, msg);
+}
+else
+{
+msg = getmsg(118, "Fnt"+errpara);
+ShowErrorForCom("Frm"+errpara, null, msg);
+}
+}
+else
+{
+msg = getmsg(122);
+ShowErrorForCom(null, null, msg);
+}
+}
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslSetValue("Frm_UserName","UserName");
+if("1" == "<%=getenv("Right");%>")
+{
+jslEnable("Btn_SNReg","Frm_UserName");
+}
+else
+{
+DisableALL();
+}
+}
+function pageCheckValue()
+{
+var msg;
+var Sn = getValue("Frm_UserName");
+if(checkString(Sn) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(checkStrLengthRange(Sn, 1, 24) == -3)
+{
+msg = getmsg(102,1,24);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(checkStrLengthRange(Sn, 1, 24) == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+for(var i=0;i<Sn.length;i++)
+{
+if(Sn.charCodeAt(i) == 32)
+{
+msg = getmsg(009);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+}
+return true;
+}
+function SNReg()
+{
+if(pageCheckValue() == true)
+{
+setValue("IF_ACTION","SNRegister");
+jslSetValue("UserName","Frm_UserName");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

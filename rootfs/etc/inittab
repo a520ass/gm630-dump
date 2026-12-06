@@ -1,0 +1,5 @@
+::shutdown:/sbin/swapoff -a
+::sysinit:/etc/init.d/rcS
+::respawn:/sbin/getty ttyAMA0 115200
+::ctrlaltdel:/bin/umount -a -r
+

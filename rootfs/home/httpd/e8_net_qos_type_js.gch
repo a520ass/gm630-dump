@@ -1,0 +1,776 @@
+<script language="javascript">
+var QOSR_PARA = new Array(
+"ViewName",
+"Order",
+"Status",
+"ProtocolList",
+"VlanPrioMark",
+"DscpMark",
+"TcMark",
+"PolicerQueue",
+"ClassQueue"
+);
+var QOST_PARA = new Array(
+"ViewName",
+"Status",
+"Type",
+"Max",
+"Min",
+"ProtocolList"
+);
+var QOSTYPE_PARA = new Array(
+"Type"
+);
+var QOSRULETYPE_PARA = new Array(
+"SMAC",
+"DMAC",
+"8021P",
+"SIP",
+"DIP",
+"SPORT",
+"DPORT",
+"TOS",
+"DSCP",
+"IPPrecedence",
+"LANInterface",
+"TC",
+"WANInterface",
+"FLOWLABEL",
+"VLANID"
+);
+var PAGERULETYPE_PARA = new Array(
+"&?qos_t007;",
+"&?qos_t020;",
+"802.1P",
+"&?qos_t008;",
+"&?qos_t009;",
+"&?route003;",
+"&?qos_c006;",
+"&?qos_t012;",
+"&?qos_t013;",
+"&?qos_qp007;",
+"&?qos_t014;",
+"&?qos_t019;",
+"&?ipfl011;",
+"&?qos_t021;",
+"&?vlanid;"
+);
+var index ="";
+
+
+function getmsg(id)
+{
+
+var str     = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(108, "&?error_108;");
+str[2]   = new Array(109, "&?error_109;");
+str[3]   = new Array(110, "&?error_110;");
+str[4]   = new Array(115, "&?error_115;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+str[7]   = new Array(118, "&?error_118;");
+str[8]   = new Array(119, "&?error_119;");
+str[9]   = new Array(122, "&?error_122;");
+str[10]  = new Array(127, "&?error_127;");
+str[11]  = new Array(141, "&?error_141;");
+str[12]  = new Array(180, "&?error_180;");
+str[13]  = new Array(181, "&?error_181;");
+str[14]  = new Array(182, "&?error_182;");
+
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+moveErrLayer(593,120);
+getObj("fSubmit").action = url;
+var msg = "";
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+showTable();
+var Order = getValue("IF_ORDER");
+setValue("Frm_Order", Order);
+if(Order == "NULL" || Order == "")
+{
+jslDisable("add","modify");
+}
+}
+
+
+function getImage(src, strmethod,id)
+{
+return ("<input type=\"button\" id=\""+id+"\"  onclick=\""+ strmethod
++"\" class=\"hand\" style=\"width:20px;height:20px;border:0px;padding:2px;cursor:pointer;background:url("+src+");\">");
+}
+
+function addline(index)
+{
+var newline = getObj("Class_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < QOSTYPE_PARA.length ; i++)
+{
+var j = 0;
+var moduleValue = HTMLEnCode(getValue(QOSTYPE_PARA[i]+index));
+for(; j < QOSRULETYPE_PARA.length; j++)
+{
+if(moduleValue == HTMLEnCode(QOSRULETYPE_PARA[j]))
+{
+break;
+}
+}
+if(j < QOSRULETYPE_PARA.length)
+{
+newline.insertCell(-1).innerHTML = HTMLEnCode(PAGERULETYPE_PARA[j]);
+}
+else
+{
+newline.insertCell(-1).innerHTML = moduleValue;
+}
+}
+newline.insertCell(-1).innerHTML=getImage("img/button_modify.gif", "Modify("+index+")","Btn_Modify"+index);
+newline.insertCell(-1).innerHTML=getImage("img/button_delete.gif", "Delete("+index+")","Btn_Delete"+index);
+}
+
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Class_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 3;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function OrderSelect()
+{
+setValue("IF_ORDER",getValue("Frm_Order"));
+DisableALL();
+getObj("fSubmit").submit();
+}
+function delLANOption(obj, optionValue)
+{
+var optionNum = -1;
+for (var i = 0; i < obj.length; i++)
+{
+if(optionValue == obj.options[i].value)
+{
+optionNum = i;
+break;
+}
+}
+if(-1 != optionNum)
+{
+for (var j = optionNum; j < obj.length - 1 ; j++)
+{
+var name = obj.options[j+1].value;
+var text = obj.options[j+1].text;
+obj.options[j] = new Option(text, name);
+}
+obj.length = obj.length - 1;
+}
+}
+function copySelList(srcObj, dstObj)
+{
+dstObj.length = srcObj.length;
+for( i = 0; i < dstObj.length; i++)
+{
+dstObj.options[i] = new Option();
+dstObj.options[i].value = srcObj.options[i].value;
+dstObj.options[i].text  = srcObj.options[i].text;
+}
+}
+function QosTypeSelect()
+{
+var value = getValue("Frm_Type");
+if(value == "LANInterface")
+{
+jslDiDisplay("minimumtd","maxtd","WanoutIntf1","WanoutIntf2");
+jslEnDisplay("visitport1td","visitport2td");
+delLANOption(getObj("Frm_VisitPort1"), "IGD.LD1");
+copySelList(getObj("Frm_VisitPort1"), getObj("Frm_VisitPort2"));
+}
+else if (value == "WANInterface")
+{
+jslDiDisplay("minimumtd","maxtd","visitport1td","visitport2td");
+jslEnDisplay("WanoutIntf1","WanoutIntf2");
+copySelList(getObj("Frm_WanoutIntf1"), getObj("Frm_WanoutIntf2"));
+}
+else
+{
+jslDiDisplay("visitport1td","visitport2td","WanoutIntf1","WanoutIntf2");
+jslEnDisplay("minimumtd","maxtd");
+}
+}
+function MACCheck(name)
+{
+var msg = "";
+var value = getValue("Frm_"+name);
+
+if(checkNull(getValue("Frm_"+name)) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if(value != "")
+{
+var array = new Array();
+var macValue = "";
+array  = value.split("-");
+for( var j=0 ; j< array.length ; j++)
+{
+macValue = macValue + array[j];
+if(j < (array.length - 1))
+{
+macValue = macValue + ":";
+}
+}
+if(checkMACAddress(macValue) == true)
+{
+return true;
+}
+}
+msg = getmsg(110);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+function check2IP(startip,endip)
+{
+var minParts = startip.split(".");
+var maxParts = endip.split(".");
+for( var i = 0; i < 4; i++)
+{
+if( parseInt((minParts[i]),10) > parseInt((maxParts[i]),10) )
+{
+return  false;
+}
+else if( parseInt((minParts[i]),10) < parseInt((maxParts[i]),10) )
+{
+return true;
+}
+}
+return true ;
+}
+function ipCheckValue(name)
+{
+var msg = "";
+if(checkNull(getValue("Frm_"+name)) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if((checkIpAddress(getValue("Frm_"+name))!= true)&&(checkIPV6Address(getValue("Frm_"+name)) != true))
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if(getValue("Frm_"+name) == "0.0.0.0")
+{
+msg = getmsg(141);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if(getValue("Frm_"+name) == "127.0.0.1")
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if(getValue("Frm_"+name) == "255.255.255.255")
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+return true;
+}
+function intCheck(name, value1, value2)
+{
+var check;
+var msg = "";
+check = checkIntegerRange(getValue("Frm_"+name), value1, value2);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116, value1, value2);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+return true;
+}
+function TypeCheck()
+{
+if(document.getElementById("modify").style.display == "")
+{
+return true;
+}
+var msg = "";
+var num = getValue("IF_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+if(getValue("Frm_Type") == getValue("Type"+i))
+{
+msg = getmsg(181);
+ShowErrorForCom(null, null, msg);
+return false;
+}
+}
+}
+return true;
+}
+function TypeCheckMinMax()
+{
+var msg = "";
+var typeValue = getValue("Frm_Type");
+if(typeValue == "SMAC" || typeValue == "DMAC")
+{
+if(MACCheck("Min") == false)
+return false;
+if(MACCheck("Max") == false)
+return false;
+if(getValue("Frm_Max") < getValue("Frm_Min"))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if(typeValue == "8021P")
+{
+if(intCheck("Min", 0, 7) == false)
+return false;
+if(intCheck("Max", 0, 7) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "SIP")
+{
+if(ipCheckValue("Min") == false)
+return false;
+if(ipCheckValue("Max") == false)
+return false;
+if((check2IP(getValue("Frm_Min"),getValue("Frm_Max")))!= true)
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "DIP")
+{
+if(ipCheckValue("Min") == false)
+return false;
+if(ipCheckValue("Max") == false)
+return false;
+if((check2IP(getValue("Frm_Min"),getValue("Frm_Max")))!= true)
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "SPORT")
+{
+if(intCheck("Min", 0, 65535) == false)
+return false;
+if(intCheck("Max", 0, 65535) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "DPORT")
+{
+if(intCheck("Min", 0, 65535) == false)
+return false;
+if(intCheck("Max", 0, 65535) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "TOS")
+{
+if(intCheck("Min", 0, 255) == false)
+return false;
+if(intCheck("Max", 0, 255) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "DSCP")
+{
+if(intCheck("Min", 0, 63) == false)
+return false;
+if(intCheck("Max", 0, 63) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if (typeValue == "IPPrecedence")
+{
+if(intCheck("Min", 0, 7) == false)
+return false;
+if(intCheck("Max", 0, 7) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if(typeValue == "LANInterface")
+{
+
+if(checkNull(getValue("Frm_VisitPort1")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_VisitPort1", "Fnt_VisitPort1", msg);
+return false;
+}
+
+if(checkNull(getValue("Frm_VisitPort2")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_VisitPort2", "Fnt_VisitPort2", msg);
+return false;
+}
+}
+else if (typeValue == "TC")
+{
+if(intCheck("Min", 0, 255) == false)
+return false;
+if(intCheck("Max", 0, 255) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if(typeValue == "WANInterface")
+{
+if(checkNull(getValue("Frm_WanoutIntf1")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_WanoutIntf1", "Fnt_WanoutIntf1", msg);
+return false;
+}
+if(checkNull(getValue("Frm_WanoutIntf2")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_WanoutIntf2", "Fnt_WanoutIntf2", msg);
+return false;
+}
+}
+else if (typeValue == "FLOWLABEL")
+{
+if(intCheck("Min", 0, 1048575) == false)
+return false;
+if(intCheck("Max", 0, 1048575) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+else if  (typeValue == "VLANID")
+{
+if(intCheck("Min", -1, 4095) == false)
+return false;
+if(intCheck("Max", -1, 4095) == false)
+return false;
+if(parseInt(getValue("Frm_Max")) < parseInt(getValue("Frm_Min")))
+{
+msg = getmsg(180);
+ShowErrorForCom("Frm_Max", null, msg);
+return false;
+}
+}
+}
+function PortCheck()
+{
+var msg          = "";
+var havePortType = 0;
+var num          = getValue("IF_INSTNUM");
+for(var i = 0; i < num; i++)
+{
+if( (getObj("modify").style.display == "") && (i == index) )
+{
+continue;
+}
+if(getValue("Type"+i) == "SPORT" || getValue("Type"+i) == "DPORT")
+{
+havePortType = 1;
+break;
+}
+}
+if(1 == havePortType || getValue("Frm_Type") == "SPORT" || getValue("Frm_Type") == "DPORT")
+{
+if(document.getElementById("Frm_TCP").checked != true
+&& document.getElementById("Frm_UDP").checked != true)
+{
+msg = getmsg(182);
+ShowErrorForCom(null, null, msg);
+return false;
+}
+}
+return true;
+}
+function pageCheckValue()
+{
+
+if (TypeCheck() == false)
+return false;
+
+if (TypeCheckMinMax() == false)
+return false;
+
+if (PortCheck() == false)
+return false;
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(QOST_PARA);
+
+var protocol_value= "";
+if(document.getElementById("Frm_TCP").checked == true)
+{
+protocol_value = protocol_value + "TCP";
+}
+if(document.getElementById("Frm_UDP").checked == true)
+{
+if(protocol_value != "")
+{
+protocol_value = protocol_value + ",";
+}
+protocol_value = protocol_value + "UDP";
+}
+if(document.getElementById("Frm_ICMP").checked == true)
+{
+if(protocol_value != "")
+{
+protocol_value = protocol_value + ",";
+}
+protocol_value = protocol_value + "ICMP";
+}
+if(document.getElementById("Frm_ICMPv6").checked == true)
+{
+if(protocol_value != "")
+{
+protocol_value = protocol_value + ",";
+}
+protocol_value = protocol_value + "ICMPv6";
+}
+if(document.getElementById("Frm_RTP").checked == true)
+{
+if(protocol_value != "")
+{
+protocol_value = protocol_value + ",";
+}
+protocol_value = protocol_value + "RTP";
+}
+setValue("ProtocolList",protocol_value);
+
+jslSetValue("Type","Frm_Type");
+if(getValue("Frm_Type") == "LANInterface")
+{
+jslSetValue("Min","Frm_VisitPort1");
+jslSetValue("Max","Frm_VisitPort2");
+}
+else if(getValue("Frm_Type") == "WANInterface")
+{
+jslSetValue("Min","Frm_WanoutIntf1");
+jslSetValue("Max","Frm_WanoutIntf2");
+}
+else
+{
+jslSetValue("Min","Frm_Min");
+jslSetValue("Max","Frm_Max");
+}
+}
+function ModifyGetValue(i)
+{
+
+
+
+document.getElementById("Frm_TCP").checked  = false;
+document.getElementById("Frm_UDP").checked  = false;
+document.getElementById("Frm_ICMP").checked = false;
+document.getElementById("Frm_ICMPv6").checked = false;
+document.getElementById("Frm_RTP").checked  = false;
+
+var protocol = getValue("ProtocolList"+i);
+var array = new Array();
+if(protocol != "")
+{
+array  = protocol.split(",");
+for( var j=0 ; j< array.length ; j++)
+{
+if(array[j] == "TCP")
+{
+document.getElementById("Frm_TCP").checked  = true;
+}
+else if(array[j] == "UDP")
+{
+document.getElementById("Frm_UDP").checked  = true;
+}
+else if(array[j] == "ICMP")
+{
+document.getElementById("Frm_ICMP").checked = true;
+}
+else if(array[j] == "ICMPv6")
+{
+document.getElementById("Frm_ICMPv6").checked = true;
+}
+else if(array[j] == "RTP")
+{
+document.getElementById("Frm_RTP").checked  = true;
+}
+}
+}
+
+var incObj = getObj("Frm_Type");
+jslDoShowComboBox("Frm_Type", "Type"+i);
+
+QosTypeSelect();
+
+if(getValue("Frm_Type") == "LANInterface")
+{
+jslSetValue("Frm_VisitPort1","Min"+i);
+jslSetValue("Frm_VisitPort2","Max"+i);
+}
+else if (getValue("Frm_Type") == "WANInterface")
+{
+jslSetValue("Frm_WanoutIntf1","Min"+i);
+jslSetValue("Frm_WanoutIntf2","Max"+i);
+}
+else
+{
+jslSetValue("Frm_Min","Min"+i);
+jslSetValue("Frm_Max","Max"+i);
+}
+}
+function Modify(i)
+{
+document.getElementById("add").style.display="none";
+document.getElementById("modify").style.display="";
+document.getElementById("back").style.display="";
+ModifyGetValue(i);
+index=i;
+}
+function Add()
+{
+var number = getValue("IF_INSTNUM");
+document.getElementById("add").style.display="";
+document.getElementById("modify").style.display="none";
+if((getValue("Frm_Type") != "LANInterface") && (getValue("Frm_Type") != "SMAC") && (getValue("Frm_Type") != "SIP") && (getValue("Frm_Type") != "DIP") && (getValue("Frm_Type") != "DMAC")&& (getValue("Frm_Type") != "EtherType"))
+{
+ReSetValueRmZero("Frm_Min");
+ReSetValueRmZero("Frm_Max");
+}
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "new");
+setValue("IF_INDEX", "-1");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function ModifySubmit()
+{
+var number = getValue("IF_INSTNUM");
+if((getValue("Frm_Type") != "LANInterface")
+&& (getValue("Frm_Type") != "SMAC")
+&& (getValue("Frm_Type") != "DMAC")
+&& (getValue("Frm_Type") != "SIP")
+&& (getValue("Frm_Type") != "DIP")
+&& (getValue("Frm_Type") != "EtherType"))
+{
+ReSetValueRmZero("Frm_Min");
+ReSetValueRmZero("Frm_Max");
+}
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_INDEX",index);
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function Delete(i)
+{
+var number = getValue("IF_INSTNUM");
+setValue("IF_ACTION", "delete");
+setValue("IF_INDEX",i);
+DisableALL();
+getObj("fSubmit").submit();
+}
+function back4add()
+{
+var number = getValue("IF_INSTNUM");
+DisableALL();
+setValue("IF_ORDER",getValue("Frm_Order"));
+getObj("fSubmit").submit();
+}
+</script>

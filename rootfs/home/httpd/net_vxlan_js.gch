@@ -1,0 +1,538 @@
+<script language="javascript">
+var VLANSET_PARA = new Array(
+"RemoteIP",
+"Enable",
+"WANCViewName",
+"VNI",
+"VLANENABLE",
+"VLAN",
+"WorkMode",
+"MaxMTUSize",
+"IPAddress",
+"SubnetMask",
+"DefaultGateway",
+"AddressingType",
+"NATEnabled",
+"DNSServers_Master",
+"DNSServers_Slave",
+"bitBind",
+);
+
+var TABLE_SHOW_PARA ={
+"modifyFunc": "VlanItemModify",
+"deleteFunc": "VlanItemDelete"
+};
+var CLASS_PARA = new Array(
+"vlan",
+"vlanid",
+"vlanaddr",
+"subnet",
+"open"
+);
+var index = -1;
+function getmsg(id)
+{
+var str = new Array();
+str[0] = new Array(101, "&?error_101;");
+str[1] = new Array(102, "&?error_102;");
+str[2] = new Array(103, "&?error_103;");
+str[3] = new Array(114, "&?error_114;");
+str[4] = new Array(115, "&?error_115;");
+str[5] = new Array(116, "&?error_116;");
+str[6] = new Array(117, "&?error_117;");
+str[7] = new Array(108, "&?error_108;");
+str[8] = new Array(141, "&?error_141;");
+return getMsgFormArray(str, arguments);
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var msg = "";
+var tem = checkIntegerRange(value,min,max);
+if(tem == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_Integer(value,Frm,Fnt)
+{
+var msg = "";
+if(checkNull(value) == false)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if(checkInteger(value) != true)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function checkLanIPAddress(lanip,Frm,Fnt)
+{
+var msg = "";
+if(checkNull(lanip) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if(checkIpAddress(lanip) != true)
+{
+msg = getmsg(108);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if(lanip == "0.0.0.0")
+{
+msg = getmsg(141);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+if(CheckSpecialIp(lanip) != true)
+{
+msg = getmsg(108);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function CheckSpecialIp(value)
+{
+var ip;ip = value.split('.');
+if(Number(ip[0])==127)
+{
+return false ;
+}
+else if(Number(ip[0])>=224)
+{
+return false ;
+}
+else if(Number(ip[0])<1)
+{
+return false ;
+}
+return true;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(600,120);
+showTable();
+clearModifyValue();
+Chang_WorkMode();
+Select_VLANMode();
+}
+function showTable()
+{
+var instNum = 0;
+instNum = getValue("IF_INSTNUM");
+if(instNum > 0 )
+{
+for(var i = 0; i < instNum; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Table_VLAN_CONFIG").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "");
+}
+}
+function addline(instIndex)
+{
+var newline,paraObjId,clickFunc;
+newline = getObj("Table_VLAN_CONFIG").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+
+
+paraObjId = "open"+instIndex;
+var en_value = getValue("Enable"+instIndex);
+newline.insertCell(-1).innerHTML = getCheckbox(paraObjId, 8);
+if(en_value == 1)
+{
+setChecked(paraObjId, true);
+}
+else
+{
+setChecked(paraObjId, false);
+}
+newline.insertCell(-1).innerHTML = getValue("RemoteIP"+instIndex);
+var len = getObj("Frm_WANCViewName").options.length;
+var WANCViewName = "";
+for (var i=0;i<len;i++)
+{
+if(getValue("WANCViewName"+ instIndex) == getObj("Frm_WANCViewName").options[i].value)
+{
+WANCViewName = getObj("Frm_WANCViewName").options[i].text;
+}
+}
+newline.insertCell(-1).innerHTML = WANCViewName;
+newline.insertCell(-1).innerHTML = getValue("VNI"+instIndex);
+newline.insertCell(-1).innerHTML = getValue("MaxMTUSize"+instIndex);
+var WorkMode_value = getValue("WorkMode"+instIndex);
+if(WorkMode_value == 0)
+{
+newline.insertCell(-1).innerHTML = "&?Vxlan_006;";
+}
+else if(WorkMode_value == 1)
+{
+newline.insertCell(-1).innerHTML = "&?Vxlan_007;";
+}
+else
+{
+newline.insertCell(-1).innerHTML = "";
+}
+clickFunc = TABLE_SHOW_PARA.modifyFunc + "("+ instIndex + ")";
+newline.insertCell(-1).innerHTML = getImage("img/button_modify.gif", clickFunc,"Img_Modify"+instIndex);
+clickFunc = TABLE_SHOW_PARA.deleteFunc+ "("+ instIndex + ")";
+newline.insertCell(-1).innerHTML = getImage("img/button_delete.gif", clickFunc,"Img_Delete"+instIndex);
+}
+function clearModifyValue()
+{
+
+setChecked("br_open", false);
+setValue("br_vxlanip","");
+setValue("Frm_WANCViewName","");
+setValue("br_MTU",1440);
+setValue("WorkMode_select",0);
+setChecked("br_NATEnabled", false);
+setValue("AddressingType_select",0);
+setValue("br_IPAddress","");
+setValue("br_SubnetMask","");
+setValue("br_DefaultGateway","");
+setValue("br_DNSServers_Master","");
+setValue("br_DNSServers_Slave","");
+
+
+
+
+setValue("br_VLANID","");
+setValue("Frm_VLANMode",0);
+setValue("br_VNIID","");
+clearBitBind();
+}
+function clearBitBind()
+{
+
+<%
+var port=getenv("portnum");
+%>
+var pnum = "<%=port;%>";
+var pcount = parseInt(pnum)+1;
+if(pnum>=1)
+{
+for(var i=1; i<pcount; i++)
+{
+setChecked("Frm_bitBind"+i, false);
+}
+}
+}
+function ModifyGetValue()
+{
+
+jslPostToViewCheckBox("br_open", "Enable"+index);
+jslSetValue("br_vxlanip","RemoteIP"+index);
+jslSetValue("Frm_WANCViewName","WANCViewName"+index);
+jslSetValue("br_MTU","MaxMTUSize"+index);
+jslSetValue("WorkMode_select","WorkMode"+index);
+jslPostToViewCheckBox("br_NATEnabled", "NATEnabled"+index);
+jslSetValue("AddressingType_select", "AddressingType"+index);
+jslSetValue("br_IPAddress", "IPAddress"+index);
+jslSetValue("br_SubnetMask", "SubnetMask"+index);
+jslSetValue("br_DefaultGateway", "DefaultGateway"+index);
+jslSetValue("br_DNSServers_Master", "DNSServers_Master"+index);
+jslSetValue("br_DNSServers_Slave", "DNSServers_Slave"+index);
+
+
+
+
+jslSetValue("br_VNIID", "VNI"+index);
+jslSetValue("Frm_VLANMode", "VLANENABLE"+index);
+jslSetValue("br_VLANID", "VLAN"+index);
+var bitBind = getValue("bitBind"+index);
+var tem;
+<%
+var port=getenv("portnum");
+%>
+var pnum = "<%=port;%>";
+var pcount = parseInt(pnum)+1;
+if( pnum >= 1 )
+{
+for (var i = 1 ; i < pcount ; i++)
+{
+
+tem = bitBind.substring(i-1,i);
+if ("1" == tem)
+{
+setChecked("Frm_bitBind"+i,true);
+}
+else
+{
+setChecked("Frm_bitBind"+i,false);
+}
+}
+}
+var wlanportnum = pcount + <%=getenv("wlanportnum");%>;
+for(var j=pcount;j<wlanportnum;j++ )
+{
+
+tem = bitBind.substring(j-1,j);
+if ("1" == tem)
+{
+setChecked("Frm_bitBind"+j,true);
+}
+else
+{
+setChecked("Frm_bitBind"+j,false);
+}
+}
+jslDiDisplay("button_add");
+jslEnDisplay("Btn_Edit_VLAN_CONFIG", "Btn_Back_VLAN_CONFIG");
+}
+function VlanItemModify(instIndex)
+{
+clearModifyValue();
+index = instIndex;
+ModifyGetValue();
+Chang_WorkMode();
+Select_VLANMode();
+}
+function VlanItemDelete(instIndex)
+{
+index = instIndex;
+DisableALL();
+setValue("IF_ACTION", "delete");
+setValue("IF_INDEX", index);
+getObj("fSubmit").submit();
+}
+function back4add()
+{
+DisableALL();
+setValue("IF_ACTION", "refresh");
+getObj("fSubmit").submit();
+}
+function getNameValue(id,size, value)
+{
+var nameClass=id.substring(0,id.length-1);
+return ("<input type=\"text\" class=\"uiNoBorder\" style=\"text-align:center;\" size=\"" + size +"\" value=\""
++ value + "\"  id=\"" + id + "\"  readonly>");
+}
+function getCheckbox(id, size)
+{
+return ("<input type=\"checkbox\" id=\""+id+"\" size=\""+size+"\" disabled>");
+}
+function getImage(src, strmethod,Btn_id)
+{
+return ("<input type=\"button\" id=\""+Btn_id+"\"  onclick=\""+ strmethod
++"\" style=\"width:20px;height:20px;border:0px;padding:2px;cursor:pointer;background:url("+src+");\">");
+}
+function pageCheckValue()
+{
+var vlanip=getValue("br_vxlanip");
+if(checkLanIPAddress(vlanip,"br_vxlanip","Fnt_vxlanip") != true)
+{
+return false;
+}
+
+var vlan=getValue("br_MTU");
+if(Check_IntegerRange(vlan,0,1440,"br_MTU","Fnt_MTU")!=true)
+{
+return false;
+}
+if(getValue("WorkMode_select")== 1)
+{
+if(getValue("AddressingType_select")== 0)
+{
+var vlanip=getValue("br_IPAddress");
+if(checkLanIPAddress(vlanip,"br_IPAddress","Fnt_IPAddress") != true)
+{
+return false;
+}
+var vlanip=getValue("br_DefaultGateway");
+if(checkLanIPAddress(vlanip,"br_DefaultGateway","Fnt_DefaultGateway") != true)
+{
+return false;
+}
+}
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+var VNIID=getValue("br_VNIID");
+if(Check_IntegerRange(VNIID,0,16777215,"br_VNIID","Fnt_VNIID")!=true)
+{
+return false;
+}
+
+var VLANID=getValue("br_VLANID");
+if (getValue("Frm_VLANMode") == 1)
+{
+if (Check_IntegerRange(VLANID,1,4094,"br_VLANID","Fnt_VLANID")!=true)
+{
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(VLANSET_PARA);
+
+jslSetValue("RemoteIP", "br_vxlanip");
+jslSetValue("WANCViewName", "Frm_WANCViewName");
+jslSetValue("MaxMTUSize", "br_MTU");
+jslViewToPostCheckBox("Enable", "br_open");
+jslSetValue("WorkMode", "WorkMode_select");
+
+
+jslSetValue("VNI", "br_VNIID");
+
+
+jslSetValue("VLANENABLE", "Frm_VLANMode");
+if(getValue("Frm_VLANMode")==1)
+{
+jslSetValue("VLAN", "br_VLANID");
+}
+if(getValue("WorkMode_select")== 1)
+{
+jslViewToPostCheckBox("NATEnabled", "br_NATEnabled");
+jslSetValue("AddressingType", "AddressingType_select");
+if(getValue("AddressingType_select")== 0)
+{
+jslSetValue("IPAddress", "br_IPAddress");
+jslSetValue("SubnetMask", "br_SubnetMask");
+jslSetValue("DefaultGateway", "br_DefaultGateway");
+jslSetValue("DNSServers_Master", "br_DNSServers_Master");
+jslSetValue("DNSServers_Slave", "br_DNSServers_Slave");
+}
+
+
+
+
+}
+var pcount = 1 + <%=getenv("portnum");%>;
+var str = "";
+var tem = "";
+for(var i = 1 ; i < pcount ; i++)
+{
+if(getChecked("Frm_bitBind"+i) == true)
+{
+tem = 1;
+str = str + tem;
+}
+else
+{
+tem = 0;
+str = str + tem;
+}
+}
+var bitBindMax = pcount + <%=getenv("wlanportnum");%>;
+for(var k=pcount;k<bitBindMax;k++)
+{
+if(getChecked("Frm_bitBind"+k)== true)
+{
+tem = 1;
+str = str + tem;
+}
+else
+{
+tem = 0;
+str = str + tem;
+}
+}
+setValue("bitBind",str);
+}
+function pageAdd()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "new");
+setValue("IF_INDEX", "-1");
+getObj("fSubmit").submit();
+}
+}
+function pageMod_VLAN_CONFIG()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_INDEX",index);
+getObj("fSubmit").submit();
+}
+}
+function Select_VLANMode()
+{
+if(getValue("Frm_VLANMode")==0)
+{
+jslDiDisplay("Tr_VLANID");
+}
+else if(getValue("Frm_VLANMode")==1)
+{
+jslEnDisplay("Tr_VLANID");
+}
+}
+function Chang_WorkMode()
+{
+if(getValue("WorkMode_select")== 0)
+{
+
+jslDiDisplay("Tr_AddressingType","Tr_NATEnabled");
+}
+else if(getValue("WorkMode_select")== 1)
+{
+
+jslEnDisplay("Tr_AddressingType","Tr_NATEnabled");
+}
+else
+{
+jslDiDisplay("Tr_VLANID","Tr_AddressingType","Tr_NATEnabled");
+}
+Chang_AddressingType();
+}
+function Chang_AddressingType()
+{
+jslDiDisplay("Tr_DNSServers_Slave","Tr_DNSServers_Master","Tr_DefaultGateway","Tr_SubnetMask","Tr_IPAddress");
+if(getValue("WorkMode_select")== 1 && getValue("AddressingType_select")== 0)
+{
+jslEnDisplay("Tr_DNSServers_Slave","Tr_DNSServers_Master","Tr_DefaultGateway","Tr_SubnetMask","Tr_IPAddress");
+}
+}
+</script>

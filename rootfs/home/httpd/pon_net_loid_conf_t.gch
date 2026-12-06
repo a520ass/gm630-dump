@@ -1,0 +1,92 @@
+<%
+var IsSimCard = 0;
+var IsCardStatus = 0;
+var IsCardUsed = 0;
+if( IsSimCard == 1 && ( IsCardStatus == 1 || IsCardUsed == 2))
+{
+%>
+<table width="100%" border="0" cellspacing="0" cellpadding="0" height = "30">
+<tr colspan="2" style="text-align:center">
+<td>
+<input type="button" id="Btn_simLoid" value="&?simcard01;" onclick="showSimCardRegStatus()" />
+</td>
+</tr>
+</table>
+<script language="javascript">
+function pageLoad(url)
+{
+jslDiDisplay("btnOK", "btnCancel");
+return true;
+}
+function showSimCardRegStatus()
+{
+top.location.href = "register.gch?simcardreg=1";
+}
+</script>
+<%
+}
+else
+{
+var DISTRICT_OBJNAME = "OBJ_USER_REGISTER";
+var DISTRICT_HANDLE = create_paralist();
+get_inst(DISTRICT_HANDLE, DISTRICT_OBJNAME, "");
+var district_num = get_para(DISTRICT_HANDLE, "SNEnable");
+destroy_paralist(DISTRICT_HANDLE);
+if("1" == district_num)
+{
+IMPORT FILE "pon_loid_conf_lc_gch.gch";
+IMPORT FILE "pon_net_LCloid_conf_js.gch";
+}
+else
+{
+IMPORT FILE "pon_loid_conf_gch.gch";
+IMPORT FILE "pon_net_loid_conf_js.gch";
+}
+%>
+<table width="100%" border="0" cellspacing="0" cellpadding="0" height = "30">
+<tr class="table_title">
+<td colspan="2">
+<label id="Loid_label">
+<font style="font-weight:bold">&?loid_01;</font>
+</label>
+</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_LoidId_text">&?loid_02;</font></td>
+<td class="td2">
+<input type="text" name="LoidId_text" id="LoidId_text" value="">
+</td>
+</tr>
+<tr>
+<td class="td1">&?loid_03;</td>
+<td class="td2">
+<input type="checkbox" name="Loidpwd_checkbox" id="Loidpwd_checkbox" value="" onclick="changePwd();">
+</td>
+</tr>
+<tr id="TR_LoidPwd" style="display:none">
+<td class="td1"><font id="Fnt_Loidpwd_checkbox">&?loid_04;</font></td>
+<td class="td2">
+<%
+if(204 == getenv("CountryCode"))
+{
+%>
+<input type="text" name="Pwd_password" id="Pwd_password" value="">
+<%
+}
+else
+{
+%>
+<input type="password" name="Pwd_password" id="Pwd_password" value="" autocomplete="off"/>
+<%
+}
+%>
+</td>
+</tr>
+</table>
+<%
+}
+%>

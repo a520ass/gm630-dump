@@ -1,0 +1,760 @@
+<%
+IMPORT FILE "common_gch.gch";
+var IsVerifyEnable = 1;
+var IsCardUsed     = 0;
+var IsSimCard      = 0;
+var IsCardStatus   = 0;
+var IsTr069;
+var FP_HANDLE,IsOMCICreated;
+var FP_IDENTITY;
+var FP_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+var WANC_OBJNAME="OBJ_WANC_OMCI_HIDE";
+var WANCName_HIDDEN;
+var NameTmp;
+
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+IsOMCICreated=get_para(FP_HANDLE,"IsOMCICreated");
+if(IsOMCICreated=="1")
+{
+NameTmp=query_name(i);
+if(strstr(NameTmp,0,"VOIP")>=0)	
+{
+WANCName_HIDDEN=NameTmp;
+destroy_paralist(FP_HANDLE);
+break;
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+function getsrc(gettype)
+{
+if(gettype == "AutoConfigured")
+{
+gettype = "&?e8_wan_003;";
+}
+else if(gettype == "RouterAdvertisement")
+{
+gettype = "&?e8_wan_008;";
+}
+else if(gettype == "DHCPv6" || gettype == "PrefixDelegation")
+{
+gettype = "&?e8_wan_004;";
+}
+else if(gettype == "Static")
+{
+gettype = "&?e8_wan_005;";
+}
+else if(gettype == "PPP")
+{
+gettype = "PPP";
+}
+else if(gettype == "PPPIPV6CP")
+{
+gettype = "&?e8_wan_007;";
+}
+else if(gettype == "AutoAdaptive")
+{
+gettype = "&?e8_wan_006;";
+}
+else if(gettype == "PPPoE")
+{
+gettype = "&?e8_wan_009;";
+}
+else
+{
+gettype = "";
+}
+return gettype;
+}
+function queryTransferMode(identity)
+{
+var xdslmode;
+var XDSL_HANDLE=create_paralist();
+get_inst(XDSL_HANDLE, "OBJ_XDSLMODE_ID", identity);
+xdslmode = get_para(XDSL_HANDLE, "xdslModeValue");
+destroy_paralist(XDSL_HANDLE);
+return xdslmode;
+}
+var NUM = 0;
+var PPP_NUM,PPP_OBJNAME,PPP_IDENTITY,PPP_HANDLE;
+var PPP_TransType,PPP_WANCName,PPP_DestAddress,PPP_IsNAT,PPP_ATMEncapsulation,PPP_StrServList;
+var PPP_ConnStatusV6,PPP_ConnErrorV6,PPP_DNS1,PPP_DNS2,PPP_DNS3,PPP_WorkIFMac;
+var PPP_GUA1,PPP_GUA2,PPP_GUA3,PPP_Mode,PPP_GUASrc,PPP_GateW;
+var PPP_GuA1PfLen,PPP_GuA2PfLen,PPP_GuA3PfLen,PPP_GuaPD,PPP_GuaNum;
+var PPP_DNSv6Src,PPP_GateSrc,PPP_PrefixSrc,PPP_Prefix1,PPP_Prefix1Len,PPP_Prefix;
+var FP_Uplink = getenv("TypeValue");
+if (1 == FP_Uplink)
+{
+PPP_OBJNAME = "OBJ_DSLWANCPPP_ID";
+}
+else if (2 == FP_Uplink)
+{
+PPP_OBJNAME = "OBJ_ETHWANCPPP_ID";
+}
+else
+{
+}
+PPP_NUM     = query_list(PPP_OBJNAME, "IGD");
+for(var i=0;i<PPP_NUM;i++)
+{
+PPP_HANDLE      = create_paralist();
+PPP_IDENTITY    = query_identity(i);
+get_inst(PPP_HANDLE, PPP_OBJNAME, PPP_IDENTITY);
+PPP_Mode        = get_para(PPP_HANDLE, "IPMode");
+PPP_StrServList = get_para(PPP_HANDLE, "StrServList");
+PPP_WANCName    = get_para(PPP_HANDLE, "WANCName");
+PPP_TransType   = get_para(PPP_HANDLE, "TransType");
+PPP_GUASrc      = get_para(PPP_HANDLE, "GuaCurSrc");
+PPP_GUA1        = get_para(PPP_HANDLE, "GUA1");
+PPP_GUA2        = get_para(PPP_HANDLE, "GUA2");
+PPP_GUA3        = get_para(PPP_HANDLE, "GUA3");
+if((WANCName_HIDDEN==PPP_WANCName) || ("" == PPP_WANCName))
+{
+destroy_paralist(PPP_HANDLE);
+continue;
+}
+PPP_GuaNum    = get_para(PPP_HANDLE, "GuaNum");
+PPP_GuA1PfLen   = get_para(PPP_HANDLE, "IsOutPreferredLft1");
+PPP_GuA2PfLen   = get_para(PPP_HANDLE, "IsOutPreferredLft2");
+PPP_GuA3PfLen   = get_para(PPP_HANDLE, "IsOutPreferredLft3");
+PPP_PrefixSrc   = get_para(PPP_HANDLE, "PrefixCurSrc");
+PPP_Prefix1     = get_para(PPP_HANDLE, "Prefix1");
+PPP_Prefix1Len  = get_para(PPP_HANDLE, "Prefix1Len");
+if(PPP_Prefix1 != "::")
+{
+PPP_Prefix = PPP_Prefix1 + "/" + PPP_Prefix1Len;
+}
+else
+{
+PPP_Prefix = "::";
+}
+PPP_GUASrc = getsrc(PPP_GUASrc);
+PPP_PrefixSrc = getsrc(PPP_PrefixSrc);
+PPP_GuaPD       = get_para(PPP_HANDLE, "GuaPd");
+if (PPP_GUA1!="::")
+{
+PPP_GUA1=PPP_GUA1+"/"+PPP_GuA1PfLen;
+}
+if (PPP_GUA2!="::")
+{
+PPP_GUA2=PPP_GUA2+"/"+PPP_GuA2PfLen;
+}
+if (PPP_GUA3!="::")
+{
+PPP_GUA3=PPP_GUA3+"/"+PPP_GuA3PfLen;
+}
+PPP_DestAddress  = get_para(PPP_HANDLE, "DestAddress");
+PPP_ConnStatusV6 = get_para(PPP_HANDLE, "ConnStatusV6");
+PPP_ConnErrorV6 = get_para(PPP_HANDLE, "ConnErrorV6");
+PPP_DNSv6Src     = get_para(PPP_HANDLE, "DNSv6CurSrc");
+PPP_DNS1         = get_para(PPP_HANDLE, "DNS1v6");
+PPP_DNS2         = get_para(PPP_HANDLE, "DNS2v6");
+PPP_DNS3         = get_para(PPP_HANDLE, "DNS3v6");
+PPP_GateW        = get_para(PPP_HANDLE, "Gatewayv6");
+PPP_GateSrc      = get_para(PPP_HANDLE, "Gatewayv6CurSrc");
+PPP_DNSv6Src = getsrc(PPP_DNSv6Src);
+PPP_GateSrc = getsrc(PPP_GateSrc);
+PPP_ATMEncapsulation = get_para(PPP_HANDLE, "ATMEncapsulation");
+var xdslMode = queryTransferMode(PPP_IDENTITY);
+if(PPP_ConnStatusV6=="Connected")
+{
+PPP_ConnStatusV6="&?wan051;";
+}
+else if(PPP_ConnStatusV6=="Demand")
+{
+PPP_ConnStatusV6="&?wan054;";
+}
+else if(PPP_ConnStatusV6=="Unconfigured")
+{
+PPP_ConnStatusV6 = "&?wan081;";
+}
+else if(PPP_ConnStatusV6=="Connecting")
+{
+PPP_ConnStatusV6 = "&?wan082;";
+}
+else if(PPP_ConnStatusV6=="Authenticating")
+{
+PPP_ConnStatusV6 = "&?wan083;";
+}
+else if(PPP_ConnStatusV6=="PendingDisconnect")
+{
+PPP_ConnStatusV6 = "&?wan084;";
+}
+else
+{
+PPP_ConnStatusV6="&?wan052;";
+}
+if(PPP_ConnErrorV6=="ERROR_NONE")
+{
+PPP_ConnErrorV6="";
+}
+else if(PPP_ConnErrorV6=="ERROR_ISP_TIME_OUT")
+{
+PPP_ConnErrorV6="&?wan069;";
+}
+else if(PPP_ConnErrorV6=="ERROR_USER_DISCONNECT")
+{
+PPP_ConnErrorV6="&?wan070;";
+}
+else if(PPP_ConnErrorV6=="ERROR_ISP_DISCONNECT")
+{
+PPP_ConnErrorV6="&?wan071;";
+}
+else if(PPP_ConnErrorV6=="ERROR_IDLE_DISCONNECT")
+{
+PPP_ConnErrorV6="&?wan072;";
+}
+else if(PPP_ConnErrorV6=="ERROR_FORCED_DISCONNECT")
+{
+PPP_ConnErrorV6="&?wan073;";
+}
+else if(PPP_ConnErrorV6=="ERROR_AUTHENTICATION_FAILURE")
+{
+PPP_ConnErrorV6="&?wan074;";
+}
+else if(PPP_ConnErrorV6=="ERROR_UNKNOWN")
+{
+PPP_ConnErrorV6="&?wan076;";
+}
+else if(PPP_ConnErrorV6=="ERROR_NOT_ENABLED_FOR_INTERNET")
+{
+PPP_ConnErrorV6="&?wan110;";
+}
+else
+{
+PPP_ConnErrorV6="&?wan076;";
+}
+PPP_WorkIFMac = get_para(PPP_HANDLE, "WorkIFMac");
+if ("2"==PPP_Mode || "3"==PPP_Mode)
+{
+NUM++;
+%>
+<!--PPP表单信息开始-->
+<div class="space_0">
+<table id="Tbl_WANstauts<%=NUM;%>" class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">PPPoE</td>
+<td class="tdright">
+<%
+if(PPP_WANCName!=""||PPP_WANCName!="NULL")
+{
+=encodeHTML(PPP_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+<%
+if (1 == FP_Uplink && 1 == xdslMode)
+{
+var userright = getenv("Right");
+if ( 1 == userright )
+{
+%>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan041;</td>
+<td class="tdright"><%=encodeHTML(PPP_DestAddress);%></td>
+</tr>
+<%
+}
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?e8_wan_001;</td>
+<td class="tdright"><%=PPP_GUASrc;%></td>
+</tr>
+<%
+if(PPP_GuaNum == 1)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_GUA1;%>" readonly>
+</td>
+</tr>
+<%
+}
+else if(PPP_GuaNum == 2)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;1</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_GUA1;%>" readonly>
+</td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?ipv6wansta001;2</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GUA2_<%=NUM;%>" class="uiNoBorder" style="text-align:left; background-color: rgb(247,247,247);" size=45 value="<%=PPP_GUA2;%>" readonly>
+</td>
+</tr>
+<%
+}
+else if(PPP_GuaNum == 3)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;1</td>
+<td class="tdright"><Input type="text" id="Sta_PPP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_GUA1;%>" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?ipv6wansta001;2</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GUA2_<%=NUM;%>" class="uiNoBorder" style="text-align:left; background-color: rgb(247,247,247);" size=45 value="<%=PPP_GUA2;%>" readonly>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;3</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GUA3_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_GUA3;%>" readonly>
+</td>
+</tr>
+<%
+}
+else
+{
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6_wan008;</td>
+<td class="tdright"><%=PPP_DNSv6Src;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS1</td>
+<td class="tdright"><Input type="text" id="Sta_PPP_DNS1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_DNS1;%>" readonly></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS2</td>
+<td class="tdright"><Input type="text" id="Sta_PPP_DNS2_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_DNS2;%>" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS3</td>
+<td class="tdright"><Input type="text" id="Sta_PPP_DNS3_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_DNS3;%>" readonly></td>
+</tr>
+<%
+if(PPP_TransType!="PPPoA")
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?wan077;</td>
+<td class="tdright"><%=PPP_WorkIFMac;%></td>
+</tr>
+<%}%>
+<tr class="white_1">
+<td class="tdleft_1">&?e8_wan_002;</td>
+<td class="tdright"><%=PPP_PrefixSrc;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan091;</td>
+<td class="tdright"><%=PPP_Prefix;%></td>
+</tr>
+<%
+if(PPP_GuaPD != "::")
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta002;</td>
+<td class="tdright">
+<Input type="text" id="Sta_PPP_GuaPD_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=33 value="<%=PPP_GuaPD;%>" readonly>
+</td>
+</tr>
+<%
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6_wan007;</td>
+<td class="tdright"><%=PPP_GateSrc;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan037;</td>
+<td class="tdright"><Input type="text" id="Sta_PPP_GateW_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=PPP_GateW;%>" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan044;</td>
+<td class="tdright"><%=PPP_ConnStatusV6;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan068;</td>
+<td class="tdright"><%=PPP_ConnErrorV6;%></td>
+</tr>
+<%
+if (1 == FP_Uplink && 1 == xdslMode)
+{
+var userright = getenv("Right");
+if ( 1 == userright )
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?wan067;</td>
+<td class="tdright"><%=PPP_ATMEncapsulation;%></td>
+</tr>
+<%
+}
+}
+%>
+</table>
+</div>
+<!--PPP表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(PPP_HANDLE);
+}
+%>
+<%
+var IP_NUM,IP_OBJNAME,IP_IDENTITY,IP_HANDLE;
+var IP_Addressingtype,IP_WANCName,IP_DestAddress,IP_IsNAT,IP_typeic,IP_ATMEncapsulation;
+var IP_IPAddress,IP_SubnetMask,IP_GateWay,IP_ConnStatusV6,IP_DNS1,IP_DNS2,IP_DNS3,IP_WorkIFMac,IP_StrServList;
+var IP_Mode,IP_GUA1,IP_GUA2,IP_GUA3,IP_GUASrc,IP_GuaNum;
+var IP_GuA1PfLen,IP_GuA2PfLen,IP_GuA3PfLen,IP_GuaPD;
+var IP_PrefixSrc,IP_Prefix1,IP_Prefix1Len,IP_Prefix,IP_GateSrc,IP_DNSv6Src;
+var FP_Uplink = getenv("TypeValue");
+if (1 == FP_Uplink)
+{
+IP_OBJNAME = "OBJ_DSLWANCIP_ID";
+}
+else if (2 == FP_Uplink)
+{
+IP_OBJNAME = "OBJ_ETHWANCIP_ID";
+}
+else
+{
+}
+IP_NUM = query_list(IP_OBJNAME, "IGD");
+for(var i=0;i<IP_NUM;i++)
+{
+IP_HANDLE         = create_paralist();
+IP_IDENTITY       = query_identity(i);
+get_inst(IP_HANDLE, IP_OBJNAME, IP_IDENTITY);
+IP_Mode           = get_para(IP_HANDLE,"IPMode");
+IP_Addressingtype = get_para(IP_HANDLE,"Addressingtype");
+IP_typeic         = get_para(IP_HANDLE,"ATMLinkType");
+IP_WANCName       = get_para(IP_HANDLE,"WANCName");
+IP_DestAddress    = get_para(IP_HANDLE,"DestAddress");
+IP_GUASrc         = get_para(IP_HANDLE, "GuaCurSrc");
+IP_GUA1           = get_para(IP_HANDLE, "GUA1");
+IP_GUA2           = get_para(IP_HANDLE, "GUA2");
+IP_GUA3           = get_para(IP_HANDLE, "GUA3");
+IP_GuA1PfLen      = get_para(IP_HANDLE, "IsOutPreferredLft1");
+IP_GuA2PfLen      = get_para(IP_HANDLE, "IsOutPreferredLft2");
+IP_GuA3PfLen      = get_para(IP_HANDLE, "IsOutPreferredLft3");
+IP_PrefixSrc      = get_para(IP_HANDLE, "PrefixCurSrc");
+IP_Prefix1        = get_para(IP_HANDLE, "Prefix1");
+IP_Prefix1Len     = get_para(IP_HANDLE, "Prefix1Len");
+IP_StrServList    = get_para(IP_HANDLE, "StrServList");
+if((WANCName_HIDDEN==IP_WANCName) || ("" == IP_WANCName))
+{
+destroy_paralist(IP_HANDLE);
+continue;
+}
+if(IP_Prefix1 != "::")
+{
+IP_Prefix = IP_Prefix1 + "/" + IP_Prefix1Len;
+}
+else
+{
+IP_Prefix = "::";
+}
+IP_GUASrc = getsrc(IP_GUASrc);
+IP_PrefixSrc = getsrc(IP_PrefixSrc);
+if (IP_GUA1!="::")
+{
+IP_GUA1=IP_GUA1+"/"+IP_GuA1PfLen;
+}
+if (IP_GUA2!="::")
+{
+IP_GUA2=IP_GUA2+"/"+IP_GuA2PfLen;
+}
+if (IP_GUA3!="::")
+{
+IP_GUA3=IP_GUA3+"/"+IP_GuA3PfLen;
+}
+IP_GateWay        = get_para(IP_HANDLE, "Gatewayv6");
+IP_GateSrc        = get_para(IP_HANDLE, "Gatewayv6CurSrc");
+IP_ConnStatusV6   = get_para(IP_HANDLE, "ConnStatusV6");
+IP_DNSv6Src       = get_para(IP_HANDLE, "DNSv6CurSrc");
+IP_DNS1           = get_para(IP_HANDLE, "DNS1v6");
+IP_DNS2           = get_para(IP_HANDLE, "DNS2v6");
+IP_DNS3           = get_para(IP_HANDLE, "DNS3v6");
+IP_WorkIFMac      = get_para(IP_HANDLE, "WorkIFMac");
+IP_GuaNum        = get_para(IP_HANDLE, "GuaNum");
+IP_GuaPD         = get_para(IP_HANDLE, "GuaPd");
+IP_DNSv6Src = getsrc(IP_DNSv6Src);
+IP_GateSrc = getsrc(IP_GateSrc);
+IP_ATMEncapsulation = get_para(IP_HANDLE, "ATMEncapsulation");
+var xdslMode = queryTransferMode(IP_IDENTITY);
+if(IP_ConnStatusV6=="Connected")
+{
+IP_ConnStatusV6="&?wan051;";
+}
+else if (IP_ConnStatusV6=="Connecting")
+{
+IP_ConnStatusV6="&?wan082;";
+}
+else
+{
+IP_ConnStatusV6="&?wan052;";
+}
+if("2"==IP_Mode || "3"==IP_Mode)
+{
+NUM++;
+%>
+<!--IP表单信息开始-->
+<div class="space_0">
+<table id="Tbl_WANstauts<%=NUM;%>"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">IP</td>
+<td class="tdright">
+<%
+if(IP_WANCName!=""||IP_WANCName!="NULL")
+{
+=encodeHTML(IP_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+<%
+if (1 == FP_Uplink && 1 == xdslMode)
+{
+var userright = getenv("Right");
+if ( 1 == userright )
+{
+%>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan041;</td>
+<td class="tdright"><%=encodeHTML(IP_DestAddress);%></td>
+</tr>
+<%
+}
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?e8_wan_001;</td>
+<td class="tdright"><%=IP_GUASrc;%></td>
+</tr>
+<%
+if(IP_GuaNum == 1)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;</td>
+<td class="tdright"><Input type="text" id="Sta_IP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;"  size=45 value="<%=IP_GUA1;%>" readonly></td>
+</tr>
+<%
+}
+else if(IP_GuaNum == 2)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;1</td>
+<td class="tdright"><Input type="text" id="Sta_IP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;"  size=45 value="<%=IP_GUA1;%>" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?ipv6wansta001;2</td>
+<td class="tdright"><Input type="text" id="Sta_IP_GUA2_<%=NUM;%>" class="uiNoBorder" style="text-align:left; background-color: rgb(247,247,247);" size=45 value="<%=IP_GUA2;%>" readonly></td>
+</tr>
+<%
+}
+else if(IP_GuaNum == 3)
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;1</td>
+<td class="tdright">
+<Input type="text" id="Sta_IP_GUA1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;"  size=45 value="<%=IP_GUA1;%>" readonly>
+</td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?ipv6wansta001;2</td>
+<td class="tdright">
+<Input type="text" id="Sta_IP_GUA2_<%=NUM;%>" class="uiNoBorder" style="text-align:left; background-color: rgb(247,247,247);" size=45 value="<%=IP_GUA2;%>" readonly>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta001;3</td>
+<td class="tdright">
+<Input type="text" id="Sta_IP_GUA3_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=IP_GUA3;%>" readonly>
+</td>
+</tr>
+<%
+}
+else
+{
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6_wan008;</td>
+<td class="tdright"><%=IP_DNSv6Src;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS1</td>
+<td class="tdright"><Input type="text" id="Sta_IP_DNS1_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=IP_DNS1;%>" readonly></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">DNS2</td>
+<td class="tdright"><Input type="text" id="Sta_IP_DNS2_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=IP_DNS2;%>" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">DNS3</td>
+<td class="tdright"><Input type="text" id="Sta_IP_DNS3_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=IP_DNS3;%>" readonly></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan077;</td>
+<td class="tdright"><%=IP_WorkIFMac;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?e8_wan_002;</td>
+<td class="tdright"><%=IP_PrefixSrc;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan091;</td>
+<td class="tdright"><%=IP_Prefix;%></td>
+</tr>
+<%
+if(IP_GuaPD != "::")
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6wansta002;</td>
+<td class="tdright">
+<Input type="text" id="Sta_IP_GuaPD_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=33 value="<%=IP_GuaPD;%>" readonly>
+</td>
+</tr>
+<%
+}
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?ipv6_wan007;</td>
+<td class="tdright"><%=IP_GateSrc;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?wan037;</td>
+<td class="tdright">
+<Input type="text" id="Sta_IP_GateWay_<%=NUM;%>" class="uiNoBorder" style="text-align:left;" size=45 value="<%=IP_GateWay;%>" readonly>
+</td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan044;</td>
+<td class="tdright"><%=IP_ConnStatusV6;%></td>
+</tr>
+<%
+if (1 == FP_Uplink && 1 == xdslMode)
+{
+var userright = getenv("Right");
+if ( 1 == userright )
+{
+%>
+<tr class="white_1">
+<td class="tdleft_1">&?wan067;</td>
+<td class="tdright"><%=IP_ATMEncapsulation;%></td>
+</tr>
+<%
+}
+}
+%>
+</table>
+</div>
+<!--IP表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(IP_HANDLE);
+}
+%>
+<!--bridge-->
+<%
+var BRIDGE_NUM,BRIDGE_OBJNAME,BRIDGE_IDENTITY,BRIDGE_HANDLE;
+var BRIDGE_WANCName;
+var BRIDGE_IP_Mode;
+BRIDGE_OBJNAME="OBJ_ETHWANCBRIDGE_ID";
+BRIDGE_NUM = query_list(BRIDGE_OBJNAME, "IGD");
+for(var i=0;i<BRIDGE_NUM;i++)
+{
+BRIDGE_HANDLE = create_paralist();
+BRIDGE_IDENTITY = query_identity(i);
+get_inst(BRIDGE_HANDLE, BRIDGE_OBJNAME, BRIDGE_IDENTITY);
+BRIDGE_WANCName    = get_para(BRIDGE_HANDLE, "WANCName");
+BRIDGE_IP_Mode  = get_para(BRIDGE_HANDLE, "IPMode");
+if((BRIDGE_WANCName==IP_WANCName) || ("" == BRIDGE_WANCName))
+{
+destroy_paralist(BRIDGE_HANDLE);
+continue;
+}
+if("2"==BRIDGE_IP_Mode || "3"==BRIDGE_IP_Mode)
+{
+NUM++;
+%>
+<!--桥接表单信息开始-->
+<div class="space_0">
+<table id="Tbl_WANstauts<%=NUM;%>"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?wan004;</td>
+<td class="tdright"><Input type="text" class="uiNoBorder" style="text-align:left;" size=45 value="&?wan005;" readonly></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?wan001;</td>
+<td class="tdright">
+<%
+if(BRIDGE_WANCName!=""||BRIDGE_WANCName!="NULL")
+{
+=encodeHTML(BRIDGE_WANCName);
+}
+else
+{
+="";
+}
+%>
+</td>
+</tr>
+</table>
+</div>
+<!--桥接表单信息结束-->
+<div id="div4"></div>
+<%
+}
+destroy_paralist(BRIDGE_HANDLE);
+}
+if( NUM == 0)
+{
+%>
+<table class="infor" width="410" border="0" cellpadding="0" cellspacing="1">
+<tr>
+<td align="center">&?wan056;</td>
+</tr>
+</table>
+<%
+}
+%>
+<form id="fSubmit" method="post" action="">
+</form>
+<SCRIPT>
+function pageLoad(url)
+{
+document.getElementById("fSubmit").action = url;
+if(<%=NUM;%> != 0)
+{
+for(var i=1; i <= <%=NUM;%>; i++)
+{
+colorizeInfoTbl("Tbl_WANstauts"+i);
+}
+}
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+document.getElementById("fSubmit").submit();
+}
+</SCRIPT>

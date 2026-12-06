@@ -1,0 +1,26 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "fw_mac_gch.gch";
+IMPORT FILE "fw_mac_base_gch.gch";
+IMPORT FILE "web/cmcc/gch/access_dev_gch.gch";
+var FP_OBJNAME = "OBJ_MACFILTER_ID";
+var FP_OBJNAME_ACC = "OBJ_ACCESSDEV_ID";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = request("IF_INDEX");
+
+create_form_start("fSubmit", "");
+createHigherHidden(FP_INDEX);
+
+var FP_ERRORSTR = "SUCC";
+FP_ERRORSTR = fw_mac(FP_ACTION, FP_INDEX , FP_ERRORSTR);
+FP_ERRORSTR = access_dev(FP_ACTION, FP_INDEX , FP_ERRORSTR);
+if(FP_ACTION=="new")
+{
+FP_ACTION="apply";
+}
+FP_ERRORSTR = Basic_mac(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+set_hidden("IF_INSTNUM", getInstNum(FP_OBJNAME));
+create_hidden_sep("IF_INSTNUM_ACC",getInstNum(FP_OBJNAME_ACC));
+
+create_form_end();
+%>

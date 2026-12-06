@@ -1,0 +1,228 @@
+<%
+IMPORT FILE "net_vxlan_gch.gch";
+IMPORT FILE "net_vxlan_js.gch";
+%>
+<!-- VLANÅäÖÃ -->
+<!--
+<table class="table" width="450px" border="0">
+<tr class="table_title">
+<td>
+<span width="100%">&?Vxlan_001;</span>
+</td>
+</tr>
+</table>
+-->
+<table id="VLAN_CONFIG"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?Vxlan_003;</td>
+<td class="td2"><input name="br_open" id="br_open"   value="" type="checkbox"></td>
+</tr>
+<tr>
+<td class="td1" name="Fnt_vxlanip" id="Fnt_vxlanip">&?Vxlan_004;</td>
+<td class="td2"><input name="br_vxlanip" id="br_vxlanip" value="" class="inputId"  type="text"></td>
+</tr>
+<%
+var LanPortNum = getenv("portnum");
+var LanLineNum = (integer(LanPortNum) + 3) / 4;
+var curLineLanNum = 4;
+var curFrmIdx;
+var curLANIdx;
+for(var i = 0; i < LanLineNum; i++)
+{
+%>
+<tr id="TR_bitBind<%=i;%>">
+<td class="td1_2">
+<%
+if(i == 0)
+{
+%>
+&?wan092;
+<%
+}
+%>
+</td>
+<td class="td2" >
+<%
+if (i == (integer(LanLineNum) - 1))
+{
+curLineLanNum = integer(LanPortNum) - (4 * i);
+}
+else
+{
+curLineLanNum = 4;
+}
+for(var j = 1; j <= curLineLanNum; j++)
+{
+curFrmIdx = 4 * i + j;
+curLANIdx = 4 * i + j;
+%>
+<input id="Frm_bitBind<%=curFrmIdx;%>" type="checkbox" value=""/>LAN<%=curLANIdx;%>
+<%
+if (j != curLineLanNum)
+%>
+&nbsp;
+<%
+}
+%>
+</td>
+</tr>
+<%
+}
+%>
+<%
+var WlanPortNum = getenv("wlanportnum");
+var WlanLineNum = (integer(WlanPortNum) + 3) / 4;
+var curLineNum = 4;
+var curFrmIdx;
+var curSSIDIdx;
+for(var i = LanLineNum; i < integer(LanLineNum) + integer(WlanLineNum); i++)
+{
+%>
+<tr id="TR_bitBind<%=i;%>">
+<td class="td1_2"></td>
+<td class="td2" >
+<%
+if (i == (integer(LanLineNum) + integer(WlanLineNum) - 1))
+{
+curLineNum = WlanPortNum - (4 * (i - LanLineNum));
+}
+else
+{
+curLineNum = 4;
+}
+for(var j = 1; j <= curLineNum; j++)
+{
+curFrmIdx = integer(LanPortNum) + 4 * (i - LanLineNum) + j;
+curSSIDIdx = 4 * (i - LanLineNum) + j;
+%>
+<input id="Frm_bitBind<%=curFrmIdx;%>" type="checkbox" value=""/>SSID<%=curSSIDIdx;%>
+<%
+if (j != curLineNum)
+%>
+&nbsp;
+<%
+}
+%>
+</td>
+</tr>
+<%
+}
+%>
+<tr>
+<td class="td1"><font id="Fnt_WANCViewName">&?Vxlan_022;</font></td>
+<td class="td2">
+<select  name="Frm_WANCViewName" id="Frm_WANCViewName" size="1" class="list_13">
+<option value="" selected></option>
+<%IMPORT FILE "IPv4_wan_query.gch";%>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1" name="Fnt_MTU" id="Fnt_MTU">&?Vxlan_008;</td>
+<td class="td2"><input name="br_MTU" id="br_MTU" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_VLANMode">
+<td class="tdl_2">&?wan097;</td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_VLANMode" onchange="Select_VLANMode()">
+<option value="0">&?qos_b013;</option>
+<option value="1">&?qos_b015;</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_VLANID">
+<td class="td1" name="Fnt_VLANID" id="Fnt_VLANID">VLAN</td>
+<td class="td2"><input name="br_VLANID" id="br_VLANID" value="" class="inputId"  type="text">(1~4094)</td>
+</tr>
+<tr id="Tr_VNIID">
+<td class="td1" name="Fnt_VNIID" id="Fnt_VNIID">VNI</td>
+<td class="td2"><input name="br_VNIID" id="br_VNIID" value="" class="inputId" type="text">(0~16777215)</td>
+</tr>
+<tr>
+<td class="td1">&?Vxlan_005;</td>
+<td class="td2">
+<select name="WorkMode_select" id="WorkMode_select" class="list_6"  onchange="Chang_WorkMode()">
+<option value="0">&?Vxlan_006;</option>
+<option value="1">&?Vxlan_007;</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_NATEnabled" style="display: none;">
+<td class="td1">&?Vxlan_015;</td>
+<td class="td2"><input name="br_NATEnabled" id="br_NATEnabled"   value="" type="checkbox"></td>
+</tr>
+<tr id="Tr_AddressingType" style="display: none;">
+<td class="td1">&?Vxlan_011;</td>
+<td class="td2">
+<select name="AddressingType_select" id="AddressingType_select" class="list_6" onchange="Chang_AddressingType()">
+<option value="0">Static</option>
+<option value="1">DHCP</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_IPAddress" style="display: none;">
+<td class="td1" name="Fnt_IPAddress" id="Fnt_IPAddress">&?Vxlan_009;</td>
+<td class="td2"><input name="br_IPAddress" id="br_IPAddress" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_SubnetMask" style="display: none;">
+<td class="td1" name="Fnt_SubnetMask" id="Fnt_SubnetMask">&?Vxlan_010;</td>
+<td class="td2"><input name="br_SubnetMask" id="br_SubnetMask" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_DefaultGateway" style="display: none;">
+<td class="td1" name="Fnt_DefaultGateway" id="Fnt_DefaultGateway">&?Vxlan_012;</td>
+<td class="td2"><input name="br_DefaultGateway" id="br_DefaultGateway" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_DNSServers_Master" style="display: none;">
+<td class="td1" name="Fnt_DNSServers_Master" id="Fnt_DNSServers_Master">&?Vxlan_013;</td>
+<td class="td2"><input name="br_DNSServers_Master" id="br_DNSServers_Master" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_DNSServers_Slave" style="display: none;">
+<td class="td1" name="Fnt_DNSServers_Slave" id="Fnt_DNSServers_Slave">&?Vxlan_014;</td>
+<td class="td2"><input name="br_DNSServers_Slave" id="br_DNSServers_Slave" value="" class="inputId"  type="text"></td>
+</tr>
+<!--
+<tr class="table_title" id="Tr_title"  style="display: none;">
+<td>
+<span width="100%">&?Vxlan_021;</span>
+</td>
+</tr>
+<tr id="Tr_DstIPAddress" style="display: none;">
+<td class="td1" name="Fnt_DstIPAddress" id="Fnt_DstIPAddress">&?Vxlan_017;</td>
+<td class="td2"><input name="br_DstIPAddress" id="br_DstIPAddress" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_DstSubnetMask" style="display: none;">
+<td class="td1" name="Fnt_DstSubnetMask" id="Fnt_DstSubnetMask">&?Vxlan_018;</td>
+<td class="td2"><input name="br_DstSubnetMask" id="br_DstSubnetMask" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_SrcIPAddress" style="display: none;">
+<td class="td1" name="Fnt_SrcIPAddress" id="Fnt_SrcIPAddress">&?Vxlan_019;</td>
+<td class="td2"><input name="br_SrcIPAddress" id="br_SrcIPAddress" value="" class="inputId"  type="text"></td>
+</tr>
+<tr id="Tr_SrcSubnetMask" style="display: none;">
+<td class="td1" name="Fnt_SrcSubnetMask" id="Fnt_SrcSubnetMask">&?Vxlan_020;</td>
+<td class="td2"><input name="br_SrcSubnetMask" id="br_SrcSubnetMask" value="" class="inputId"  type="text"></td>
+</tr>
+-->
+<tr>
+<td class="td1"></td>
+<td class="td2">
+<input name="button_add" type="submit" id="button_add" class="button2" value="&?btn007;" onclick="pageAdd()"/>
+<input name="Btn_Edit_VLAN_CONFIG" type="submit" id="Btn_Edit_VLAN_CONFIG" class="button2" value="&?btn003;" onclick="pageMod_VLAN_CONFIG()" style="display:none" />
+<input name="Btn_Back_VLAN_CONFIG" type="button" id="Btn_Back_VLAN_CONFIG" value="&?btn004;"  class="button2" onclick="back4add()" style="display:none"/>
+</td>
+</tr>
+</table>
+<div id="div4"></div>
+<table id="Table_VLAN_CONFIG" class="item" border="0" cellspacing="1" cellpadding="0" width="600px" bgcolor="#979797" style="width:550px;">
+<tr class="h2_s title_1">
+<!--<td >&?Vxlan_023;</td>-->
+<td >&?Vxlan_003;</td>
+<td >&?Vxlan_004;</td>
+<td >&?Vxlan_022;</td>
+<td >VNI</td>
+<td >&?Vxlan_008;</td>
+<td >&?Vxlan_005;</td>
+<td >&?btn003;</td>
+<td >&?btn006;</td>
+</tr>
+</table>

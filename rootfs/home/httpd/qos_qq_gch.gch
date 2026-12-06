@@ -1,0 +1,19 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_QOSQQ_ID";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 9;
+var PARA[9] =
+{
+"ViewName",
+"QueueNum",
+"QEnable",
+"Status",
+"Length",
+"Weight",
+"Rate",
+"Burst",
+"Ceil"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

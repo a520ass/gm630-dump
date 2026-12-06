@@ -1,0 +1,70 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_DEVINFO_ID", "");
+var OperatorID   = get_para(FP_HANDLE,"OperatorID");
+var VendorID   = get_para(FP_HANDLE,"VendorID");
+var ModelStr  = get_para(FP_HANDLE,"ModelStr");
+var SoftVer  = get_para(FP_HANDLE,"SoftVer");
+var SerialNum    = get_para(FP_HANDLE,"SerialNum");
+var WANMAC = get_para(FP_HANDLE,"WANMAC");
+var DevMAC = get_para(FP_HANDLE,"DevMAC");
+var Uplink = get_para(FP_HANDLE,"Uplink");
+var ProtocolVer = get_para(FP_HANDLE,"ProtocolVer");
+var DeviceTime  = get_para(FP_HANDLE,"DeviceTime");
+var RegID  = get_para(FP_HANDLE,"RegID");
+var UUID  = get_para(FP_HANDLE,"UUID");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table id="TABLE_DEV"  class="infor" style="width:470px;" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_001;</td>
+<td id="Fnt_OperatorID" name="Fnt_OperatorID" class="tdright"><%=encodeHTML(OperatorID);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_002;</td>
+<td id="Fnt_VendorID" name="Fnt_VendorID" class="tdright"><%=encodeHTML(VendorID);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_003;</td>
+<td id="Fnt_ModelStr" name="Fnt_ModelStr" class="tdright"><%=encodeHTML(ModelStr);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_004;</td>
+<td id="Fnt_SoftVer" name="Fnt_SoftVer" class="tdright"><%=encodeHTML(SoftVer);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_005;</td>
+<td id="Fnt_SerialNum" name="Fnt_SerialNum" class="tdright"><%=encodeHTML(SerialNum);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_006;</td>
+<td id="Fnt_WANMAC" name="Fnt_WANMAC" class="tdright"><%=encodeHTML(WANMAC);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_007;</td>
+<td id="Fnt_DevMAC" name="Fnt_DevMAC" class="tdright"><%=encodeHTML(DevMAC);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_008;</td>
+<td id="Fnt_Uplink" name="Fnt_Uplink" class="tdright"><%=encodeHTML(Uplink);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_009;</td>
+<td id="Fnt_ProtocolVer" name="Fnt_ProtocolVer"  class="tdright"><%=encodeHTML(ProtocolVer);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_010;</td>
+<td id="Fnt_DeviceTime" name="Fnt_DeviceTime" class="tdright"><%=encodeHTML(DeviceTime);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?bu_devinfo_011;</td>
+<td id="Fnt_RegID" name="Fnt_RegID"  class="tdright"><%=encodeHTML(RegID);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?bu_devinfo_012;</td>
+<td id="Fnt_UUID" name="Fnt_UUID" class="tdright"><%=encodeHTML(UUID);%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>

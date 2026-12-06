@@ -1,0 +1,430 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "ethwanctype_gch.gch";
+WANC_TYPE();
+var Edit_type=getenv("wanc_type");
+var type = request("IF_TYPE");
+var wanc_type;
+var Default_MTU = "";
+if(Edit_type=="N/A")
+{
+if(type==""||type=="NULL")
+{
+wanc_type = "PPPoE";
+}
+else
+{
+wanc_type=type;
+}
+}
+else
+{
+wanc_type=Edit_type;
+}
+if ((0 == Default_MTU)||("" == Default_MTU))
+{
+Default_MTU = 1400;
+}
+if(wanc_type=="PPPoE"||wanc_type=="PPP"||wanc_type=="PPP_both")
+{
+IMPORT FILE "ethwancppp_gch.gch";
+}
+else if(wanc_type=="Static"||wanc_type=="DHCP"||wanc_type=="IP"||wanc_type=="IP_both")
+{
+IMPORT FILE "ethwancip_gch.gch";
+}
+else if(wanc_type=="BRIDGE")
+{
+IMPORT FILE "ethwancbridge_gch.gch";
+}
+WANC_OMCI_HIDE();
+WANC_Priority();
+var lanportnum = integer(getenv("portnum"));
+var wlanportnum = integer(getenv("wlanportnum"));
+var lanwlanportnum = integer(lanportnum) + integer(wlanportnum);
+for(var i=1;i<=lanwlanportnum;i++)
+{
+var ViewETH="IGD.LD1.ETH";
+var ViewWlan="IGD.LD1.WLAN";
+var bindnum = "";
+if(bindnum =="")
+{
+bindnum="0";
+}
+create_hidden_sep("Frm_bitBind_enable_"+i,bindnum);
+}
+IMPORT FILE "net_ethwan_conf_js.gch";
+%>
+<table id="TestContent" class="table" width="500px" border="0">
+<tr>
+<td class="td1_2">&?new007;</td>
+<td class="td2" >
+<input name="Frm_Enable" type="checkbox" value="" id="Frm_Enable"/>
+</tr>
+<tr>
+<td class="td1_2">&?wan001;</td>
+<td class="td2" >
+<select size="1" class="list_13" id="Frm_WANCName0" onchange="Change_Link()">
+<option value="-1" >&?wan002;</option>
+</select></td>
+</tr>
+<tr id="protol_mode">
+<td class="td1_2">IP协议版本</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_protocol" onchange="Change_Protocol()">
+<option value="IPv4">IPv4</option>
+</select></td>
+</tr>
+<tr id="IPv4_mode">
+<td class="td1_2">&?wan004;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_mode" onchange="Change_mode()">
+<option value="PPPoE">PPPoE</option>
+<option value="Static">Static</option>
+<option value="DHCP">DHCP</option>
+<option value="BRIDGE">&?maco009;</option>
+</select>
+</td>
+</tr>
+<tr id="IPv6_mode">
+<td class="td1_2">&?wan004;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_IPv6mode" onchange="Change_IPv6mode()">
+<option value="PPP">PPPoE</option>
+<option value="IP">IP</option>
+<option value="BRIDGE">&?maco009;</option>
+<option value="Static">Static</option>
+</select></td>
+</tr>
+<tr>
+<td class="td1_2">&?wan060;</td>
+<td class="td2">
+<select size="1" class="list_11" id="Frm_ServList" onchange="Select_ServList()">
+</select>
+</td>
+</tr>
+<%
+var LanPortNum = getenv("portnum");
+var LanLineNum = (integer(LanPortNum) + 3) / 4;
+var curLineLanNum = 4;
+var curFrmIdx;
+var curLANIdx;
+for(var i = 0; i < LanLineNum; i++)
+{
+%>
+<tr id="TR_bitBind<%=i;%>">
+<td class="td1_2">
+<%
+if(i == 0)
+{
+%>
+&?wan092;
+<%
+}
+%>
+</td>
+<td class="td2" >
+<%
+if (i == (integer(LanLineNum) - 1))
+{
+curLineLanNum = integer(LanPortNum) - (4 * i);
+}
+else
+{
+curLineLanNum = 4;
+}
+for(var j = 1; j <= curLineLanNum; j++)
+{
+curFrmIdx = 4 * i + j;
+curLANIdx = 4 * i + j;
+%>
+<input id="Frm_bitBind<%=curFrmIdx;%>" type="checkbox" onchange="SetDhcpEnable()"  value=""/>LAN<%=curLANIdx;%>
+<%
+if (j != curLineLanNum)
+%>
+&nbsp;
+<%
+}
+%>
+</td>
+</tr>
+<%
+}
+%>
+<%
+var WlanPortNum = getenv("wlanportnum");
+var WlanLineNum = (integer(WlanPortNum) + 3) / 4;
+var curLineNum = 4;
+var curFrmIdx;
+var curSSIDIdx;
+for(var i = LanLineNum; i < integer(LanLineNum) + integer(WlanLineNum); i++)
+{
+%>
+<tr id="TR_bitBind<%=i;%>">
+<td class="td1_2"></td>
+<td class="td2" >
+<%
+if (i == (integer(LanLineNum) + integer(WlanLineNum) - 1))
+{
+curLineNum = WlanPortNum - (4 * (i - LanLineNum));
+}
+else
+{
+curLineNum = 4;
+}
+for(var j = 1; j <= curLineNum; j++)
+{
+curFrmIdx = integer(LanPortNum) + 4 * (i - LanLineNum) + j;
+curSSIDIdx = 4 * (i - LanLineNum) + j;
+%>
+<input id="Frm_bitBind<%=curFrmIdx;%>" type="checkbox" onchange="SetDhcpEnable()" value=""/>SSID<%=curSSIDIdx;%>
+<%
+if (j != curLineNum)
+%>
+&nbsp;
+<%
+}
+%>
+</td>
+</tr>
+<%
+}
+%>
+<tr id="TR_DHCPEnable">
+<td class="td1_2">&?pde;</td>
+<td class="td2"><input name="Frm_DHCPEnable" type="checkbox" value="" id="Frm_DHCPEnable" checked/></td>
+</tr>
+<tr id="TR_nat">
+<td class="td1_2">&?wan006;</td>
+<td class="td2"><input name="Frm_IsNAT" type="checkbox" value="" id="Frm_IsNAT" checked/></td>
+</tr>
+<!--NPTv6-->
+<tr id="TR_nptv6" style="display:none">
+<td class="td1_2">&?nptv6_01;</td>
+<td class="td2"><input name="Frm_IsNPTv6" type="checkbox" value="" id="Frm_IsNPTv6" checked/></td>
+</tr>
+<tr id="TR_WBDMode">
+<td class="td1_2">&?wan097;</td>
+<td class="td2">
+<select size="1" class="list_10" id="Frm_WBDMode" onchange="Select_WBDMode()">
+<option value="0">&?qos_b013;</option>
+<option value="1">&?qos_b014;</option>
+<option value="2">&?qos_b015;</option>
+</select></td>
+</tr>
+<tr id="TR_VLANID">
+<td class="td1_2"><font id="Fnt_VLANID">&?wan065;</font></td>
+<td class="td2"><input type="text" name="Frm_VLANID" id="Frm_VLANID" class="inputId"/></td>
+</tr>
+<tr id="TR_PRO">
+<td class="td1_2">&?wan057;</td>
+<td class="td2">
+<select size="1" class="list_5" id="Frm_Priority">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+</td>
+</tr>
+<tr id="TR_MCVlANID" style="display:none">
+<td class="td1_2"><font id="Fnt_MCVlANID">&?wan096;</font></td>
+<td class="td2"><input type="text" name="Frm_MCVlANID" id="Frm_MCVlANID" class="inputId"/></td>
+</tr>
+<tr id="TR_DSCP0">
+<td class="td1_2">&?wan078;</td>
+<td class="td2"><input  name="Frm_DSCP0" type="checkbox" value="" id="Frm_DSCP0"  onclick="Change_DSCP()"/></td>
+</tr>
+<tr id="TR_DSCP1">
+<td class="td1_2"><font id="Fnt_DSCP1">&?wan079;</font></td>
+<td class="td2"><input type="text" name="Frm_DSCP1" id="Frm_DSCP1" class="inputId"/></td>
+</tr>
+<tr id="TR_MTU">
+<%
+if (wanc_type == "PPPoE" || wanc_type == "PPP" || wanc_type == "PPP_both")
+{
+%>
+<td class="td1_2"><font ID="Fnt_MTU">&?wan093;</font></td>
+<%
+}
+else
+{
+%>
+<td class="td1_2"><font id="Fnt_MTU">&?wan086;</font></td>
+<%
+}
+%>
+<td class="td2"><input type="text" id="Frm_MTU" value="<%=Default_MTU;%>" class="inputId" /></td>
+</tr>
+</table>
+<table class="table" width="500px" border="0" id="TABLE_pppoe">
+<tr>
+<td class="td1_2"><font id="Fnt_UserName">&?wan019;</font></td>
+<td class="td2"><input type="text" id="Frm_UserName" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_Password">&?va02;</font></td>
+<td class="td2"><input type="password" id="Frm_Password" value="" class="inputId" autocomplete="off"/></td>
+</tr>
+<tr id="TR_EnableProxy">
+<td class="td1_2">&?wan058;</td>
+<td class="td2"><input name="Frm_EnableProxy" type="checkbox" onclick="Change_EnableProxy()" checked="" value="" id="Frm_EnableProxy" /></td>
+</tr>
+<tr id="TR_MaxUser">
+<td class="td1_2"><font id="Fnt_MaxUser">&?wan059;</font></td>
+<td class="td2"><input name="Frm_MaxUser" type="text" id="Frm_MaxUser"  value="4" class="inputId" /></td>
+</tr>
+<tr id="TR_Passthrough">
+<td class="td1_2">&?wan101;</td>
+<td class="td2"><input name="Frm_PassThrough" type="checkbox" id="Frm_PassThrough" /></td>
+</tr>
+<tr>
+<td class="td1_2">&?wan021;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_AuthType">
+<option value="PAP,CHAP,MS-CHAP">&?wan022;</option>
+<option value="PAP">&?wan023;</option>
+<option value="CHAP">&?wan024;</option>
+</select></td>
+</tr>
+<tr id="TR_ConnTrigger">
+<td class="td1_2">&?wan025;</td>
+<td class="td2">
+<select size="1" class="list_8" id="Frm_ConnTrigger" onchange="Change_Dialup()" >
+<option value="AlwaysOn" selected>&?wan026;</option>
+<option value="OnDemand">&?wan027;</option>
+<option value="Manual">&?wan030;</option>
+</select></td>
+</tr>
+<tr id="TR_IdleTime">
+<td class="td1_2"><font id="Fnt_IdleTime">&?wan028;</font></td>
+<td class="td2"><input size="1" class="inputId" id="Frm_IdleTime" value="" disabled="disabled">&?wan029;</td>
+</tr>
+<tr id="TR_connect" style="display:none">
+<td class="td7" colspan="2">
+<input name="Btn_Connect" id="Btn_Connect" type="button" class="button2" value="&?btn008;" onclick="PPP_connect()" />
+<input name="Btn_Disconnect" id="Btn_Disconnect" type="button"  class="button5" value="&?btn009;" onclick="PPP_disconnect()" />
+</td>
+</tr>
+</table>
+<table class="table" width="500px" border="0" id="TABLE_static" style="display:none">
+<tr>
+<td class="td1_2"><font id="Fnt_IPAddress">&?wan035;</font></td>
+<td class="td2"><input type="text" id="Frm_IPAddress" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_SubnetMask">&?wan036;</font></td>
+<td class="td2"><input type="text" id="Frm_SubnetMask" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_GateWay">&?dhcp_d010;</font></td>
+<td class="td2"><input type="text" id="Frm_GateWay" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_DNS1">&?wan038;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS1" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_DNS2">&?wan039;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS2" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_DNS3">&?wan040;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS3" value="" class="inputId"/></td>
+</tr>
+</table>
+<table class="table" width="500px" border="0" id="TABLE_PPPExt" style="display:none">
+<tr id = "TR_PPPExt">
+<td class="td1_2">&?ipv6_wan037;</td>
+<td class="td2"><input  name="Frm_PPPExt" type="checkbox" value="" id="Frm_PPPExt" onclick="Change_PPPExt(1)"/></td>
+</tr>
+</table>
+<table class="table" width="500px" border="0" id="TABLE_ipv6" style="display:none">
+<tr>
+<td class="td1_2"><font id="Fnt_GUASrc">&?ipv6_wan002;</font></td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_GUASrc" onchange="Change_GUASrc()">
+<option value="None"></option>
+<option value="AutoConfigured">&?e8_wan_003;</option>
+<option value="DHCPv6">&?e8_wan_004;</option>
+<option value="Static">&?e8_wan_005;</option>
+<option value="AutoAdaptive">&?e8_wan_006;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_GUA1" style="display:none">
+<td class="td1_2"><font id="Fnt_GUA1">&?ipv6_wan006;</font></td>
+<td class="td2">
+<input type="text" id="Frm_GUA1" value="" class="inputId"/>
+/<input type="text" id="Frm_Gua1PrefixLen" value="" class="inputId7"/>
+</td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_Gatewayv6Src">&?ipv6_wan007;</font></td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_Gatewayv6Src" onchange="Change_Gatewayv6Src()">
+<option value="None"></option>
+<option value="AutoConfigured">&?e8_wan_003;</option>
+<option value="Static">&?e8_wan_005;</option>
+<option value="AutoAdaptive">&?e8_wan_006;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_Gatewayv6" style="display:none">
+<td class="td1_2"><font id="Fnt_Gatewayv6">&?ipv6_wan006;</font></td>
+<td class="td2"><input type="text" id="Frm_Gatewayv6" value="" class="inputId"/></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_DNSv6Src">&?ipv6_wan008;</font></td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_DNSv6Src" onchange="Change_DNSv6Src()">
+<option value="None"></option>
+<option value="AutoConfigured">&?e8_wan_003;</option>
+<option value="DHCPv6">&?e8_wan_004;</option>
+<option value="Static">&?e8_wan_005;</option>
+<option value="AutoAdaptive">&?e8_wan_006;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_DNS1v6" style="display:none">
+<td class="td1_2"><font id="Fnt_DNS1v6">&?wan038;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS1v6" value="" class="inputId"/></td>
+</tr>
+<tr id="TR_DNS2v6" style="display:none">
+<td class="td1_2"><font id="Fnt_DNS2v6">&?wan039;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS2v6" value="" class="inputId"/></td>
+</tr>
+<tr id="TR_DNS3v6" style="display:none">
+<td class="td1_2"><font id="Fnt_DNS3v6">&?wan040;</font></td>
+<td class="td2"><input type="text" id="Frm_DNS3v6" value="" class="inputId"/></td>
+</tr>
+<tr id = "Tr_PrefixSrc">
+<td class="td1_2"><font id="Fnt_PrefixSrc">&?e8_wan_002;</font></td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_PrefixSrc" onchange="Change_PrefixSrc()">
+<option value="None"></option>
+<option value="PrefixDelegation">&?e8_wan_004;</option>
+<option value="Static">&?e8_wan_005;</option>
+</select></td>
+</tr>
+<tr id="Tr_Prefix1" style="display:none">
+<td class="td1_2"><font id="Fnt_Prefix1">&?ipv6_wan006;</font></td>
+<td class="td2">
+<input type="text" id="Frm_Prefix1" value="" class="inputId"/>
+/<input type="text" id="Frm_Prefix1Len" value="" class="inputId7"/>
+</td>
+</tr>
+</table>
+<table class="table" width="500px" border="0" id="TABLE_dhcp" style="display:none">
+<tr>
+<td class="td7" colspan="2">
+<input name="Btn_Release" id="Btn_Release" type="button" class="button2" value="&?btn010;" onclick="dhcp_release()" />
+<input name="Btn_Renew" id="Btn_Renew" type="button"  class="button2" value="&?btn011;" onclick="dhcp_renew()" />
+</td>
+</tr>
+</table>
+<div id="div4"></div>

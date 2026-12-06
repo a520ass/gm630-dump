@@ -1,0 +1,149 @@
+<%
+IMPORT FILE "common_gch.gch";
+var OBJ_HANDLE = create_paralist();
+var simulationType = request("SimulationType");
+if ( simulationType IS NULL )
+{
+simulationType = "PPPoE";
+}
+var simulationStarted = request("SimulationStarted");
+if ( simulationStarted IS NULL )
+{
+simulationStarted = "0";
+}
+set_para(OBJ_HANDLE, "SimulationType", simulationType);
+set_para(OBJ_HANDLE, "SimulationStarted", simulationStarted);
+set_para(OBJ_HANDLE, "OBJNAME0", "OBJ_SIMULATION_PPPOE_ID");
+set_para(OBJ_HANDLE, "OBJPREFIX0", "PPPOE_");
+set_para(OBJ_HANDLE, "OBJINSTDISP0", "NO");
+set_para(OBJ_HANDLE, "OBJNAME1", "OBJ_SIMULATION_DHCP_ID");
+set_para(OBJ_HANDLE, "OBJPREFIX1", "DHCP_");
+set_para(OBJ_HANDLE, "OBJINSTDISP1", "NO");
+if ( "PPPoE" == simulationType )
+{
+set_para(OBJ_HANDLE, "OBJNAME2", "OBJ_SIMULATION_PPPOE_GET_ID");
+set_para(OBJ_HANDLE, "OBJPREFIX2", "PPPOE_GET_");
+}
+else if ( "DHCP" == simulationType )
+{
+set_para(OBJ_HANDLE, "OBJNAME2", "OBJ_SIMULATION_DHCP_GET_ID");
+set_para(OBJ_HANDLE, "OBJPREFIX2", "DHCP_GET_");
+}
+else
+{
+}
+ModuleLogic(OBJ_HANDLE);
+destroy_paralist(OBJ_HANDLE);
+undoDBSave();
+IMPORT FILE "manager_svr_stimulate_js.gch";
+%>
+<table class="table" width="450px" border="0">
+<tr id="Tbl_Stimulate_tip" style="display:none">
+<td class="td3" colspan="2">
+<span style="color:blue">&?Stimulate004;&?pub004;</span>
+&nbsp;&nbsp;<img src="img/uploading.gif">
+</td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_SimulationType">&?Stimulate003;</font></td>
+<td class="td2">
+<select class="list_6" size="1" id="Frm_SimulationType" onchange="simulateTypeChange()">
+<option value="PPPoE">PPPoE</option>
+<option value="DHCP">IPoE</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_PortViewName">
+<td class="td11"><font id="Fnt_PortViewName">&?dhcp_d014;</font></td>
+<td class="td2">
+<select class="list_6" size="1" id="Frm_PortViewName" name="Frm_PortViewName">
+<%IMPORT FILE "vlan_if_query.gch";%>
+</select>
+</td>
+</tr>
+<tr id="Tr_PppoeUserName">
+<td class="td11"><font id="Fnt_PppoeUserName">&?wan019;</font></td>
+<td class="td2">
+<input type="text" id="Frm_PppoeUserName" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_PppoePassWord">
+<td class="td11"><font id="Fnt_PppoePassWord">&?va02;</font></td>
+<td class="td2">
+<input type="password" id="Frm_PppoePassWord" value="" class="inputId" autocomplete="off"/>
+</td>
+</tr>
+<tr id="Tr_AuthType">
+<td class="td11"><font id="Fnt_AuthType">&?wan021;</font></td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_AuthType">
+<option value="0">&?wan022;</option>
+<option value="2">&?wan023;</option>
+<option value="1">&?wan024;</option>
+</select>
+</td>
+</tr>
+<tr id="Tr_RetryTimes">
+<td class="td11"><font id="Fnt_RetryTimes">&?Stimulate007;</font></td>
+<td class="td2">
+<input type="text" id="Frm_RetryTimes" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_SimuMAC">
+<td class="td11"><font id="Fnt_SimuMAC">&?Stimulate008;</font></td>
+<td class="td2">
+<input type="text" id="Frm_SimuMAC" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_OPTCode">
+<td class="td11"><font id="Fnt_OPTCode">OPTCode</font></td>
+<td class="td2">
+<input type="text" id="Frm_OPTCode" value="60" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_OPT">
+<td class="td11"><font id="Fnt_OPT">&?Stimulate009;</font></td>
+<td class="td2">
+<input type="text" id="Frm_OPT" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_BNeedPing">
+<td class="td11"><font id="BNeedPing"></font></td>
+<td class="td2">
+<input type="text" id="Frm_BNeedPing" value="1" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_PingDestIP">
+<td class="td11"><font id="Fnt_PingDestIP">&?Stimulate010;</font></td>
+<td class="td2">
+<input type="text" id="Frm_PingDestIP" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_PingTimes">
+<td class="td11"><font id="Fnt_PingTimes">&?Stimulate011;</font></td>
+<td class="td2">
+<input type="text" id="Frm_PingTimes" value="" class="inputId"/>
+</td>
+</tr>
+<tr id="Tr_PingTimeOut">
+<td class="td11"><font id="Fnt_PingTimeOut">&?Stimulate012;</font></td>
+<td class="td2">
+<input type="text" id="Frm_PingTimeOut" value="" class="inputId"/>( ms )
+</td>
+</tr>
+</table>
+<br>
+<table class="table" width="450px" border="0">
+<tr>
+<td class="td7" colspan="2" align="center"><font>&?Stimulate013;</font></td>
+</tr>
+<tr>
+<td class="td3" colspan="2">
+<textarea id="textarea_Stimulate" cols="" rows="" class="textarea_1" readonly="readonly">
+</textarea>
+</td>
+</tr>
+</table>
+<script type="text/javascript">
+SimulationTypeAuxDisplay();
+</script>

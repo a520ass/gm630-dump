@@ -1,0 +1,289 @@
+<script language="javascript">
+var ajaxObjDiag = new AJAXObj();
+var OK = "0";
+var NOK = "1";
+var PasswordCheck = "";
+var InternetCheck = "";
+var HardwareCheck = "";
+var VoIPCheck = "";
+function pageLoad(url)
+{
+document.getElementById("box1").style.display="none";
+document.getElementById("box2").style.display="none";
+document.getElementById("box3").style.display="none";
+document.getElementById("box4").style.display="none";
+}
+function OnekeyDiag()
+{
+document.getElementById("Frm_Diaging").style.display="";
+document.getElementById("Frm_Linkleft").style.display="none";
+document.getElementById("Frm_Router").style.display="none";
+document.getElementById("Frm_LinkRight").style.display="none";
+
+getObj("Frm_network").setAttribute("src","/img/interneton.jpg");
+getObj("Frm_router").setAttribute("src","/img/routeron.jpg");
+getObj("Frm_homedev").setAttribute("src","/img/homedevon.jpg");
+document.getElementById("Frm_OnekeyDiag").value="正在诊断中";
+
+ajaxDiagRequest();
+}
+function Diagnosing()
+{
+getObj("Frm_network").setAttribute("src","/img/interneton.jpg");
+getObj("Frm_homedev").setAttribute("src","/img/homedevon.jpg");
+getObj("Frm_router").setAttribute("src","/img/routeron.jpg");
+document.getElementById("Frm_OnekeyDiag").value="正在诊断中";
+document.getElementById("box1").style.display="none";
+document.getElementById("box2").style.display="none";
+document.getElementById("box3").style.display="none";
+document.getElementById("box4").style.display="none";
+document.getElementById("Frm_DiagResultError").style.display="none";
+document.getElementById("Frm_DiagResultOK").style.display="none";
+}
+function DiagnoseOver(xmlDoc2)
+{
+document.getElementById("Frm_OnekeyDiag").value="重新诊断";
+document.getElementById("Frm_Diaging").style.display="none";
+document.getElementById("Frm_Linkleft").style.display="";
+document.getElementById("Frm_Router").style.display="";
+document.getElementById("Frm_LinkRight").style.display="";
+document.getElementById("box1").style.display="";
+document.getElementById("box2").style.display="";
+document.getElementById("box3").style.display="";
+document.getElementById("box4").style.display="";
+DiagResultOfPassword(xmlDoc2);
+DiagResultOfInternet(xmlDoc2);
+DiagResultOfHardware(xmlDoc2);
+DiagResultOfVoIP(xmlDoc2);
+DiagResultOfText(xmlDoc2);
+}
+function ajaxDiagRequest()
+{
+var devURL = "user_manager_onekey_diag_gch.gch";
+ajaxObjDiag.post(devURL, updatePageDiag);
+}
+function updatePageDiag()
+{
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+var xmlDoc2 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+}
+else
+{
+DiagnoseOver(xmlDoc2);
+}
+}
+else if ( 0 != ajaxObjDiag.getStatus() )
+{
+}
+}
+else{
+Diagnosing();
+}
+}
+
+function DiagResultOfText(xmlDoc2)
+{
+if(PasswordCheck == OK && InternetCheck == OK && HardwareCheck == OK && VoIPCheck == OK)
+{
+document.getElementById("Frm_DiagResultError").style.display="none";
+document.getElementById("Frm_DiagResultOK").style.display="";
+}
+else {
+document.getElementById("Frm_DiagResultError").style.display="";
+document.getElementById("Frm_DiagResultOK").style.display="none";
+}
+}
+
+
+function CharMode(iN) {
+if (iN >= 48 && iN <= 57) 
+return 1;
+if (iN >= 65 && iN <= 90) 
+return 2;
+if (iN >= 97 && iN <= 122) 
+return 4;
+else
+return 8; 
+}
+
+
+function bitTotal(num) {
+modes = 0;
+for (i = 0; i < 4; i++) {
+if (num & 1) modes++;
+num /= 2;
+}
+return modes;
+}
+
+
+function checkStrong(sPW) {
+if (sPW.length <= 4)
+return 0; 
+Modes = 0;
+for (i = 0; i < sPW.length; i++) {
+
+Modes |= CharMode(sPW.charCodeAt(i));
+}
+return bitTotal(Modes);
+}
+
+function DiagResultOfPassword(xmlDoc2)
+{
+var PASS_User = xmlDoc2.getXMLNodeValue("PASS-User");
+var PASS_Ssid = xmlDoc2.getXMLNodeValue("PASS-Ssid");
+PASS_User = checkStrong(PASS_User);
+switch (PASS_User) {
+case 0:
+case 1:
+PASS_User = "L";
+document.getElementById("Fnt_PassUser").innerHTML="用户密码安全性<font color=red><b> 低</b></font>";
+getObj("Icon_PassUser").setAttribute("src","/img/reddotline.jpg");
+break;
+case 2:
+PASS_User = "M";
+document.getElementById("Fnt_PassUser").innerHTML="用户密码安全性<font color=red><b> 中</b></font>";
+getObj("Icon_PassUser").setAttribute("src","/img/reddotline.jpg");
+break;
+default:
+PASS_User = "H";
+document.getElementById("Fnt_PassUser").innerHTML="用户密码安全性<font color=red><b> 高</b></font>";
+getObj("Icon_PassUser").setAttribute("src","/img/greendotline.jpg");
+}
+PASS_Ssid = checkStrong(PASS_Ssid);
+switch (PASS_Ssid) {
+case 0:
+case 1:
+PASS_Ssid = "L";
+document.getElementById("Fnt_PassSsid").innerHTML="无线密码安全性<font color=red><b> 低</b></font>";
+getObj("Icon_PassSsid").setAttribute("src","/img/reddotline.jpg");
+break;
+case 2:
+PASS_Ssid = "M";
+document.getElementById("Fnt_PassSsid").innerHTML="无线密码安全性<font color=red><b> 中</b></font>";
+getObj("Icon_PassSsid").setAttribute("src","/img/reddotline.jpg");
+break;
+default:
+PASS_Ssid = "H";
+document.getElementById("Fnt_PassSsid").innerHTML="无线密码安全性<font color=red><b> 高</b></font>";
+getObj("Icon_PassSsid").setAttribute("src","/img/greendotline.jpg");
+}
+if(PASS_User == "H" && PASS_Ssid =="H")
+{
+PasswordCheck = OK;
+getObj("Frm_password").setAttribute("src","/img/ok.jpg");
+}
+else {
+PasswordCheck = NOK;
+getObj("Frm_password").setAttribute("src","/img/redwarning.jpg");
+}
+}
+
+function DiagResultOfInternet(xmlDoc2)
+{
+var LightPathSta = xmlDoc2.getXMLNodeValue("LightPathSta");
+var OltRegSta = xmlDoc2.getXMLNodeValue("OltRegSta");
+var InternetSta = xmlDoc2.getXMLNodeValue("InternetSta");
+switch (LightPathSta) {
+case "0":
+document.getElementById("Fnt_LightPath").innerHTML="光路正常";
+getObj("Icon_LightPath").setAttribute("src","/img/greendotline.jpg");
+break;
+case "1":
+document.getElementById("Fnt_LightPath").innerHTML="光路异常";
+getObj("Icon_LightPath").setAttribute("src","/img/reddotline.jpg");
+break;
+default:
+}
+switch (OltRegSta) {
+
+case "1":
+document.getElementById("Fnt_OltRegister").innerHTML="OLT注册成功";
+getObj("Icon_OltRegister").setAttribute("src","/img/greendotline.jpg");
+break;
+default:
+document.getElementById("Fnt_OltRegister").innerHTML="OLT注册失败";
+getObj("Icon_OltRegister").setAttribute("src","/img/reddotline.jpg");
+break;
+}
+switch (InternetSta) {
+case "0":
+document.getElementById("Fnt_Internet").innerHTML="外网连接状态正常";
+getObj("Icon_Internet").setAttribute("src","/img/greendotline.jpg");
+break;
+default:
+document.getElementById("Fnt_Internet").innerHTML="外网连接状态异常";
+getObj("Icon_Internet").setAttribute("src","/img/reddotline.jpg");
+break;
+}
+
+if(LightPathSta == "0" && OltRegSta == "1" && InternetSta == "0")
+{
+InternetCheck = OK;
+getObj("Frm_Internet").setAttribute("src","/img/ok.jpg");
+}
+else {
+InternetCheck = NOK;
+getObj("Frm_Internet").setAttribute("src","/img/redwarning.jpg");
+}
+}
+
+function DiagResultOfHardware(xmlDoc2)
+{
+var HardwareSta = xmlDoc2.getXMLNodeValue("HardwareSta");
+var SDSta = xmlDoc2.getXMLNodeValue("SDSta");
+switch (HardwareSta) {
+case "0":
+document.getElementById("Fnt_HardwareSta").innerHTML="硬件状态正常";
+getObj("Icon_HardwareSta").setAttribute("src","/img/greendotline.jpg");
+break;
+default:
+document.getElementById("Fnt_HardwareSta").innerHTML="硬件状态异常";
+getObj("Icon_HardwareSta").setAttribute("src","/img/reddotline.jpg");
+break;
+}
+switch (SDSta) {
+case "0":
+document.getElementById("Fnt_SDSta").innerHTML="SD卡正常";
+getObj("Icon_SDSta").setAttribute("src","/img/greendotline.jpg");
+break;
+default:
+document.getElementById("Fnt_SDSta").innerHTML="SD卡异常";
+getObj("Icon_SDSta").setAttribute("src","/img/reddotline.jpg");
+break;
+}
+if(HardwareSta == "0" && SDSta == "0")
+{
+HardwareCheck = OK;
+getObj("Frm_Hardware").setAttribute("src","/img/ok.jpg");
+}
+else {
+HardwareCheck = NOK;
+getObj("Frm_Hardware").setAttribute("src","/img/redwarning.jpg");
+}
+}
+
+function DiagResultOfVoIP(xmlDoc2)
+{
+var VoIPRegStatus = xmlDoc2.getXMLNodeValue("VoIPRegStatus");
+switch (VoIPRegStatus) {
+case "1":
+document.getElementById("Fnt_VoipLink").innerHTML="端口1:语音网络连接正常";
+getObj("Icon_VoipLink").setAttribute("src","/img/greendotline.jpg");
+getObj("Frm_Voip").setAttribute("src","/img/ok.jpg");
+VoIPCheck = OK;
+break;
+default:
+document.getElementById("Fnt_VoipLink").innerHTML="端口1:语音网络连接异常";
+getObj("Icon_VoipLink").setAttribute("src","/img/reddotline.jpg");
+getObj("Frm_Voip").setAttribute("src","/img/redwarning.jpg");
+VoIPCheck = NOK;
+break;
+}
+}
+</script>

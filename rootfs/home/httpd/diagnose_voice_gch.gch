@@ -1,0 +1,119 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME = "OBJ_VOIP_DIAGNOSIS_ID";
+var FP_CMDPARANUM = 8;
+var CMDPARA[8] =
+{
+"port",
+"item",
+"obligate",
+"port_type",
+"num",
+"omci_item",
+"cmd",
+"flg"
+};
+var FP_CALLPARANUM = 5;
+var CALLPARA[5] =
+{
+"CallAction",
+"Port",
+"Role",
+"DurationTime",
+"DialNumber"
+};
+var FP_CALL_OBJNAME = "OBJ_VOIP_CALL_ID";
+var FP_CALLRESULTPARANUM = 1;
+var CALLRESULTPARA[2] =
+{
+"CTCallerTestResult",
+""
+};
+var FP_RESULTPARANUM = 18;
+var RESULTPARA[18] =
+{
+"TestStatus",
+"vac_tr",
+"vac_tg",
+"vac_rg",
+"vdc_tr",
+"vdc_tg",
+"vdc_rg",
+"res_tr",
+"res_tg",
+"res_rg",
+"cap_tr",
+"cap_tg",
+"cap_rg",
+"ring_vol",
+"ren",
+"loop_curent",
+"loop_res",
+"battary"
+};
+var number;
+var num = request("IF_NUMBER");
+if(num!=""&&num!=NULL)
+{
+number  = request("IF_NUMBER");
+}
+create_form_start("fSubmit", "");
+createBasicHidden();
+var FP_ACTION = request("IF_ACTION");
+var  FP_INDEX;
+var FP_HANDLE = "";
+var FP_ERRORSTR = "SUCC";
+var FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+if( FP_ACTION == "StartVoipDiag")
+{
+var temp = "";
+FP_HANDLE = create_paralist();
+var FP_IDENTITY   = query_identity(0);
+for(var i=0; i<FP_CMDPARANUM; i++)
+{
+setpara(FP_HANDLE, CMDPARA[i]);
+}
+set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+FP_ERRORSTR = getNewInstError(FP_ERRORSTR);
+}
+for (var i=0; i<FP_INSTNUM; i++)
+{
+var FP_HANDLE = create_paralist();
+var FP_IDENTITY   = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_multiinstpara(FP_HANDLE, RESULTPARA, i, FP_RESULTPARANUM);
+destroy_paralist(FP_HANDLE);
+}
+for( var i=0; i<FP_CMDPARANUM; i++)
+{
+create_hidden_sep(CMDPARA[i], request(CMDPARA[i]));
+}
+var FP_INSTNUM1 = query_list(FP_CALL_OBJNAME, "IGD");
+if( FP_ACTION == "StartVoipCall")
+{
+var temp = "";
+FP_HANDLE = create_paralist();
+var FP_IDENTITY   = query_identity(0);
+for(var i=0; i<FP_CALLPARANUM; i++)
+{
+setpara(FP_HANDLE, CALLPARA[i]);
+}
+set_inst(FP_HANDLE, FP_CALL_OBJNAME, FP_IDENTITY);
+FP_ERRORSTR = getNewInstError(FP_ERRORSTR);
+}
+for (var i=0; i<FP_INSTNUM1; i++)
+{
+var FP_HANDLE = create_paralist();
+var FP_IDENTITY   = query_identity(i);
+get_inst(FP_HANDLE, FP_CALL_OBJNAME, FP_IDENTITY);
+create_hidden_multiinstpara(FP_HANDLE, CALLRESULTPARA, i, FP_CALLRESULTPARANUM);
+destroy_paralist(FP_HANDLE);
+}
+for( var i=0; i<FP_CALLPARANUM; i++)
+{
+create_hidden_sep(CALLPARA[i], request(CALLPARA[i]));
+}
+set_hidden("IF_ACTION", FP_ACTION);
+create_hidden_sep("IF_NUMBER", number);
+create_form_end();
+%>

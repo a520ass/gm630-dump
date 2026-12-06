@@ -1,0 +1,22 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_IDENTITY, FP_OBJNAME,FP_MULTIDISPLAY,FP_PARANUM;
+var PARA[10] =
+{
+"Mode",
+"TotalNumber",
+"STBEnable",
+"STBNumber",
+"CameraEnable",
+"CameraNumber",
+"PCEnable",
+"PCNumber",
+"PhoneEnable",
+"PhoneNumber"
+};
+FP_PARANUM = 10;
+FP_OBJNAME = "OBJ_PON_USERLMT_ID";
+FP_IDENTITY = "";
+FP_MULTIDISPLAY = 0;
+getOldPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

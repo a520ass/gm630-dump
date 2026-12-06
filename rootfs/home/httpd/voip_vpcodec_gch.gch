@@ -1,0 +1,27 @@
+<%
+IMPORT FILE "common_gch.gch";
+function vpcodec_func(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_VOIPVPCODEC_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 14;
+var PARA[14] =
+{
+"G726Type",
+"G711Fax",
+"Afax",
+"AT38Fax",
+"RFC3264",
+"MediaDest",
+"BandWidth",
+"G726_32Type",
+"G726DPT",
+"MaxPTime",
+"RFC3108Voice",
+"RFC3108Fax",
+"G723Rate",
+"RTPPT"
+};
+return getOldFunctionGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+%>

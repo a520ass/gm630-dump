@@ -1,0 +1,38 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME  = "OBJ_Speed_Test_ID";
+var FP_ACTION= request("IF_ACTION");
+var PathDir = request("PathDir");
+log_gch("******************************FP_ACTION"+FP_ACTION);
+log_gch("******************************PathDir"+PathDir);
+if(FP_ACTION == "begin")
+{
+var FP_HANDLE1 = create_paralist();
+
+set_inst(FP_HANDLE1, FP_OBJNAME, "");
+
+
+}
+
+var xmlStr = "";
+var speed = "";
+var status="";
+var time="";
+var FP_HANDLE2 = create_paralist();
+get_inst(FP_HANDLE2, FP_OBJNAME, "");
+speed = get_para(FP_HANDLE2, "Speed");
+status = get_para(FP_HANDLE2, "Status");
+time = get_para(FP_HANDLE2, "Time");
+log_gch("******************************speed"+speed);
+log_gch("******************************status"+status);
+log_gch("******************************time"+time);
+destroy_paralist(FP_HANDLE2);
+xmlStr += getXMLNodeEntity("Speed", speed);
+xmlStr += getXMLNodeEntity("Status", status);
+xmlStr += getXMLNodeEntity("Time", time);
+xmlStr += getXMLNodeEntity("IF_ERRORSTR", "SUCC");
+
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

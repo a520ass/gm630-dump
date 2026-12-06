@@ -1,0 +1,139 @@
+<script language="javascript">
+var SERVICE_PARA = new Array(
+"MTUConfigSwitch",
+"MTUValue"
+);
+function getmsg(id)
+{
+var str     = new Array();
+str[0]  = new Array(101, "&?error_101;");
+str[1]  = new Array(114, "&?error_114;");
+str[2]  = new Array(115, "&?error_115;");
+str[3]  = new Array(116, "&?error_116;");
+str[4]  = new Array(117, "&?error_117;");
+str[5]  = new Array(553, "&?error_e568;");
+return getMsgFormArray(str, arguments);
+}
+var showNotice = {
+3:"&?mtucg006;",
+4:"&?mtucg007;",
+5:"&?mtucg001;"
+};
+function setHTML(id, html)
+{
+getObj(id).innerHTML = html;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+moveErrLayer(595,93);
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function SetMTUValue(type)
+{
+if(2 == type)
+{
+var value = getValue('MTUValue');
+jslEnable('Frm_MTUValue');
+if(value >= 1401 && value <= 1491)
+{
+setValue('Frm_MTUValue', value);
+}
+}
+else
+{
+jslDisable('Frm_MTUValue');
+}
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var tem = checkIntegerRange(value,min,max);
+if(tem == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Show_Notice(_value)
+{
+var msg = showNotice[_value];
+if(null != msg)
+{
+jslEnDisplay('Frm_MtuImg');
+setHTML('Frm_ShowMsg', msg);
+}
+}
+function pageGetValue()
+{
+var value = getValue('MTUConfigSwitch');
+var radioObject = document.getElementsByName("MTU_Mode");
+jslSetRadioValue(radioObject, value);
+SetMTUValue(value);
+Show_Notice(value);
+if( "5" == value || "4" == value)
+{
+DisableALL();
+}
+}
+function pageSetValue()
+{
+var radioObject = document.getElementsByName("MTU_Mode");
+var value = jslGetRadioValue(radioObject);
+setValue('MTUConfigSwitch', value);
+if(2 == value)
+{
+jslSetValue('MTUValue', 'Frm_MTUValue');
+}
+}
+function pageCancel()
+{
+getObj("fSubmit").submit();
+}
+function pageCheckValue()
+{
+var radioObject = document.getElementsByName("MTU_Mode");
+var radioValue = jslGetRadioValue(radioObject);
+if(-1 == radioValue)
+{
+msg = getmsg(553);
+ShowErrorForCom("Frm_Server",null,msg);
+return false;
+}
+if('2' == radioValue)
+{
+var MTUValue = getValue('Frm_MTUValue');
+if(Check_IntegerRange(MTUValue,1401,1491,"Frm_MTUValue","Fnt_Value")!=true)
+{
+return false;
+}
+}
+return true;
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+</script>

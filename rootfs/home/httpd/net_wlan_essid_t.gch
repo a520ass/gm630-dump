@@ -1,0 +1,108 @@
+
+<%
+IMPORT FILE "wlan_essid.gch";
+IMPORT FILE "net_wlan_essid_js.gch";
+%>
+<div class="space_0">
+<div id="t_warn" style="text-align:center;width:480px;display:none;">
+<div style="position:absolute; left:224px; height:30px;">
+<img src="img/info.gif"/>
+</div>
+<div class="space_0">
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&?wlan064;&?pub002;</li>
+</ul>
+</div>
+</div>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td1">&?wlan040;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_SSID_SET" onchange="ESSID_Choose()"/>
+<%
+var wlanportnum = getenv("wlanportnum");
+var i = 1;
+var j = 0;
+for(; i <= wlanportnum; i++, j++)
+{
+%>
+<option value ="IGD.LD1.WLAN<%=i;%>" id="Frm_SSID_SET<%=j;%>">SSID<%=i;%></option>
+<%
+}
+%>
+</select></td>
+</tr>
+<tr>
+<td class="td1">&?pdf9;</td>
+<td class="td2"><input name="" type="checkbox" value=""  id="Frm_ESSIDHideEnable"/></td>
+</tr>
+<tr id="ssidenable">
+<td class="td1">SSID&?vs02;</td>
+<td class="td2"><input name="" type="checkbox" value="" checked="checked" id="Frm_Enable"  onclick="ESSID_Enable()"/></td>
+</tr>
+<tr style="display:none">
+<td class="td1">&?zcl03;</td>
+<td class="td2"><input name="" type="checkbox" value=""  id="Frm_VapIsolationEnable"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_MaxUserNum">&?zcl02;</font></td>
+<td class="td2"><input name="" type="text" class="inputId2"  value="" size="32"  id="Frm_MaxUserNum"/> &?zcl05;</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_ESSID">SSID&?wlan009;</font></td>
+<td class="td2"><span id="ssid_header"></span><input name="" type="text" class="inputId8"  value="" size="20"  id="Frm_ESSID"/> <span id="Frm_SSIDRANGE"></span></td>
+</tr>
+<tr style="display:none">
+<td class="td1"><font id="Fnt_Priority">&?wlan063;</font></td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_Priority">
+<option value ="0">0</option>
+<option value ="1">1</option>
+<option value ="2">2</option>
+<option value ="3">3</option>
+<option value ="4">4</option>
+<option value ="5">5</option>
+<option value ="6">6</option>
+<option value ="7">7</option>
+</select></td>
+</tr>
+</table>
+</div>
+<script language="javascript">
+var wlanportnum = <%=getenv("wlanportnum");%>;
+var instNum = getValue("WLAN_INSTNUM");
+var instFlag = new Array(wlanportnum);
+for (var i=0; i<wlanportnum; i++)
+{
+instFlag[i] = 0;
+}
+var index = 0;
+for (var i=0; i<instNum; i++)
+{
+var viewName = getValue("WLAN_SSID"+i);
+var idx = viewName.substr(viewName.length - 1,1);
+instFlag[parseInt(idx) - 1] = 1;
+}
+<%
+if( getenv("Right") != 1 && getenv("CountryCode") == "201")
+{
+%>
+instFlag[1] = 0;
+<%
+}
+%>
+var ssidObj = getObj("Frm_SSID_SET");
+for (var i=0; i<wlanportnum; i++)
+{
+if (instFlag[i] == 0)
+{
+
+var ssidOptObj = getObj("Frm_SSID_SET"+i);
+ssidObj.removeChild(ssidOptObj);
+}
+}
+</script>

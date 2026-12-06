@@ -1,0 +1,55 @@
+<%
+IMPORT FILE "fw_base_conf_gch.gch";
+IMPORT FILE "sec_filterenable_conf_js.gch";
+%>
+<div class="space_0">
+<div id="note" class="notehint">
+<div class="space_0">
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:10px;">&?item_cmc013;</li>
+</ul>
+</div>
+</div>
+</div>
+<br>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1_1"><font id="">&?item_cmc001;</font></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_InEnable">&?item_cmc012;</font></td>
+<td  class="td2"><input name="Frm_InEnable" id="Frm_InEnable" type="checkbox" value="" onclick="Change_Params()"/></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_InPolicy">&?item_cmc011;</font></td>
+<td class="td2">
+<select name="Frm_InPolicy" id="Frm_InPolicy" size="1" class="list_1"  onchange="Change_Params()">
+<option value="0">&?pdf4;</option>
+<option value="1">&?pdf5;</option>
+</select></td>
+</tr>
+<tr>
+<td class="td11"></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td11"></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td1_1"><font id="">&?item_cmc002;</font></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_OutEnable">&?item_cmc012;</font></td>
+<td  class="td2"><input name="Frm_OutEnable" id="Frm_OutEnable" type="checkbox" value="" onclick="Change_Params()"/></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_OutPolicy">&?item_cmc011;</font></td>
+<td class="td2">
+<select name="Frm_OutPolicy" id="Frm_OutPolicy" size="1" class="list_1" onchange="Change_Params()">
+<option value="0">&?pdf4;</option>
+<option value="1">&?pdf5;</option>
+</select></td>
+</tr>
+</table>
+<div id="div4"></div>

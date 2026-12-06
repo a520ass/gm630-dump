@@ -1,0 +1,154 @@
+<%
+IMPORT FILE "common_gch.gch";
+var GPON_HANDLE = create_paralist();
+var GPON_PARA[3] =
+{
+"PonLoid",
+"LoidPasswd",
+"LoidState"
+};
+var GPON_PARANUM = 3;
+get_inst(GPON_HANDLE, "OBJ_PON_LOID_ID", "");
+create_hidden_para(GPON_HANDLE, GPON_PARA, GPON_PARANUM);
+var LoidState         = get_para(GPON_HANDLE,"LoidState");
+destroy_paralist(GPON_HANDLE);
+var FEC_HANDLE = create_paralist();
+var FEC_PARA[2] =
+{
+"FecEnable",
+"FecEnable"
+};
+var FEC_PARANUM = 1;
+get_inst(FEC_HANDLE, "OBJ_GPON_FECSTATUS_ID", "");
+create_hidden_para(FEC_HANDLE, FEC_PARA, FEC_PARANUM);
+var FecEnable         = get_para(FEC_HANDLE,"FecEnable");
+destroy_paralist(FEC_HANDLE);
+var OPTICAL_HANDLE = create_paralist();
+get_inst(OPTICAL_HANDLE, "OBJ_PON_OPTICALPARA_ID", "");
+var Volt         = get_para(OPTICAL_HANDLE,"Volt");
+var RxPower      = get_para(OPTICAL_HANDLE,"RxPower");
+var TxPower      = get_para(OPTICAL_HANDLE,"TxPower");
+var Temp         = get_para(OPTICAL_HANDLE,"Temp");
+var Current      = get_para(OPTICAL_HANDLE,"Current");
+destroy_paralist(OPTICAL_HANDLE);
+
+Temp    = Temp/1000;
+var LOSINFO_HANDLE = create_paralist();
+if(getenv("ponmode") == "GPON"){
+get_inst(LOSINFO_HANDLE, "OBJ_GPON_LOS_INFO_ID", "");
+}
+else {
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+}
+var LosInfo = get_para(LOSINFO_HANDLE, "LosInfo");
+destroy_paralist(LOSINFO_HANDLE);
+%>
+<div id="status_pon_data">
+<table class="table_dev" id="TABLE_DEV"  bgcolor="">
+<caption><b>光网络状态</b></caption>
+<tr>
+<td class="td_title">发送光功率</td>
+<td class="td_content" id="Frm_TxPower" name="Frm_TxPower"><font id="Fnt_TxPower" name="Fnt_TxPower"></font></td>
+<td class="td_title">接收光功率</td>
+<td class="td_content" id="Frm_RxPower" name="Frm_RxPower"><font id="Fnt_RxPower" name="Fnt_RxPower"></font></td>
+</tr>
+<tr>
+<td class="td_title">工作电压</td>
+<td class="td_content" id="Frm_Volt" name="Frm_Volt"><%=Volt;%>mV</td>
+<td class="td_title">工作电流</td>
+<td class="td_content" id="Frm_Current" name="Frm_Current"><font id="Fnt_Current" name="Fnt_Current"></font></td>
+</tr>
+<tr>
+<td class="td_title">工作温度</td>
+<td class="td_content" id="Frm_Temp" name="Frm_Temp"><%=Temp;%>℃</td>
+<td class="td_title">认证状态</td>
+<td class="td_content"><font id="Fnt_LoidState" name="Fnt_LoidState"></font></td>
+</tr>
+</table>
+</div>
+<p></p><p></p>
+<SCRIPT>
+$(document).ready(function(){
+pageGetValue();
+});
+function pageLoad(url)
+{
+
+
+}
+function pageReFresh()
+{
+document.getElementById("fSubmit").submit();
+}
+function pageGetValue()
+{
+var LoidState = getValue("LoidState");
+var FecEnable = getValue("FecEnable");
+doGPONStatusShow(LoidState);
+doRxTxPowerShow();
+}
+function setFont(id,text)
+{
+document.getElementById(id).innerHTML = text;
+}
+function doGPONStatusShow(value)
+{
+switch (value)
+{
+case "5":
+case "0":
+{
+setFont("Fnt_LoidState", "初始状态");
+break;
+}
+case "1":
+{
+setFont("Fnt_LoidState", "认证成功");
+break;
+}
+case "2":
+{
+setFont("Fnt_LoidState", "LOID不存在");
+break;
+}
+case "3":
+{
+setFont("Fnt_LoidState", "LOID存在，但是password错误");
+break;
+}
+case "4":
+{
+setFont("Fnt_LoidState", "LOID冲突，即已有该LOID的ONU认证成功");
+break;
+}
+default:
+{
+setFont("Fnt_LoidState", "");
+break;
+}
+}
+}
+function doRxTxPowerShow()
+{
+var LosInfo = "<%=LosInfo;%>";
+var RxPower = "<%=RxPower;%>";
+var TxPower = "<%=TxPower;%>";
+var Current = "<%=Current;%>";
+Current = parseFloat(Current/1000).toFixed(1);
+
+RxPower = parseFloat(RxPower/10000).toFixed(1);
+TxPower = parseFloat(TxPower/10000).toFixed(1);
+if(LosInfo == "1")
+{
+setFont("Fnt_RxPower", "--");
+setFont("Fnt_TxPower", "--");
+setFont("Fnt_Current", "--");
+}
+else
+{
+setFont("Fnt_RxPower", RxPower+"dBm");
+setFont("Fnt_TxPower", TxPower+"dBm");
+setFont("Fnt_Current", Current+"mA");
+}
+}
+</SCRIPT> 

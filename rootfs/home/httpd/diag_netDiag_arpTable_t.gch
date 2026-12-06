@@ -1,0 +1,13 @@
+
+<%
+IMPORT FILE "arp_table_gch.gch";
+IMPORT FILE "diag_netDiag_arpTable_js.gch";
+%>
+<table id="Tbl_ARP_Table" class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?e8_arptbl_003;</td>
+<td>&?e8_arptbl_004;</td>
+<td>&?e8_arptbl_005;</td>
+</tr>
+</table>
+<div id="div4"></div>

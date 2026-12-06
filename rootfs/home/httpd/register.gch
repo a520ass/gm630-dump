@@ -1,0 +1,39 @@
+<%
+IMPORT FILE "auth/api.gch";
+var FP_INSTNUM  = query_list("OBJ_BRGRP_ID", "IGD");
+var FP_IDENTITY = "";
+var IPAddr = "192.168.1.1";
+var PageName = "tele_wanregister.gch";
+var RegMode = 0;
+var result;
+var status;
+if(FP_INSTNUM != 888 && FP_INSTNUM >= 1)
+{
+FP_IDENTITY = query_identity(0);
+}
+var GET_HANDLE = create_paralist();
+if("" != FP_IDENTITY)
+{
+get_inst(GET_HANDLE, "OBJ_BRGRP_ID", FP_IDENTITY);
+IPAddr = get_para(GET_HANDLE, "IPAddr");
+}
+destroy_paralist(GET_HANDLE);
+setenv("Br0IPAddr",IPAddr);
+GET_HANDLE = create_paralist();
+get_inst(GET_HANDLE, "OBJ_USER_REGISTER", "");
+RegMode = get_para(GET_HANDLE, "RegMode");
+setenv("RegMode",RegMode);
+result = get_para(GET_HANDLE, "Result");
+status = get_para(GET_HANDLE, "Status");
+var CountryCode = getenv("CountryCode");
+if (1 == result && 0 != CountryCode)
+{
+if(0 == status)
+{
+auth_logout();
+IMPORT FILE "auth/logout_ctl.gch";
+}
+}
+destroy_paralist(GET_HANDLE);
+IMPORT FILE PageName ;
+%>

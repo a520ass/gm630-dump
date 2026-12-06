@@ -1,0 +1,475 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "ethwanctype_gch.gch";
+var RegisterPageLangType = getenv("RegisterPageLangType");
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName          = get_para(FP_HANDLE,"ModelName");
+var SerialNumber       = get_para(FP_HANDLE,"SerialNumber");
+var HardwareVer        = get_para(FP_HANDLE,"HardwareVer");
+var BootVer            = get_para(FP_HANDLE,"BootVer");
+var ManuFacturerOui    = get_para(FP_HANDLE,"ManuFacturerOui");
+var SoftwareVer        = get_para(FP_HANDLE,"SoftwareVer");
+var SoftwareVerExtent  = get_para(FP_HANDLE,"SoftwareVerExtent");
+var DeviceID = "";
+if(ManuFacturerOui!="" && SerialNumber=="")
+{
+DeviceID = ManuFacturerOui;
+}
+else if(ManuFacturerOui!="" && SerialNumber!="")
+{
+DeviceID = ManuFacturerOui+"-"+SerialNumber;
+}
+else
+{
+}
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table  class="infor" id="TABLE_DEV" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="blue_1">
+<td class="tdleft">&?dein006;</td>
+<td id="Frm_CarrierName" name="Frm_CarrierName" class="tdright">&?dein007;</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dein001;</td>
+<td id="Frm_ModelName" name="Frm_ModelName" class="tdright"><%=encodeHTML(ModelName);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?dein002;</td>
+<td id="Frm_SerialNumber" name="Frm_SerialNumber" class="tdright"><%=encodeHTML(DeviceID);%>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dein003;</td>
+<td id="Frm_HardwareVer" name="Frm_HardwareVer" class="tdright"><%=encodeHTML(HardwareVer);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?dein004;</td>
+<td id="Frm_SoftwareVer" name="Frm_SoftwareVer" class="tdright"><%=encodeHTML(SoftwareVer);%></td>
+</tr>
+<%
+var PON_HANDLE = create_paralist();
+get_inst(PON_HANDLE, "OBJ_PON_LOID_ID", "");
+var LoidState         = get_para(PON_HANDLE,"LoidState");
+if( LoidState == 2)
+{
+LoidState="&?pondev006;";
+}
+else
+{
+LoidState="&?pondev042;";
+}
+destroy_paralist(PON_HANDLE);
+var REGISTER_HANDLE = create_paralist();
+get_inst(REGISTER_HANDLE, "OBJ_USER_REGISTER", "");
+var itmsstatus      = get_para(REGISTER_HANDLE,"Status");
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_tr069Stat_ID", "");
+var infmStat = get_para(FP_HANDLE, "InfoStat");
+if(itmsstatus != 0 && itmsstatus != 5)
+{
+if(getenv("ponmode")=="EPON")
+{
+itmsstatus="&?pondev007_epon;";
+}
+else if(getenv("ponmode")=="GPON")
+{
+itmsstatus="&?pondev007_gpon;";
+}
+}
+else if((LoidState == "&?pondev007_epon;") ||(LoidState == "&?pondev007_gpon;") )
+{
+if(getenv("ponmode")=="EPON")
+{
+itmsstatus="&?pondev007_epon;";
+}
+else if(getenv("ponmode")=="GPON")
+{
+itmsstatus="&?pondev007_gpon;";
+}
+}
+else if(infmStat != 3)
+{
+if(getenv("ponmode")=="EPON")
+{
+itmsstatus="&?pondev007_epon;";
+}
+else if(getenv("ponmode")=="GPON")
+{
+itmsstatus="&?pondev007_gpon;";
+}
+}
+else
+{
+itmsstatus="&?pondev006;";
+}
+destroy_paralist(FP_HANDLE);
+destroy_paralist(REGISTER_HANDLE);
+var OPTICAL_HANDLE = create_paralist();
+get_inst(OPTICAL_HANDLE, "OBJ_PON_OPTICALPARA_ID", "");
+var RxPower      = get_para(OPTICAL_HANDLE,"RxPower");
+destroy_paralist(OPTICAL_HANDLE);
+var LOSINFO_HANDLE = create_paralist();
+if(getenv("ponmode") == "EPON")
+{
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+}
+else if(getenv("ponmode") == "GPON")
+{
+get_inst(LOSINFO_HANDLE, "OBJ_GPON_LOS_INFO_ID", "");
+}
+var LosInfo      = get_para(LOSINFO_HANDLE,"LosInfo");
+destroy_paralist(LOSINFO_HANDLE);
+var FP_SIPHANDLE   = "";
+var FP_SIPINSTNUM  = 0;
+var FP_SIPIDENTITY = "";
+var RegStatus;
+var RegisterResult  = "";
+var VoipLineNumber  = 0;
+FP_SIPINSTNUM      = query_list( "OBJ_VOIPSIPLINE_ID", "IGD");
+for(var i = 0; i < FP_SIPINSTNUM; i++)
+{
+FP_SIPIDENTITY  = query_identity(i);
+FP_SIPHANDLE    = create_paralist();
+get_inst(FP_SIPHANDLE, "OBJ_VOIPSIPLINE_ID", FP_SIPIDENTITY);
+RegStatus  =  get_para(FP_SIPHANDLE,"RegStatus");
+destroy_paralist(FP_SIPHANDLE);
+VoipLineNumber = integer(i)+1;
+RegisterResult += "线路" + VoipLineNumber + ":" ;
+if("200" == RegStatus)
+{
+RegisterResult += "&?pondev029;";
+}
+else if("503" == RegStatus)
+{
+RegisterResult += "&?pondev030;";
+}
+else if("401" == RegStatus || "403" == RegStatus)
+{
+RegisterResult += "&?pondev031;";
+}
+else
+{
+RegisterResult += "&?pondev032;";
+}
+if(FP_SIPINSTNUM > 1)
+{
+RegisterResult += "<br>";
+}
+}
+%>
+<tr class="blue_1">
+<td class="tdleft">&?pondev003;</td>
+<td id="Frm_LoidState" name="Frm_LoidState" class="tdright"><%=LoidState;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?pondev004;</td>
+<td id="Frm_Status" name="Frm_Status" class="tdright"><%=itmsstatus;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?pondev005;</td>
+<%
+if(LosInfo == 1)
+{
+%>
+<td id="Frm_SRxPower" name="Frm_RxPower" class="tdright"><font color="red">&?pondev009;</font></td>
+<%
+}
+else if( integer(RxPower) <= -240000  )
+{
+%>
+<td id="Frm_SRxPower" name="Frm_RxPower" class="tdright"><font color="red">&?pondev008;</font></td>
+<%
+}
+else
+{
+%>
+<td id="Frm_SRxPower1" name="Frm_RxPower1" class="tdright"></td>
+<%
+}
+%>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<div>
+<table id="DEVInfotable" class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td width="160px"></td>
+<td width="80px">&?pondev014;</td>
+<td width="160px">&?pondev017;</td>
+<td width="120px">&?pondev025;</td>
+<td width="100px">&?pondev026;</td>
+<td width="100px">&?pondev028;</td>
+</tr>
+<%
+var PPP_NUM,PPP_OBJNAME,PPP_IDENTITY,PPP_HANDLE;
+var PPP_WANCName,PPP_ConnStatus,PPP_ErrorCode;
+var PPP_IPAddress;
+var PPP_Mode;
+var NUM =0;
+PPP_OBJNAME="OBJ_ETHWANCPPP_ID";
+PPP_NUM = query_list(PPP_OBJNAME, "IGD");
+for(var i=0;i<PPP_NUM;i++)
+{
+PPP_HANDLE = create_paralist();
+PPP_IDENTITY = query_identity(i);
+get_inst(PPP_HANDLE, PPP_OBJNAME, PPP_IDENTITY);
+PPP_Mode        = get_para(PPP_HANDLE, "IPMode");
+PPP_WANCName    = get_para(PPP_HANDLE, "WANCName");
+PPP_IPAddress  = get_para(PPP_HANDLE, "IPAddress");
+if(PPP_IPAddress == "0.0.0.0")
+{
+PPP_IPAddress = "/";
+}
+PPP_ConnStatus = get_para(PPP_HANDLE, "ConnStatus");
+if(PPP_ConnStatus == "Connected")
+{
+PPP_ConnStatus="&?pondev015;";
+}
+else
+{
+PPP_ConnStatus="&?pondev016;";
+}
+PPP_ErrorCode = get_para(PPP_HANDLE, "ConnError");
+if (PPP_Mode!="2")
+{
+NUM++;
+%>
+<tr class="white">
+<td width="160px"><font id="Fnt_WancName<%=NUM;%>"><%=encodeHTML(PPP_WANCName);%></td>
+<td width="80px"><font id="Fnt_WancStatus<%=NUM;%>"><%=PPP_ConnStatus;%></td>
+<td width="160px"><font id="Fnt_MacType<%=NUM;%>">&?pondev018;&?pondev021;</td>
+<td width="120px"><font id="Fnt_IpAddress<%=NUM;%>"><%=PPP_IPAddress;%></td>
+<td width="100px"><font id="Fnt_WancError<%=NUM;%>"><%=PPP_ErrorCode;%></td>
+<td width="100px"><font id="Fnt_VoipStatus<%=NUM;%>"><%=RegisterResult;%></td>
+</tr>
+<%
+}
+destroy_paralist(PPP_HANDLE);
+}
+var IP_NUM,IP_OBJNAME,IP_IDENTITY,IP_HANDLE;
+var IP_Addressingtype,IP_WANCName;
+var IP_IPAddress,IP_ConnStatus;
+var IP_Mode;
+IP_OBJNAME="OBJ_ETHWANCIP_ID";
+IP_NUM = query_list(IP_OBJNAME, "IGD");
+for(var i=0;i<IP_NUM;i++)
+{
+IP_HANDLE = create_paralist();
+IP_IDENTITY = query_identity(i);
+get_inst(IP_HANDLE, IP_OBJNAME, IP_IDENTITY);
+IP_Mode           = get_para(IP_HANDLE,"IPMode");
+IP_Addressingtype = get_para(IP_HANDLE,"Addressingtype");
+IP_WANCName       = get_para(IP_HANDLE,"WANCName");
+IP_IPAddress     = get_para(IP_HANDLE, "IPAddress");
+IP_ConnStatus    = get_para(IP_HANDLE, "ConnStatus");
+if(IP_ConnStatus == "Connected")
+{
+IP_ConnStatus="&?pondev015;";
+}
+else
+{
+IP_ConnStatus="&?pondev016;";
+}
+if(IP_IPAddress == "0.0.0.0")
+{
+IP_IPAddress = "/";
+}
+if(IP_Addressingtype=="Static")
+{
+NUM++;
+%>
+<tr class="white">
+<td width="160px"><font id="Fnt_WancName<%=NUM;%>"><%=encodeHTML(IP_WANCName);%></td>
+<td width="80px"><font id="Fnt_WancStatus<%=NUM;%>"><%=IP_ConnStatus;%></td>
+<td width="160px"><font id="Fnt_MacType<%=NUM;%>">&?pondev018;&?pondev024;</td>
+<td width="120px"><font id="Fnt_IpAddress<%=NUM;%>"><%=IP_IPAddress;%></td>
+<td width="100px"><font id="Fnt_WancError<%=NUM;%>">/</td>
+<td width="100px"><font id="Fnt_VoipStatus<%=NUM;%>"><%=RegisterResult;%></td>
+</tr>
+<%
+}
+else if(IP_Addressingtype=="DHCP" && IP_Mode !="2")
+{
+NUM++;
+%>
+<tr class="white">
+<td width="160px"><font id="Fnt_WancName<%=NUM;%>"><%=encodeHTML(IP_WANCName);%></td>
+<td width="80px"><font id="Fnt_WancStatus<%=NUM;%>"><%=IP_ConnStatus;%></td>
+<td width="160px"><font id="Fnt_MacType<%=NUM;%>">&?pondev018;&?pondev020;</td>
+<td width="120px"><font id="Fnt_IpAddress<%=NUM;%>"><%=IP_IPAddress;%></td>
+<td width="100px"><font id="Fnt_WancError<%=NUM;%>">/</td>
+<td width="100px"><font id="Fnt_VoipStatus<%=NUM;%>"><%=RegisterResult;%></td>
+</tr>
+<%
+}
+destroy_paralist(IP_HANDLE);
+}
+%>
+<%
+var BRIDGE_NUM,BRIDGE_OBJNAME,BRIDGE_IDENTITY,BRIDGE_HANDLE;
+var PPPS_OBJNAME,PPPS_IDENTITY,PPPS_HANDLE;
+var BRIDGE_WANCName,BRIDGE_ConnStatus,BRIDGE_IPAddress;
+BRIDGE_OBJNAME="OBJ_ETHWANCBRIDGE_ID";
+BRIDGE_NUM = query_list(BRIDGE_OBJNAME, "IGD");
+for(var i=0;i<BRIDGE_NUM;i++)
+{
+BRIDGE_HANDLE = create_paralist();
+BRIDGE_IDENTITY = query_identity(i);
+get_inst(BRIDGE_HANDLE, BRIDGE_OBJNAME, BRIDGE_IDENTITY);
+BRIDGE_WANCName       = get_para(BRIDGE_HANDLE, "WANCName");
+PPPS_OBJNAME="OBJ_WANLAN_ID";
+PPPS_HANDLE = create_paralist();
+PPPS_IDENTITY = query_identity(i);
+get_inst(PPPS_HANDLE, PPPS_OBJNAME, PPPS_IDENTITY);
+BRIDGE_ConnStatus = get_para(PPPS_HANDLE,"Status");
+if(BRIDGE_ConnStatus == "1")
+{
+BRIDGE_ConnStatus="&?pondev015;";
+}
+else
+{
+BRIDGE_ConnStatus="&?pondev016;";
+}
+BRIDGE_IPAddress = "/";
+NUM++;
+%>
+<tr class="white">
+<td width="160px"><font id="Fnt_WancName<%=NUM;%>"><%=encodeHTML(BRIDGE_WANCName);%></td>
+<td width="80px"><font id="Fnt_WancStatus<%=NUM;%>"><%=BRIDGE_ConnStatus;%></td>
+<td width="160px"><font id="Fnt_MacType<%=NUM;%>">&?pondev019;&?pondev023;</td>
+<td width="120px"><font id="Fnt_IpAddress<%=NUM;%>"><%=BRIDGE_IPAddress;%></td>
+<td width="100px"><font id="Fnt_WancError<%=NUM;%>">/</td>
+<td width="100px"><font id="Fnt_VoipStatus<%=NUM;%>"><%=RegisterResult;%></td>
+</tr>
+<%
+destroy_paralist(PPPS_HANDLE);
+destroy_paralist(BRIDGE_HANDLE);
+}
+%>
+</table>
+</div>
+<form id="fSubmit" method="post" action="">
+</form>
+<script language="javascript">
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var Name,tem,flag;
+var num=<%=NUM;%>;
+var RxPower=<%=RxPower;%>;
+for(var i = 1;i <=num;i++)
+{
+var WANName="";
+flag = 0;
+Name = getFont("Fnt_WancName"+i);
+tem = Name.lastIndexOf("TR069");
+if(tem != -1)
+{
+WANName = WANName + " &?pondev010;";
+}
+tem = Name.lastIndexOf("INTERNET");
+if(tem != -1)
+{
+WANName = WANName + " &?pondev011;";
+}
+tem = Name.lastIndexOf("B");
+if(tem != -1)
+{
+setFont("Fnt_MacType"+i, "&?pondev019;&?pondev022;");
+setFont("Fnt_WancError"+i, "&?pondev027;");
+}
+else
+{
+var WancError = getFont("Fnt_WancError"+i);
+switch(WancError)
+{
+case "ERROR_NONE":
+setFont("Fnt_WancError"+i, "&?pondev033;");
+break;
+case "ERROR_ISP_TIME_OUT":
+setFont("Fnt_WancError"+i, "&?pondev034;");
+break;
+case "ERROR_USER_DISCONNECT":
+setFont("Fnt_WancError"+i, "&?pondev035;");
+break;
+case "ERROR_ISP_DISCONNECT":
+setFont("Fnt_WancError"+i, "&?pondev036;");
+break;
+case "ERROR_IDLE_DISCONNECT":
+setFont("Fnt_WancError"+i, "&?pondev037;");
+break;
+case "ERROR_FORCED_DISCONNECT":
+setFont("Fnt_WancError"+i, "&?pondev038;");
+break;
+case "ERROR_AUTHENTICATION_FAILURE":
+setFont("Fnt_WancError"+i, "&?pondev039;");
+break;
+case "ERROR_IP_CONFIGURATION":
+setFont("Fnt_WancError"+i, "&?pondev040;");
+break;
+case "ERROR_UNKNOWN":
+case "ERROR_COMMAND_ABORTED":
+case "ERROR_NOT_ENABLED_FOR_INTERNET":
+case "ERROR_BAD_PHONE_NUMBER":
+case "ERROR_SERVER_OUT_OF_RESOURCES":
+case "ERROR_RESTRICTED_LOGON_HOURS":
+case "ERROR_ACCOUNT_DISABLED":
+case "ERROR_ACCOUNT_EXPIRED":
+case "ERROR_PASSWORD_EXPIRED":
+case "ERROR_NO_DIALTONE":
+case "ERROR_NO_CARRIER":
+case "ERROR_NO_ANSWER":
+case "ERROR_LINE_BUSY":
+case "ERROR_UNSUPPORTED_BITSPERSECOND":
+case "ERROR_TOO_MANY_LINE_ERRORS":
+setFont("Fnt_WancError"+i, "&?pondev041;");
+break;
+default:
+break;
+}
+}
+tem = Name.lastIndexOf("VOICE");
+if(tem != -1)
+{
+WANName = WANName + " &?pondev012;";
+flag = 1;
+}
+tem = Name.lastIndexOf("Other");
+if(tem != -1)
+{
+WANName = WANName + " &?pondev013;";
+tem = Name.lastIndexOf("B");
+if( tem != -1)
+{
+setFont("Fnt_MacType"+i, "&?pondev019;&?pondev023;");
+}
+}
+setFont("Fnt_WancName"+i, WANName);
+if(flag == 0 )
+{
+setFont("Fnt_VoipStatus"+i, "/");
+}
+}
+if(getObj("Frm_SRxPower1") != null)
+{
+RxPower = parseFloat(RxPower/10000).toFixed(1);
+getObj("Frm_SRxPower1").innerHTML = RxPower + " &?poninfo022;";
+}
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+function setFont(id,text)
+{
+document.getElementById(id).innerHTML = text;
+}
+function getFont(id)
+{
+return(document.getElementById(id).innerHTML);
+}
+</script>

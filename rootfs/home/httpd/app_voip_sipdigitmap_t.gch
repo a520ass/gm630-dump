@@ -1,0 +1,159 @@
+<%
+IMPORT FILE "voip_digitalmap.gch";
+IMPORT FILE "app_voip_sipdigitmap_js.gch";
+%>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:245px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">
+<font id="Fnt_DigitMap"><br>&?e8_digitmap_001;</font></li>
+</ul>
+</div>
+</div>
+<div class="space_0">
+<table id="TableCom"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td align="left" colspan="2"><font id="Fnt_DigitMapEnable">&?e8_digitmap_010;</font>&nbsp;&nbsp;&nbsp;&nbsp;
+<input name="Frm_DigitMapEnable" id="Frm_DigitMapEnable" type="checkbox" value="" onclick="Enable_DigitMap();"/>
+</td>
+</tr>
+<tr>
+<td align="left"  colspan="2" height="25">&?e8_digitmap_004;</td>
+</tr>
+</table>
+<table id="TableCom1"  width="450px" border="0">
+<tr>
+<td align="center" colspan="2">
+<textarea id="Frm_DigitMap" cols="50" rows="8" class="textarea_2" ></textarea>
+</td>
+</tr>
+</table>
+</div>
+<br><br>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:245px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">
+<font id="Fnt_ExactDigitMap"><br>&?e8_digitmap_002;</font>
+</li>
+</ul>
+</div>
+</div>
+<div class="space_0">
+<table id="TableSpecial"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td align="left" colspan="2"><font id="Fnt_ExactDigitMapEnable">&?e8_digitmap_006;</font>&nbsp;&nbsp;&nbsp;&nbsp;
+<input name="Frm_ExactDigitMapEnable" id="Frm_ExactDigitMapEnable" type="checkbox" value="" onclick="Enable_ExactDigitMap();"/>
+</td>
+</tr>
+<tr>
+<td align="left"  colspan="2" height="25">&?e8_digitmap_005;</TD>
+</tr>
+</table>
+<table id="TableSpecial1"  width="450px" border="0">
+<tr>
+<td align="center" colspan="2">
+<textarea id="Frm_ExactDigitMap"  cols="50" rows="8" class="textarea_2" ></textarea>
+</td>
+</tr>
+</table>
+</div>
+<br><br>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:245px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">
+<font id="Fnt_BlackDigitMap"><br>&?e8_digitmap_012;</font>
+</li>
+</ul>
+</div>
+</div>
+<div class="space_0">
+<table id="TableBlack"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td align="left" colspan="2"><font id="Fnt_BlackDigitMapEnable">&?e8_digitmap_013;</font>&nbsp;&nbsp;&nbsp;&nbsp;
+<input name="Frm_BlackDigitMapEnable" id="Frm_BlackDigitMapEnable" type="checkbox" value="" onclick="Enable_BlackDigitMap();"/>
+</td>
+</tr>
+<tr>
+<td align="left"  colspan="2" height="25">&?e8_digitmap_014;</TD>
+</tr>
+</table>
+<table id="TableBlack1"  width="450px" border="0">
+<tr>
+<td align="center" colspan="2">
+<textarea id="Frm_BlackDigitMap"  cols="50" rows="8" class="textarea_2" ></textarea>
+</td>
+</tr>
+</table>
+</div>
+<br><br>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:245px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;"><br>&?e8_digitmap_003;</li>
+</ul>
+</div>
+</div>
+<div class="space_0">
+<%
+var linenum = 0;
+linenum = query_list("OBJ_VOIPVPCALLFEATURE_ID", "IGD");
+%>
+<table id="TablePBX"  class="table" width="450px" border="0" >
+<tr height="20px" ><td colspan="2"></td></tr>
+<%
+for ( var i = 0; i < linenum ; i++)
+{
+%>
+<tr>
+<td class="td3"><B>&?media_11;<%=i+1;%></B>
+</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_PBXPrefixEnable<%=i;%>">&?e8_digitmap_007;</font></td>
+<td class="td2"><input name="Frm_PBXPrefixEnable<%=i;%>" id="Frm_PBXPrefixEnable<%=i;%>" type="checkbox" value="" onclick="Enable_PBXPrefix();"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_PBXPrefix<%=i;%>">&?e8_digitmap_008;</font></td>
+<td class="td2"><input name="Frm_PBXPrefix<%=i;%>" id="Frm_PBXPrefix<%=i;%>" type="text" maxlength="1" class="inputId"/>(0-9)</td>
+</tr>
+<%
+}
+%>
+</table>
+</div>
+<br><br>
+<div class="space_0">
+<table id="MatchOption"  class="table" width="450px" border="0">
+<tr height="20px" ><td colspan="2"></td></tr>
+<tr>
+<td align="left" colspan="2"><font id="Fnt_FastMatchEnable">&?e8_digitmap_011;</font>&nbsp;&nbsp;&nbsp;&nbsp;
+<input name="Frm_FastMatchEnable" id="Frm_FastMatchEnable" type="checkbox" value=""/>
+</td>
+</tr>
+<tr>
+<td align="left" colspan="2"><font id="Fnt_MatchMode">&?e8_digitmap_015;</font>&nbsp;&nbsp;&nbsp;&nbsp;
+<select id="Frm_DigitMapLongMatch" name="Frm_DigitMapLongMatch">
+<option value="0">&?e8_digitmap_016;</option>
+<option value="1">&?e8_digitmap_017;</option>
+</select>
+</td>
+</tr>
+</table>
+</div>

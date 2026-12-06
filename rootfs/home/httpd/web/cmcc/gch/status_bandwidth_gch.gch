@@ -1,0 +1,32 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "common_gch.gch";
+var xmlStr = "";
+var Bandwidth_HANDLE = create_paralist();
+get_inst(Bandwidth_HANDLE, "OBJ_PONRATEDATA_ID", "IGD");
+var Frm_bwRx = get_para(Bandwidth_HANDLE, "BandwidthRx");
+var Frm_bwTx = get_para(Bandwidth_HANDLE, "BandwidthTx");
+xmlStr += getXMLNodeEntity("BandwidthRx", Frm_bwRx);
+xmlStr += getXMLNodeEntity("BandwidthTx", Frm_bwTx);
+destroy_paralist(Bandwidth_HANDLE);
+var LOSINFO_HANDLE = create_paralist();
+if(getenv("ponmode") == "GPON"){
+get_inst(LOSINFO_HANDLE, "OBJ_GPON_LOS_INFO_ID", "");
+}
+else {
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+}
+var Frm_los = get_para(LOSINFO_HANDLE, "LosInfo");
+xmlStr += getXMLNodeEntity("LosInfo", Frm_los);
+destroy_paralist(LOSINFO_HANDLE);
+var FP_OBJNAME = "OBJ_SgwDev_ID";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD");
+var num = get_para(FP_HANDLE, "sdevNum");
+destroy_paralist(FP_HANDLE);
+xmlStr += getXMLNodeEntity("infonum", num);
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

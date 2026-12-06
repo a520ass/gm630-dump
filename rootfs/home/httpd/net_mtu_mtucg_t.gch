@@ -1,0 +1,33 @@
+<%
+IMPORT FILE "net_mtu_mtucg_gch.gch";
+IMPORT FILE "net_mtu_mtucg_js.gch";
+%>
+<div id="Frm_MtuImg" class="space_0" style="display:none;">
+<div id="note" style="text-align:center;width:480px;">
+<div style="position:absolute; left:224px; height:30px;">
+<img src="img/info.gif"/>
+</div>
+<div class="space_0">
+<ul>
+<li id="Frm_ShowMsg" style="padding-top:8px;text-align:left; margin-left:20px;"></li>
+</ul>
+</div>
+</div>
+</div>
+<br/>
+<br/>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?mtucg004;</td>
+<td class="td2"><INPUT name="MTU_Mode" id="Frm_MAX_COMPATIBILITY" onclick="SetMTUValue(0)" type="radio" value="0" /></td>
+</tr>
+<tr>
+<td class="td1">&?mtucg003;</td>
+<td class="td2"><INPUT name="MTU_Mode" id="Frm_E_MAX_TRANSEFFICIENCY" onclick="SetMTUValue(1)" type="radio" value="1"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Value">&?mtucg005;</font></td>
+<td class="td2"><INPUT name="MTU_Mode" id="Frm_MANUAL_CONFIG" type="radio" onclick="SetMTUValue(2)" value="2"/></td>
+<td class="td2"><input name="Frm_MTUValue" type="text" size="6" id="Frm_MTUValue" disabled="true" value="">(1401~1491)</td>
+</tr>
+</table>

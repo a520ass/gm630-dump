@@ -1,0 +1,35 @@
+<script type="text/javascript">
+<%
+var IsLogin =getenv("IsLogin");
+if (IsLogin != "1")
+{
+%>
+parent.top.location.href = "/";
+<%
+}
+%>
+</script>
+<%
+var stat_subitem = request("item");
+
+if ('1' == stat_subitem) {  
+
+IMPORT FILE "web/cmcc/gch/status_cpu_mem_js.gch";
+IMPORT FILE "web/cmcc/gch/status_cpu_mem_t.gch";
+
+IMPORT FILE "web/cmcc/gch/status_sysinfo_t.gch";
+} else if ('2' == stat_subitem) {  
+
+IMPORT FILE "web/cmcc/gch/status_adev_t.gch";
+} else {  
+
+IMPORT FILE "web/cmcc/gch/status_pon_t.gch";
+
+if (getenv("CountryCode") == "307")
+{
+IMPORT FILE "web/cmcc/gch/status_voip_t.gch";
+}
+
+IMPORT FILE "web/cmcc/gch/status_netconn_t.gch";
+}
+%>

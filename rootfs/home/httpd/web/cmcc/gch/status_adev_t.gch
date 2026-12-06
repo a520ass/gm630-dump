@@ -1,0 +1,51 @@
+<%
+IMPORT FILE "web/cmcc/gch/status_terminal_info_js.gch";
+IMPORT FILE "web/cmcc/gch/status_term_blktype_gch.gch";
+%>
+<div id="myTerml_Dev">
+<%
+if(getenv("wlanportnum") > 0){
+%>
+<div class="div_ter">
+<ul id="myTab_24G" class="nav nav-tabs" style="padding-left:15px;">
+<li class="active">
+<a href="#my24G1" data-toggle="tab">
+2.4G无线设备
+</a>
+</li>
+</ul>
+<div id="Content24G" class="tab-content">
+</div>
+</div>
+<%
+}
+%>
+<%
+if(getenv("wlanportnum") == 8){
+%>
+<div class="div_ter">
+<ul id="myTab_5G" class="nav nav-tabs" style="padding-left:15px;">
+<li class="active">
+<a href="#my5G1" data-toggle="tab">
+5G无线设备
+</a>
+</li>
+</ul>
+<div id="Content5G" class="tab-content">
+</div>
+</div>
+<%
+}
+%>
+<div class="div_ter">
+<ul id="myTab_lan" class="nav nav-tabs" style="padding-left:15px;">
+<li class="active">
+<a href="#lan1" data-toggle="tab">
+有线设备
+</a>
+</li>
+</ul>
+<div id="LanContent" class="tab-content">
+</div>
+</div>
+</div>

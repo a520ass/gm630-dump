@@ -1,0 +1,44 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME  = "OBJ_SgwStorage_ID";
+var FP_OBJNAME1  = "OBJ_ExStorageDev_ID_NEW_CANCEL";
+var FP_ACTION= request("IF_ACTION");
+var PathDir = request("PathDir");
+log_gch("******************************FP_ACTION"+FP_ACTION);
+log_gch("******************************PathDir"+PathDir);
+if(FP_ACTION == "apply")
+{
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "pathDir", PathDir);
+set_inst(FP_HANDLE, FP_OBJNAME, "");
+}
+if(FP_ACTION == "cancel")
+{
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "pathDir", PathDir);
+set_inst(FP_HANDLE, FP_OBJNAME1, "");
+
+}
+
+for(var z=0;z<1000;z++){
+}
+var xmlStr = "";
+var Time = "";
+var UsedCapacity="";
+
+
+var FP_HANDLE3 = create_paralist();
+get_inst(FP_HANDLE3, FP_OBJNAME1, PathDir);
+Time = get_para(FP_HANDLE3, "Time");
+UsedCapacity = get_para(FP_HANDLE3, "UsedCapacity");
+log_gch("******************************Time"+Time+"UsedCapacity"+UsedCapacity);
+destroy_paralist(FP_HANDLE3);
+
+xmlStr += getXMLNodeEntity("Time", Time);
+xmlStr += getXMLNodeEntity("UsedCapacity", UsedCapacity);
+xmlStr += getXMLNodeEntity("IF_ERRORSTR", "SUCC");
+
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

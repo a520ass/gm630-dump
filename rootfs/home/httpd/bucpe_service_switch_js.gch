@@ -1,0 +1,62 @@
+<script language="javascript">
+var PARA=  new Array(
+"Enable"
+);
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+if("1" == getValue("Enable"))
+{
+setChecked("Frm_Enable", true);
+}
+else
+{
+setChecked("Frm_Enable", false);
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(PARA);
+if( getChecked("Frm_Enable") == true)
+{
+setValue("Enable","1");
+}
+else
+{
+setValue("Enable","0");
+}
+}
+function pageCheckValue()
+{
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Frm_Enable");
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+</script>

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# insmod versioninfo module
+/sbin/insmod /kmodule/versioninfo.ko
+
+#log
+/sbin/insmod /kmodule/log.ko
+
+#firewall_ext
+/sbin/insmod /kmodule/firewall_ext.ko

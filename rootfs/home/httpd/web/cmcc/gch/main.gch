@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=11;IE=9;IE=8;IE=7;" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>智能网关</title>
+<link href="/css/user_template.css" rel="stylesheet" type="text/css" />
+<link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script type="text/javascript" src="/jquery/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="/library/Article.js"></script>
+<script type="text/javascript">
+if(self == top) {
+document.documentElement.style.display = 'block';
+} else {
+top.location = self.location;
+}
+function changePage(nextpage)
+{
+console.log("changePage "+nextpage);  
+document.getElementById("nextpage").value = nextpage;
+document.getElementById("submitForm").submit();
+}
+</script>
+</head>
+<script type="text/javascript">
+<%
+IMPORT FILE "js/common.js";
+%>
+function reinitIframe()
+{
+var iframe = document.getElementById("mainFrame");
+try
+{
+var bHeight = iframe.contentWindow.document.body.scrollHeight;
+var dHeight = iframe.contentWindow.document.documentElement.scrollHeight;
+var height = Math.max(bHeight, dHeight);
+iframe.height =  height;
+}catch (ex){}
+}
+window.setInterval("reinitIframe()", 200);
+</script>
+<script>
+$(document).ready(function(){
+});
+function my_js(url)
+{
+
+
+$("#ifrPage").attr("src",url);
+}
+</script>
+<body align="center" style="margin:0 auto;overflow: scroll;width: 1000px;">
+<div align="center" style="margin:0 auto;" >
+<table width="100%" border="0">
+<tr>
+<td>
+<%
+IMPORT FILE "common_gch.gch";
+if (getenv("g_systemBusyStatus") == "DBSaveTimeout")
+{
+create_form_start("fSubmit", "");
+var n = getQryStrNum();
+for (var i=0; i<n; i++)
+{
+create_hidden_sep(getQryStrNameByIndex(i), getQryStrValueByIndex(i));
+}
+create_form_end();
+}
+var pagePath = "";
+var templatePath = "template_user.gch";
+if(getenv("gw_saveurl") != "N/A")
+{
+if("pid=1002&nextpage=app_application_conf_t.gch" != getenv("gw_saveurl"))
+{
+pagePath = "?" + getenv("gw_saveurl");
+}
+else
+{
+pagePath = "?" + "pid=1002&nextpage=app_application_list_conf_t.gch";
+}
+unsetenv("gw_saveurl");
+unsetenv("gw_refreshtime");
+}
+else
+{
+if (getenv("nextpage") != "N/A")
+{
+var encodeNextpage = encodeURL(getenv("nextpage"));
+if(strstr(encodeNextpage,0,"common_page") >=0){
+pagePath = "?pid=1002&nextpage=" + encodeURL(getenv("nextpage"));
+}
+}
+}
+%>
+<iframe width="100%" height="0px" src="top.gch" name="topFrame" scrolling="no" frameborder="0" id="topFrame"></iframe>
+<iframe width="100%"  name="mainFrame" id="mainFrame" src="<%=templatePath;%><%=pagePath;%>" scrolling="no" frameborder="0" onload="this.height=350"></iframe>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>

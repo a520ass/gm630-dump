@@ -1,0 +1,42 @@
+<%
+IMPORT FILE "fw_alg_gch.gch";
+IMPORT FILE "sec_fw_alg_js.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1_1"><font id="">&?subm_034;</font></td>
+</tr>
+<tr style="display:none">
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsTFTPAlg" type="checkbox"/> TFTP</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsSIPAlg" type="checkbox"/> SIP</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsH323Alg" type="checkbox"/> H323</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsRTSPAlg" type="checkbox"/> RTSP</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsPPTPAlg" type="checkbox"/> PPTP</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsL2TPAlg" type="checkbox"/> L2TP</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsIPSECAlg" type="checkbox"/> IPSEC</td>
+</tr>
+<tr>
+<td class="td1_1"></td>
+<td class="td2"><input id="Frm_IsFTPAlg" type="checkbox"/> FTP</td>
+</tr>
+</table>
+<div id="div4"></div>

@@ -1,0 +1,31 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "qos_localapp_tr069_queue_gch.gch";
+IMPORT FILE "voip_protocal_gch.gch";
+IMPORT FILE "qos_localapp_voip_netqos_gch.gch";
+var FP_QUEUENUM_TR069, FP_QUEUENUM_VOIP, FP_ACTION;
+create_form_start("fSubmit", "");
+createBasicHidden();
+FP_QUEUENUM_TR069 = request("IF_QUEUENUM_TR069");
+if(FP_QUEUENUM_TR069 IS NULL)
+{
+FP_QUEUENUM_TR069 = "";
+}
+FP_QUEUENUM_VOIP = request("IF_QUEUENUM_VOIP");
+if(FP_QUEUENUM_VOIP IS NULL)
+{
+FP_QUEUENUM_VOIP = "";
+}
+FP_ACTION = request("IF_ACTION");
+if(FP_ACTION IS NULL)
+{
+FP_ACTION = "";
+}
+FP_QUEUENUM_TR069 = tr069_queue(FP_ACTION, FP_QUEUENUM_TR069);
+FP_QUEUENUM_VOIP = voip_protocal(FP_ACTION, FP_QUEUENUM_VOIP);
+FP_QUEUENUM_VOIP = voip_netqos(FP_ACTION, FP_QUEUENUM_VOIP);
+create_hidden_sep("IF_QUEUENUM_TR069", FP_QUEUENUM_TR069);
+create_hidden_sep("IF_QUEUENUM_VOIP", FP_QUEUENUM_VOIP);
+getDisplayInstError("SUCC");
+create_form_end();
+%>

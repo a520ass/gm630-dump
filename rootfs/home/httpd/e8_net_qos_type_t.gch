@@ -1,0 +1,177 @@
+<%
+IMPORT FILE "qos_qt_gch.gch";
+IMPORT FILE "e8_net_qos_type_js.gch";
+IMPORT FILE "common_gch.gch";
+%>
+<div class="space_0">
+<table class="table" width="450px" border="0" id="TABLE_class">
+<tr>
+<td class="td1"><font id="Fnt_Order">&?qos_t001;</font></td>
+<td class="td2">
+<select size="1" class="list_1" id="Frm_Order" name="Frm_Order" onchange="OrderSelect()">
+<option value=""></option>
+<%
+var FP_QR_INSTNUM   = query_list("OBJ_QOSQR_ID", "IGD");
+var QR_HANDLE       = null;
+var QR_Order = null;
+var QR_identity     = "";
+if(FP_QR_INSTNUM >= 1 && FP_QR_INSTNUM != 888)
+{
+for(var i = 0; i < FP_QR_INSTNUM; i++ )
+{
+QR_HANDLE       = create_paralist();
+QR_identity     = query_identity(i);
+get_inst(QR_HANDLE, "OBJ_QOSQR_ID", QR_identity);
+QR_Order = get_para(QR_HANDLE, "Order");
+%>
+<option value="<%=i;%>" ><%=QR_Order;%></option>
+<%
+destroy_paralist(QR_HANDLE);
+}
+}
+%>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1">&?comm004;</td>
+<td class="td2">
+<input type="checkbox" name="Frm_TCP" id="Frm_TCP"/>TCP&nbsp;
+<input type="checkbox" name="Frm_UDP" id="Frm_UDP"/>UDP&nbsp;
+<input type="checkbox" name="Frm_ICMP" id="Frm_ICMP"/>ICMP&nbsp;
+<input type="checkbox" name="Frm_ICMPv6" id="Frm_ICMPv6"/>ICMPv6&nbsp;
+<input type="checkbox" name="Frm_RTP" id="Frm_RTP"/>RTP
+</td>
+</tr>
+<tr>
+<td class="td1">&?qos_t003;</td>
+<td class="td2">
+<select size="1" class="list_4" id="Frm_Type" name="Frm_Type" onchange="QosTypeSelect()">
+<option value="NULLType">NULLType</option>
+<option value="SMAC">&?qos_t007;</option>
+<option value="DMAC">&?qos_t020;</option>
+<option value="8021P">802.1P(0 ~ 7)</option>
+<option value="SIP">&?qos_t008;</option>
+<option value="DIP">&?qos_t009;</option>
+<option value="SPORT">&?qos_t010;</option>
+<option value="DPORT">&?qos_t011;</option>
+<option value="TOS">&?qos_t012;(0 ~ 255)</option>
+<option value="DSCP">&?qos_t013;(0 ~ 63)</option>
+<option value="IPPrecedence">&?qos_qp007;(0 ~ 7)</option>
+<option value="LANInterface">&?qos_t014;</option>
+<option value="TC">&?qos_t019;</option>
+<option value="FLOWLABEL">&?qos_t021;</option>
+<option value="WANInterface">&?ipfl011;</option>
+<option value="VLANID">&?vlanid;</option>
+<option value="EtherType">EtherType</option>
+</select>
+</td>
+</tr>
+<tr id="minimumtd">
+<td class="td1"><font id="Fnt_Min">&?qos_t004;</font></td>
+<td class="td2"><input type="text" class="inputId8" id="Frm_Min" name="Frm_Min" size="15" value=""/></td>
+</tr>
+<tr id="maxtd">
+<td class="td1"><font id="Fnt_Max">&?qos_t005;</font></td>
+<td class="td2"><input type="text" class="inputId8" id="Frm_Max" name="Frm_Max" size="15" value=""/></td>
+</tr>
+<tr id="visitport1td" style="display:none">
+<td class="td1"><font id="Fnt_VisitPort1">&?qos_t004;</font></td>
+<td class="td2">
+<select size="1" class="list_1" id="Frm_VisitPort1" name="Frm_VisitPort1">
+<%
+var LanNum = getenv("portnum");
+for (var i = 1; i <= LanNum; i++)
+{
+%>
+<option value="IGD.LD1.ETH<%=i;%>">LAN<%=i;%></option>
+<%
+}
+%>
+<option value="IGD.LD1.WLAN1">SSID1</option>
+<option value="IGD.LD1.WLAN2">SSID2</option>
+<option value="IGD.LD1.WLAN3">SSID3</option>
+<option value="IGD.LD1.WLAN4">SSID4</option>
+<option value="IGD.LD1.WLAN5">SSID5</option>
+<option value="IGD.LD1.WLAN6">SSID6</option>
+<option value="IGD.LD1.WLAN7">SSID7</option>
+<option value="IGD.LD1.WLAN8">SSID8</option>
+</select>
+</td>
+</tr>
+<tr id="visitport2td" style="display:none">
+<td class="td1"><font id="Fnt_VisitPort2">&?qos_t005;</font></td>
+<td class="td2">
+<select size="1" class="list_1" id="Frm_VisitPort2" name="Frm_VisitPort2">
+</select>
+</td>
+</tr>
+<tr id="WanoutIntf1" style="display:none">
+<td class="td1"><font id="Fnt_WanoutIntf1">&?qos_t004;</font></td>
+<td class="td2">
+<select size="1" class="list_4" id="Frm_WanoutIntf1" name="Frm_WanoutIntf1">
+<%
+var currUpMode = getenv("TypeValue");
+var OBJ = "";
+var FP_INSTNUM = "";
+var identity   = "";
+var WANLAN_HANDLE     = null;
+var WANLAN_name       = "";
+if("1" == currUpMode)
+{
+OBJ = "OBJ_DSLWANC_ID";
+}
+else if("2" == currUpMode)
+{
+OBJ = "OBJ_ETHWANC_ID";
+}
+else
+{
+}
+FP_INSTNUM = query_list(OBJ, "IGD");
+if(FP_INSTNUM >= 1 && FP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+WANLAN_HANDLE   = create_paralist();
+get_inst(WANLAN_HANDLE, "OBJ_WANLAN_ID", identity);
+WANLAN_name = get_para(WANLAN_HANDLE, "Name");
+%>
+<option value="<%=identity;%>" ><%=encodeHTML(WANLAN_name);%></option>
+<%
+destroy_paralist(WANLAN_HANDLE);
+}
+}
+%>
+</select>
+</td>
+</tr>
+<tr id="WanoutIntf2" style="display:none">
+<td class="td1"><font id="Fnt_WanoutIntf2">&?qos_t005;</font></td>
+<td class="td2">
+<select size="1" class="list_4" id="Frm_WanoutIntf2" name="Frm_WanoutIntf2">
+</select>
+</td>
+</tr>
+<tr height="4px" ><td colspan="2"></td></tr>
+<tr>
+<td class="td1"></td>
+<td class="td2">
+<input name="add"    type="button" id="add"    value="&?btn007;"  class="button2" onclick="Add()"/>
+<input name="modify" type="button" id="modify" value="&?btn003;"  class="button2" onclick="ModifySubmit()" style="display:none"/>
+<input name="back" type="button" id="back" value="&?btn004;"  class="button2" onclick="back4add()" style="display:none"/>
+</td>
+</tr>
+<tr height="20px" ><td colspan="2"></td></tr>
+</table>
+</div>
+<div class="space_0">
+<table id="Class_Table" class="item"  border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td width="350px">&?qos_t006;</td>
+<td width="50px">&?btn003;</td>
+<td width="50px">&?btn006;</td>
+</tr>
+</table>
+</div>

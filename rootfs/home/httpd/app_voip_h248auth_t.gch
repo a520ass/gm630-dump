@@ -1,0 +1,63 @@
+<%
+IMPORT FILE "voip_h248main_gch.gch";
+IMPORT FILE "common_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = 0;
+var FP_ERRORSTR = "SUCC";
+create_form_start("fSubmit", "");
+createBasicHidden();
+FP_ERRORSTR = h248main_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+IMPORT FILE "app_voip_h248auth_js.gch";
+%>
+<table id = "h248auth" class="table" width="450px" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td class="td1"><font id="Fnt_AuthenticationMethID">&?cvh0111;</td>
+<td class="td2">
+<select id="Frm_AuthenticationMethID" name="Frm_AuthenticationMethID" size="1" class="list_6" onchange="ChooseAuthenticationMethID()">
+<option value="0">&?cvm0182;</option>
+<option value="1">&?cvm0183;</option>
+<option value="100">&?cvm0184;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_MD5AuthMGIDType">&?cvh0061;</td>
+<td class="td2">
+<select id="Frm_MD5AuthMGIDType" name="Frm_MD5AuthMGIDType" size="1" class="list_6" onchange="ChooseMD5AuthMGIDType()">
+<option value="0">MAC</option>
+<option value="1">IP</option>
+<option value="2">Manual</option>
+</select>
+</td>
+</tr>
+<tr id="MGID">
+<td class="td1"><font id="Fnt_MD5AuthMGID">&?cvh0101;</font></td>
+<td class="td2"><input type="text" class="inputId8" size="15" id="Frm_MD5AuthMGID" name="Frm_MD5AuthMGID" value="" />&?cvm0201;</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_InitPublicKey">&?cvm0161;</font></td>
+<td class="td2"><input type="text" class="inputId8" size="15" id="Frm_InitPublicKey" name="Frm_InitPublicKey" value="" />&?cvm0201;</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DhPara_P">&?cvm0171;</td>
+<td class="td2">
+<select id="Frm_DhPara_P" name="Frm_DhPara_P" size="1" class="list_7" >
+<option value="1">1</option>
+<option value="2">2</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DhPara_G">&?cvm0181;</td>
+<td class="td2">
+<select id="Frm_DhPara_G" name="Frm_DhPara_G" size="1" class="list_7" >
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+</td>
+</tr>
+</table>

@@ -1,0 +1,140 @@
+<%
+IMPORT FILE "global.gch";
+var redirect_script = getenv("REDIRECT_SCRIPT");
+if (redirect_script IS NOT NULL
+&& (strstr(redirect_script,0,"&telnet.gch") != -1))
+{
+redirect_script = "telnet.gch";
+}
+if (redirect_script IS NOT NULL
+&& (strstr(redirect_script,0,"&version.gch") != -1))
+{
+redirect_script = "version.gch";
+}
+if(redirect_script == "web/cmcc/gch/getpage.gch")
+{
+redirect_script = "web/cmcc/gch/template_user.gch";
+}
+if(redirect_script == "start.ghtml")
+{
+redirect_script = "frame.gch";
+}
+if (redirect_script IS NOT NULL
+&& redirect_script != "N/A"
+&& redirect_script != ""
+&& redirect_script != "index.gch")
+{
+if(strstr(redirect_script,0,"&upgrade.gch") != -1)
+{
+redirect_script = "upgrade.gch";
+}
+var admin_token_identical = 0;
+var admin_token_browser = get_cookie("ADMIN_LOG_TOKEN");
+var admin_token_host = getenv("ADMIN_LOG_TOKEN");
+if (admin_token_browser IS NOT NULL
+&& admin_token_host IS NOT NULL
+&& strstr(admin_token_browser, 0, admin_token_host) != -1)
+{
+admin_token_identical = 1;
+}
+else
+{
+admin_token_identical = 0;
+}
+var user_token_identical = 0;
+var user_token_browser = get_cookie("USER_LOG_TOKEN");
+var user_token_host = getenv("USER_LOG_TOKEN");
+if (user_token_browser IS NOT NULL
+&& user_token_host IS NOT NULL
+&& strstr(user_token_browser, 0, user_token_host) != -1)
+{
+user_token_identical = 1;
+}
+else
+{
+user_token_identical = 0;
+}
+var token_identical = 0;
+if(admin_token_identical == 0 && user_token_identical == 0)
+{
+token_identical = 0;
+}
+else
+{
+token_identical = 1;
+}
+switch (redirect_script)
+{
+case "setlang.gch":
+case "register.gch":
+case "ajax_user_register.gch":
+case "telnet.gch":
+case "version.gch":
+case "upgrade.gch":
+case "checkSessionToken.gch":
+case "tr069_registering.gch":
+IMPORT FILE redirect_script;
+break;
+case "frame.gch":
+case "ajaxQueryDevice.gch":
+case "ajaxQueryWANRate.gch":
+case "ajaxWirelessSpirit.gch":
+case "logged_out.gch":
+case "template.gch":
+case "templateLight.gch":
+case "top.gch":
+case "wlan_wapiapkey.gch":
+case "manager_version_query_t.gch":
+case "manager_remoteugr_query_t.gch":
+case "app_ftp_fresh_t.gch":
+case "Get_WANCStatus.gch":
+case "web_shell_cmd.gch":
+case "tele_wanregister.gch":
+case "ajaxComLogic.gch":
+case "wlanWapiCert_dev_query_t.gch":
+case "web/cmcc/gch/main.gch":
+case "web/cmcc/gch/template_user.gch":
+case "web/cmcc/gch/top.gch":
+case "web/cmcc/gch/parcntrl_dev_info.gch":
+case "web/cmcc/gch/status_info_t.gch":
+case "web/cmcc/gch/status_bandwidth_gch.gch":
+case "web/cmcc/gch/status_terminal_info_gch.gch":
+case "web/cmcc/gch/status_term_blktype_gch.gch":
+case "web/cmcc/gch/all_mac_gch_user.gch":
+case "web/cmcc/gch/parcntrl_dev_info.gch":
+case "web/cmcc/gch/get_upload_status.gch":
+case "web/cmcc/gch/setlang.gch":
+case "web/cmcc/gch/USBStorageFormat.gch":
+if(token_identical == 1)
+{
+IMPORT FILE redirect_script;
+}
+else
+{
+header("Location: /");
+}
+break;
+default:
+header("HTTP/1.1 404 Not Found");
+var request_uri = getenv("REQUEST_URI");
+%>
+<HTML>
+<HEAD><TITLE>404 Not Found</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#2020ff" VLINK="#4040cc">
+<H2>404 Not Found</H2>
+The requested URL was not found on this server.
+<!--
+Padding so that MSIE deigns to show this error instead of its own canned one.
+Padding so that MSIE deigns to show this error instead of its own canned one.
+Padding so that MSIE deigns to show this error instead of its own canned one.
+Padding so that MSIE deigns to show this error instead of its own canned one.
+Padding so that MSIE deigns to show this error instead of its own canned one.
+Padding so that MSIE deigns to show this error instead of its own canned one.
+-->
+</BODY>
+</HTML>
+<%
+break;
+}
+}
+%>

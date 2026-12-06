@@ -1,0 +1,204 @@
+<script language="javascript">
+var PON_PARA = new Array(
+"UserID",
+"UserName",
+"RegisterStatus",
+"ErrorCode",
+"Result",
+"Status",
+"Limit",
+"Times",
+"NeedReboot",
+"ServiceNum",
+"ServiceName"
+);
+var currentver="<%=getenv("CountryCode");%>";
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(114, "&?error_114;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(123, "&?error_123;");
+str[8]   = new Array(1006, "&?1006;");
+str[9]   = new Array(009, "&?ponerror_009;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(590,110);
+pageGetValue();
+if( getValue("submitFlag") == 1)
+{
+top.location.href = "register.gch?submitFlag=1";
+}
+else
+{
+if( getValue("RegisterStatus") != 2)
+{
+DisableALL();
+alert("&?loid_05;");    
+}
+}
+}
+function pageGetValue()
+{
+jslSetValue("LoidId_text","UserName");
+if( getValue("UserID") == "")
+{
+jslDiDisplay("TR_LoidPwd");
+setChecked("Loidpwd_checkbox", false);
+setValue("Pwd_password", "");
+}
+else
+{
+jslEnDisplay("TR_LoidPwd");
+setChecked("Loidpwd_checkbox", true);
+jslSetValue("Pwd_password","UserID");
+}
+<%
+if(getenv("CountryCode") == "217" || getenv("CountryCode") == "204")
+{
+%>
+DisableALL();
+document.getElementById("btnOK").onclick="";
+document.getElementById("btnCancel").onclick="";
+<%
+}
+%>
+}
+function pageCheckValue()
+{
+var msg = "";
+var Loid = getValue("LoidId_text");
+var Passwd = getValue("Pwd_password");
+var len = Passwd.length;
+if(checkString(Loid) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("LoidId_text","Fnt_LoidId_text",msg);
+return false;
+}
+if(Loid == "NULL")
+{
+msg = getmsg(1006);
+ShowErrorForCom("LoidId_text","Fnt_LoidId_text",msg);
+return false;
+}
+var ckresult = checkStrLengthRange(Loid, 1, 24);
+if (ckresult == -3)
+{
+msg = getmsg(102,1,24);
+ShowErrorForCom("LoidId_text","Fnt_LoidId_text",msg);
+return false;
+}
+if(ckresult == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("LoidId_text","Fnt_LoidId_text",msg);
+return false;
+}
+for(var i=0;i<Loid.length;i++)
+{
+if(Loid.charCodeAt(i) == 32)
+{
+msg = getmsg(009);
+ShowErrorForCom("LoidId_text","Fnt_LoidId_text",msg);
+return false;
+}
+}
+if( getChecked("Loidpwd_checkbox") == true)
+{
+if(checkString(Passwd) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Pwd_password","Fnt_Loidpwd_checkbox",msg);
+return false;
+}
+if(currentver == 212)
+{
+if((len < 0) || (len > 24))
+{
+msg = getmsg(102,0,24);
+ShowErrorForCom("Pwd_password","Fnt_Loidpwd_checkbox",msg);
+return false;
+}
+}else
+{
+if((len < 0) || (len > 12))
+{
+msg = getmsg(102,0,12);
+ShowErrorForCom("Pwd_password","Fnt_Loidpwd_checkbox",msg);
+return false;
+}
+}
+}
+return true;
+}
+function checkString(value)
+{
+var length = value.length;
+for(var j = 0 ;j < length; j++)
+{
+var xx = value.charCodeAt(j);
+if(!(xx >= 0 && xx <= 255))
+{
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(PON_PARA);
+jslSetValue("UserName","LoidId_text");
+jslSetValue("UserID","Pwd_password");
+}
+function pageSubmit()
+{
+if( getValue("RegisterStatus") != 2)
+{
+top.location.href = "register.gch?submitFlag=1";
+}
+else
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("submitFlag","1");
+getObj("fSubmit").submit();
+}
+}
+}
+function pageCancel()
+{
+DisableALL();
+setValue("IF_ACTION", "");
+setValue("submitFlag","");
+getObj("fSubmit").submit();
+}
+function changePwd()
+{
+if( getChecked("Loidpwd_checkbox") == true)
+{
+jslEnDisplay("TR_LoidPwd");
+jslSetValue("Pwd_password","UserID");
+}
+else
+{
+setValue("Pwd_password", "");
+jslDiDisplay("TR_LoidPwd");
+}
+return true;
+}
+</script>

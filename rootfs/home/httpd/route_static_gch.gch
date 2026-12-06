@@ -1,0 +1,155 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_ROUTESTATIC_ID";
+var FP_OBJNAME6      = "OBJ_ROUTESTATIC6_ID";
+var FP_PARANUM      = 13;
+var FP_ERRORSTR     = "SUCC";
+var FP_INDEX        = getInstIndex("new");
+var FP_MULTIDISPLAY = 1;
+var FP_HANDLE;
+var FP_HANDLE6;
+var PARA[13] =
+{
+"Enable",
+"Status",
+"StaticRoute",
+"Type",
+"DestIP",
+"DestIPMask",
+"SrcIP",
+"SrcIPMask",
+"ForwardingPolicy",
+"GWIP",
+"Interface",
+"ForwardingMetric",
+"MTU"
+};
+var PARA6[10] =
+{
+"Enable",
+"Status",
+"StaticRoute",
+"Type",
+"DestIP",
+"PrefixLen",
+"GWIP",
+"Interface",
+"ForwardingMetric",
+"MTU"
+};
+var PARAALL[15] =
+{
+"Enable",
+"Status",
+"StaticRoute",
+"Type",
+"DestIP",
+"DestIPMask",
+"SrcIP",
+"SrcIPMask",
+"ForwardingPolicy",
+"GWIP",
+"Interface",
+"ForwardingMetric",
+"MTU",
+"PrefixLen",
+"ipType"
+};
+var FP_ACTION = request("IF_ACTION");
+var ipType = request("ipType");
+var IF_INSTNUM = request("IF_INSTNUM");
+create_form_start("fSubmit", "");
+createSubmitHidden(FP_MULTIDISPLAY, PARAALL, 15, FP_INDEX);
+if(ipType== "6")
+{
+var FP_IDENTITY = getInstIdentityByAction(FP_OBJNAME6, FP_MULTIDISPLAY, FP_ACTION, FP_INDEX);
+FP_ERRORSTR     = applyOrNewOrDelInst(FP_OBJNAME6, FP_ACTION, FP_IDENTITY, PARA6, 10, FP_ERRORSTR);
+}
+else
+{
+var FP_IDENTITY = getInstIdentityByAction(FP_OBJNAME, FP_MULTIDISPLAY, FP_ACTION, FP_INDEX);
+FP_ERRORSTR     = applyOrNewOrDelInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+}
+var FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+if (FP_MULTIDISPLAY == 1)
+{
+for (var i=0; i<FP_INSTNUM; i++)
+{
+FP_HANDLE = create_paralist();
+var FP_IDENTITY_NEW = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY_NEW);
+create_hidden_multiinstpara(FP_HANDLE, PARA, i, FP_PARANUM);
+create_hidden_sep("identity"+i, FP_IDENTITY_NEW);
+var FP_IFNAME = get_para(FP_HANDLE, "Interface");
+var WancId = getenv("ObjWancId");
+query_list(WancId, "IGD");
+var WAN_HANDLE = create_paralist();
+var TMP_IFNAME = identity2name(FP_IFNAME);
+var LAN_identity="";
+if (0 == strlen(TMP_IFNAME))
+{
+var FP_LAN_INSTNUM = query_list("OBJ_TUNNEL_ID", "IGD");
+for(var i = 0; i < FP_LAN_INSTNUM; i++ )
+{
+var LAN_HANDLE   = create_paralist();
+LAN_identity = query_identity(i);
+if(FP_IFNAME == LAN_identity)
+{
+TMP_IFNAME = query_name(i);
+}
+destroy_paralist(LAN_HANDLE);
+}
+if(0 == strlen(TMP_IFNAME))
+{
+TMP_IFNAME = TMP_IFNAME;
+}
+}
+create_hidden_sep("tunneltype"+i, LAN_identity);
+create_hidden_sep("Interfacename"+i, TMP_IFNAME);
+destroy_paralist(WAN_HANDLE);
+query_list(FP_OBJNAME, "IGD");
+destroy_paralist(FP_HANDLE);
+}
+}
+var FP_INSTNUM6 = query_list(FP_OBJNAME6, "IGD");
+if (FP_MULTIDISPLAY == 1)
+{
+for (var i=0; i<FP_INSTNUM6; i++)
+{
+var ipv6index = i +FP_INSTNUM;
+FP_HANDLE6 = create_paralist();
+var FP_IDENTITY6 = query_identity(i);
+get_inst(FP_HANDLE6, FP_OBJNAME6, FP_IDENTITY6);
+create_hidden_multiinstpara(FP_HANDLE6, PARA6, ipv6index, 10);
+create_hidden_sep("identity"+ipv6index, FP_IDENTITY6);
+var FP_IFNAME6 = get_para(FP_HANDLE6, "Interface");
+var WancId = getenv("ObjWancId");
+query_list(WancId, "IGD");
+var WAN_HANDLE6 = create_paralist();
+var TMP_IFNAME6 = identity2name(FP_IFNAME6);
+create_hidden_sep("Interfacename"+ipv6index, TMP_IFNAME6);
+destroy_paralist(WAN_HANDLE6);
+query_list(FP_OBJNAME6, "IGD");
+destroy_paralist(FP_HANDLE6);
+}
+}
+getDisplayInstError(FP_ERRORSTR);
+set_hidden("IF_INSTNUM", FP_INSTNUM);
+create_hidden_sep("IF_INSTNUM_ALL", FP_INSTNUM+FP_INSTNUM6);
+var TUN_INSTNUM = 0;
+TUN_INSTNUM = query_list("OBJ_TUNNEL_ID", "IGD");
+if(TUN_INSTNUM >= 1 && TUN_INSTNUM != 888)
+{
+for(var i = 0; i < TUN_INSTNUM; i++ )
+{
+var identity = query_identity(i);
+var name     = query_name(i);
+var type     = query_wanctype(i);
+create_hidden_sep("IF_TUNNAME"+i, name);
+create_hidden_sep("IF_TUNIDENTITY"+i, identity);
+create_hidden_sep("IF_TUNTYPE"+i, type);
+}
+}
+create_hidden_sep("TUN_INSTNUM", TUN_INSTNUM);
+create_form_end();
+%>

@@ -1,0 +1,561 @@
+﻿<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "web/cmcc/gch/iot_wifi_psk_gch.gch";
+function getBasicGCHWPS(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_IDENTITY, FP_ERRORSTR)
+{
+var FP_HANDLE1 = create_paralist();
+var FP_OBJNAME1 = "OBJ_WLANCONFIG_ID";
+get_inst(FP_HANDLE1, FP_OBJNAME1, "IGD.LD1.WLAN1");
+var ESSID1 = get_para(FP_HANDLE1,"ESSID");
+destroy_paralist(FP_HANDLE1);
+FP_HANDLE1 = create_paralist();
+get_inst(FP_HANDLE1, FP_OBJNAME1, "IGD.LD1.WLAN2");
+var ESSID2 = get_para(FP_HANDLE1,"ESSID");
+destroy_paralist(FP_HANDLE1);
+create_hidden_sep("ESSID1",ESSID1);
+create_hidden_sep("ESSID2",ESSID2);
+var FP_INSTNUM  = 0;
+FP_ERRORSTR = applyOrNewOrDelInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+cover_hidden(FP_HANDLE, PARA, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+create_hidden_sep("ResultFlag", "");
+if(FP_ACTION == "apply"){
+create_hidden_sep("ResultFlag",FP_ERRORSTR);
+}
+return FP_ERRORSTR;
+}
+var PARA1[7] =
+{
+"InstName",
+"Duration",
+"Enable",
+"SSIDIsolationEnable",
+"ESSID",
+"ESSIDPrefix",
+"LeftTime"
+};
+create_form_start("fSubmit", "");
+createBasicHidden();
+var FP_ACTION   = request("IF_ACTION");
+var FP_INDEX    = getInstIndex("new");
+var FP_ERRORSTR = "SUCC";
+var FP_OBJNAME      = "OBJ_WIFIGUEST_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 7;
+var ViewName=request("InstName");
+if(ViewName is NULL)
+{
+ViewName = "IGD.LD1.WLAN3";
+}
+create_hidden_newpara(PARA1, FP_PARANUM);
+getBasicGCHWPS(FP_OBJNAME, FP_MULTIDISPLAY, PARA1, FP_PARANUM, FP_ACTION, ViewName, FP_ERRORSTR);
+modifyWifiInfo("24G",ViewName);
+getDisplayInstError(FP_ERRORSTR);
+create_form_end();
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.checked-switch{
+position: absolute;
+top: 0;
+left: 0;
+opacity: 0;
+}
+.text-switch{
+background-color: white;
+border: 1px solid black;
+border-radius: inherit;
+color: #fff;
+display: block;
+font-size: 15px;
+height: inherit;
+position: relative;
+text-transform: uppercase;
+}
+.text-switch:before, .text-switch:after{
+position: absolute;
+top: 50%;
+margin-top: -.5em;
+line-height: 1;
+-webkit-transition: inherit;
+-moz-transition: inherit;
+-o-transition: inherit;
+transition: inherit;
+}
+.text-switch:before{
+content: attr(data-no);
+color: black;
+right: 11px;
+}
+.text-switch:after{
+content: attr(data-yes);
+left: 11px; color: black;
+opacity: 0;
+}
+.checked-switch:checked ~ .text-switch {
+background-color: white;
+border: 1px solid black;
+}
+.checked-switch:checked ~ .text-switch:before {opacity: 0;}
+.checked-switch:checked ~ .text-switch:after {opacity: 1;}
+.toggle-btn {
+background: MediumSeaGreen ;
+border-radius: 100%;
+height: 20px;
+left: 1px;
+position: absolute;
+top: 1px;
+width: 20px;
+}
+.toggle-btn::before {
+color: #aaaaaa;
+display: inline-block;
+font-size: 12px;
+letter-spacing: -2px;
+padding: 4px 0;
+vertical-align: middle;
+}
+.checked-switch:checked ~ .toggle-btn {left: 51px;}
+.text-switch, .toggle-btn {
+transition: All 0.3s ease;
+-webkit-transition: All 0.3s ease;
+-moz-transition: All 0.3s ease;
+-o-transition: All 0.3s ease;
+}
+.testfield
+{
+margin: 0 auto;
+width:100%;
+height:25px;
+border:1px solid #0003;
+border-radius:5px;
+background-color:white;
+text-align:left;
+align:left;
+}
+.text_short_input
+{
+margin: 0 auto;
+width:120px;
+height:25px;
+border:1px solid #0003;
+border-radius:5px;
+background-color:white;
+text-align:left;
+vertical-align:middle;
+align:left;
+}
+.button_green
+{
+width: 180px;
+line-height: 38px;
+text-align: center;
+margin:10px 20px 20px 0;
+position: absolute;
+top:410px;
+left:350px;
+overflow: hidden;
+color: white;
+border:1px solid MediumSeaGreen ;
+background-color:MediumSeaGreen ;
+align:center;
+}
+.guest_body_class
+{
+margin:auto;
+width:600px;
+height:280px;
+background-color:white;
+text-align:left;
+align:left;
+}
+#guest_setting
+{
+position: relative;
+text-align:left;
+align:center;
+}
+.black_overlay{
+display: none;
+position: absolute;
+top: 0%;
+left: 0%;
+width: 100%;
+height: 100%;
+background-color: #000;
+color:#F00
+z-index:1001;
+-moz-opacity: 0.6;
+opacity:0.6;
+filter: alpha(opacity=60);
+}
+.swift-btn {
+position: relative;
+display: inline-block;
+width: 55px;
+height: 24px;
+}
+.swift-btn input[type='checkbox'] {
+position: absolute;
+width: 55px;
+height: 24px;
+opacity: 0;
+z-index: 9;
+outline: none;
+}
+.swift-btn > label{
+position: absolute;
+display: inline-block;
+width: 55px;
+height: 24px;
+border-radius: 24px;
+border: 1px solid #ddd;
+transition: all 0.3s ease;
+-webkit-transition: all 0.3s ease;
+-moz-transition: all 0.3s ease;
+}
+.swift-btn > label:before {
+content: 'OFF';
+position: absolute;
+display: inline-block;
+left: 40px;
+width: 22px;
+height: 22px;
+border-radius: 20px;
+line-height: 24px;
+text-indent: -13px;
+}
+.swift-btn > label:after {
+content: '';
+position: absolute;
+display: inline-block;
+width: 22px;
+height: 22px;
+left: 1px;
+top: 0px;
+border:1px solid  #dfdfdf;
+border-radius: 1px;
+border-radius: 15px;
+background-color: #fff;
+transition: left 0.3s ease;
+-webkit-transition: left 0.3s ease;
+-moz-transition: left 0.3s ease;
+}
+.swift-btn input[type='checkbox']:checked + label{
+border: 1px solid #dfdfdf;
+background-color: #fff;
+}
+.swift-btn input[type='checkbox']:checked + label::before {
+display: inline-block;
+color: #0000;
+text-indent: -30px;
+content:'ON';
+line-height: 20px;
+}
+.swift-btn input[type='checkbox']:checked + label::after {
+left: 30px;
+top: 0px;
+width: 22px;
+height: 22px;
+border:1px solid  #dfdfdf;
+border-radius: 15px;
+box-shadow: none;
+box-sizing: content-box;
+background-color: #00ff00;
+}
+</style>
+<script type="text/javascript" src="/library/jsencrypt.js"></script>
+<script type="text/javascript">
+function encryptPassword(password)
+{
+var encrypt = new JSEncrypt();
+encrypt.setPublicKey("MIGdMA0GCSqGSIb3DQEBAQUAA4GLADCBhwKBgQDrQunyHq5EGzlc6GFZ+LJrvnZ5+Jd8ArqgR6xvuBTNtqbPDz1NfnMTuusny1etUUY3UUPckEH2SVClSxYZTuy9T5OXsUP+9CimcZ7ft/WuabcOkvw/WoAkzJwOySVUNxRDGhDTS59tZhQ11C42WIpdD+vDELH4OcQ7XrlLA/mHbwIBAw==");
+return encrypt.encrypt(password);
+}
+var gp_ssidPre = "";
+var flagSwitch;
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(114, "&?error_114;");
+return getMsgFormArray(str, arguments);
+}
+function setDuration()
+{
+var tv = getValue("Frm_duration");
+setValue("Duration", tv);
+}
+function getDuration()
+{
+var tm = getValue("Duration");
+tm = parseInt(tm, 10);
+setValue("Frm_duration", tm);
+}
+
+showSwitchStatus = function(value, parent_id) {
+if (value == "0") {
+$("#" + parent_id + " .switch_off_new").show();
+$("#" + parent_id + " .switch_on_new").hide();
+} else {
+$("#" + parent_id + " .switch_on_new").show();
+$("#" + parent_id + " .switch_off_new").hide();
+}
+}
+judgeSwitch = function() {
+if ($(".switch_off_new").css("display") == "block") {
+flagSwitch = "0";
+} else if ($(".switch_on_new").css("display") == "block") {
+flagSwitch = "1";
+}
+}
+function hide()
+{
+setTimeout(function(){
+$("#myModalSucc").modal('hide');
+},1500);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr  = getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+if(getValue("ResultFlag") == "SUCC"){
+$("#myModalSucc").modal({show:true});
+hide();
+}
+pageGetValue();
+}
+function pageGetValue()
+{
+showSwitchStatus(getValue("Enable"),"Frm_RadioStatus");
+
+
+getDuration();
+jslSetValue("Frm_guestName","ESSID");
+jslSetValue("Frm_SSID_SET","InstName");
+var index = "24G";
+jslSetValue("Frm_SafeMode","wlAuthMode"+index);
+var authType = $("#Frm_SafeMode").val();
+if (authType == "open") {
+jslDiDisplay("TR_WifiPassword");
+} else if (authType == "psk psk2"){
+jslEnDisplay("TR_WifiPassword");
+}
+jslSetValue("Frm_pass_1","wlWpaPsk"+index);
+jslSetValue("Frm_pass_2","wlWpaPsk"+index);
+}
+function pageCheckValue()
+{
+var ESSID1  = getValue("ESSID1");
+var ESSID2  = getValue("ESSID2");
+if(getValue("Frm_SSID_SET") == "IGD.LD1.WLAN1"){
+if(getValue("Frm_guestName") == ESSID2){
+alert("SSID1名称不能与SSID2相同，请重新设置SSID1名称！");
+return false;
+}
+}
+if(getValue("Frm_SSID_SET") == "IGD.LD1.WLAN2"){
+if(getValue("Frm_guestName") == ESSID1){
+alert("SSID2名称不能与SSID1相同，请重新设置SSID2名称！");
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+judgeSwitch();
+setValue("Enable",flagSwitch);
+jslSetValue("ESSID","Frm_guestName");
+jslSetValue("InstName","Frm_SSID_SET");
+var value=getpass();
+
+setDuration();
+var index = "24G";
+jslSetValue("wlAuthMode"+index,"Frm_SafeMode");
+setValue("wlWpaPsk"+index, encryptPassword(value));
+}
+function getpass()
+{
+var value;
+if ($("#Frm_pass_1").css("display") == "none")
+{
+value=getValue("Frm_pass_2");
+}
+else if($("#Frm_pass_2").css("display") == "none")
+{
+value=getValue("Frm_pass_1");
+}
+return value;
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function hideShowPsw_1()
+{
+jslSetValue("Frm_pass_2","Frm_pass_1");
+jslDiDisplay("demo_img_open","Frm_pass_1");
+jslEnDisplay("demo_img_close","Frm_pass_2");
+}
+function ESSID_Choose()
+{
+setValue("InstName", getValue("Frm_SSID_SET"));
+DisableALL();
+getObj("fSubmit").submit();
+}
+function hideShowPsw_2()
+{
+jslSetValue("Frm_pass_1","Frm_pass_2");
+jslEnDisplay("demo_img_open","Frm_pass_1");
+jslDiDisplay("demo_img_close","Frm_pass_2");
+}
+$(document).ready(function(){
+
+
+$("#Frm_RadioStatus").bind("click", function() {
+autoAssignedSwitch(this);
+});
+$("#Frm_SafeMode").change(function() {
+var authType = $("#Frm_SafeMode").val();
+if (authType == "open") {
+jslDiDisplay("TR_WifiPassword");
+} else if (authType == "psk psk2"){
+jslEnDisplay("TR_WifiPassword");
+}
+});
+autoAssignedSwitch = function(elm) {
+if ($(elm).find(".switch_off_new").css("display") == "block") {
+$(elm).find(".switch_off_new").hide();
+$(elm).find(".switch_on_new").show();
+} else if ($(elm).find(".switch_on_new").css("display") == "block") {
+$(elm).find(".switch_on_new").hide();
+$(elm).find(".switch_off_new").show();
+}
+}
+});
+</script>
+</head>
+<body>
+<div>
+<img src="/img/warn_icon.png"/>
+<span>访问互联网用户设置</span>
+</div>
+<div class="guest_body_class">
+<div id="guest_setting" style="padding-left:210px; padding-top:30px">
+<table>
+<tr>
+<td rowspan="1" colspan="1">
+<table>
+<tr>
+<td style="padding-top:15px;"><b>功能开关</b></td>
+<!--<td style="padding-left:30px;padding-top:15px;">
+<span class="add-item-status swift-btn">
+<input type="checkbox" name="Frm_RadioStatus" id='Frm_RadioStatus' />
+<label class="" for='checkbox'></label>
+</span>
+</td>
+-->
+<td style="padding-left:30px;padding-top:15px;">
+<a href="javascript:void(0)" id="Frm_RadioStatus" class="CLS_A_switch_new middle">
+<span class="switch_off_new left" >OFF</span>
+<span class="switch_on_new right" >ON</span>
+<div class="clear"></div>
+</a>
+</td>
+</tr>
+<tr>
+<td style="padding-top:15px;">SSID选择</td>
+<td style="padding-left:30px;padding-top:15px;">
+<select name="" size="1" tabIndex="1"  class="testfield" id="Frm_SSID_SET" onchange="ESSID_Choose()"/>
+<option value ="IGD.LD1.WLAN1" id="Frm_SSID_SET0">SSID1</option>
+<option value ="IGD.LD1.WLAN3" id="Frm_SSID_SET2">SSID3</option>
+<option value ="IGD.LD1.WLAN4" id="Frm_SSID_SET3">SSID4</option>
+<%
+if(getenv("wlanportnum") == 8){
+%>
+<option value ="IGD.LD1.WLAN5" id="Frm_SSID_SET4">SSID5</option>
+<option value ="IGD.LD1.WLAN6" id="Frm_SSID_SET5">SSID6</option>
+<option value ="IGD.LD1.WLAN7" id="Frm_SSID_SET6">SSID7</option>
+<option value ="IGD.LD1.WLAN8" id="Frm_SSID_SET7">SSID8</option>
+<%
+}
+%>
+</select>
+</td>
+</tr>
+<tr>
+<td style="padding-top:15px;">无线名称</td>
+<td style="padding-left:30px;padding-top:15px;"><input type="text" class="testfield" name="Frm_guestName" id="Frm_guestName"></input></td>
+</tr>
+<tr>
+<td style="padding-top:15px;">安全模式</td>
+<td style="padding-left:30px;padding-top:15px;">
+<select class="testfield" name="Frm_SafeMode" id="Frm_SafeMode">
+<option value="open" selected="selected">开放</option>
+<option value="psk psk2">加密</option>
+</select>
+</td>
+</tr>
+<tr id="TR_WifiPassword">
+<td style="padding-top:15px;">无线密码</td>
+<td id="psw_invisible" style="padding-left:30px;padding-top:15px; width:200px;">
+<input type="text" class="text_short_input" name="Frm_pass" id="Frm_pass_1" placeholder="password" style="display:none" />
+<input type="password" class="text_short_input" name="Frm_pass" id="Frm_pass_2" placeholder="password" autocomplete="off"/>
+<img id="demo_img_open" onclick="hideShowPsw_1()" src="/img/eye_open.gif" style="display:none">
+<img id="demo_img_close" onclick="hideShowPsw_2()" src="/img/eye_close.gif" >
+</td>
+</tr>
+<tr>
+<td style="padding-top:15px;">开放时间</td>
+<td style="padding-left:30px;padding-top:15px;">
+<input type="text" class="testfield" name="Frm_duration" id="Frm_duration"></input>
+<td style="padding-top:15px;">分钟</td>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div align="center"><button onclick="pageSubmit()" class="btnStyle" type=submit></button></div>
+<div class="modal fade" id="myModalSucc" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-250px;">
+<div class="modal-dialog" style="width:400px;">
+<div class="modal-content">
+<div class="modal-header" style="border:0px solid;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+</div>
+<div class="modal-body" style="padding:10px 15px 60px 15px;">
+<h4 class="modal-title modal-dialog-text" id="myModalLabel" style="text-align:center; color:#00BFFF; padding-bottom:30px;">
+设置成功，请等待
+</h4>
+<!--<font style="text-align:center;left: 100p;position: relative;left: 140px;">页面即将刷新</font> -->
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+</body>
+</html>

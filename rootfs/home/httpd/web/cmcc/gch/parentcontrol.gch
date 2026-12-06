@@ -1,0 +1,1157 @@
+
+<body>
+<style>
+.table_ip{
+border: 1px solid #dfdfdf;
+width:800px;
+}
+.td_title
+{
+width:120px;
+border:0px ;
+padding:10px;
+}
+.td_content
+{
+width:200px;
+border:0px ;
+padding:10px;
+}
+.td_internet
+{
+border:0px;
+}
+.button_green
+{
+width: 180px;
+line-height: 28px;
+text-align: center;
+margin:0 20px 20px 0;
+position: relative;
+overflow: hidden;
+color: white;
+border:1px solid MediumSeaGreen ;
+background-color:MediumSeaGreen ;
+}
+.inputId3{
+height:25px;
+border:1px solid #7F9DB7;
+font-size: 12px;
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+vertical-align:middle;
+text-align:right;
+width:70px;
+}
+</style>
+<%
+IMPORT FILE "web/cmcc/gch/parcntrl_dev_info.gch";
+%>
+<div style="position: relative;top: 15px;">
+<img src="/img/warn_icon.png"/>
+<span>能够阻止非法的设备使用你的网络</span>
+</div>
+<div id=div4></div>
+<div>
+<span style="float:left"><b>功能开关</b></span>
+<div style="float:left;margin-left:35px;">
+<a href="javascript:void(0)" id="Frm_ServerEnable" class="CLS_A_switch_new middle">
+<span class="switch_off_new left" >OFF</span>
+<span class="switch_on_new right" >ON</span>
+</a>
+</div>
+</div>
+<div class="clear"></div>
+<div>
+<table class="table_ip" style="margin-top:20px;" id="qos_table" >
+<tr style="border-bottom:1px solid #dfdfdf; font-size:6px;">
+<td class="td_internet" width="13%" align="center"><font color="#999">控制设备</font></td>
+<td class="td_internet" width="15%" align="center"><font color="#999">MAC地址</font></td>
+<td class="td_internet" width="35%" align="center"><font color="#999">允许上网时间</font></td>
+<td class="td_internet" width="30%" align="center"><font color="#999">允许上网时段</font></td>
+<td class="td_internet" width="7%" align="center"><font color="#999">操作</font></td>
+</tr>
+</table>
+</div>
+<div style="text-align:center;width:800px;height:40px;border:1px solid  #dfdfdf;background:#FFFFFF; color:#2196F3" >
+<button type="button" class="btn btn-default " style="border: 0;" onclick="AddList()"><img src="/img/add_icon.gif"/> 列表添加</button>
+<button type="button" class="btn btn-default " style="border: 0;" onclick="AddMAC()"><img src="/img/add_icon.gif"/> 手动添加</button>
+</div>
+<div style="text-align:center;">
+<button class="btnStyle" style="margin-top:40px;" id="Frm_Apply" onclick="pageAdd()"></button>
+</div>
+<div>
+<!-- 模态框（Modal） 手动添加-->
+<div class="modal fade" id="myModalList" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-250px;">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header" >
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+<h4 class="modal-title modal-dialog-text" id="myModalLabel" style="text-align:center; color:#00BFFF; ">
+输入MAC地址
+</h4>
+</div>
+<div class="modal-body">
+<table class=" table-condensed" id="Table_DMZList" style="margin-left:30px;">
+<tr>
+<td class="td2">
+<input name="mac1" type="text" class="inputId3"   size="15" maxlength="2" id="mac1" onkeyup="toNext(this,2)"  /> :
+<input name="mac2" type="text" class="inputId3"   size="15" maxlength="2" id="mac2" onkeyup="toNext(this,2)"  /> :
+<input name="mac3" type="text" class="inputId3"   size="15" maxlength="2" id="mac3" onkeyup="toNext(this,2)"  /> :
+<input name="mac4" type="text" class="inputId3"   size="15" maxlength="2" id="mac4" onkeyup="toNext(this,2)"  /> :
+<input name="mac5" type="text" class="inputId3"   size="15" maxlength="2" id="mac5" onkeyup="toNext(this,2)"  /> :
+<input name="mac6" type="text" class="inputId3"   size="15" maxlength="2" id="mac6" onkeyup=""  />
+</td>
+</tr>
+</table>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-default " style="border: 0; position:relative; right:245px;" onclick="addmactolist()">
+<h4 class="modal-title modal-dialog-text" style="cursor: pointer;color:#00BFFF;" id="myModalLabel" >确定</h4>
+</button>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+<!-- 模态框（Modal） 列表添加-->
+<div class="modal fade" id="myModalList_liebiao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-250px;">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header" >
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+<h4 class="modal-title modal-dialog-text" id="myModalLabel" style="text-align:center; color:#00BFFF; ">
+设备列表
+</h4>
+</div>
+<div class="modal-body">
+<table class="table-condensed" id="Table_termList">
+<tr style="border-bottom:1px solid #dfdfdf;">
+<td class="td_internet" width="25%" style="padding-left:30px;"><font color="#999">设备名称</font></td>
+<td class="td_internet" width="25%" style="padding-left:30px;"><font color="#999">MAC地址</font></td>
+<td class="td_internet" width="25%" style="padding-left:65px;"><font color="#999">IP地址</font></td>
+<td class="td_internet" width="25%" style="padding-left:60px;"><font color="#999">操作</font></td>
+</tr>
+</table>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-default " data-dismiss="modal" style="border: 0; position:relative; right:245px;" onclick="addinlist()">
+<h4 class="modal-title modal-dialog-text" style="cursor: pointer;color:#00BFFF;" id="myModalLabel" >确定</h4>
+</button>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+<!-- 模态框（Modal） 设置成功-->
+<div class="modal fade" id="myModalSucc" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-250px;">
+<div class="modal-dialog" style="width:400px;">
+<div class="modal-content">
+<div class="modal-header" style="border:0px solid;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+</div>
+<div class="modal-body" style="padding:10px 15px 60px 15px;">
+<h4 class="modal-title modal-dialog-text" id="myModalLabel" style="text-align:center; color:#00BFFF; padding-bottom:30px;">
+设置成功
+</h4>
+<font style="text-align:center; padding-left:50px;">家长控制即将生效，请在一分钟后检验功能</font>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+<div class="modal fade" id="myModalexist" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-500px;">
+<div class="modal-dialog" style="width:400px;">
+<div class="modal-content">
+<div class="modal-header" style="border:0px solid;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+</div>
+<div class="modal-body" style="padding:10px 15px 60px 15px;">
+<font style="text-align:center; padding-left:70px;">该设备列表已存在，请添加新的设备</font>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+</div>
+<!-- 模态框（Modal） 单个条目-->
+<script>
+function getmsg(id)
+{
+var str      = new Array();
+str[0]       = new Array(932, "&?error_932;");
+str[1]       = new Array(105, "&?error_105;");
+str[2]       = new Array(118, "&?error_118;");
+str[3]       = new Array(119, "&?error_119;");
+str[4]       = new Array(122, "&?error_122;");
+str[5]       = new Array(127, "&?error_127;");
+str[6]       = new Array(143, "&?error_143;");
+str[7]       = new Array(102, "&?error_102;");
+str[8]       = new Array(103, "&?error_103;");
+str[9]       = new Array(110, "&?error_110;");
+str[10]      = new Array(111, "&?error_9mac0;");
+return getMsgFormArray(str, arguments);
+}
+var ajaxObjDiag = new AJAXObj();
+var xmlDoc1;
+var flagSwitch;
+var MAC_PARA = new Array(
+"ViewName",
+"Enable",
+"MacAddr",
+"Week",
+"Startime",
+"EndTime"
+);
+var URL_BASIC_PARA = new Array(
+"ParControlEnable"
+);
+function pageLoad(url)
+{
+pageGetvalue();
+moveErrLayer(570,100);
+showTable();
+test();
+}
+function IsNum(s)
+{
+if(s!=null){
+var r,re;
+re = /\d*/i; 
+r = s.match(re);
+return (r==s)?true:false;
+}
+return false;
+}
+function test()
+{
+$(".sh").on('change',function(){
+if(IsNum($(this).val()))
+{
+if($(this).val()>24){
+alert("请输入00到24之间的数字");
+$(this).val("00");
+}
+}
+else {
+alert("请输入数字");
+$(this).val("00");
+}
+});
+$(".eh").on('change',function(){
+if(IsNum($(this).val()))
+{
+if($(this).val()>24){
+alert("请输入00到24之间的数字");
+$(this).val("00");
+}
+}
+else {
+alert("请输入数字");
+$(this).val("00");
+}
+});
+$(".sm").on('change',function(){
+if(IsNum($(this).val()))
+{
+if($(this).val()>60){
+alert("请输入00到60之间的数字");
+$(this).val("00");
+}
+}
+else {
+alert("请输入数字");
+$(this).val("00");
+}
+});
+$(".em").on('change',function(){
+if(IsNum($(this).val()))
+{
+if($(this).val()>60){
+alert("请输入00到60之间的数字");
+$(this).val("00");
+}
+}
+else {
+alert("请输入数字");
+$(this).val("00");
+}
+});
+}
+showSwitchStatus = function(value, parent_id) {
+if (value == "0") {
+$("#" + parent_id + " .switch_off_new").show();
+$("#" + parent_id + " .switch_on_new").hide();
+} else {
+$("#" + parent_id + " .switch_on_new").show();
+$("#" + parent_id + " .switch_off_new").hide();
+}
+}
+judgeSwitch = function() {
+if ($(".switch_off_new").css("display") == "block") {
+flagSwitch = "0";
+} else if ($(".switch_on_new").css("display") == "block") {
+flagSwitch = "1";
+}
+}
+function parentcontrolpower()
+{
+judgeSwitch();
+
+setValue("PCtrlEnable",  flagSwitch);
+setValue("IF_ACTION", "basic_apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+$("#Frm_ServerEnable").bind("click", function() {
+autoAssignedSwitch(this);
+parentcontrolpower();
+});
+autoAssignedSwitch = function(elm) {
+if ($(elm).find(".switch_off_new").css("display") == "block") {
+$(elm).find(".switch_off_new").hide();
+$(elm).find(".switch_on_new").show();
+} else if ($(elm).find(".switch_on_new").css("display") == "block") {
+$(elm).find(".switch_on_new").hide();
+$(elm).find(".switch_off_new").show();
+}
+}
+function addinlist()
+{
+var row= document.getElementById("Table_termList").rows.length ;
+for(var i=1; i<row;i++)
+{
+if($("#Table_termList tr:eq("+i+") td:eq(3) #checkbox").is(':checked'))
+{
+var ipAddr=document.getElementById ("Table_termList").rows [i].cells[2].innerHTML;
+var macAddr=document.getElementById ("Table_termList").rows [i].cells[1].innerHTML;
+var devName=document.getElementById ("Table_termList").rows [i].cells[0].innerHTML;
+
+if(havingmac(macAddr))
+{
+inserttable(devName,macAddr,ipAddr);
+test();
+}
+}
+else {
+continue;
+}
+}
+}
+function ajaxDiagRequest()
+{
+var devURL = "status_terminal_info_gch.gch";
+ajaxObjDiag.post(devURL, updatePageDiag);
+}
+function updatePageDiag()
+{
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+xmlDoc1 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc1.xmlDoc == null)
+{
+}
+else
+{
+if (xmlDoc1.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+DiagnoseOver(xmlDoc1);
+}
+else
+{
+DiagnoseOver(xmlDoc1);
+}
+}
+}
+else if ( 0 != ajaxObjDiag.getStatus() )
+{
+}
+}
+else
+{
+}
+}
+function clearTable()
+{
+$("#Table_termList  tr:not(:first)").remove();
+}
+function DiagnoseOver(xmlDoc1)
+{
+var InfoNum = xmlDoc1.getXMLNodeValue("infonum");
+for(var i=0;i<InfoNum;i++)
+{
+var ipAddr=xmlDoc1.getXMLNodeValue("ipAddr"+i);
+var macAddr=xmlDoc1.getXMLNodeValue("macAddr"+i);
+var devName=xmlDoc1.getXMLNodeValue("devName"+i);
+if(devName == "")
+{
+devName="--";
+}
+insertRow(i,devName,macAddr,ipAddr);
+}
+}
+function insertRow(i,name,mac,ip)
+{
+var newRow="<tr style='border-bottom:1px solid #dfdfdf;'><td class='td_internet' width='25%' style='padding-left:30px;'>"
++name+"</td><td class='td_internet' width='25%' >"
++mac+"</td><td class='td_internet' width='25%' style='padding-left:45px;'>"
++ip+"</td>"
++"<td class='td_internet' width='25%'  style='padding-left:65px;'>"
++"<input type='checkbox' name='' id='checkbox' onclick= 'addtermline("+i+",this)'/>"
++"</td></tr>";
+$("#Table_termList").append(newRow);
+}
+function pageGetvalue()
+{
+var enable=getValue("PCtrlEnable");
+showSwitchStatus(enable,"Frm_ServerEnable");
+}
+function addtermline(i,obj)
+{
+if($(obj).is(':checked'))
+{
+var ipAddr=xmlDoc1.getXMLNodeValue("ipAddr"+i);
+var macAddr=xmlDoc1.getXMLNodeValue("macAddr"+i);
+var devName=xmlDoc1.getXMLNodeValue("devName"+i);
+var valueMac;
+var addflag=1;
+var rownum;
+if(devName == "")
+{
+devName="--";
+}
+
+var rownum= document.getElementById("qos_table").rows.length ;
+for(var t=1; t<rownum;t++)
+{
+valueMac = document.getElementById ("qos_table").rows [t].cells[1].innerHTML;
+if(valueMac==macAddr)
+{
+addflag=0;
+$("#myModalexist").modal({show:true});
+break;
+}
+}
+if(addflag=="1")
+{
+
+
+}
+}
+}
+
+function havingmac(mac)
+{
+var valueMac;
+var macflag=1;
+var rownum= document.getElementById("qos_table").rows.length ;
+for(var t=1; t<rownum;t++)
+{
+valueMac = document.getElementById ("qos_table").rows [t].cells[1].innerHTML;
+if(valueMac==mac)
+{
+macflag=0;
+break;
+}
+}
+return macflag;
+}
+function maccheck(mac)
+{
+if((CheckMac(mac) != true)&&(mac !=""))
+{
+msg = getmsg(110);
+alert(msg);
+return false;
+}
+if ( mac.toLowerCase() == "ff:ff:ff:ff:ff:ff" )
+{
+msg = getmsg(110);
+alert(msg);
+return false;
+}
+if ( mac == "00:00:00:00:00:00" )
+{
+msg = getmsg(110);
+alert(msg);
+return false;
+}
+return true;
+}
+function addmactolist()
+{
+var mac = MacSetValue();
+var flag = maccheck(mac);
+if(flag == true)
+{
+var devName = "--";
+var valueMac;
+var addflag=1;
+var rownum;
+var rownum= document.getElementById("qos_table").rows.length ;
+for(var t=1; t<rownum;t++)
+{
+valueMac = document.getElementById ("qos_table").rows [t].cells[1].innerHTML;
+if((valueMac==mac) ||(valueMac==mac.toUpperCase()))
+{
+addflag=0;
+$("#myModalexist").modal({show:true});
+break;
+}
+}
+if(addflag=="1")
+{
+inserttable(devName,mac);
+test();
+$("#myModalList").modal('hide');
+}
+document.getElementById("mac1").value="";
+document.getElementById("mac2").value="";
+document.getElementById("mac3").value="";
+document.getElementById("mac4").value="";
+document.getElementById("mac5").value="";
+document.getElementById("mac6").value="";
+}
+}
+function deleteRow(obj){
+var index=obj.parentNode.rowIndex;
+var table = document.getElementById("qos_table");
+table.deleteRow(index);
+}
+function inserttable(name,mac)
+{
+var newRow="<tr style='border-bottom:1px solid #dfdfdf;'><td class='td_internet' style='word-break:break-all;' width='13%' align='center'>"
++name+"</td><td class='td_internet' width='15%' align='center'>"
++mac+"</td><td class='td_internet' width='35%' align='center'><ul class='nav nav-tabs'>"
++"<li class='dropdown'><a class='dropdown-toggle' data-toggle='dropdown' href='#' style='padding:0px;'>"
++"请选择日期"
++"<span class='caret'></span></a><ul class='dropdown-menu pull-right' style='left: 0px;'>"
++"<li><input class='mon' value='1' type='checkbox' id='mon' onclick='showatonce()'/><font>周一</font></li>"
++"<li><input class='tue' value='2' type='checkbox' id='Tue' onclick='showatonce()'/><font>周二</font></li>"
++"<li><input class='wed' value='3' type='checkbox' id='Wed' onclick='showatonce()'/><font>周三</font></li>"
++"<li><input class='thu' value='4' type='checkbox' id='Thu' onclick='showatonce()'/><font>周四</font></li>"
++"<li><input class='fri' value='5' type='checkbox' id='Fri' onclick='showatonce()'/><font>周五</font></li>"
++"<li><input class='sat' value='6' type='checkbox' id='Sat' onclick='showatonce()'/><font>周六</font></li>"
++"<li><input class='sun' value='7' type='checkbox' id='Sun' onclick='showatonce()'/><font>周日</font></li></ul></li></ul></td>"
++"<td class='td_internet' width='30%' align='center' style='font-size:5px'>"
++"<div><div style='float:left; border:solid 1px; margin-left:40px;'><input class='sh' type='text' id='str_hr' value='00' size='1' maxlength='2' style='border:0px; text-align:right;'>:"
++"<input class='sm' type='text' id='str_min' value='00' size='1' maxlength='2' style='border:0px; text-align:left;'></div>"
++"<div style='float:left; margin:0 2px;'><font>-</font></div>"
++"<div style='float:left; border:solid 1px;'><input class='eh' type='text' id='end_hr' value='00' size='1' maxlength='2' style='border:0px; text-align:right;'>:"
++"<input class='em' type='text' id='end_min' value='00' size='1' maxlength='2' style='border:0px; text-align:left;'></div></div>"
++"<div style='float:left; margin-left:5px;'><a href='javascript:void(0)' id='Frm_TimeEnable1' class='CLS_A_switch_new middle' onclick='autoAssignedSwitch(this)'>"
++"<span class='switch_off_new left'>OFF</span><span class='switch_on_new right'>ON</span></a></div>"
++"<td class='td_internet' width='7%'  align='center' style='font-size:5px' onclick='deleteRow(this)'>"
++"<input id='Btn_Modify' style='background: url(/img/delete.png); padding: 5px; border: 0px currentColor; border-image: none; width: 25px; height: 25px; cursor: pointer;'  type='button'>"
++"</td></tr>";
+$("#qos_table").append(newRow);
+var enable=1;
+var line= document.getElementById("qos_table").rows.length-1 ;
+
+if(enable=="1")
+{
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_on_new").show();
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_off_new").hide();
+}
+else {
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_off_new").show();
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_on_new").hide();
+}
+
+}
+function insertpageloadtable(i,name,mac,week,start,end,enable)
+{
+var st = start.split(":");
+var et = end.split(":");
+var newRow="<tr style='border-bottom:1px solid #dfdfdf;'><td class='td_internet'  style='word-break:break-all;' width='13%' align='center'>"
++name+"</td><td class='td_internet' width='15%' align='center'>"
++mac+"</td><td class='td_internet' width='35%' align='center'><ul class='nav nav-tabs'>"
++"<li class='dropdown'><a class='dropdown-toggle' data-toggle='dropdown' href='#' style='padding:0px;'>"+"周一、周二、周三、周四、周五、周六、周日 "
++"<span class='caret'></span></a><ul class='dropdown-menu pull-right' style='left: 0px;'>"
++"<li><input class='mon' value='1' type='checkbox' id='Mon_"+i+"' onclick='showatonce()'/><font>周一</font></li>"
++"<li><input class='tue' value='2' type='checkbox' id='Tue_"+i+"' onclick='showatonce()'/><font>周二</font></li>"
++"<li><input class='wed' value='3' type='checkbox' id='Wed_"+i+"' onclick='showatonce()'/><font>周三</font></li>"
++"<li><input class='thu' value='4' type='checkbox' id='Thu_"+i+"' onclick='showatonce()'/><font>周四</font></li>"
++"<li><input class='fri' value='5' type='checkbox' id='Fri_"+i+"' onclick='showatonce()'/><font>周五</font></li>"
++"<li><input class='sat' value='6' type='checkbox' id='Sat_"+i+"' onclick='showatonce()'/><font>周六</font></li>"
++"<li><input class='sun' value='7' type='checkbox' id='Sun_"+i+"' onclick='showatonce()'/><font>周日</font></li></ul></li></ul></td>"
++"<td class='td_internet' width='30%' align='center' style='font-size:5px'>"
++"<div><div style='float:left; border:solid 1px; margin-left:40px;'><input class='sh' type='text' id='str_hr"+i+"'value='"+st[0]+"' size='2' maxlength='2' style='border:0px; text-align:right;width: 20px;'>:"
++"<input class='sm' type='text' id='str_min"+i+"' value='"+st[1]+"' size='2' maxlength='2' style='border:0px; text-align:left;width: 21px;'></div>"
++"<div style='float:left; margin:0 2px;'><font>-</font></div>"
++"<div style='float:left; border:solid 1px;'><input class='eh' type='text' id='end_hr' value='"+et[0]+"' size='1' maxlength='2' style='border:0px; text-align:right;'>:"
++"<input class='em' type='text' id='end_min' value='"+et[1]+"' size='1' maxlength='2' style='border:0px; text-align:left;'></div></div>"
++"<div style='float:left; margin-left:5px;'><a href='javascript:void(0)' id='Frm_TimeEnable1' class='CLS_A_switch_new middle' onclick='autoAssignedSwitch(this)'>"
++"<span class='switch_off_new left'>OFF</span><span class='switch_on_new right'>ON</span></a></div>"
++"</td><td class='td_internet' width='7%'  align='center' style='font-size:5px'>"
++"<input id='Btn_Modify"+i+"' style='background: url(/img/delete.png); padding: 5px; border: 0px currentColor; border-image: none; width: 25px; height: 25px; cursor: pointer;' onclick='pageDelete("+i+")' type='button'>"
++"</td></tr>";
+$("#qos_table").append(newRow);
+var line= document.getElementById("qos_table").rows.length-1 ;
+
+if(enable=="1")
+{
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_on_new").show();
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_off_new").hide();
+}
+else {
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_off_new").show();
+$("tr:eq("+line+") td:eq(3) #Frm_TimeEnable1 .switch_on_new").hide();
+}
+
+if($("tr:eq(1) td:eq(3) #Frm_TimeEnable1 .switch_on_new").is(":hidden"))
+{
+
+}　
+}
+function isContains(str, substr) {
+return str.indexOf(substr) >= 0;
+}
+function showweekcheckvalue()
+{
+
+var row= document.getElementById("qos_table").rows.length;
+var weekget = 1;
+var if_index;
+var weekdate="";
+var isadd=0;
+for(var i=1; i<row;i++)
+{ if_index=i-1;
+weekget = getValue("Week"+if_index);
+
+
+if(isContains(weekget,"1"))
+{
+$("tr:eq("+i+") td:eq(2) .mon").prop("checked",true);
+weekdate="周一";
+isadd=1;
+}
+if(isContains(weekget,"2"))
+{
+$("tr:eq("+i+") td:eq(2) .tue").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周二";
+}
+else {
+weekdate="周二";
+isadd=1;
+}
+}
+if(isContains(weekget,"3"))
+{
+$("tr:eq("+i+") td:eq(2) .wed").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周三";
+}
+else {
+weekdate="周三";
+isadd=1;
+}
+}
+if(isContains(weekget,"4"))
+{
+$("tr:eq("+i+") td:eq(2) .thu").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周四";
+}
+else {
+weekdate="周四";
+isadd=1;
+}
+}
+if(isContains(weekget,"5"))
+{
+$("tr:eq("+i+") td:eq(2) .fri").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周五";
+}
+else {
+weekdate="周五";
+isadd=1;
+}
+}
+if(isContains(weekget,"6"))
+{
+$("tr:eq("+i+") td:eq(2) .sat").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周六";
+}
+else {
+weekdate="周六";
+isadd=1;
+}
+}
+if(isContains(weekget,"7"))
+{
+$("tr:eq("+i+") td:eq(2) .sun").prop("checked",true);
+if(isadd)
+{
+weekdate=weekdate+",周日";
+}
+else {
+weekdate="周日";
+isadd=1;
+}
+}
+if(weekdate.length<1)
+{
+weekdate="请选择日期"
+}
+$("tr:eq("+i+") td:eq(2) .dropdown-toggle").text(weekdate);
+weekdate="";
+isadd=0;
+}
+}
+function addline(index)
+{
+var devicename= getValue("DeviceName"+index);
+var mac = getValue("MacAddr"+index);
+var week = getValue("Week"+index);
+var start = getValue("Startime"+index);
+if(start == "")
+{
+start = "00:00";
+}
+var end = getValue("EndTime"+index);
+if(end == "")
+{
+end = "00:00";
+}
+var enable = getValue("DurationEnable"+index);
+if(devicename =="")
+{
+devicename = "--";
+}
+if(mac =="00:00:00:00:00:00")
+{
+mac = "";
+}
+insertpageloadtable(index,devicename,mac,week,start,end,enable);
+}
+function pageDelete(i)
+{
+DisableALL();
+var number = getValue("IF_INSTNUM");
+setValue("IF_ACTION", "delete");
+setValue("IF_INDEX",i);
+getObj("fSubmit").submit();
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+
+showweekcheckvalue();
+}
+else
+{
+}
+}
+function AddMAC()
+{
+$("#myModalList").modal({show:true});
+}
+function AddList()
+{
+clearTable();
+$("#myModalList_liebiao").modal({show:true});
+ajaxDiagRequest();
+}
+function toNext(obj,str){
+if(obj.value.length==str&&obj.nextSibling.nextSibling.type=="text"){
+obj.nextSibling.nextSibling.focus()
+}
+}
+function CheckMac(Addr)
+{
+var c = '';
+var i = 0, j = 0;
+var addrParts = Addr.split(':');
+if ( addrParts.length != 6 )
+{
+return false;
+}
+for (i = 0; i < 6; i++)
+{
+if (addrParts[i].length != 2)
+{
+return  false;
+}
+for ( j = 0; j < addrParts[i].length; j++ )
+{
+c = addrParts[i].toLowerCase().charAt(j);
+if ( (c >= '0' && c <= '9') ||(c >= 'a' && c <= 'f') )
+{
+continue;
+}
+else
+{
+return false;
+}
+}
+}
+return true;
+}
+function MacSetValue()
+{
+var value = getValue("mac1");
+value += ":" + getValue("mac2");
+value += ":" + getValue("mac3");
+value += ":" + getValue("mac4");
+value += ":" + getValue("mac5");
+value += ":" + getValue("mac6");
+if( ":::::" == value)
+{
+value = "";
+}
+if(value == "")
+{
+msg = getmsg(932);
+alert(msg);
+return false;
+}
+if((CheckMac(value) != true)&&(value !=""))
+{
+msg = getmsg(110);
+alert(msg);
+return false;
+}
+return value;
+}
+function getweekcheckvalue(i)
+{
+var mon,tue,wed,thu,fri,sat,sun;
+mon=$("tr:eq(1) td:eq(2) .mon").val();
+var week="";
+if($("tr:eq("+i+") td:eq(2) .mon").is(':checked'))
+{
+mon=$("tr:eq("+i+") td:eq(2) .mon").val();
+}
+else
+{
+mon=0;
+}
+if($("tr:eq("+i+") td:eq(2) .tue").is(':checked'))
+{
+tue=$("tr:eq("+i+") td:eq(2) .tue").val();
+}
+else
+{
+tue=0;
+}
+if($("tr:eq("+i+") td:eq(2) .wed").is(':checked'))
+{
+wed=$("tr:eq("+i+") td:eq(2) .wed").val();
+}
+else
+{
+wed=0;
+}
+if($("tr:eq("+i+") td:eq(2) .thu").is(':checked'))
+{
+thu=$("tr:eq("+i+") td:eq(2) .thu").val();
+}
+else
+{
+thu=0;
+}
+if($("tr:eq("+i+") td:eq(2) .fri").is(':checked'))
+{
+fri=$("tr:eq("+i+") td:eq(2) .fri").val();
+}
+else
+{
+fri=0;
+}
+if($("tr:eq("+i+") td:eq(2) .sat").is(':checked'))
+{
+sat=$("tr:eq("+i+") td:eq(2) .sat").val();
+}
+else
+{
+sat=0;
+}
+if($("tr:eq("+i+") td:eq(2) .sun").is(':checked'))
+{
+sun=$("tr:eq("+i+") td:eq(2) .sun").val();
+}
+else
+{
+sun=0;
+}
+if(mon!=0){
+week=mon;
+flag=0;
+}
+else{
+flag=1;
+}
+if(tue){
+if(flag)
+{
+week=week+""+tue;
+flag=0;
+}
+else{
+week=week+","+tue;
+}
+}
+if(wed){
+if(flag)
+{
+week=week+""+wed;
+flag=0;
+}
+else{
+week=week+","+wed;
+}
+}
+if(thu){
+if(flag)
+{
+week=week+""+thu;
+flag=0;
+}
+else{
+week=week+","+thu;
+}
+}
+if(fri){
+if(flag)
+{
+week=week+""+fri;
+flag=0;
+}
+else{
+week=week+","+fri;
+}
+}
+if(sat){
+if(flag)
+{
+week=week+""+sat;
+flag=0;
+}
+else{
+week=week+","+sat;
+}
+}
+if(sun){
+if(flag)
+{
+week=week+""+sun;
+flag=0;
+}
+else{
+week=week+","+sun;
+}
+}
+return week;
+}
+function pageAdd()
+{
+var flag=1;
+var viewName="";
+var if_action="new";
+var if_index=-1;
+var sh;
+var sm;
+var eh;
+var em;
+var stime;
+var etime;
+var t;
+var onoff;
+var tDeviceName,tMacAddrm,tWeek,tStartime,tEndTime,tDurationEnable;
+
+var row= document.getElementById("qos_table").rows.length ;
+var enable = 1;
+var weekday;
+for(var i=1; i<row;i++)
+{
+t=i-1;
+
+
+var valueMac = document.getElementById ("qos_table").rows [i].cells[1].innerHTML;
+var name =document.getElementById ("qos_table").rows [i].cells[0].innerHTML;
+if(name=="--")
+{
+name="";
+}
+sh=$("tr:eq("+i+") td:eq(3) .sh").val();
+sm=$("tr:eq("+i+") td:eq(3) .sm").val();
+stime=sh+":"+sm;
+eh=$("tr:eq("+i+") td:eq(3) .eh").val();
+em=$("tr:eq("+i+") td:eq(3) .em").val();
+etime=eh+":"+em;
+weekday=getweekcheckvalue(i);
+if($("tr:eq("+i+") td:eq(3) #Frm_TimeEnable1 .switch_on_new").is(":hidden"))
+{
+onoff=0;
+}　else
+{
+onoff=1;
+}
+if_index=i-1;
+if(document.getElementById("ViewName"+if_index))
+{
+
+tDeviceName= getValue("DeviceName"+if_index);
+tMacAddr = getValue("MacAddr"+if_index);
+tWeek = getValue("Week"+if_index);
+tStartime = getValue("Startime"+if_index);
+tEndTime = getValue("EndTime"+if_index);
+tDurationEnable = getValue("DurationEnable"+if_index);
+if((tMacAddr == valueMac) && (tWeek==weekday) && (tStartime==stime) && (tEndTime==etime)&& (tDurationEnable==onoff))
+{
+
+continue;
+}
+viewName=getValue("ViewName"+if_index);
+if_action="apply";
+} else {
+if_action="new";
+viewName="";
+if_index=-1;
+}
+
+
+var session_token = getValue("_SESSION_TOKEN_USER");
+var jqxhr=$.post("parcntrl_dev_info.gch",
+{
+"ViewName":viewName,
+"DeviceName":name,
+"DurationEnable":onoff,
+"MacAddr":valueMac,
+"Week":weekday,
+"Startime":stime,
+"EndTime":etime,
+"IF_ACTION": if_action,
+"IF_INDEX": if_index,
+"_SESSION_TOKEN_USER": session_token
+},
+function(data, status) {
+if (status==false)
+{
+flag=0;
+}
+else
+{
+}
+});
+}
+if(flag==1)
+{
+$("#myModalSucc").modal({show:true});
+}
+else
+{
+}
+window.setTimeout(function(){setValue("IF_ACTION", "");getObj("fSubmit").submit();},1500);
+}
+function showatonce()
+{
+var row= document.getElementById("qos_table").rows.length ;
+var weekdate="";
+var weekget="";
+var isadd=0;
+for(var i=1; i<row;i++)
+{
+weekget=getweekcheckvalue(i);
+if(isContains(weekget,"1"))
+{
+weekdate="周一";
+isadd=1;
+}
+if(isContains(weekget,"2"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周二";
+}
+else {
+weekdate="周二";
+isadd=1;
+}
+}
+if(isContains(weekget,"3"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周三";
+}
+else {
+weekdate="周三";
+isadd=1;
+}
+}
+if(isContains(weekget,"4"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周四";
+}
+else {
+weekdate="周四";
+isadd=1;
+}
+}
+if(isContains(weekget,"5"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周五";
+}
+else {
+weekdate="周五";
+isadd=1;
+}
+}
+if(isContains(weekget,"6"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周六";
+}
+else {
+weekdate="周六";
+isadd=1;
+}
+}
+if(isContains(weekget,"7"))
+{
+if(isadd)
+{
+weekdate=weekdate+",周日";
+}
+else {
+weekdate="周日";
+isadd=1;
+}
+}
+if(weekdate.length<1)
+{
+weekdate="请选择日期"
+}
+$("tr:eq("+i+") td:eq(2) .dropdown-toggle").text(weekdate);
+isadd=0;
+weekdate="";
+}
+}
+</script>
+</body>

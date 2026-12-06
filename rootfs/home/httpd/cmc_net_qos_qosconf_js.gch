@@ -1,0 +1,288 @@
+<script language="javascript">
+var QOSBASIC_PARA = new Array(
+"Enable",
+"Mode",
+"MaxQCNum",
+"QPEnable",
+"QPAlgorithmName",
+"MaxQPNum",
+"QQEnable",
+"QQAlgorithmName",
+"QQBorrowEnable",
+"QQRate",
+"MaxQQNum",
+"DSCPRemarkEnable",
+"VlanprioRemarkMode",
+"QQRateMax",
+"QQRateMin"
+);
+var MaxQCNumValue,QPEnableValue,QPAlgorithmNameValue,MaxQPNumValue;
+var QQEnableValue,MaxQQNumValue,QQRateMaxValue,QQRateMinValue;
+var LeftList;
+var LeftButtonId = {
+VOIP:'btn_voip',
+IPTV:'btn_iptv',
+TR069:'btn_tr069',
+INTERNET:'btn_internet',
+OTHER:'btn_other'
+};
+var RightButtonId = {
+0:'btn_firstPRI',
+1:'btn_secondPRI',
+2:'btn_thirdPRI',
+3:'btn_fourthPRI',
+4:'btn_fifthPRI'
+};
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+return getMsgFormArray(str, arguments);
+}
+function QQRateCheck()
+{
+var check;
+check = checkIntegerRange(getValue("Frm_QQRate"), parseInt(QQRateMinValue), parseInt(QQRateMaxValue));
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+return false;
+}
+if (check == -3)
+{
+var qqrate = getValue("Frm_QQRate");
+if (0 == qqrate)
+{
+return true;
+}
+msg = getmsg(116, QQRateMinValue, QQRateMaxValue);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+return false;
+}
+return true;
+}
+function Change_QQAlgorithmName()
+{
+if((getValue("Frm_QQAlgorithmName") == "SP")||(getValue("Frm_QQAlgorithmName") == "SP_DWRR"))
+{
+jslDiDisplay("Wrrtr");
+}
+else
+{
+jslEnDisplay("Wrrtr");
+}
+}
+function indexof(list ,value)
+{
+for(var a in list)
+{
+if(list[a] == value)
+{
+return a;
+}
+}
+return -1;
+}
+function pageLoad(url)
+{
+moveErrLayer(590,110);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var mode = getValue("Mode").replace(/\s+/g,"");
+LeftList = mode.split(",");
+RefreshLeft();
+RefreshRight();
+basic_pageGetValue();
+}
+function basic_pageGetValue()
+{
+MaxQCNumValue = getValue("MaxQCNum");
+QPEnableValue = getValue("QPEnable");
+QPAlgorithmNameValue = getValue("QPAlgorithmName");
+MaxQPNumValue = getValue("MaxQPNum");
+QQEnableValue = getValue("QQEnable");
+MaxQQNumValue = getValue("MaxQQNum");
+QQRateMaxValue = getValue("QQRateMax");
+QQRateMinValue = getValue("QQRateMin");
+jslPostToViewCheckBox("Frm_Enable", "Enable");
+jslSetValue("Frm_QQRate", "QQRate");
+jslDoShowComboBox("Frm_QQAlgorithmName", "QQAlgorithmName");
+if(getValue("Frm_QQAlgorithmName") == "")
+{
+setValue("Frm_QQAlgorithmName", "SP");
+}
+jslPostToViewCheckBox("Frm_QQBorrowEnable", "QQBorrowEnable");
+jslPostToViewCheckBox("Frm_DSCPRemarkEnable", "DSCPRemarkEnable");
+if(getValue("VlanprioRemarkMode") == "QosVlanRemarkUnused" )
+{
+setValue("Frm_VlanprioRemarkMode", "0");
+}
+else if(getValue("VlanprioRemarkMode") == "QosVlanRemarkTransparency" )
+{
+setValue("Frm_VlanprioRemarkMode", "1");
+}
+else if(getValue("VlanprioRemarkMode") == "QosVlanRemarkUsed" )
+{
+setValue("Frm_VlanprioRemarkMode", "2");
+}
+if(getValue("Frm_VlanprioRemarkMode") == "")
+{
+setValue("Frm_VlanprioRemarkMode", "0");
+}
+Change_QQAlgorithmName();
+}
+function RefreshLeft()
+{
+var index = LeftList.length;
+for (var i = 0; i < index; i++)
+{
+jslDiDisplay(LeftButtonId[LeftList[i]]);
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(QOSBASIC_PARA);
+if ( LeftList.length == 0)
+{
+if(confirm("&?note_014;"))
+{
+setValue("Mode","OTHER");
+}
+else
+{
+window.location.reload();
+}
+}
+else
+{
+setValue("Mode",LeftList.join(","));
+}
+basic_pageSetValue();
+}
+function basic_pageSetValue()
+{
+setValue("MaxQCNum",MaxQCNumValue);
+setValue("QPEnable",QPEnableValue);
+setValue("QPAlgorithmName",QPAlgorithmNameValue);
+setValue("MaxQPNum",MaxQPNumValue);
+setValue("QQEnable",QQEnableValue);
+setValue("MaxQQNum",MaxQQNumValue);
+setValue("QQRateMax",QQRateMaxValue);
+setValue("QQRateMin",QQRateMinValue);
+jslViewToPostCheckBox("Enable", "Frm_Enable");
+jslSetValue("QQRate", "Frm_QQRate");
+jslSetValue("QQAlgorithmName", "Frm_QQAlgorithmName");
+if(getValue("Frm_QQAlgorithmName") == "DWRR")
+{
+jslViewToPostCheckBox("QQBorrowEnable", "Frm_QQBorrowEnable");
+}
+else
+{
+setValue("QQBorrowEnable", "0");
+}
+jslViewToPostCheckBox("DSCPRemarkEnable", "Frm_DSCPRemarkEnable");
+if(getValue("Frm_VlanprioRemarkMode") == "0")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkUnused");
+}
+else if(getValue("Frm_VlanprioRemarkMode") == "1")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkTransparency");
+}
+else if(getValue("Frm_VlanprioRemarkMode") == "2")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkUsed");
+}
+}
+function pageCheckValue()
+{
+if (QQRateCheck() == false)
+{
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+ReSetValueRmZero("Frm_QQRate");
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function basic_pageSubmit()
+{
+}
+function RefreshRight()
+{
+var index = LeftList.length;
+ClearRightButtonValue();
+for (var i = 0; i < index; i++)
+{
+setValue(RightButtonId[i], LeftList[i]);
+}
+}
+function ActionLeftButton(typeName)
+{
+if(true == CheckList(typeName))
+{
+jslDiDisplay(LeftButtonId[typeName]);
+RefreshRight();
+}
+}
+function ActionRightButton(buttonId)
+{
+var value = getValue(buttonId);
+var index = indexof(LeftList, value);
+if ((null == value) || ('' == value))
+{
+return;
+}
+jslEnDisplay(LeftButtonId[value]);
+LeftList.splice(index, 1);
+RefreshRight();
+}
+function CheckList(typeName)
+{
+var index = LeftList.length;
+LeftList.push(typeName);
+return true;
+}
+function ClearRightButtonValue()
+{
+for (var a in RightButtonId)
+{
+setValue(RightButtonId[a], '');
+}
+}
+</script>

@@ -1,0 +1,72 @@
+<script language="javascript">
+var TSERVER_PARA = new Array(
+"TS_Enable",
+"Wan_Enable",
+"Lan_Enable"
+);
+function Telnet_Switch()
+{
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(408,130);
+pageGetValue();
+}
+function pageGetValue()
+{
+if(getValue("Lan_Enable") == 1)
+{
+setChecked("Frm_Lan_Enable",true);
+}
+else
+{
+setChecked("Frm_Lan_Enable",false);
+}
+if(getValue("Wan_Enable") == 1)
+{
+setChecked("Frm_Wan_Enable",true);
+}
+else
+{
+setChecked("Frm_Wan_Enable",false);
+}
+Telnet_Switch();
+}
+function pageSetValue()
+{
+if(getChecked("Frm_Lan_Enable") == true)
+{
+setValue("TS_Enable",1);
+setValue("Lan_Enable",1)
+}
+else
+{
+setValue("TS_Enable",0);
+setValue("Lan_Enable",0)
+}
+if(getChecked("Frm_Wan_Enable") == true)
+{
+setValue("Wan_Enable",1);
+}
+else
+{
+setValue("Wan_Enable",0);
+}
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>

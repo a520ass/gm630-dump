@@ -1,0 +1,34 @@
+<div class="login_frame">
+<div style="height:40px;text-align:center">
+<font style="font-size:120%" color="#000000"></font>
+</div>
+<table class="login_content">
+<tr class="trborder">
+<td align="center">
+<div id="waiting" style="background-image:url(img/uploading.gif); background-repeat:no-repeat"></div>
+</td>
+</tr>
+<tr class="trborder">
+<td align="center"><font>检测中，请等待...</font></td>
+</tr>
+</table>
+<div style="height:20px">
+</div>
+</div>
+<form name=fSubmit id=fSubmit method='POST' action=>
+<input type='hidden' name=IF_ACTION ID=IF_ACTION value=''>
+<input type='hidden' name=flashNum ID=flashNum value=''>
+<input type='hidden' name=submitFlag ID=submitFlag value=''>
+<input type='hidden' name=lastStatus ID=lastStatus value=''>
+</form>
+<script language="javascript">
+setTimeout("refresh()", 4000);
+function refresh()
+{
+document.getElementById("IF_ACTION").value = "SD";
+document.getElementById("flashNum").value = 1;
+document.getElementById("submitFlag").value = 1;
+document.getElementById("lastStatus").value = 1;
+document.getElementById("fSubmit").submit();
+}
+</script>

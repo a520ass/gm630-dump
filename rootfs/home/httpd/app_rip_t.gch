@@ -1,0 +1,38 @@
+<%
+IMPORT FILE "rip_gch.gch";
+IMPORT FILE "app_rip_js.gch";
+%>
+<table id="TestContent"  class="table"  width="450px" border="0">
+<tr>
+<td class="td1">&?DR001;</td>
+<td class="td2"><input id="Frm_RipEnabled" type="checkbox"/></td>
+</tr>
+<tr style="display:none">
+<td class="td1">&?DR005;</td>
+<td class="td2"><input id="Frm_RipSend" type="checkbox"/></td>
+</tr>
+<tr>
+<td class="td1">&?DR002;</td>
+<td class="td2">
+<select size="1" class="list_10" id="Frm_RipProtocol" onchange="Change_Protocol()">
+<option value="0">RIP v1</option>
+<option value="1">RIP v2</option>
+<option value="2">RIP v1 Compatible</option>
+</select>
+</td>
+</tr>
+<tr id="TR_RipAuthType">
+<td class="td1">&?DR006;</td>
+<td class="td2">
+<select size="1" class="list_10" id="Frm_RipAuthType" onchange="Change_AuthType()">
+<option value="0">&?DR008;</option>
+<option value="2">&?DR009;</option>
+<option value="3">&?DR010;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_RipAuthKey">
+<td class="td1"><font id="Fnt_RipAuthKey">&?DR007;</font></td>
+<td class="td2"><input id="Frm_RipAuthKey" class="inputId" value=""/></td>
+</tr>
+</table>

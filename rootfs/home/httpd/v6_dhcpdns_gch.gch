@@ -1,0 +1,22 @@
+<%
+IMPORT FILE "common_gch.gch";
+function dhs_func(FP_ACTION, FP_INDEX, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_DNS_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 5;
+var PARA[5] =
+{
+"IPv6DNSConfigType",
+"IPv6DNSWANC",
+"SerIPv6Address3",
+"SerIPv6Address4",
+"SerIPv6Address5"
+};
+if(NULL == FP_INDEX)
+{
+FP_INDEX = -1;
+}
+return getFunctionGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_INDEX, FP_ERRORSTR);
+}
+%>

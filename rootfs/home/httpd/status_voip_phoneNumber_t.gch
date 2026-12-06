@@ -1,0 +1,62 @@
+<%
+var FP_IDENTITY    = "";
+var FP_INDEX       = 0;
+var FP_INSTNUM     = 0;
+var FP_HANDLE      = "";
+var AuthUserName   = "";
+var DigestUserName = "";
+var TelephoneNum   = "";
+var FP_SIPIDENTITY    = "";
+var FP_SIPINDEX       = 0;
+var FP_SIPINSTNUM     = 0;
+var FP_SIPHANDLE      = "";
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<%
+FP_INSTNUM   = query_list( "OBJ_VOIPVPLINE_ID", "IGD");
+for(var i = 0; i < FP_INSTNUM; i++)
+{
+query_list( "OBJ_VOIPSIPLINE_ID", "IGD");
+FP_SIPIDENTITY  = query_identity(i);
+FP_SIPHANDLE    = create_paralist();
+get_inst(FP_SIPHANDLE, "OBJ_VOIPSIPLINE_ID", FP_SIPIDENTITY);
+AuthUserName    = get_para(FP_SIPHANDLE,"AuthUserName");
+DigestUserName  = get_para(FP_SIPHANDLE,"DigestUserName");
+destroy_paralist(FP_SIPHANDLE);
+if ("" == AuthUserName)
+{
+TelephoneNum = DigestUserName;
+}
+else
+{
+TelephoneNum = AuthUserName;
+}
+%>
+<tr class="white_1">
+<td class="tdleft">&?sv01;</td>
+<td class="tdright">&?sv01;<%=i+1;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?sv06;</td>
+<td class="tdright"><%=encodeHTML(TelephoneNum);%></td>
+</tr>
+<%
+}
+%>
+</table>
+</div>
+<form id="fSubmit" method="post" action="">
+<input type="hidden" id="IF_ERRORSTR" name="IF_ERRORSTR" value="ggg">
+</form>
+<script language="javascript">
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</script>

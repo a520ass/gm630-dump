@@ -1,0 +1,606 @@
+﻿<style>
+.demo{width:80%;margin:50px auto 10px auto;padding:10px;}
+@media (max-width: 480px){
+.demo{width:360px;margin:50px auto 10px auto;padding:10px;}
+}
+#cool{
+position:absolute;
+left: 850px;
+top: 200px;
+}
+.usbkey{
+text-align: center;
+color: #0a5916cc;
+width: 270px;
+position: absolute;
+top: 520px;
+left: 400px;
+}
+#visit{
+font-size: 15px;
+font-weight: 700;
+color: #fff;
+padding: 10px 0;
+display: inline-block;
+width: 100%;
+outline: none;
+border: 2px solid #13931e;
+cursor: pointer;
+text-transform: uppercase;
+position: relative;
+top: 1px;
+border-radius:5px;
+}
+.usbkey input[id="clean"]{
+font-size: 15px;
+font-weight: 700;
+color: red;
+padding: 13px 0;
+background: white;
+display: inline-block;
+width: 100%;
+outline: none;
+border: 2px solid red;
+cursor: pointer;
+text-transform: uppercase;
+position: relative;
+top: 20px;
+}
+.btnUsbFormat {
+width:262px;
+height:43px;
+border:0;
+outline:none;
+background-image:url("/img/buttons.jpg");
+background-repeat:no-repeat;
+background-position: -36px -333px;
+}
+.btnUsbFormat:hover {
+background-position: -36px -396px;
+}
+.btnUsbFormat:active {
+background-position: -36px -460px;
+}
+.btnUsbFormat:focus {
+background-position: -36px -460px;
+outline: 0;
+}
+.btnUsbFormat:disabled{
+background-position: -36px -524px;
+}
+.visit {
+background: #02BE66;
+}
+.visit:hover {
+background: rgba(2, 190, 102, 0.75);
+}
+.visit:active {
+background: #06B362;
+}
+.visit:focus {
+background: #068F4F;
+outline: 0;
+}
+.visit:disabled{
+background: grey;
+border: 2px solid #13931e;
+}
+input[type="radio"] + label::before {
+content: "\a0";
+display: inline-block;
+vertical-align: middle;
+width: 13px;
+height: 13px;
+margin-right: .4em;
+border-radius: 50%;
+border: 1px solid grey;
+text-indent: .15em;
+line-height: 1;
+}
+input[type="radio"]:checked + label::before {
+width: 13px;
+height: 13px;
+border: 4px #00BBFF solid;
+}
+input[type="radio"] {
+position: absolute;
+clip: rect(0, 0, 0, 0);
+}
+</style>
+<meta charset="utf-8">
+<div>
+<img src="/img/warn_icon.png"/>
+<span>设备外连的存储管理</span>
+</div>
+<div id="div4"></div>
+<div id="usb" style="position: relative;left: -100px;top: -160px;display:none;">
+<div class="usbmanagement" style="position: relative;width:1500px;">
+<div class="usbselect" style="position: absolute;left: 100px;top: 100px;z-index: 999;">
+<%
+var TUN_INSTNUM = query_list("OBJ_ExStorageDev_ID_NEW", "IGD");
+if(TUN_INSTNUM >= 1 && TUN_INSTNUM != 888)
+{
+var FP_VIEWID = request("IF_VIEWID");
+for(var i = 0; i < TUN_INSTNUM; i++ )
+{
+var identity = query_identity(i);
+var index = i+1;
+var isChecked = "";
+log_gch("**************************************identity = "+identity);
+if(FP_VIEWID IS NULL) {
+FP_VIEWID = query_identity(0);
+}
+if(FP_VIEWID == identity)
+{
+isChecked = "checked=\"checked\"";
+}
+if(integer(i) == TUN_INSTNUM-1){
+="<input id=\"usb" + index + "\" type=\"radio\" value=\""+identity+ "\" name=\"usb\" "+isChecked+"/><label for=\"usb" + index + "\" />USB-"+index+"</label>";
+}
+else {
+="<input id=\"usb" + index + "\" type=\"radio\" value=\""+identity+ "\" name=\"usb\" "+isChecked+"/><label for=\"usb" + index + "\" />USB-"+index+"</label>&nbsp&nbsp&nbsp&nbsp\n";
+}
+}
+}
+%>
+</div>
+<div id="pie1" style="position: relative;left: -400px;top: 50px;">
+<div class="demo">
+<div id="myChart" style="width:100%;height:500px;"></div>
+<div>
+<p style="position: absolute;top: 410px;left: 565px;"><p1 id="txt1"></p1>个&nbsp&nbsp<p1 id="txt2"></p1></p>
+<p style="position: absolute;top: 410px;left: 660px;"><p2 id="video1"></p2>个&nbsp&nbsp<p2 id="video2"></p2></p>
+<p style="position: absolute;top: 410px;left: 760px;"><p3 id="music1"></p3>个&nbsp&nbsp<p3 id="music2"></p3></p>
+<p style="position: absolute;top: 410px;left: 860px;"><p4 id="pic1"></p4>个&nbsp&nbsp<p4 id="pic2"></p4></p>
+</div>
+</div>
+</div>
+<div id="cool" style="position: absolute;left: 680px;top: 180px;">
+<svg width="250px" height="250px">
+<circle cx="125" cy="125" r="45" class="border" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="360" transform="rotate(-90,125,125)"></circle>
+<circle id="arc" class="circle" cx="125" cy="125" r="45" fill="none" stroke="#00BFFF" stroke-width="4"  stroke-dasharray="" transform="rotate(-90,125,125)"></circle>
+<circle id="arc_0" class="circle" cx="125" cy="125" r="60" fill="none" stroke="#AFEEEE" stroke-width="3" stroke-dasharray="100, 20000" transform="rotate(-90,125,125)"></circle>
+<circle id="arc_1" class="circle" cx="125" cy="125" r="60" fill="none" stroke="#AFEEEE" stroke-width="3" stroke-dasharray="100, 20000" transform="rotate(90,125,125)"></circle>
+<circle id="arc_2" class="circle" cx="125" cy="125" r="75" fill="none" stroke="#78ebf9cc" stroke-width="3" stroke-dasharray="150, 20000" transform="rotate(-138,125,125)"></circle>
+<circle id="arc_3" class="circle" cx="125" cy="125" r="75" fill="none" stroke="#78ebf9cc" stroke-width="3" stroke-dasharray="150, 20000" transform="rotate(48,125,125)"></circle>
+<circle id="arc_4" class="circle" cx="125" cy="125" r="90" fill="none" stroke="#E0FFFF" stroke-width="3" stroke-dasharray="190, 20000" transform="rotate(-60,125,125)"></circle>
+<circle id="arc_5" class="circle" cx="125" cy="125" r="90" fill="none" stroke="#E0FFFF" stroke-width="3" stroke-dasharray="190, 20000" transform="rotate(120,125,125)"></circle>
+<text id="sp" text-anchor="middle" x="125" y="130" style="font-size: 28px; undefined;" fill="#00BFFF"> </text></svg>
+<div class="bz" style="position: absolute;top: 260px;left: 30px;"><img id="pic" src="/img/lengend2.jpg" alt=""/></div>
+<p style="position: absolute;top:280px;left: 35px;"><p5 id="used1"></p5>&nbsp&nbsp<p5 id="used2"></p5>%</p>
+<p style="position: absolute;top:280px;left: 155px;"><p6 id="unused1"></p6>&nbsp&nbsp<p6 id="unused2"></p6>%</p>
+</div>
+<div style="position: absolute;top: 520px;left: 400px;width:262px;height:33px;">
+<input class="visit" id="visit" type="button" value="储存访问管理" onclick="javascript:openLink('template_user.gch?nextpage=web/cmcc/gch/status_user.gch&amp;flag=1')">
+<input id="clean" type="button" class = "btnUsbFormat" style="margin-top:20px;" data-toggle="modal" data-target="#myModal"/>
+</div>
+<!-- 按钮触发模态框 -->
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content" style="position: relative;top: 100px;width: 400px;height: 250px;left: 100px;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+<div style="position: relative;top: 100px;left: 130px;font-size: 15px;">
+<b>清空所有储存数据？</b>
+</div>
+<div style="position: relative;top: 130px;left: 170px;">
+<button id="cleanall" data-dismiss="modal"style="color:blue;" >
+确定
+</button>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+</div >
+<div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel1" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content"style="position: relative;top: 100px;width: 400px;height: 250px;left: 100px;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+<div style="position: relative;top: 90px;left: 110px;font-size: 15px;">
+<p style="display:none">正在格式化，还需要<red id="second" style="color:red">5</red>秒</p>
+<p>正在格式化...</p>
+</div>
+<div class="progress" style="width: 250px;position: relative;top: 90px;left: 40px;">
+<div class="progress-bar" role="progressbar" aria-valuenow="60"
+aria-valuemin="0" aria-valuemax="100" style="width: 0%;">
+</div>
+</div>
+<div style="position: relative;top: 50px;left: 300px;">
+<button id="cleancancel" data-dismiss="modal"style="color:grey;" >
+取消
+</button>
+</div>
+</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+</div >
+<div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content" style="position: relative;top: 100px;width: 400px;height: 250px;left: 100px;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+<div id="cleanstatus" style="position: relative;top: 100px;left: 150px;font-size: 15px;">
+<b>格式化完成</b>
+</div>
+<div style="position: relative;top: 130px;left: 170px;">
+<button id="cleanover" data-dismiss="modal"style="color:blue;" onclick="javascript:location.reload(true);" >
+确定
+</button>
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
+</div>
+</div>
+<div id="nousb"style="position: absolute;top: 200px;left: 250px;display:none;">
+<img id="pic" src="/img/nousb.JPG" alt=""/>
+</div>
+<%
+IMPORT FILE "common_gch.gch";
+var USB_OBJNAME = "OBJ_ExStorageDev_ID_NEW";
+var FP_USB_INSTNUM = query_list(USB_OBJNAME, "IGD");
+log_gch("***********"+FP_USB_INSTNUM);
+var FP_MULTIDISPLAY = 0;
+var FP_IDENTITY     = "";
+var FP_PARANUM      = 10;
+var FP_ERRORSTR;
+var USB_PARA[10] =
+{
+"Txt",
+"Video",
+"Music",
+"Pic",
+"TxtSize",
+"VideoSize",
+"MusicSize",
+"PicSize",
+"GrossCapacity",
+"UsedCapacity",
+};
+var FP_INDEX;
+var FP_VIEWID = request("IF_VIEWID");
+log_gch("***********FP_VIEWIDFP_VIEWID"+FP_VIEWID);
+var FP_ACTION = request("IF_ACTION");
+create_form_start("fSubmit", "");
+createBasicHidden();
+create_hidden_sep("NUM",FP_USB_INSTNUM);
+if(FP_USB_INSTNUM>=1 && FP_USB_INSTNUM != 888)
+{
+if (FP_VIEWID IS NULL)
+{
+
+FP_IDENTITY = query_identity(0);
+}
+else
+{
+FP_IDENTITY = FP_VIEWID;
+}
+create_hidden_sep("IF_VIEWID",FP_IDENTITY);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE,USB_OBJNAME,FP_IDENTITY);
+create_hidden_para(FP_HANDLE,USB_PARA,FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+create_form_end();
+%>
+<script>
+var ajaxObjDiag = new AJAXObj();
+var usedCapacityAll;
+var FirstTime;
+
+var Flag = 0;
+function pageLoad(url)
+{
+
+pageGetValue();
+}
+function  pageGetValue()
+{
+var num=getValue("NUM");
+if(num==0){
+$("#nousb").css({ "display": "block" });
+}
+if(num>0){
+$("#usb").css({ "display": "block" });
+drawPies();
+}
+}
+function   drawPies(){
+var txt=getValue("Txt");
+var video=getValue("Video");
+var music=getValue("Music");
+var pic=getValue("Pic");
+var txtSize=getValue("TxtSize");
+var videoSize=getValue("VideoSize");
+var musicSize=getValue("MusicSize");
+var picSize=getValue("PicSize");
+var grossCapacity=getValue("GrossCapacity");
+var usedCapacity=getValue("UsedCapacity");
+var percent=100*usedCapacity/grossCapacity;
+
+setFont("used1",size(usedCapacity*1000));
+setFont("unused1",size(1000*(grossCapacity-usedCapacity)));
+setFont("used2",parseInt(percent));
+setFont("unused2",100-parseInt(percent));
+drawpie(txtSize,videoSize,musicSize,picSize);
+USBStorePercent(parseInt(percent));
+
+$('#txt1').text(txt);
+$('#txt2').text(size(txtSize));
+$('#video1').text(video);
+$('#video2').text(size(videoSize));
+$('#music1').text(music);
+$('#music2').text(size(musicSize));
+$('#pic1').text(pic);
+$('#pic2').text(size(picSize));
+}
+function size(num)
+{
+var unit;
+if (num>=1073741824)
+{
+num=Math.round(num/1073741824*10);
+unit="G";
+}
+else if (num>=1048576)
+{
+num=Math.round(num/1048576*10);
+unit="M";
+}
+else if (num>=1024)
+{
+num=Math.round(num/1024*10);
+unit="KB";
+}
+else
+{
+num = num*10;
+unit="B";
+}
+return num/10+unit;
+}
+$('input:radio[name="usb"]').change(function(){
+usbshow();	   
+});
+function usbshow()
+{
+var selectid= $('input:radio:checked').val();
+setValue("IF_ACTION","show");
+setValue("IF_VIEWID",$('input:radio:checked').val());
+getObj("fSubmit").submit();
+
+}
+
+
+
+
+
+
+
+function drawpie(txt,video,music,pic)
+{
+var myChart = echarts.init(document.getElementById('myChart'));
+option = {
+tooltip: {
+trigger: 'item',
+formatter: "{a} <br/>{b}: {d}%"
+},
+legend: {
+orient: 'horizontal',
+left: 'center',
+bottom: 0,
+itemGap:20,
+padding:100,
+data:['文本文件','视频文件','音频文件','图片文件']
+},
+series: [
+{
+name:'访问来源',
+type:'pie',
+radius: ['20%', '30%'],
+data:[
+{value:txt, name:'文本文件'},
+{value:video, name:'视频文件'},
+{value:music, name:'音频文件'},
+{value:pic, name:'图片文件'},
+]
+}
+]
+};
+
+
+myChart.setOption(option);
+}
+function USBStorePercent(storePercent)
+{
+
+
+
+document.getElementById("sp").textContent=storePercent+"%";
+var dge=360*storePercent/100;
+var dge_0=dge-180;
+var dge_2=dge-48;
+var dge_3=dge-180-48;
+var dge_4=dge+30;
+var dge_5=dge-180+30;
+var circle = document.querySelectorAll("circle")[1];
+var y = storePercent*57*2* Math.PI/100;
+circle.setAttribute('stroke-dasharray', y + ", 20000");
+
+arc_0.setAttribute('transform',"rotate("+dge_0+",125,125)");
+arc_1.setAttribute('transform',"rotate("+dge+",125,125)");
+arc_2.setAttribute('transform',"rotate("+dge_2+",125,125)");
+arc_3.setAttribute('transform',"rotate("+dge_3+",125,125)");
+arc_4.setAttribute('transform',"rotate("+dge_4+",125,125)");
+arc_5.setAttribute('transform',"rotate("+dge_5+",125,125)");
+}
+function load(num,i,i_max)
+{
+var circle = document.querySelectorAll("circle")[1];
+var tt=document.getElementById("timer");
+var dge=360*num/100;
+var dge_0=dge-180;
+var dge_2=dge-48;
+var dge_3=dge-180-48;
+var dge_4=dge+30;
+var dge_5=dge-180+30;
+if(circle)
+{
+var y = num*57*2* Math.PI/100;
+var percent = i/i_max;
+var percent_1 =(i+1)/i_max;
+circle.setAttribute('stroke-dasharray', y*percent + ", 20000");
+tt.textContent=Math.floor(num*percent)+"%";
+arc_0.setAttribute('transform',"rotate("+dge_0*percent_1+",100,100)");
+arc_1.setAttribute('transform',"rotate("+dge*percent_1+",100,100)");
+arc_2.setAttribute('transform',"rotate("+dge_2*percent_1+",100,100)");
+arc_3.setAttribute('transform',"rotate("+dge_3*percent_1+",100,100)");
+arc_4.setAttribute('transform',"rotate("+dge_4*percent_1+",100,100)");
+arc_5.setAttribute('transform',"rotate("+dge_5*percent_1+",100,100)");
+if(i<i_max)
+{
+setTimeout(function(){ i++;load();},80)
+}
+}
+}
+$(function () {
+$('#myModal').modal('hide');
+$('#myModal1').modal('hide');
+});
+function setFont(id,text) 
+{
+document.getElementById(id).innerHTML = text;
+}
+
+function updatePageCallBack()
+{
+
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+var xmlDoc2 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+}
+else
+{
+if (xmlDoc2.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+}
+else
+{
+
+UsbFormated(xmlDoc2);
+}
+}
+}
+else if ( 0 != ajaxObjDiag.getStatus() )
+{
+}
+}
+else{
+}
+}
+
+function UsbFormated(xmlDoc2)
+{
+
+var LeftTime = xmlDoc2.getXMLNodeValue("Time");
+var usedCapacity = xmlDoc2.getXMLNodeValue("UsedCapacity");
+console.log("1  LeftTime="+LeftTime+"usedCapacity="+usedCapacity+"usedCapacityAll="+usedCapacityAll);
+if(LeftTime > 0 && Flag == 0){
+if(FirstTime == 0){
+
+usedCapacityAll = usedCapacity;
+FirstTime = 1;
+console.log("2 change  LeftTime="+LeftTime+"usedCapacity="+usedCapacity+"usedCapacityAll="+usedCapacityAll);
+}
+var percent=(((usedCapacityAll-usedCapacity)*1.0/usedCapacityAll)*100)+"%";
+console.log("3   LeftTime="+LeftTime+"usedCapacity="+usedCapacity+"usedCapacityAll="+usedCapacityAll+"percent="+percent);
+if(LeftTime>500)
+{
+$("#second").text(500);
+}
+else {
+$("#second").text(LeftTime);
+}
+$(".progress-bar").css({ width:percent });
+sleep(500);
+ajaxObjDiag.addPostItem("PathDir", $('input:radio:checked').val());
+AjaxRequest();
+}
+else if(LeftTime == 0){
+usedCapacityAll = 0;
+FirstTime = 0;
+$('#myModal1').modal('hide');
+$('#myModal2').modal('show');
+}
+}
+function sleep(n) { 
+var start = new Date().getTime();
+while (true) if (new Date().getTime() - start > n) break;
+}
+function getLastFormatTime()
+{
+var devURL = "USBStorageFormat.gch";
+ajaxObjDiag.post(devURL, updatePageCallBack);
+}
+function AjaxRequest()
+{
+var devURL = "USBStorageFormat.gch";
+var session_token = getValue("_SESSION_TOKEN_USER");
+ajaxObjDiag.addPostItem("_SESSION_TOKEN_USER", session_token);
+ajaxObjDiag.post(devURL, updatePageCallBack);
+}
+$(document).ready(function(){
+$("#cleanall").click(function(){
+$('#myModal1').modal('show');
+
+
+
+$(".progress-bar").css({ width: "0%" });
+$("#second").text(0);
+$("#cleanstatus").text("格式化完成");
+
+
+ajaxObjDiag.addPostItem("IF_ACTION", "apply");
+ajaxObjDiag.addPostItem("PathDir", $('input:radio:checked').val());
+Flag=0;
+FirstTime = 0;
+usedCapacityAll=0;
+AjaxRequest();
+
+});
+$("#cleancancel").click(function(){
+$("#cleanstatus").text("格式化被取消");
+$('#myModal1').modal('hide');
+$('#myModal2').modal('show');
+
+ajaxObjDiag.addPostItem("IF_ACTION", "cancel");
+ajaxObjDiag.addPostItem("PathDir", $('input:radio:checked').val());
+Flag=1;
+FirstTime = 0;
+usedCapacityAll=0;
+AjaxRequest();
+});
+function cleaning(t){
+var b;
+var l;
+for (var i=0;i<t+1;i++)
+{
+l=t-i;
+b=((i/t)*100)+"%";
+doScaledTimeout(l,b,i);
+}
+}
+function doScaledTimeout(l,b,i) {
+window.setTimeout(function(){$("#second").text(l);$(".progress-bar").css({ width: b });if(l==0){$('#myModal1').modal('hide');$('#myModal2').modal('show');} },i*1000);
+}
+});
+</script>
+<script>
+
+
+
+</script>
+<script>
+
+</script>

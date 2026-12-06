@@ -1,0 +1,76 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "common_gch.gch";
+var xmlStr = "";
+var User_Pass = "";
+var USER_HANDLE , USER_IDENTITY;
+var USER_OBJNAME = "OBJ_USERINFO_ID";
+var USER_INSTNUM = query_list(USER_OBJNAME, "IGD");
+for (var i=0; i<USER_INSTNUM; i++)
+{
+USER_HANDLE = create_paralist();
+USER_IDENTITY = query_identity(i);
+get_inst(USER_HANDLE, USER_OBJNAME, USER_IDENTITY);
+
+if(2==get_para(USER_HANDLE, "Right") || "2"==get_para(USER_HANDLE, "Right"))
+{
+User_Pass = get_para(USER_HANDLE, "Password");
+destroy_paralist(USER_HANDLE);
+break;
+}
+destroy_paralist(USER_HANDLE);
+}
+var SSID_HANDLE = create_paralist();
+get_inst(SSID_HANDLE, "OBJ_WLANPSK_ID", "IGD.LD1.WLAN1.PSK1");
+var Ssid_Pass = get_para(SSID_HANDLE, "KeyPassphrase");
+destroy_paralist(SSID_HANDLE);
+xmlStr += getXMLNodeEntity("PASS-User", User_Pass);
+xmlStr += getXMLNodeEntity("PASS-Ssid", Ssid_Pass);
+var LOSINFO_HANDLE = create_paralist();
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+var LosInfo = get_para(LOSINFO_HANDLE, "LosInfo");
+destroy_paralist(LOSINFO_HANDLE);
+var GPON_HANDLE = create_paralist();
+get_inst(GPON_HANDLE, "OBJ_PON_LOID_ID", "");
+var LoidState  = get_para(GPON_HANDLE,"LoidState");
+destroy_paralist(GPON_HANDLE);
+for(var i=0;i<90000;i++)
+{
+}
+xmlStr += getXMLNodeEntity("LightPathSta", LosInfo);
+xmlStr += getXMLNodeEntity("OltRegSta", LoidState);
+var PPP_OBJNAME="OBJ_ETHWANCPPP_ID";
+query_list(PPP_OBJNAME, "IGD");
+var PPP_HANDLE = create_paralist();
+var PPP_IDENTITY = query_identity(0);
+get_inst(PPP_HANDLE, PPP_OBJNAME, PPP_IDENTITY);
+var PPP_IPAddress  = get_para(PPP_HANDLE, "IPAddress");
+destroy_paralist(PPP_HANDLE);
+if(PPP_IPAddress == "0.0.0.0")
+{
+xmlStr += getXMLNodeEntity("InternetSta", "1");
+}
+else {
+xmlStr += getXMLNodeEntity("InternetSta", "0");
+}
+xmlStr += getXMLNodeEntity("HardwareSta", "0");
+xmlStr += getXMLNodeEntity("SDSta", "0");
+
+var FP_INSTNUM   = query_list( "OBJ_VOIPVPLINE_ID", "IGD");
+var VoIPRegStatus = "";
+for(var i = 0; i < FP_INSTNUM; i++)
+{
+var FP_IDENTITY  = query_identity(i);
+var FP_HANDLE    = create_paralist();
+get_inst(FP_HANDLE, "OBJ_VOIPVPLINE_ID", FP_IDENTITY);
+VoIPRegStatus = get_para(FP_HANDLE,"IsOnline");
+destroy_paralist(FP_HANDLE);
+}
+
+xmlStr += getXMLNodeEntity("VoIPRegStatus", VoIPRegStatus);
+
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

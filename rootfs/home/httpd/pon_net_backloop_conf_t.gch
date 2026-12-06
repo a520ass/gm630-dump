@@ -1,0 +1,56 @@
+<SCRIPT LANGUAGE="javascript" src ="./js/pro_commom.js"></SCRIPT>
+<SCRIPT LANGUAGE="javascript" src ="./js/common.js"></SCRIPT>
+<SCRIPT LANGUAGE="javascript" src ="./js/common_check.js"></SCRIPT>
+<%
+IMPORT FILE "pon_net_backloop_conf_gch.gch";
+IMPORT FILE "pon_net_backloop_conf_js.gch";
+%>
+<div id="div4"></div>
+<div class="space_0">
+<table id="VLAN"  class="table" width="450px" border="0">
+<tr id="TR_Enable">
+<td class="td6"><font id="Fnt_Enable">&?backloop04;</font></td>
+<td class="td2">
+<input name="Frm_Enable" id="Frm_Enable" type="checkbox" value="" /></td>
+</tr>
+<tr id="TR_DMac">
+<td class="td1">&?backloop05;</td>
+<td class="td2">
+<select size="1" class="list_6" id="Frm_DMac" >
+<option value="0">&?backloop06;</option>
+<option value="1">&?backloop07;</option>
+</select>
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Ethertype">&?backloop08;</font></td>
+<td class="td2">
+<input name="Frm_Ethertype" id="Frm_Ethertype" type="text" value="" class="inputId" maxlength="6"/>(0x0000-0xffff)
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_Sendinterval">&?backloop09;</font></td>
+<td class="td2">
+<input name="Frm_Sendinterval" id="Frm_Sendinterval" type="text" value="" class="inputId" />&?backloop14;(1-5)
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_RenewTime">&?backloop10;</font></td>
+<td class="td2">
+<input name="Frm_RenewTime" id="Frm_RenewTime" type="text" value="" class="inputId" />&?backloop14;(30-300)
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_CheckInterval">&?backloop11;</font></td>
+<td class="td2">
+<input name="Frm_CheckInterval" id="Frm_CheckInterval" type="text" value="" class="inputId" />&?backloop14;(5-300)
+</td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_VidStr">&?backloop12;</font></td>
+<td class="td2">
+<input name="Frm_VidStr" id="Frm_VidStr" type="text" value="" class="inputId" />
+</td>
+</tr>
+</table>
+</div>

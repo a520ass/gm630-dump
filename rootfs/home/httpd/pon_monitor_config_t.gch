@@ -1,0 +1,20 @@
+
+<%
+IMPORT FILE "pon_monitor_config_js.gch";
+IMPORT FILE "pon_monitorconfig_gch.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td11"><font id="Fnt_Enable">&?monitor002;</font></td>
+<td class="td2"><input name="Frm_Enable" id="Frm_Enable" type="checkbox" /></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_ServerUrl">&?monitor003;</font></td>
+<td class="td2"><input name="Frm_ServerUrl" id="Frm_ServerUrl" type="text" class="inputId6" disabled="disabled"/></td>
+</tr>
+<tr>
+<td class="td11"><font id="Fnt_TftpPort">&?monitor004;</font></td>
+<td class="td2"><input name="Frm_TftpPort" id="Frm_TftpPort" type="text" class="inputId" disabled="disabled"/></td>
+</tr>
+</table>
+<div id="div4"></div>

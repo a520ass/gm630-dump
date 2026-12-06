@@ -1,0 +1,14 @@
+<%
+import FILE "ipv6_prefix_gch.gch";
+import FILE "ipv6_net_prefix_js.gch";
+%>
+<table id="TestContent"  class="table" width="480px" border="0">
+<tr>
+<td id="Fnt_Prefix" class="td1">&?chipv6_p004;</td>
+<td class="td2"><input id="Frm_Prefix" type="text" class="inputId2" /></td>
+</tr>
+<tr>
+<td id="Fnt_PrefixLen" class="td1">&?chipv6_p005;</td>
+<td  class="td2"><input id="Frm_PrefixLen" type="text" class="inputId2" /> (48~64)</td>
+</tr>
+</table>

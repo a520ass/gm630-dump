@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_ERRORSTR     = "SUCC";
+var FP_ACTION       = request("IF_ACTION");
+var FP_OBJNAME      = "OBJ_DEVINFO_ID";
+var FP_PARANUM      = 3;
+var FP_IDLE         = "";
+var FP_HANDLE;
+var PARA[3] =
+{
+"BANDAccess",
+"IPTVAccess",
+"VOIPAccess"
+};
+getPageGCH(FP_OBJNAME, 0, PARA, FP_PARANUM);
+%>

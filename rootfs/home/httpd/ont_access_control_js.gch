@@ -1,0 +1,48 @@
+<script language="javascript">
+var ACCESS_CONTROL_PARA = new Array(
+"WifiEnable"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(408,130);
+pageGetValue();
+}
+function pageGetValue()
+{
+if(getValue("WifiEnable") == 1)
+{
+setChecked("Frm_Wifi_Enable",true);
+}
+else
+{
+setChecked("Frm_Wifi_Enable",false);
+}
+}
+function pageSetValue()
+{
+if(getChecked("Frm_Wifi_Enable") == true)
+{
+setValue("WifiEnable",1);
+}
+else
+{
+setValue("WifiEnable",0);
+}
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>

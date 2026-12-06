@@ -1,0 +1,12 @@
+<%
+IMPORT FILE "pon_cltlmt_gch.gch";
+IMPORT FILE "pon_net_cltlmt_js.gch";
+%>
+<div class="space_0">
+<table id="ponsn"  class="table" width="450px" border="0">
+<tr id="tr_TotalNumber">
+<td class="td1"><font id="Fnt_TotalNumber">&?poncltmlt004;</font></td>
+<td class="td2"><input name="Frm_TotalNumber" id="Frm_TotalNumber" type="text" value="" class="inputId" /></td>
+</tr>
+</table>
+</div>

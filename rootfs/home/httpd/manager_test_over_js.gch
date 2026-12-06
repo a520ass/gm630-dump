@@ -1,0 +1,48 @@
+<script language="javascript">
+
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(10, "&?note_010;");
+str[1]   = new Array(9, "&?note_009;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+
+return getMsgFormArray(str, arguments)
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+if( errstr == "SUCC")
+{
+if( getValue("flag") == "1" )
+{
+jslDisable("Submit1");
+msg = getmsg(10);
+ShowNote("&?NotRep;", msg);
+}
+}
+}
+function TestOverSubmit()
+{
+msg = getmsg(9);
+var isOK = window.confirm(msg);
+if(isOK)
+{
+DisableALL();
+setValue("IF_ACTION", "testover");
+setValue("flag", "1");
+getObj("fSubmit").submit();
+}
+else
+{
+setValue("flag", "0");
+jslEnable("Submit1");
+}
+}
+</SCRIPT>

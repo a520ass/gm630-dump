@@ -1,0 +1,238 @@
+<script language="javascript">
+var USERINFO_PARA = new Array(
+"Type",
+"Enable",
+"Username",
+"Password",
+"Right"
+);
+function encryptPassword(password)
+{
+var encrypt = new JSEncrypt();
+encrypt.setPublicKey("MIGdMA0GCSqGSIb3DQEBAQUAA4GLADCBhwKBgQDrQunyHq5EGzlc6GFZ+LJrvnZ5+Jd8ArqgR6xvuBTNtqbPDz1NfnMTuusny1etUUY3UUPckEH2SVClSxYZTuy9T5OXsUP+9CimcZ7ft/WuabcOkvw/WoAkzJwOySVUNxRDGhDTS59tZhQ11C42WIpdD+vDELH4OcQ7XrlLA/mHbwIBAw==");
+return encrypt.encrypt(password);
+}
+
+
+function getmsg(id)
+{
+
+var str     = new Array();
+str[0]   = new Array(102, "&?error_102;");
+str[1]   = new Array(103, "&?error_103;");
+str[2]   = new Array(114, "&?error_114;");
+str[3]   = new Array(118, "&?error_118;");
+str[4]   = new Array(119, "&?error_119;");
+str[5]   = new Array(122, "&?error_122;");
+str[6]   = new Array(123, "&?error_123;");
+str[7]   = new Array(124, "&?error_124;");
+str[8]   = new Array(101, "&?error_101;");
+str[9]   = new Array(243, "&?error_243;");
+str[10]   = new Array(244, "&?error_244;");
+str[11]   = new Array(1025, "&?error_1025;");
+
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+CreatHaddin();
+pageGetValue();
+<%
+if(getenv("Right") == 1)
+{
+%>
+if(getValue("IF_INDEX") != 1)
+{
+Doadmin(0);
+}
+else
+{
+Douser(1);
+}
+<%
+}
+%>
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+if(errstr == 3)  
+{
+errstr = "&?error_1025;";
+}
+OldProcessRet(errstr, errpara);
+if("apply" == getValue("IF_ACTION") && errstr == "SUCC" && getValue("IF_INDEX") != 1)
+{
+setTimeout(function(){
+alert("密码修改成功，点击确定后会退出，请重新登陆");
+setValue("logout",1);
+document.flogout.submit();
+},500);
+}
+if("apply" == getValue("IF_ACTION") && errstr == "SUCC" && getValue("IF_INDEX") == 1)
+{
+setTimeout(function(){
+alert("密码修改成功!");
+},500);
+}
+}
+function CreatHaddin()
+{
+var oNewNode = document.createElement("input");
+oNewNode.setAttribute("type",  "hidden");
+oNewNode.setAttribute("id",    "OldPassword");
+oNewNode.setAttribute("name",  "OldPassword");
+oNewNode.setAttribute("value", "");
+document.getElementById("fSubmit").appendChild(oNewNode);
+}
+function pageGetValue()
+{
+jslSetValue("Frm_Username", "Username");
+}
+function pageSetValue()
+{
+HiddenParaInit(USERINFO_PARA);
+jslSetValue("Username", "Frm_Username");
+setValue("OldPassword", encryptPassword(getValue("Frm_OldPassword")));
+setValue("Password", encryptPassword(getValue("Frm_Password")));
+}
+function checkStrSpecilCharacter(value)
+{
+if(checkNull(value) == false)
+{
+return -1;
+}
+var regNumber = /\d+/; 
+var regString = /[a-zA-Z]+/; 
+var regSpecil = /[(\x01-\x2F)|(\x3A-\x40)|(\x5B-\x60)|(\x7B-\x7F)]/; 
+if (value.match(regNumber) && value.match(regString) && value.match(regSpecil))
+{
+return true;
+}
+else
+{
+return -3;
+}
+return true;
+}
+function pageCheckValue()
+{
+var msg = "";
+var Frm_OldPassword = getValue("Frm_OldPassword");
+var Frm_Password = getValue("Frm_Password");
+var Frm_CfmPassword = getValue("Frm_CfmPassword");
+
+if(checkNull(getValue("Frm_Password")) == false)
+{
+msg =getmsg(101);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+if(checkGenStringForASC(getValue("Frm_Password")) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+var value = getValue("Frm_Password");
+if(checkStrLengthRange(value, 8, 256) == -3)
+{
+msg = getmsg(244);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+if(checkStrSpecilCharacter(value) == -3)
+{
+msg = getmsg(243);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+
+if(checkGenStringForASC(getValue("Frm_CfmPassword")) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_CfmPassword","Fnt_CfmPassword",msg);
+return false;
+}
+
+if(Frm_Password != Frm_CfmPassword)
+{
+msg =getmsg(124);
+ShowErrorForCom("Frm_CfmPassword",null,msg);
+return false;
+}
+if(Frm_OldPassword == Frm_Password)
+{
+msg =getmsg(1025);
+ShowErrorForCom("Frm_Password",null,msg);
+return false;
+}
+
+if(getValue("Right")=="1")
+{
+if(getObj("UserRight1").checked==true&&getValue("Frm_Username")=="")
+{
+msg =getmsg(101);
+ShowErrorForCom("Frm_Username","Fnt_Username",msg);
+return false;
+}
+}
+else if(getValue("Right")=="2")
+{
+if(getValue("Frm_Username")=="")
+{
+msg =getmsg(101);
+ShowErrorForCom("Frm_Username","Fnt_Username",msg);
+return false;
+}
+}
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function RightSetValue(rightid)
+{
+jslSetValue("Type",        "Type"+rightid);
+jslSetValue("Right",       "Right"+rightid);
+jslSetValue("Enable",      "Enable"+rightid);
+jslSetValue("Username",    "Username"+rightid);
+}
+function Doadmin(id)
+{
+RightSetValue(id);
+setValue("IF_INDEX", id);
+pageGetValue();
+jslDisable("Frm_Username");
+jslEnDisplay("InputPassword");
+setValue("Frm_OldPassword", "");
+setChecked("UserRight"+id, true);
+}
+function Douser(id)
+{
+RightSetValue(id);
+setValue("IF_INDEX", id);
+pageGetValue();
+jslEnable("Frm_Username");
+jslDiDisplay("InputPassword");
+jslSetValue("OldPassword", "Password"+id);
+jslSetValue("Frm_OldPassword", "Password"+id);
+setChecked("UserRight"+id, true);
+}
+</script>

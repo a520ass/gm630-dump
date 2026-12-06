@@ -1,0 +1,95 @@
+<%
+var UPGRADE_HANDLE = create_paralist();
+get_inst(UPGRADE_HANDLE, "OBJ_TR069UPGRADE_ID", "IGD");
+var UpgardeStatus   = get_para(UPGRADE_HANDLE, "UpgardeStatus");
+destroy_paralist(UPGRADE_HANDLE);
+%>
+<HTML>
+<HEAD><TITLE>Please wait ...</TITLE>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<script type="text/javascript">
+function pageLoad()
+{
+<%
+if(getenv("CountryCode") == 212)
+{
+%>
+setTimeout("relocation()", 600000);
+<%
+}
+else
+{
+%>
+var href_status = "<%=UpgardeStatus;%>" ;
+if(href_status == "DOWNLOADING" || href_status == "FLASHING")
+{
+setTimeout("refreshpage()", 2000);
+}
+else if(href_status == "TEMINATING")
+{
+document.location.href = "tr069_updatingfinish.gch";
+}
+else
+{
+document.location.href = "tr069_updatingfinish.gch?flag=relocation";
+}
+<%
+}
+%>
+}
+function refreshpage()
+{
+document.location.href = "tr069_updating.gch";
+}
+function relocation()
+{
+document.getElementById("upgrading").style.display="none";
+document.getElementById("finishing").style.display="";
+}
+</script>
+</HEAD>
+<style>
+.cls1 {
+width: 700px;
+height: 300px;
+padding: 20px;
+margin: 0 auto;
+}
+.cls2 {
+margin:0 auto;
+width:720px;
+border:1px;
+text-align:left;
+}
+</style>
+<body onload="pageLoad();">
+<div align="center" id="upgrading">
+<%
+if(getenv("CountryCode") == 212)
+{
+%>
+<H1>设备正在进行版本升级，请勿下电</H1><br />
+<%
+}
+else
+{
+%>
+<H1>终端正在进行版本升级，请勿下电。</H1><br />
+<%
+}
+%>
+<div class="cls2">
+<font color="red"><H1>提示:</H1></font>
+<p text-align="left">ITMS平台正在对设备进行远程升级，且系统启动后自动配置业务（10分钟内），请注意以下几点：<br />
+1.在升级过程中，不要下电<br />
+2.在升级过程中，不要插拔光纤<br />
+3.在升级过程中，不要关闭该网页<br /></p>
+</div>
+</div>
+<div align="center" id="finishing" style="display:none">
+<H1>设备版本已升级完成，可正常使用业务。</H1>
+</div>
+</body>
+</HTML>

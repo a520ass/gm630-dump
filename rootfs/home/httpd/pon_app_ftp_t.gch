@@ -1,0 +1,104 @@
+<%
+IMPORT FILE "pon_app_ftp_gch.gch";
+IMPORT FILE "pon_app_ftp_js.gch";
+%>
+<table id="TestContent" class="table" width="450px" border="0">
+<tr>
+<td class="td1"><strong>&?ftp_server_002;</strong></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td1" id="Fnt_FtpEnable">&?FTP01;</td>
+<td class="td2">
+<input name="" id="Frm_FtpEnable" type="checkbox" value=""/>
+</td>
+</tr>
+<tr>
+<td class="td1">&?FTP04;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_1" id="Frm_FtpAnon" onchange="FtpAnon_Choose()"/>
+<option value ="0">&?wan049;</option>
+<option value ="1">&?Disabled;</option>
+</select>
+</td>
+</tr>
+<tr id="name">
+<td class="td1" id="Fnt_Username">&?FTP02;</td>
+<td class="td2"><input name="" id="Frm_Username" type="text" class="inputId5"  value="" maxlength="256" /></td>
+</tr>
+<tr id="pwd">
+<td class="td1" id="Fnt_Password">&?FTP03;</td>
+<td class="td2"><input name="" id="Frm_Password" type="password" class="inputId5"  value="" maxlength="256" /></td>
+</tr>
+<tr align="center">
+<td colspan="2">
+<input name="Submit" type="button" id="Btn_Submit" onclick=pageSubmit()  class="button" value=" &?btn005; " />
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input name="Submit" type="button" id="Btn_Cancel" onclick=pageCancel()  class="button" value=" &?btn004; " />
+</td>
+</tr>
+<tr>
+<td colspan="2">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="td1"><strong>&?ftp_client_001;</strong></td>
+<td class="td2"></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_ServerUrl">&?pftp0;</font></td>
+<td class="td2"><input type="text" class="inputId6" maxlength=64 id="Frm_ServerUrl" name="Frm_ServerUrl" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_ServerPort">&?usb01;</font></td>
+<td class="td2"><input type="text" class="inputId2" maxlength=16 id="Frm_ServerPort" name="Frm_ServerPort" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_HiddenName">&?pftp1;</font></td>
+<td class="td2"><input type="checkbox" name="Frm_HiddenName" id="Frm_HiddenName" onclick="jslEnany()"></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_UserNameClient">&?va01;</font></td>
+<td class="td2"><input type="text" class="inputId" maxlength=64 id="Frm_UserNameClient" name="Frm_UserNameClient" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_UserPassClient">&?va02;</font></td>
+<td class="td2"><input type="password" class="inputId" maxlength=64 id="Frm_UserPassClient" name="Frm_UserPassClient" value="" autocomplete="off"/></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DownloadFilePath">&?pftp2;</font></td>
+<td class="td2"><input type="text" class="inputId" maxlength=256 id="Frm_DownloadFilePath" name="Frm_DownloadFilePath" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_SaveAsPath">&?pftp3;</font></td>
+<td class="td2"><input type="text" class="inputId6" maxlength=256 id="Frm_SaveAsPath" name="Frm_SaveAsPath" value="" readonly/></td>
+<td><button id="Frm_Browse" class="button2" onclick="loadXMLDoc('queryDir?/mnt/');">&?dms007;</button></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_DownloadState">&?pftp4;</font></td>
+<td class="td2"><font id="Frm_DownloadState"  color="blue"></font></td>
+</tr>
+<tr>
+<td colspan="2">
+&nbsp;
+</td>
+</tr>
+<tr align="center">
+<td colspan="2">
+<table width="300px" border="0">
+<tr>
+<td align="center" width="30%" >
+<input class="inputButton" name="Btn_StartDown" type="button" onclick="pageStartDown();" id="Btn_StartDown" value="&?pftp16;">
+</td>
+<td align="center" width="40%" >
+<input class="inputButton" name="Btn_RefreshDown" type="button" onclick="pageRefreshDown();" id="Btn_RefreshDown" value="&?pftp17;">
+</td>
+<td align="center" width="30%" >
+<input class="inputButton" name="Btn_StopDown" type="button" onclick="pageCancelDown();" id="Btn_StopDown" value="&?pftp18;">
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>

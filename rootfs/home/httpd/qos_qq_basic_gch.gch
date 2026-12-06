@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "common_gch.gch";
+function qq_basic()
+{
+var FP_OBJNAME = "OBJ_QOSQQ_ID";
+var FP_PARANUM = 2;
+var PARA[2] =
+{
+"QueueNum",
+"QEnable"
+};
+create_hidden_newpara(PARA, FP_PARANUM);
+var FP_INSTNUM = displayInst(FP_OBJNAME, 1, PARA, FP_PARANUM, "SUCC");
+create_hidden_sep("IF_INSTNUM", FP_INSTNUM);
+}
+%>

@@ -1,0 +1,281 @@
+<%
+IMPORT FILE "common_gch.gch";
+var BRIDGE_OBJNAME  = "OBJ_ETHWANCBRIDGE_ID";
+var IP_OBJNAME = "OBJ_ETHWANCIP_ID";
+var PPP_OBJNAME = "OBJ_ETHWANCPPP_ID";
+var FP_BRIDGE_PARANUM = 27;
+var FP_IP_PARANUM = 59;
+var FP_PPP_PARANUM = 71;
+var TotalNum = 0;
+var FP_ACTION;
+var FP_INDEX;
+var FP_OBJECTNAME;
+var FP_INSTID;
+var BRIDGE_PARA[27] =
+{
+"Enable",
+"WANCName",
+"StrServList",
+"ServList",
+"VLANID",
+"Priority",
+"WBDMode",
+"LANDViewName",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"bitBind",
+"DSCP",
+"dhcpEnable",
+"IPMode",
+"MCVlANID",
+"IsADSL"
+};
+var IP_PARA[59] =
+{
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"RemainLeaseTime",
+"ConnStatus",
+"Addressingtype",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"DSCP",
+"bitBind",
+"dhcpEnable",
+"MTU",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"IsPD",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"IsADSL"
+};
+var PPP_PARA[71] =
+{
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"ConnStatus",
+"UserName",
+"Password",
+"MRU",
+"MTU",
+"ConnTrigger",
+"TransType",
+"AuthType",
+"IdleTime",
+"ConnError",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"EnableProxy",
+"MaxUser",
+"DSCP",
+"EnablePassThrough",
+"ValidWANRx",
+"ValidLANTx",
+"bitBind",
+"dhcpEnable",
+"HostTrigger",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"IsPD",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"IsADSL"
+};
+create_form_start("fSubmit", "");
+create_hidden_sep("IF_ACTION", "");
+create_hidden_sep("IF_INDEX", "");
+create_hidden_sep("IF_ObjectName", "");
+create_hidden_sep("IF_InstID", "");
+FP_ACTION = request("IF_ACTION");
+FP_INDEX = request("IF_INDEX");
+if(FP_ACTION == "apply")
+{
+FP_OBJECTNAME = request("IF_ObjectName");
+FP_INSTID = request("IF_InstID");
+var FP_IDENTITY_MOD = "";
+var INSTNUMMOD = 0;
+var FP_HANDLE = create_paralist();
+INSTNUMMOD = query_list(FP_OBJECTNAME, "IGD");
+if (INSTNUMMOD != 888 && INSTNUMMOD > 0 && FP_INSTID >= 0)
+{
+FP_IDENTITY_MOD  = query_identity(FP_INSTID);
+}
+if(FP_OBJECTNAME == "OBJ_ETHWANCBRIDGE_ID")
+{
+for(var i=0; i < FP_BRIDGE_PARANUM; i++)
+{
+set_para(FP_HANDLE, BRIDGE_PARA[i], request(BRIDGE_PARA[i]+FP_INDEX));
+}
+}
+else if(FP_OBJECTNAME == "OBJ_ETHWANCIP_ID")
+{
+for(var i=0; i < FP_IP_PARANUM; i++)
+{
+set_para(FP_HANDLE, IP_PARA[i], request(IP_PARA[i]+FP_INDEX));
+}
+}
+else if(FP_OBJECTNAME == "OBJ_ETHWANCPPP_ID")
+{
+for(var i=0; i < FP_PPP_PARANUM; i++)
+{
+set_para(FP_HANDLE, PPP_PARA[i], request(PPP_PARA[i]+FP_INDEX));
+}
+}
+set_inst(FP_HANDLE, FP_OBJECTNAME,FP_IDENTITY_MOD);
+}
+var FP_PPP_INSTNUM = query_list(PPP_OBJNAME, "IGD");
+if(FP_PPP_INSTNUM >= 1 && FP_PPP_INSTNUM != 888)
+{
+var FP_IDENTITY = "";
+for (var i=0; i<FP_PPP_INSTNUM; i++)
+{
+var FP_HANDLE = create_paralist();
+FP_IDENTITY   = query_identity(i);
+get_inst(FP_HANDLE, PPP_OBJNAME, FP_IDENTITY);
+var ServiceTypePPP = get_para(FP_HANDLE,"ServList");
+if(ServiceTypePPP != "2" && ServiceTypePPP != "4" && ServiceTypePPP != "6")
+{
+create_hidden_sep("INSTNUM"+TotalNum, i);
+create_hidden_multiinstpara(FP_HANDLE, PPP_PARA, TotalNum, FP_PPP_PARANUM);
+TotalNum ++;
+}
+destroy_paralist(FP_HANDLE);
+}
+}
+var FP_IP_INSTNUM = query_list(IP_OBJNAME, "IGD");
+if(FP_IP_INSTNUM >= 1 && FP_IP_INSTNUM != 888)
+{
+var FP_IDENTITY = "";
+for (var j=10; j<(10+FP_IP_INSTNUM); j++)
+{
+var FP_HANDLE = create_paralist();
+FP_IDENTITY   = query_identity(j-10);
+get_inst(FP_HANDLE, IP_OBJNAME, FP_IDENTITY);
+var ServiceTypeIP = get_para(FP_HANDLE,"ServList");
+if(ServiceTypeIP != "2" && ServiceTypeIP != "4" && ServiceTypeIP != "6")
+{
+create_hidden_sep("INSTNUM"+TotalNum, j);
+create_hidden_multiinstpara(FP_HANDLE, IP_PARA, TotalNum, FP_IP_PARANUM);
+TotalNum ++;
+}
+destroy_paralist(FP_HANDLE);
+}
+}
+var FP_BRIDGE_INSTNUM = query_list(BRIDGE_OBJNAME, "IGD");
+if(FP_BRIDGE_INSTNUM >= 1 && FP_BRIDGE_INSTNUM != 888)
+{
+var FP_IDENTITY = "";
+for (var k=20; k<(20+FP_BRIDGE_INSTNUM); k++)
+{
+var FP_HANDLE = create_paralist();
+FP_IDENTITY   = query_identity(k-20);
+get_inst(FP_HANDLE, BRIDGE_OBJNAME, FP_IDENTITY);
+create_hidden_sep("INSTNUM"+TotalNum, k);
+create_hidden_multiinstpara(FP_HANDLE, BRIDGE_PARA, TotalNum, FP_BRIDGE_PARANUM);
+TotalNum ++;
+destroy_paralist(FP_HANDLE);
+}
+}
+create_hidden_sep("IF_INSTNUM", TotalNum);
+create_hidden_sep("IF_ERRORSTR", "");
+create_hidden_sep("IF_ERRORPARAM", "");
+create_hidden_sep("IF_ERRORTYPE", "");
+getDisplayInstError("SUCC");
+create_form_end();
+%>

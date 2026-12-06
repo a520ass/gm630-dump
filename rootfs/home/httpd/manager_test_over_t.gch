@@ -1,0 +1,25 @@
+<%
+IMPORT FILE "test_over_gch.gch";
+IMPORT FILE "manager_test_over_js.gch";
+%>
+<div class="space_0">
+<div style="text-align:center;width:500px;margin-left:0px">
+<div style="position:absolute; left:284px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:100px;">&?dslloop10;</li>
+</ul>
+</div>
+</div>
+<table class="table" width="450px" border="0">
+<tr>
+<td class="td3">
+<input id="Submit1" name="Submit1" type="button" class="button7" value="&?btn012;"  onClick="TestOverSubmit();"/>
+</td>
+</tr>
+<tr>
+<td colspan="2" height="30px">
+</td>
+</tr>
+</table>

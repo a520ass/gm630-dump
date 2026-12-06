@@ -1,0 +1,36 @@
+<%
+IMPORT FILE "common_gch.gch";
+function psk_func(FP_ACTION, FP_TAG, FP_VIEWID, FP_ERRORSTR)
+{
+var FP_OBJNAME      = "OBJ_WLANPSK_ID";
+var FP_PARANUM      = 3;
+var FP_MULTIDISPLAY = 0;
+var FP_INDEX        = 0;
+var FP_IDENTITY     = "";
+var PARA[3] =
+{
+"PreSharedKey",
+"KeyPassphrase",
+"AssociatedDeviceMACAddress"
+};
+var KeyPassphrase = request("KeyPassphrase");
+if (KeyPassphrase != "NULL")
+{
+set_request("KeyPassphrase", decrypt(KeyPassphrase));
+}
+create_hidden_newpara(PARA, FP_PARANUM);
+var FP_INSTNUM = query_list(FP_OBJNAME, FP_VIEWID);
+
+if (FP_INSTNUM != 888 && FP_INSTNUM >0)
+{
+FP_IDENTITY = query_identity(0);
+}
+FP_ERRORSTR = getDisplayInstError(FP_ERRORSTR);
+if("Y" == FP_TAG)
+{
+FP_ERRORSTR = applyOrNewOrDelInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+}
+FP_ERRORSTR = displayOldSingleInst(FP_OBJNAME, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+return FP_ERRORSTR;
+}
+%>

@@ -1,0 +1,161 @@
+﻿
+<body>
+<style>
+.table_ip{
+border: 1px solid #dfdfdf;
+width:800px;
+}
+.td_title
+{
+width:120px;
+border:0px ;
+padding:10px;
+}
+.td_content
+{
+width:200px;
+border:0px ;
+padding:10px;
+}
+.td_internet
+{
+padding:10px;
+border:0px;
+}
+.button_green
+{
+width: 180px;
+line-height: 28px;
+text-align: center;
+margin:0 20px 20px 0;
+position: relative;
+overflow: hidden;
+color: white;
+border:1px solid MediumSeaGreen ;
+background-color:MediumSeaGreen ;
+}
+</style>
+<style>
+.swift-btn {
+position: relative;
+display: inline-block;
+width: 55px;
+height: 24px;
+}
+.swift-text {
+position: relative;
+display: inline-block;
+width: 65px;
+height: 24px;
+}
+.swift-btn input[type='checkbox'] {
+position: absolute;
+width: 55px;
+height: 24px;
+opacity: 0;
+z-index: 9;
+outline: none;
+}
+.swift-btn > label{
+position: absolute;
+display: inline-block;
+width: 55px;
+height: 24px;
+border-radius: 24px;
+border: 1px solid #ddd;
+transition: all 0.3s ease;
+-webkit-transition: all 0.3s ease;
+-moz-transition: all 0.3s ease;
+}
+.swift-btn > label:before {
+content: 'off';
+position: absolute;
+display: inline-block;
+left: 40px;
+width: 22px;
+height: 22px;
+border-radius: 20px;
+line-height: 24px;
+text-indent: -13px;
+}
+.swift-btn > label:after {
+content: '';
+position: absolute;
+display: inline-block;
+width: 22px;
+height: 22px;
+left: 1px;
+top: 0px;
+border:1px solid  #dfdfdf;
+border-radius: 1px;
+border-radius: 15px;
+background-color: #fff;
+transition: left 0.3s ease;
+-webkit-transition: left 0.3s ease;
+-moz-transition: left 0.3s ease;
+}
+.swift-btn input[type='checkbox']:checked + label{
+border: 1px solid #dfdfdf;
+background-color: #fff;
+}
+.swift-btn input[type='checkbox']:checked + label::before {
+display: inline-block;
+color: #0000;
+text-indent: -30px;
+content:'on';
+line-height: 20px;
+}
+.swift-btn input[type='checkbox']:checked + label::after {
+left: 30px;
+top: 0px;
+width: 22px;
+height: 22px;
+border:1px solid  #dfdfdf;
+border-radius: 15px;
+box-shadow: none;
+box-sizing: content-box;
+background-color: #00ff00;
+}
+</style>
+<div>
+<img src="../img/warn_icon.png"/>
+<span>让局域网内中的一台计算机完全暴露给广域网，以实现双向通信</span>
+</div>
+<div id=div4></div>
+<div>
+<span><b>功能开关</b></span>
+<span class="add-item-status swift-btn">
+<input type="checkbox" name="" id='checkbox' />
+<label class="" for='checkbox'></label>
+</span>
+<div id=div4></div>
+<div>
+<table class="table_ip" style="margin-top:20px;" id="dmz_table" >
+<tr  style="border-bottom:1px solid #dfdfdf;">
+<td class="td_internet" width:"20%"><font color="#999" style="margin-left:20px">设备名称</font></td>
+<td class="td_internet" width="25%"><font color="#999">MAC地址</font></td>
+<td class="td_internet" width="25%" align="center"><font color="#999">IP地址</font></td>
+<td class="td_internet" width="30%" align="center"><font color="#999">操作</font></td>
+</tr>
+<tr style="border-bottom:1px solid #dfdfdf;">
+<td class="td_internet" width="20%"><font style="margin-left:20px">IPhone</font></td>
+<td class="td_internet" width="25%">
+01:02:03:04:05:06
+</td>
+<td class="td_internet" width="25%" align="center">
+192.168.1.10
+</td>
+<td class="td_internet" width="30%" align="center">
+<input  id="Btn_Modify0" style='background: url("../img/modify.png"); padding: 2px; border: 0px currentColor; border-image: none; width: 20px; height: 20px; cursor: pointer;' onclick="Modify(0)" type="button">
+<input  id="Btn_Modify0" style='background: url("../img/delete.png"); padding: 2px; border: 0px currentColor; border-image: none; width: 20px; height: 20px; cursor: pointer;' onclick="Modify(0)" type="button">
+</td>
+</tr>
+</table>
+</div>
+<div style="text-align:center;width:800px;height:30px;border:1px solid  #dfdfdf;background:#FFFFFF; color:#2196F3" >
+<a href="register.gch"><img src="../img/add_icon.gif"/>列表添加</a>
+</div>
+<div style="text-align:center; ">
+<button class="btn btn-primary button_green" style="margin-top:40px;" id="Frm_Apply">立即生效</button>
+</div>
+</body>

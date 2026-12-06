@@ -1,0 +1,201 @@
+﻿<%
+IMPORT FILE "web/cmcc/gch/upnp_gch.gch";
+%>
+<style>
+.table_ip{
+border: 1px solid #dfdfdf;
+width:800px;
+}
+.td_title
+{
+width:120px;
+border:0px ;
+padding:10px;
+}
+.td_content
+{
+width:200px;
+border:0px ;
+padding:10px;
+}
+.td_internet
+{
+padding:10px;
+border:0px;
+}
+.button_green
+{
+width: 180px;
+line-height: 28px;
+text-align: center;
+margin:0 20px 20px 0;
+position: relative;
+overflow: hidden;
+color: white;
+border:1px solid MediumSeaGreen ;
+background-color:MediumSeaGreen ;
+}
+</style>
+<style>
+.swift-btn {
+position: relative;
+display: inline-block;
+width: 55px;
+height: 24px;
+}
+.swift-text {
+position: relative;
+display: inline-block;
+width: 65px;
+height: 24px;
+}
+.swift-btn input[type='checkbox'] {
+position: absolute;
+width: 55px;
+height: 24px;
+opacity: 0;
+z-index: 9;
+outline: none;
+}
+.swift-btn > label{
+position: absolute;
+display: inline-block;
+width: 55px;
+height: 24px;
+border-radius: 24px;
+border: 1px solid #ddd;
+transition: all 0.3s ease;
+-webkit-transition: all 0.3s ease;
+-moz-transition: all 0.3s ease;
+}
+.swift-btn > label:before {
+content: 'off';
+position: absolute;
+display: inline-block;
+left: 40px;
+width: 22px;
+height: 22px;
+border-radius: 20px;
+line-height: 24px;
+text-indent: -13px;
+}
+.swift-btn > label:after {
+content: '';
+position: absolute;
+display: inline-block;
+width: 22px;
+height: 22px;
+left: 1px;
+top: 0px;
+border:1px solid  #dfdfdf;
+border-radius: 1px;
+border-radius: 15px;
+background-color: #fff;
+transition: left 0.3s ease;
+-webkit-transition: left 0.3s ease;
+-moz-transition: left 0.3s ease;
+}
+.swift-btn input[type='checkbox']:checked + label{
+border: 1px solid #dfdfdf;
+background-color: #fff;
+}
+.swift-btn input[type='checkbox']:checked + label::before {
+display: inline-block;
+color: #0000;
+text-indent: -30px;
+content:'on';
+line-height: 20px;
+}
+.swift-btn input[type='checkbox']:checked + label::after {
+left: 30px;
+top: 0px;
+width: 22px;
+height: 22px;
+border:1px solid  #dfdfdf;
+border-radius: 15px;
+box-shadow: none;
+box-sizing: content-box;
+background-color: #00ff00;
+}
+.modal-dialog-text{
+text-align:center;
+color:#46B6FE;
+font-weight:bold;
+}
+</style>
+<div>
+<img src="../img/warn_icon.png"/>
+<span>在家庭网络中发现设备</span>
+</div>
+<div id=div4></div>
+<div>
+<span><b>功能开关</b></span>
+<span class="add-item-status swift-btn">
+<input type="checkbox" name="" id='Frm_EnableUPnPIGD' onclick="UPNP_Switch()"/>
+<label class="" for='checkbox'></label>
+</span>
+</div>
+<div id=div4></div>
+<div>
+<table class="table_ip" style="margin-top:20px;" id="upnp_table" >
+<tr  style="border-bottom:1px solid #dfdfdf;">
+<td class="td_internet" width:"20%"><font color="#999" style="margin-left:20px">协议</font></td>
+<td class="td_internet" width="20%"><font color="#999">应用名</font></td>
+<td class="td_internet" width="20%" align="center"><font color="#999">IP地址</font></td>
+<td class="td_internet" width="20%" align="center"><font color="#999">内部端口</font></td>
+<td class="td_internet" width="20%" align="center"><font color="#999">外部端口</font></td>
+</tr>
+</table>
+</div>
+<div style="display:none">
+<button class="btn btn-primary" id="Frm_Apply">立即生效</button>
+</div>
+<script>
+var UPNP_PARA =  new Array(
+"EnableUPnPIGD"
+);
+function pageGetValue()
+{
+jslPostToViewCheckBox("Frm_EnableUPnPIGD", "EnableUPnPIGD");
+}
+function UPNP_Switch()
+{
+pageSubmit();
+}
+function pageSetValue()
+{
+HiddenParaInit(UPNP_PARA);
+jslViewToPostCheckBox("EnableUPnPIGD", "Frm_EnableUPnPIGD");
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+$(document).ready(function(){
+pageGetValue();
+function insertRow(Protocol,Application,ServerIPAddress,InternalPort,ExternalPort)
+{
+var newRow="<tr style='border-bottom:1px solid #dfdfdf;'><td class='td_internet' width='20%' >"
++Protocol+"</td><td class='td_internet' width='25%' >"
++Application+"</td><td class='td_internet' width='25%' >"
++ServerIPAddress+"</td><td class='td_internet' width='25%' >"
++InternalPort+"</td><td class='td_internet' width='25%' >"
++ExternalPort+"</td></tr>";
+$("#upnp_table").append(newRow);
+}
+
+var INSTNUM = getValue("IF_INSTNUM");
+for(var i=0;i<INSTNUM;i++)
+{
+var Protocol = getValue("Protocol"+i);
+var Application = getValue("Application"+i);
+var ServerIPAddress = getValue("ServerIPAddress"+i);
+var InternalPort = getValue("InternalPort"+i);
+var ExternalPort = getValue("ExternalPort"+i);
+insertRow(Protocol,Application,ServerIPAddress,InternalPort,ExternalPort);
+}
+});
+</script>

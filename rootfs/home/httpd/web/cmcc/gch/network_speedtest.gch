@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>RunJS 演示代码</title>
+</head>
+<body>
+<div>
+<img src="/img/warn_icon.png"/>
+<span>开发中，敬请期待!</span>
+</div>
+<div id="div4"></div>
+<div class="wrap" style="display:none;">
+<div class="transbox1">
+<div class="testspeed" id="teststate" style="color:grey;font-size: 30px;position: absolute;left:80px;top:-90px">尚未测速</div>
+<div class="text" id="text" style="visibility:hidden">
+<span id="speedvalue">209,000</span><span id="speed" style="color:aqua;font-size: 25px;">KB/s</span>
+</div>
+<div class="text" id="text1" style="visibility:hidden;top:1px">
+<span id="speedvalue1"style="color: orange;font-size: 25px;">209</span><span id="speed1" style="color:aqua;font-size: 25px;">MB/s</span>
+</div>
+<div class="text" id="text0" style="visibility:visible">
+<div class="no1"style="width: 40px;height: 2px;position: absolute;top:55px;background-color: orange;left: 95px;"></div>
+<div class="no2"style="width: 40px;height: 2px;position: absolute;top:55px;visible;background-color: orange;left:150px;"></div>
+</div>
+</div>
+<div class="scale-mark" style="transform: rotate(0eg);"><span>0K</span></div>
+<div class="scale-mark" style="transform: rotate(22.5deg);"><span>512K</span></div>
+<div class="scale-mark" style="transform: rotate(45deg);"><span>2M</span></div>
+<div class="scale-mark" style="transform: rotate(67.5deg);"><span>4M</span></div>
+<div class="scale-mark" style="transform: rotate(90deg);"><span>8M</span></div>
+<div class="scale-mark" style="transform: rotate(112.5deg);"><span>10M</span></div>
+<div class="scale-mark" style="transform: rotate(135deg);"><span>20M</span></div>
+<div class="scale-mark" style="transform: rotate(157.5deg);"><span>50M</span></div>
+<div class="scale-mark" style="transform: rotate(180deg);"><span>100M</span></div>
+<svg height="440" width="440" viewBox="0 0 440 440">
+<circle id="arc" stroke="rgba(0, 238, 255, 1)" fill="none" stroke-width="10" cy="220" r="190" stroke-dasharray="716.2831250184728 477.5220833456486" cx="220" transform="rotate(162, 220 220)"></circle>
+<circle id="arc1" stroke="#00A5E0" fill="none" stroke-width="10" cy="220" r="190" stroke-dasharray="716.2831250184728 477.5220833456486" cx="220" transform="rotate(162, 220 220)"></circle>
+</svg>
+<div style="display: none;">
+<input  id="b" onclick="doshow()" value="测速中" type="button" style="position: absolute;top: 50px;left: -10px;">
+<input  id="c" onclick="overshow()" value="测速结束" type="button" style="position: absolute;top: 30px;left: -10px;">
+<input type="text" value=0 name="v" id="v" style="position: absolute;top: 1px;width: 100px;"/>
+</div>
+<div class="control">
+<!-- <input id="LoginId" type="submit"  value="登录" > -->
+<input  id="gotest" type="button" value="开始测速" onclick="gospeedtest()" />
+<div class="lefttime" id="lf"><p style="color: grey;position: absolute;top: 0px;left: 100px;">剩余时间<span id="seconds"style="color: blue;">x</span>秒</p></div>
+</div>
+</div>
+<style>.wrap {
+position: relative;
+width: 500px;
+height: 500px;
+background-color: #fff;
+overflow-y: hidden;
+left: 200px;
+top: 50px;
+}
+.text {
+position: absolute;
+width: 100%;
+left: 0;
+top: -38px;
+text-align: center;
+font-size: 58px;
+color:grey;
+}
+.scale-mark {
+position: absolute;
+overflow: visible;
+height: 1px;
+left: 23px;
+top: 219px;
+width: 200px;
+text-align: left;
+transform-origin: 100% 50%;
+}
+.scale-mark span {
+display: inline-block;
+font-size: 12px;
+margin-top: -0.66em;
+transform-origin: 50% 50%;
+transform: rotate(-90deg);
+}
+.transbox1
+{
+width: 272px;
+height: 40px;
+margin: 2px;
+margin-left: 2px;
+background-color: #0c0409;
+border: 2px solid black;
+filter: alpha(opacity=60);
+opacity: 0.8;
+top: 185px;
+vertical-align: bottom;
+position: absolute;
+margin-left: 1px;
+left:80px;
+}
+.control {
+text-align: center;
+width: 272px;
+position: absolute;
+top: 270px;
+left: 80px;
+height: 40px;
+}
+.control input[type="button"] {
+font-size: 15px;
+font-weight: 700;
+color: #00d2ff;
+padding: 12px 0;
+background: #8c121200;
+display: inline-block;
+width: 100%;
+outline: none;
+border: 2px solid rgba(0, 238, 255, 1);
+cursor: pointer;
+text-transform: uppercase;
+background: white;
+}
+</style>
+<script>
+var ajaxObjDiag = new AJAXObj();
+function setFont(id,text) 
+{
+document.getElementById(id).innerHTML = text;
+}
+var percent = 0.5;
+var marks = document.getElementsByClassName('scale-mark');
+var len = marks.length;
+var start = -(percent - 0.5);
+var end = 1 + (0.5 - 0.5);
+var range = end - start;
+for (var i = 0; i < len; ++i) {
+var deg = (start + i / (len - 1) * range) * 180;
+marks[i].style.transform = 'rotate(' + deg + 'deg)';
+}
+function drawCircle(id,value,percent)
+{   var SW = 15;
+var R = 220 - SW;
+var deg = 180 - (percent - 0.5) * 180;
+var arc = document.getElementById(id);
+arc.setAttribute('r', R);
+arc.setAttribute('stroke-width', SW);
+var p = R * 2 * Math.PI;
+arc.setAttribute('stroke-dasharray', p * value + ' ' + 10000);
+arc.setAttribute('transform', 'rotate(' + deg + ', 220 220)');
+}
+function getCirleValueBySpeed(speed)
+{
+var value=0;
+var i=0.5/8;
+if(speed>0&&speed<=512000)
+{
+value=i*(speed/512000.0);
+}
+if(speed>512000&&speed<=2048000)
+{
+value=i+i*((speed-512000)/1536000.0);
+}
+if(speed>2048000&&speed<=4096000)
+{
+value=2*i+i*((speed-2048000)/2048000.0);
+}
+if(speed>4096000&&speed<=8192000)
+{
+value=3*i+i*((speed-4096000)/4096000.0);
+}
+if(speed>8192000&&speed<=10240000)
+{
+value=4*i+i*((speed-8192000)/2048000.0);
+}
+if(speed>10240000&&speed<=20480000)
+{
+value=5*i+i*((speed-10240000)/10240000.0);
+}
+if(speed>20480000&&speed<=51200000)
+{
+value=6*i+i*((speed-20480000)/30720000.0);
+}
+if(speed>51200000&&speed<=102400000)
+{
+value=7*i+i*((speed-51200000)/51200000.0);
+}
+if(speed>102400000)
+{
+value=0.5;
+}
+return value;
+}
+function format_number(n){
+var b=parseInt(n).toString();
+var len=b.length;
+if(len<=3){return b;}
+var r=len%3;
+return r>0?b.slice(0,r)+","+b.slice(r,len).match(/\d{3}/g).join(","):b.slice(r,len).match(/\d{3}/g).join(",");
+}
+function gospeedtest()
+{
+doshow(0,15);
+ajaxObjDiag.addPostItem("IF_ACTION", "begin");
+ajaxObjDiag.addPostItem("PathDir", "start");
+AjaxRequest();
+}
+function  show(speed){
+var value=getCirleValueBySpeed(speed);
+var ele = document.getElementById("speedvalue");
+var speedkB=speed/1000;
+ele.innerHTML = format_number(speedkB);
+if (speedkB<1000000&&speedkB>99999)
+{
+document.getElementById("speedvalue").style.fontSize="50px";
+document.getElementById("text").style.top="-35px";
+}
+else if(speedkB<10000000)
+{
+document.getElementById("speedvalue").style.fontSize="45px";
+document.getElementById("text").style.top="-30px";
+}
+else if(speedkB<100000000)
+{
+document.getElementById("speedvalue").style.fontSize="40px";
+document.getElementById("text").style.top="-25px";
+}
+if(speedkB>99999999)
+{
+document.getElementById("speedvalue").style.fontSize="35px";
+document.getElementById("text").style.top="-20px";
+}
+drawCircle("arc",0.5,0.5);
+drawCircle("arc1",value,0.5);
+}
+var speed = 0;
+show(speed);
+document.getElementById("lf").style.visibility="hidden";
+function doshow(v,seconds){
+
+
+document.getElementById("gotest").style.visibility="hidden";
+show(v);
+var teststate=document.getElementById("teststate");
+
+teststate.innerHTML="正在测速";
+setFont("seconds",seconds);
+document.getElementById("text").style.visibility="visible";
+document.getElementById("text1").style.visibility="hidden";
+document.getElementById("text0").style.visibility="hidden";
+document.getElementById("lf").style.visibility="visible";
+}
+function overshow(v){
+var teststate=document.getElementById("teststate");
+teststate.innerHTML="测试结果";
+setFont("speed1","MB/s");
+document.getElementById("gotest").value="重新测速";
+document.getElementById("gotest").style.visibility="visible";
+
+show(v);
+var speedvalue1=document.getElementById("speedvalue1")
+speedvalue1.innerHTML= Math.round(v/1000000);
+document.getElementById("text0").style.visibility="hidden";
+document.getElementById("text").style.visibility="hidden";
+document.getElementById("text1").style.visibility="visible";
+document.getElementById("lf").style.visibility="hidden";
+}
+function testfail()
+{
+var teststate=document.getElementById("teststate");
+teststate.innerHTML="测速失败";
+document.getElementById("gotest").value="重新测速";
+document.getElementById("gotest").style.visibility="visible";
+
+
+var speedvalue1=document.getElementById("speedvalue1");
+speedvalue1.innerHTML= "NaN";
+setFont("speed1","");
+document.getElementById("text0").style.visibility="hidden";
+document.getElementById("text").style.visibility="hidden";
+document.getElementById("text1").style.visibility="visible";
+document.getElementById("lf").style.visibility="hidden";
+}
+function updatePageCallBack()
+{
+
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+var xmlDoc2 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+}
+else
+{
+if (xmlDoc2.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+}
+else
+{
+
+SpeedFormated(xmlDoc2);
+}
+}
+}
+else if ( 0 != ajaxObjDiag.getStatus() )
+{
+}
+}
+else{
+}
+}
+
+function SpeedFormated(xmlDoc2)
+{
+
+
+
+var speed = xmlDoc2.getXMLNodeValue("Speed");
+var status = xmlDoc2.getXMLNodeValue("Status");
+var time = xmlDoc2.getXMLNodeValue("Time");
+
+if(status=="Requested"){
+
+doshow(speed,time);
+sleep(1000);
+AjaxRequest();
+}
+else if(status == "Complete"){
+overshow(speed);
+}
+else {
+testfail();
+}
+}
+function sleep(n)
+{ 
+var start = new Date().getTime();
+while (true) if (new Date().getTime() - start > n) break;
+}
+function AjaxRequest()
+{
+var devURL = "SpeedTest.gch";
+ajaxObjDiag.post(devURL, updatePageCallBack);
+}
+</script>
+</body></html>

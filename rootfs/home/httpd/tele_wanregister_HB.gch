@@ -1,0 +1,570 @@
+<%
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+set_language("langcn.conf");
+%>
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu_e8.js";
+%>
+</script>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles.css" TYPE="text/css" />
+<title>终端注册</title>
+<style type="text/css">
+</style>
+</head>
+<body>
+<%
+IMPORT FILE "user_register_gch.gch";
+var AccessType = getenv("curtype");
+var IPAddr = getenv("Br0IPAddr");
+var NoteMessage    ="";
+var limit=getenv("Limit");
+var times=getenv("Times");
+var maxconut = integer(limit) - integer(times);
+var RegisterStatus=getenv("RegisterStatus");
+var ErrorCode=getenv("ErrorCode");
+var status = getenv("Status");
+var result = getenv("Result");
+var reboot = getenv("NeedReboot");
+var setp_flag      = request("setp_flag");
+if(setp_flag IS NULL)
+{
+setp_flag = 0;
+}
+var last_status = request("lastStatus");
+if(last_status IS NULL)
+{
+last_status = 0;
+}
+var submit = request("submitFlag");
+var succflag = -1;
+var stop    = 0;
+var i = 0;
+var ErrorCodeNum = 11;
+var ErrorCodeModule[11] =
+{
+0,
+1,
+2,
+101,
+102,
+201,
+301,
+302,
+303,
+401,
+402
+};
+var ErrorStringModule[11] =
+{
+"注册成功，下发业务成功",
+"终端内部错误，请稍后再试。",
+"终端注册光信号丢失，请检查光线路的光<br>功率是否正常，终端光模块是否正常。<br>请点击返回，重新注册",
+"注册OLT失败，请联系10000号！",
+"注册OLT失败，请联系10000号！",
+"获取管理地址失败，请联系10000号！",
+"",
+"终端注册OLT成功，获取管理地址成功，<br>注册ITMS失败，上层链路正常，请拨打支<br>撑电话查询ITMS平台终端是否在线，并重<br>新注册，跟踪终端注册报文。",
+"终端注册OLT成功，获取管理地址成功，<br>注册ITMS失败，上层链路不通。",
+"下发业务失败，请联系10000号。",
+"下发业务超时。"
+};
+var succflagModule[11] =
+{
+1,
+6,
+3,
+3,
+3,
+3,
+3,
+3,
+3,
+3,
+3
+};
+var ItmsFaultCodeModule[5] =
+{
+1,
+2,
+3,
+4,
+5
+};
+var ItmsFaultStringModule[5] =
+{
+"密码不存在！",
+"逻辑ID不存在！",
+"密码与逻辑ID不匹配！",
+"ITMS注册超时！",
+"已经注册成功，无需再注册。"
+};
+var ItmsSuccflagModule[5] =
+{
+4,
+4,
+4,
+3,
+2
+};
+var ServiceRecieve = "";
+var ServiceModule[4] =
+{ "INTERNET", "VOICE", "IPTV", "OTHER"};
+var ServiceNameModule[4] =
+{ "宽带", "语音", "IPTV", "其他"};
+var ServiceCount = 0;
+var Service[4];
+if(submit == 1)
+{
+if(RegisterStatus == 0)
+{
+stop = 1;
+succflag = 5;
+NoteMessage = "系统忙，请稍后再试！";
+}
+else if(RegisterStatus == 2 || RegisterStatus == 1)
+{
+stop = 1;
+if(ErrorCode == 301)
+{
+for(i=0;i<5;i++)
+{
+if(Status == ItmsFaultCodeModule[i])
+{
+NoteMessage = ItmsFaultStringModule[i];
+succflag = ItmsSuccflagModule[i];
+if(status == 1 || status == 2 || status == 3)
+{
+if(maxconut > 0)
+{
+NoteMessage = NoteMessage + "请重新<br>输入（剩余尝试次数："+ maxconut;
+NoteMessage = NoteMessage + "）";
+}
+else
+{
+succflag = 6;
+}
+}
+break;
+}
+}
+}
+else
+{
+for(i=0;i<ErrorCodeNum;i++)
+{
+if(ErrorCode == ErrorCodeModule[i])
+{
+NoteMessage = ErrorStringModule[i];
+succflag = succflagModule[i];
+break;
+}
+}
+}
+if(ErrorCode == 0)
+{
+ServiceRecieve = getenv("ServiceName");
+if(ServiceRecieve == "" || ServiceRecieve == "N/A")
+{
+NoteMessage = NoteMessage + "。";
+}
+else
+{
+NoteMessage = NoteMessage + "，<br>共下发了";
+var i;
+for(i=0;i<3;i++)
+{
+if(strstr(ServiceRecieve,0,ServiceModule[i]) != -1)
+{
+Service[ServiceCount] = ServiceNameModule[i];
+ServiceCount++;
+}
+}
+for(i=0;i<ServiceCount;i++)
+{
+NoteMessage = NoteMessage + Service[i];
+if(i+1 < ServiceCount)
+{
+NoteMessage = NoteMessage + "、";
+}
+}
+NoteMessage = NoteMessage + ServiceCount +"个业务。";
+}
+if(reboot==1)
+{
+NoteMessage = NoteMessage + "<br>网关需要重启，请等待。";
+}
+}
+}
+if(stop == 0)
+{
+succflag = 0;
+}
+}
+else
+{
+if(strstr(RegisterStatus,0,"3") != -1)
+{
+succflag = 5;
+NoteMessage = "注册中，请稍后再试！";
+}
+else if(RegisterStatus == 1)
+{
+succflag = 6;
+NoteMessage = "超过最大注册次数！很抱歉，暂时无法注册，<br>请致电客服热线10000号，协助解决！";
+}
+else if(RegisterStatus == 0)
+{
+succflag = 5;
+NoteMessage = "系统正在初始化，请稍后再试！";
+}
+}
+%>
+<div id="Layer" class="div_content">
+<table id="table1" align="center" border="0" cellpadding="0" cellspacing="0" width="808" height="137">
+<tr height="137" >
+<td background="img/register_banner.gif" align="right">
+</td>
+</tr>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td colspan="2" align="center" valign="top" width="808">
+<form name="fView" id="fView" method="post" onSubmit="return false;">
+<table border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td rowspan="3" background="img/bg.gif" width="77"></td>
+<td width="653" align="center"  style="background:url(img/register_content_hubei.gif) no-repeat;">
+<table width="100%" border="0">
+<tr>
+<td height="20" colspan="2" align="right" >
+<a href="javascript:back();" name="registerout" id="registerout"><font color="#000000"><u>返回登录页面</u></font>
+</td>
+</tr>
+<tr>
+<td height="60" colspan="2"></td>
+</tr>
+<%
+if(succflag == -1)
+{
+%>
+<tr>
+<td align="center"  colspan="2" height="25">注：请输入逻辑ID和密码。</TD>
+</tr>
+<tr>
+<td align="center"  colspan="2" height="10">
+<font style="font-size:12px" id="error" color="#FF0000"></font>
+</td>
+</tr>
+<tr>
+<td align="right" width="44%" height="25">逻辑ID：</td>
+<td align="left" width="56%" >
+<input id="usr" type="text"  maxLength="24"  size="12"  name="usr"  style="width:132px; height:20px"><font color="#FF5400" face="黑体"><B> * </B></font>
+</td>
+</tr>
+<tr>
+<td align="right" height="25">密码：</td>
+<td align="left">
+<input id="psw" type="text"  maxLength="12"   size="12"  name="psw"  style="width:132px; height:20px">
+<input type ="hidden" name ="flashNum" id="flashNum" value = "1">
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center" height="35"><input class="button1" type="button" name="submit" id="submit" value="确定" onclick="myDoSubmit()">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input class="button1" type="button" name="cancel" id="cancel" value="重置" onclick="myDoCancel()">
+</td>
+</tr>
+<tr>
+<td align="right" height="80">&nbsp;</td>
+<td align="left" ></td>
+</tr>
+<%
+}
+else if(succflag == 0)
+{
+%>
+<tr>
+<td align="center" colspan="2" height="100">
+<table  border="0" cellpadding="0" cellspacing="0" width="200px" height="16px">
+<tr>
+<td width="200px" align="center"><div id="num">1%</div></td>
+</tr>
+<tr>
+<td><div id="out"><div id="step"></div></div></td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div>
+<div><font id="ProgressMessage" style="font-size:12px" id="ftitle"></font></div><br>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="110">&nbsp;</td>
+</tr>
+<%
+}
+else
+{
+%>
+<tr>
+<td height="20" colspan="2">&nbsp;</td>
+</tr>
+<tr>
+<td align="right" height="80"  width="35%" valign="top" >
+<div>
+<img id="ok" src="img/register_ok.gif" style="display:none">
+<img id="no" src="img/register_no.gif" style="display:none">
+<img id="laugh" src="img/laugh.gif" style="display:none">
+<img id="overtime" src="img/overtime.gif" style="display:none">
+&nbsp;&nbsp;
+</div>
+</td>
+<td align="left" width="65%" valign="top" style="padding-top:5px;">
+<div><font id="NoteMessage" style="font-size:14px" id="ftitle"><%=NoteMessage;%></font></div>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="50" valign ="top" >&nbsp;
+<input type="button" class="button1"  value="返回" id="Btn_DoCancel" onclick="myDoCancel()" style="display:none">
+<input type="button" class="button1"  value="关闭页面" id="Btn_DoSure" onclick="myDoSure()" style="display:none">
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="50">&nbsp;</td>
+</tr>
+<%
+}
+%>
+<br>
+</table>
+</td>
+<td width="78" background="img/bg.gif" rowspan="3">&nbsp;</td>
+</tr>
+<tr>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td bgcolor="#b5b5b5" height="32">&nbsp;</td>
+</tr>
+</table>
+</form>
+</td>
+</TR>
+</table>
+</div>
+<script language = javascript>
+var RegisterStatusModule = new Array();
+RegisterStatusModule[0]  = new Array(31,  1, 25,"注册OLT","注册OLT");
+RegisterStatusModule[1]  = new Array(32, 25, 50,"获取管理地址","获取管理地址");
+RegisterStatusModule[2]  = new Array(33, 50, 75,"注册ITMS","注册ITMS");
+RegisterStatusModule[3]  = new Array(34, 75, 97,"ITMS业务配置下发","ITMS业务配置下发");
+var statusNum  = 4;
+var stepNum    = <%=setp_flag;%>;
+var stepSta    = <%=RegisterStatus;%>;
+var lastSta    = <%=last_status;%>;
+var succflag   = <%=succflag;%>;
+var stop       = <%=stop;%>;
+var result     = <%=result;%>;
+switch (succflag)
+{
+case 0:
+doRefresh();
+begin();
+break;
+case 1:
+jslEnDisplay("laugh","Btn_DoSure");
+break;
+case 2:
+jslEnDisplay("ok","Btn_DoSure");
+break;
+case 3:
+jslEnDisplay("overtime","Btn_DoCancel");
+break;
+case 4:
+jslEnDisplay("no","Btn_DoCancel");
+break;
+case 5:
+jslEnDisplay("overtime","Btn_DoSure");
+break;
+case 6:
+jslEnDisplay("no","Btn_DoSure");
+break;
+default:
+jslEnDisplay("overtime","Btn_DoCancel");
+break;
+}
+function begin()
+{
+var stepMax, stepMin, ProgressMessage;
+var i;
+for(i=0;i<statusNum;i++)
+{
+if(RegisterStatusModule[i][0] == stepSta)
+{
+stepMin = RegisterStatusModule[i][1];
+stepMax = RegisterStatusModule[i][2];
+if(stepSta != lastSta)
+{
+if(RegisterStatusModule[i][3] != "")
+{
+ProgressMessage = RegisterStatusModule[i][3];
+}
+else
+{
+ProgressMessage = RegisterStatusModule[i][4];
+}
+lastSta = stepSta;
+}
+else
+{
+ProgressMessage = RegisterStatusModule[i][4];
+}
+}
+}
+if(stepSta == 34)
+{
+if(result != 0)
+{
+ProgressMessage = RegisterStatusModule[3][3];
+}
+}
+if(stepNum < stepMin)
+{
+stepNum = stepMin;
+}
+else if(stepMin <= stepNum && stepNum < stepMax)
+{
+stepNum ++ ;
+}
+else
+{
+stepNum = stepMax;
+}
+setTimeout("begin()", 2300);
+getObj("ProgressMessage").innerHTML = ProgressMessage;
+getObj("step").style.width = stepNum + "%";
+getObj("num").innerHTML = stepNum + "%";
+}
+function pswCheck(value)
+{
+var pswLength = value.length;
+if(pswLength > 256)
+return false;
+for(var j = 0 ;j < pswLength; j++)
+{
+var xx = value.charCodeAt(j);
+if (xx > 0 && xx <= 255)
+{
+}
+else
+{
+return false;
+}
+}
+if (value.indexOf("\"") != -1 || value.indexOf("<") != -1 || value.indexOf(">") != -1 || value.indexOf("'") != -1)
+return false;
+return null;
+}
+function checkValue()
+{
+if( document.getElementById("usr").value == "")
+{
+document.getElementById("error").innerHTML = "（错误：输入的逻辑ID不能为空，请重新输入。）";
+document.getElementById("usr").focus();
+return false;
+}
+if( pswCheck(document.getElementById("usr").value) != null)
+{
+document.getElementById("error").innerHTML = "（错误：输入的逻辑ID含有非法字符，请重新输入。）";
+document.getElementById("usr").focus();
+return false;
+}
+if( document.getElementById("psw").value != "")
+{
+if( pswCheck(document.getElementById("psw").value) != null)
+{
+document.getElementById("error").innerHTML = "（错误：输入的密码含有非法字符，请重新输入。）";
+document.getElementById("psw").focus();
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+jslSetValue("UserID","psw");
+jslSetValue("UserName","usr");
+setValue("IF_ACTION","apply");
+setValue("flashNum","1");
+setValue("submitFlag","1");
+setValue("lastStatus","1");
+jslDisable("submit","cancel","psw","usr");
+getObj("fSubmit").submit();
+}
+function myDoSubmit()
+{
+var message = checkValue();
+if(message != true)
+{
+}
+else
+{
+pageSetValue();
+}
+}
+function myDoCancel()
+{
+document.location.href="register.gch";
+}
+function myDoSure()
+{
+var Sys = {};
+var ua = navigator.userAgent.toLowerCase();
+var s;
+(s = ua.match(/msie ([\d.]+)/)) ? Sys.ie = s[1] :
+(s = ua.match(/firefox\/([\d.]+)/)) ? Sys.firefox = s[1] :
+(s = ua.match(/chrome\/([\d.]+)/)) ? Sys.chrome = s[1] :
+(s = ua.match(/opera.([\d.]+)/)) ? Sys.opera = s[1] :
+(s = ua.match(/version\/([\d.]+).*safari/)) ? Sys.safari = s[1] : 0;
+if (Sys.chrome||Sys.firefox)
+{
+window.location.href = 'about:blank ';
+}
+else if (Sys.safari)
+{
+window.open('','_self');
+window.close();
+}
+else
+{
+window.opener = "whocares";
+window.close();
+}
+}
+function refresh()
+{
+document.location.href = "register.gch?submitFlag=1&lastStatus="+lastSta+"&setp_flag="+stepNum;
+}
+function doRefresh()
+{
+setTimeout("refresh()", 4000);
+}
+function back()
+{
+var HostIPAddr = "<%=IPAddr;%>";
+HostIPAddr = "http:\/\/"+HostIPAddr+"\/";
+document.location.href=HostIPAddr+"getpage.gch?pid=1001";
+}
+</script>
+</body>
+</html>

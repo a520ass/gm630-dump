@@ -1,0 +1,144 @@
+<script language="javascript">
+var RIP_PARA = new Array(
+"RipEnabled",
+"RipSend",
+"RipProtocol",
+"RipAuthType",
+"RipAuthKey"
+);
+function getmsg(id)
+{
+var str      = new Array();
+str[0]       = new Array(101, "&?error_101;");
+str[1]       = new Array(102, "&?error_102;");
+str[2]       = new Array(103, "&?error_103;");
+str[3]       = new Array(114, "&?error_114;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+pageGetValue();
+}
+function  pageGetValue()
+{
+var enable = getValue("RipEnabled");
+if(enable=="1")
+{
+setChecked("Frm_RipEnabled",true);
+}
+else
+{
+setChecked("Frm_RipEnabled",false);
+}
+enable = getValue("RipSend");
+if(enable=="1")
+{
+setChecked("Frm_RipSend",true);
+}
+else
+{
+setChecked("Frm_RipSend",false);
+}
+jslSetValue("Frm_RipProtocol","RipProtocol");
+jslSetValue("Frm_RipAuthType","RipAuthType");
+jslSetValue("Frm_RipAuthKey","RipAuthKey");
+Change_Protocol();
+}
+function pageSetValue()
+{
+HiddenParaInit(RIP_PARA);
+var set_enable=getChecked("Frm_RipEnabled");
+if(set_enable==true)
+{
+setValue("RipEnabled","1");
+}
+else
+{
+setValue("RipEnabled","0");
+}
+jslSetValue("RipProtocol","Frm_RipProtocol");
+if("1" == getValue("Frm_RipProtocol"))
+{
+jslSetValue("RipAuthType","Frm_RipAuthType");
+if("0" != getValue("Frm_RipAuthType"))
+{
+jslSetValue("RipAuthKey","Frm_RipAuthKey");
+}
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function Change_Protocol()
+{
+var Rip_Protocol=getValue("Frm_RipProtocol");
+if(Rip_Protocol=="1")
+{
+jslEnDisplay("TR_RipAuthType");
+jslEnDisplay("TR_RipAuthKey");
+Change_AuthType();
+}
+else
+{
+jslDiDisplay("TR_RipAuthType");
+jslDiDisplay("TR_RipAuthKey");
+}
+}
+function Change_AuthType()
+{
+var AuthType=getValue("Frm_RipAuthType");
+if(AuthType=="0")
+{
+jslDiDisplay("TR_RipAuthKey");
+}
+else
+{
+jslEnDisplay("TR_RipAuthKey");
+}
+}
+function pageCheckValue()
+{
+if(getValue("Frm_RipProtocol") == 1)
+{
+if(getValue("Frm_RipAuthType") == "2" || getValue("Frm_RipAuthType") == "3")
+{
+var Result = checkStrLengthRange(getValue("Frm_RipAuthKey"),1,16);
+if(Result == -1)
+{
+var msg = getmsg(101);
+ShowErrorForCom("Frm_RipAuthKey","Fnt_RipAuthKey",msg);
+return false;
+}
+if(Result == -3)
+{
+var msg = getmsg(102,1,16);
+ShowErrorForCom("Frm_RipAuthKey","Fnt_RipAuthKey",msg);
+return false;
+}
+}
+}
+return true;
+}
+</script>

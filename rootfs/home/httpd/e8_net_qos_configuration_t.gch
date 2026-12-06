@@ -1,0 +1,85 @@
+<%
+IMPORT FILE "qos_qr_gch.gch";
+IMPORT FILE "e8_net_qos_configuration_js.gch";
+%>
+<div class="space_0">
+<table class="table" width="500px" border="0" id="TABLE_rule">
+<tr id="8021ptd">
+<td class="td1"><font id="Fnt_VlanPrioMark">&?qos_c010;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_VlanPrioMark" name="Frm_VlanPrioMark" size="15" value=""/>(0 ~ 7)</td>
+</tr>
+<tr id="dscptd">
+<td class="td1"><font id="Fnt_DscpMark">&?qos_c011;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_DscpMark" name="Frm_DscpMark" size="15" value=""/>(0 ~ 63)</td>
+</tr>
+<tr id="tctd" style="display:none;">
+<td class="td1"><font id="Fnt_TCMark">&?qos_c018;&?qos_c017;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_TCMark" name="Frm_TCMark" size="15" value=""/>(0 ~ 255)</td>
+</tr>
+<tr id="policertd">
+<td class="td1"><font id="Fnt_PolicerQueue">&?qos_r003;</font></td>
+<td class="td2">
+<select size="1" class="list_7" id="Frm_PolicerQueue" name="Frm_PolicerQueue" onchange="changePolice()"/>
+<option value="-1"></option>
+<%
+var FP_QP_INSTNUM   = query_list("OBJ_QOSQP_ID", "IGD");
+var QP_HANDLE       = null;
+var QP_PoliceNum = null;
+var QP_identity     = "";
+if(FP_QP_INSTNUM >= 1 && FP_QP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_QP_INSTNUM; i++ )
+{
+QP_HANDLE       = create_paralist();
+QP_identity     = query_identity(i);
+get_inst(QP_HANDLE, "OBJ_QOSQP_ID", QP_identity);
+QP_PoliceNum = get_para(QP_HANDLE, "PolicerNum");
+%>
+<option value="<%=QP_PoliceNum;%>" ><%=QP_PoliceNum;%></option>
+<%
+destroy_paralist(QP_HANDLE);
+}
+}
+%>
+</select>
+<span class="hreftext">
+<a id="Arch_PolicerQueue" href="">&?qos_qp003;</a>
+</span>
+</td>
+</tr>
+<tr>
+<td class="td1">&?qos_r004;</td>
+<td class="td2" >
+<select size="1" class="list_7" id="Frm_ClassQueue" name="Frm_ClassQueue" onchange="changeQueue()">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+<span class="hreftext">
+<a id="Arch_ClassQueue" href="">&?qos_qp003;</a>
+</span>
+</td>
+</tr>
+<tr height="4px" ><td colspan="2"></td></tr>
+<tr>
+<td class="td1"></td>
+<td class="td2">
+<input name="add"    type="button" id="add"    value="&?btn007;"  class="button2" onclick="Add()"/>
+<input name="modify" type="button" id="modify" value="&?btn003;"  class="button2" onclick="ModifySubmit()" style="display:none"/>
+<input name="back" type="button" id="back" value="&?btn004;"  class="button2" onclick="back4add()" style="display:none"/>
+</td>
+</tr>
+<tr height="20px" ><td colspan="2"></td></tr>
+</table>
+</div>
+<div class="space_0">
+<table id="Rule_Table" class="item"  border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td width="100px">&?qos_p004;</td>
+<td width="50px">&?qos_qp002;</td>
+<td width="50px">&?btn003;</td>
+<td width="50px">&?btn006;</td>
+</tr>
+</table>
+</div>

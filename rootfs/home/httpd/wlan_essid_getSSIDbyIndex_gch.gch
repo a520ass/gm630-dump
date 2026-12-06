@@ -1,0 +1,21 @@
+<%
+IMPORT FILE "common_gch.gch";
+function getSSIDByIndex(index)
+{
+var FP_OBJNAME = "OBJ_WLANCONFIG_ID";
+var FP_IDENTITY = "IGD.LD1.WLAN";
+if( index == "" || integer(index) > 4 || integer(index) < 1)
+{
+create_hidden_sep("IF_GET_SSID"+index, "");
+create_hidden_sep("IF_GET_SSID_PREFIX"+index, "");
+return;
+}
+FP_IDENTITY = FP_IDENTITY+index;
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_sep("IF_GET_SSID"+index, get_para(FP_HANDLE, "ESSID"));
+create_hidden_sep("IF_GET_SSID_PREFIX"+index, get_para(FP_HANDLE, "ESSIDPrefix"));
+destroy_paralist(FP_HANDLE);
+return;
+}
+%>

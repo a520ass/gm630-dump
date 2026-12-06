@@ -1,0 +1,310 @@
+<%
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+set_language("langcn.conf");
+%>
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu_e8.js";
+%>
+</script>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles.css" TYPE="text/css" />
+<title>桥转路由设置</title>
+<style type="text/css">
+</style>
+</head>
+<body>
+<%
+var FP_REGIDENTITY ="";
+var FP_REGHANDLE = create_paralist();
+get_inst(FP_REGHANDLE, "OBJ_USER_REGISTER", FP_REGIDENTITY);
+var status = get_para(FP_REGHANDLE, "Status");
+var result = get_para(FP_REGHANDLE, "Result");
+destroy_paralist(FP_REGHANDLE);
+IMPORT FILE "bridge2route_gch.gch";
+var submitflag = getenv("Submit_flag");
+var env_CurWancMode = getenv("env_CurWancMode");
+var env_UserName = getenv("env_UserName");
+var env_WancStatus = getenv("env_WancStatus");
+%>
+<div id="Layer" class="div_content">
+<table id="table1" align="center" border="0" cellpadding="0" cellspacing="0" width="808" height="137">
+<tr height="137" >
+<td width="808" background="img/register_banner.gif" align="right">
+</td>
+</tr>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td colspan="2" align="center" valign="top" width="808">
+<form name="fView" id="fView" method="post" onSubmit="return false;">
+<table border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td rowspan="3" background="img/bg.gif" width="77"></td>
+<td width="653" align="center"  style="background:url(img/register_content.gif) no-repeat;">
+<table width="100%" border="0">
+<tr>
+<td height="20" colspan="2" align="right" >
+<a href="getpage.gch?pid=1001&logout=1" name="registerout" id="registerout"><font color="#000000"><u>返回登录页面</u></font>
+</td>
+</tr>
+<tr>
+<td height="60" colspan="2" align="left">
+<%
+if((status != 0)||(result != 1))
+{
+%>
+<font face="宋体" size="2" id="register_note" style="  position:relative; left:122px; top:8px;">您的设备还没有设置身份认证信息，请先设置系统的loid以及password值</font>
+<%
+}
+else
+{
+%>
+<font face="宋体" size="2" id="register_note" style="  position:relative; left:122px; top:8px;"></font>
+<%
+}
+%>
+</td>
+</tr>
+<tr>
+<%
+if(env_CurWancMode==1)
+{
+%>
+<td align="center"  colspan="2" height="27">&nbsp;已完成路由设置，可支持4个终端同时上网。若不能上网，请核实"上网帐号"
+<br>&nbsp;和"上网密码"是否正确录入，若需再次录入请先点击"桥接复原"按键后，再点
+<br>&nbsp;击"转成路由"按键。若需恢复宽带连接方式，请点击"桥接复原"按键，谢谢！ </TD>
+<%
+}
+else if( env_CurWancMode==4)
+{
+%>
+<td align="center"  colspan="2" height="27">&nbsp;已完成宽带连接方式设置，请开启电脑桌面上的"宽带连接"软件拨号
+<br>&nbsp;上网。若需转成路由设置，请点击"转成路由"按键，谢谢！
+<br>&nbsp;请输入上网帐号和上网密码&nbsp;&nbsp;&nbsp;</TD>
+<%
+}
+else
+{
+%>
+<td align="center"  colspan="2" height="27">&nbsp;&nbsp;请输入上网帐号和上网密码<br>&nbsp;&nbsp;&nbsp;&nbsp;</TD>
+<%
+}
+%>
+</tr>
+<tr>
+<td align="right" width="44%" height="25">上网帐号：</td>
+<td align="left" width="56%" >
+<input id="usr" type="text"  size="12"  name="usr"  style="width:132px; height:20px">
+</td>
+</tr>
+<tr>
+<td align="right" height="25">上网密码：</td>
+<td align="left">
+<input id="psw" type="text"   size="12"  name="psw"  style="width:132px; height:20px">
+<input type ="hidden" name ="flashNum" id="flashNum" value = "1">
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center" height="35"><input class="button1" type="button" name="BtoR_submit" id="BtoR_submit" value="转成路由" onclick="To_route()">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input class="button1" type="button" name="R2B_submit" id="R2B_submit" value="桥接复原" onclick="To_bridge()">
+</td>
+</tr>
+<tr>
+<td align="right" height="80">&nbsp;</td>
+<td align="left" ></td>
+</tr>
+<br>
+</table>
+</td>
+<td width="78" background="img/bg.gif" rowspan="3">&nbsp;</td>
+</tr>
+<tr>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td bgcolor="#b5b5b5" height="32">&nbsp;</td>
+</tr>
+</table>
+</form>
+</td>
+</TR>
+</table>
+</div>
+<div>
+<iframe  style="display:none" name="fr_restart" id="fr_restart" width="500" src="dev_restart_t.gch" scrolling="no" frameborder="0" >
+</iframe>
+</div>
+<script language = javascript>
+var B2R_PARA = new Array(
+"CurWancMode",
+"UserName",
+"Password",
+"WancStatus"
+);
+var mode="<%=env_CurWancMode;%>";
+if(mode==1)
+{
+jslEnable("R2B_submit");
+jslDisable("BtoR_submit","psw","usr");
+}
+else if(mode==4)
+{
+jslEnable("BtoR_submit");
+jslDisable("R2B_submit");
+}
+else
+{
+jslDisable("BtoR_submit","R2B_submit","psw","usr");
+}
+if( getValue("Submit_Time") == "1" || getValue("Submit_Time") == "2" )
+{
+jslDisable("BtoR_submit","R2B_submit","psw","usr");
+document.getElementById("register_note").innerHTML = "设备重启需要几分钟，禁止刷新等操作！请您耐心等待......";
+setTimeout("jump()",3*60*1000+5000);
+}
+if(( getValue("Submit_Time") == 2)&&(getValue("IF_ERRORSTR") == "SUCC"))
+{
+getObj("fSubmit").action = "dev_restart_t.gch?restart=1";
+getObj("fSubmit").target = "fr_restart";
+getObj("fSubmit").submit();
+}
+function pswCheck(value)
+{
+var pswLength = value.length;
+if(pswLength > 256)
+return false;
+for(var j = 0 ;j < pswLength; j++)
+{
+var xx = value.charCodeAt(j);
+if (xx > 0 && xx <= 255)
+{
+}
+else
+{
+return false;
+}
+}
+if (value.indexOf("\"") != -1 || value.indexOf("<") != -1 || value.indexOf(">") != -1 || value.indexOf("'") != -1)
+return false;
+return null;
+}
+function checkStrLengthRange(value, min, max)
+{
+if(checkNull(value) == false)
+{
+return -1;
+}
+var cArr = value.match(/[^\x00-\xff]/ig);
+var len = value.length + (cArr == null ? 0 : cArr.length);
+if((len < min) || (len > max))
+{
+return -3;
+}
+return true;
+}
+function checkValue()
+{
+if( getObj("usr").value == "")
+{
+alert( "错误：输入的上网帐号不能为空，请重新输入。");
+getObj("usr").focus();
+return false;
+}
+if( pswCheck(getObj("usr").value) != null)
+{
+alert( "错误：输入的上网帐号含有非法字符，请重新输入。");
+getObj("usr").focus();
+return false;
+}
+var value = getValue("usr");
+if(checkStrLengthRange(value, 1, 64) == -3)
+{
+alert( "上网帐号长度错误：请输入长度为1~64之间的字符。");
+getObj("usr").focus();
+return false;
+}
+if( getObj("psw").value == "")
+{
+alert( "错误：输入的上网密码不能为空，请重新输入。");
+getObj("psw").focus();
+return false;
+}
+if( pswCheck(getObj("psw").value) != null)
+{
+alert( "错误：输入的上网密码含有非法字符，请重新输入。");
+getObj("psw").focus();
+return false;
+}
+var value = getValue("psw");
+if(checkStrLengthRange(value, 1, 64) == -3)
+{
+alert( "上网密码长度错误：请输入长度为1~64之间的字符。");
+getObj("psw").focus();
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+jslSetValue("Password","psw");
+jslSetValue("UserName","usr");
+setValue("IF_ACTION","apply");
+jslDisable("BtoR_submit","R2B_submit","psw","usr");
+setValue("Submit_Time", "1");
+getObj("fSubmit").submit();
+}
+function To_route()
+{
+var message = checkValue();
+if(message == true)
+{
+var isOK = window.confirm("请确保输入正确的上网账号和上网密码！转成路由后，设备将自动重启，请稍等......");
+if(isOK)
+{
+HiddenParaInit(B2R_PARA);
+setValue("CurWancMode","1");
+pageSetValue();
+}
+else
+{
+setValue("Submit_Time", "0");
+jslEnable("BtoR_submit");
+jslDisable("R2B_submit");
+}
+}
+}
+function To_bridge()
+{
+var isOK = window.confirm("桥接复原后，设备将自动重启，请稍等......");
+if(isOK)
+{
+HiddenParaInit(B2R_PARA);
+setValue("CurWancMode","4");
+pageSetValue();
+}
+else
+{
+setValue("Submit_Time", "0");
+jslEnable("R2B_submit");
+jslDisable("BtoR_submit");
+}
+}
+function jump()
+{
+
+document.location.href = "bridge_route.gch";
+}
+</script>
+</body>
+</html>

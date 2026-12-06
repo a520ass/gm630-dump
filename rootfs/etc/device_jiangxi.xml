@@ -1,0 +1,2131 @@
+<Object name="InternetGatewayDevice" shortname="IGD" objectType="Single" wr_attr="1">
+ <ParameterList>
+	<Parameter name="DeviceSummary" wr_attr="1" valueType="string" len="1024" />
+ </ParameterList>
+  <ObjectList>
+    <Object name="DeviceInfo" shortname="DEV" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="Manufacturer" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="ManufacturerOUI" wr_attr="1" valueType="string" len="6" />
+        <Parameter name="ModelName" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="Description" wr_attr="1" valueType="string" len="256" />
+        <Parameter name="ProductClass" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="SerialNumber" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="HardwareVersion" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="SoftwareVersion" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="ModemFirmwareVersion" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="AdditionalHardwareVersion" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="AdditionalSoftwareVersion" wr_attr="1" valueType="string" len="64" />
+        <Parameter name="SpecVersion" wr_attr="1" valueType="string" len="16" />
+        <Parameter name="ProvisioningCode" wr_attr="3" valueType="string" len="64"/>
+        <Parameter name="UpTime" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="FirstUseDate" wr_attr="1" valueType="dateTime"/>
+        <Parameter name="DeviceType" wr_attr="0" valueType="string" len="256" />
+        <Parameter name="AccessType" wr_attr="0" valueType="string" len="64" />        
+        <Parameter name="X_CMCC_InterfaceVersion" wr_attr="0" valueType="string" len="16" /> 
+        <Parameter name="X_CMCC_CardInterVersion" wr_attr="0" valueType="string" len="16" /> 
+        <Parameter name="X_CMCC_DeviceType" wr_attr="0" valueType="unsigned int" />	
+        <Parameter name="X_CMCC_Card" wr_attr="0" valueType="boolean" />	
+        <Parameter name="X_CMCC_CardKey" wr_attr="0" valueType="string" len="128"/>        
+        <Parameter name="X_CMCC_UPLink" wr_attr="0" valueType="unsigned int" />		
+        <Parameter name="X_CMCC_Capability" wr_attr="0" valueType="string" len="32" /> 
+        <Parameter name="X_CMCC_IPForwardModeEnabled" wr_attr="0" valueType="boolean" />
+		<Parameter name="X_CMCC_CustomiseName" wr_attr="3" valueType="string" len="64" /> 
+		<Parameter name="X_CMCC_CPUClass" wr_attr="1" valueType="string" len="64" /> 
+		<Parameter name="X_CMCC_PONUpTime" wr_attr="1" valueType="unsigned int" />			
+        <Parameter name="X_CMCC_UpLinkType" wr_attr="1" valueType="string" len="64" />		
+      </ParameterList>
+      <ObjectList>
+        <Object name="X_CMCC_TeleComAccount" shortname="TELACCOUNT" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Username" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="Password" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_Syslog" shortname="CTCOMLOG" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Level" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_MiddlewareMgt" shortname="MW" objectType="Single" wr_attr="0">
+          <ParameterList>  
+            <Parameter name="MiddlewareURL" wr_attr="3" valueType="string" len="256"/>
+            <Parameter name="Tr069Enable" wr_attr="3" valueType="string" len="1"/>
+            <Parameter name="MgtDNS" wr_attr="4" valueType="string" len="64"/>
+            <Parameter name="InternetPvc" wr_attr="4" valueType="string" len="256"/>
+            <Parameter name="CTMgtIPAddress" wr_attr="4" valueType="string" len="64"/>
+            <Parameter name="CTUserIPAddress1" wr_attr="4" valueType="string" len="64"/>
+            <Parameter name="CTUserIPAddress2" wr_attr="4" valueType="string" len="64"/>
+            <Parameter name="CTUserIPAddress3" wr_attr="4" valueType="string" len="64"/>
+            <Parameter name="CTUserIPAddress4" wr_attr="4" valueType="string" len="64"/>
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_Restore" shortname="UsbBakRst" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_PortalManagement" shortname="FWPURL" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="PortalUrl-Computer" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="PortalUrl-STB" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="PortalUrl-Phone" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_ServiceManage" shortname="XCSM" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="FtpEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="FtpUserName" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="FtpPassword" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="FtpPort" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="TelnetEnable" wr_attr="3" valueType="boolean" />
+			<Parameter name="TelnetWANEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="TelnetUserName" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="TelnetPassword" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="TelnetPort" wr_attr="3" valueType="int" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_ALGAbility" shortname="FWALG" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="H323Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="SIPEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="RTSPEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="L2TPEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="IPSECEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="FTPEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="PPTPEnable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_ReConnect" shortname="XCRC" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+		<Object name="X_CMCC_DLNA" shortname="DLNA" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="DMSEnable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_UPNP" shortname="UPnPCfg" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_Alarm" shortname="AC" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="0" valueType="boolean" />
+            <Parameter name="AlarmNumberOfEntries" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="AlarmNumber" wr_attr="3" valueType="string" len="256"/>
+            <Parameter name="EventTime" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="AlarmConfig" shortname="AP" objectType="Multi" wr_attr="0">
+              <ParameterList>
+                <Parameter name="ParaList" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Limit-Max" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="Limit-Min" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="TimeList" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="Mode" wr_attr="3" valueType="unsigned int" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_Monitor" shortname="MC" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="MonitorNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="MonitorConfig" shortname="MP" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="ParaList" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="TimeList" wr_attr="3" valueType="string" len="16" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_MonitorCollector" shortname="MCC" objectType="Single" wr_attr="0">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="ServerUrl" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="TftpPort" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="MonitorNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="MonitorConfig" shortname="MCP" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="ParaList" wr_attr="3" valueType="string" len="4096" />
+                <Parameter name="TimeList" wr_attr="3" valueType="string" len="16" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_IPProtocolVersion" shortname="DevIPv6Ctrl" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Mode" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_Ping" shortname="PINGKEEP" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="PingNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="PingConfig" shortname="PINGCFG" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="Interface" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Host" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="NumberOfRepetitions" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="Timeout" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="DataBlockSize" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="DSCP" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="Interval" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="Stop" wr_attr="3" valueType="boolean" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_InformExtend" shortname="InfExd" objectType="Single" wr_attr="0">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_ZTE-COM_VoIPProtocolVersion" shortname="voipExt" objectType="Single" wr_attr="0">
+          <ParameterList>
+            <Parameter name="Mode" wr_attr="3" valueType="string" len="32" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_Cardmanage" shortname="CARDMAN" objectType="Single" wr_attr="0">
+          <ParameterList>
+            <Parameter name="CardNo" wr_attr="1" valueType="string" len="128"/>
+            <Parameter name="status" wr_attr="1" valueType="string" len="8"/>
+            <Parameter name="CardStatus" wr_attr="1" valueType="boolean" />
+          </ParameterList>
+        </Object>
+		<Object name="X_CMCC_LedControl" shortname="LEDCTL" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Switch" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+		<Object name="MemoryStatus" shortname="MEMSTAT" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Total" wr_attr="1" valueType="unsigned int" />
+			<Parameter name="Free" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+		<Object name="ProcessStatus" shortname="PRCSTAT" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="CPUUsage" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object> 
+    <Object name="X_CMCC_Mgt" shortname="XCCM" objectType="Single" wr_attr="0">
+      <ParameterList>
+        <Parameter name="MgtURL" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="Port" wr_attr="3" valueType="int" />
+        <Parameter name="Heartbeat" wr_attr="3" valueType="int" />
+        <Parameter name="Ability" wr_attr="3" valueType="int" />
+        <Parameter name="LocatePort" wr_attr="3" valueType="int" />
+        <Parameter name="Version" wr_attr="1" valueType="string" len="16" />
+      </ParameterList>
+    </Object>
+    <Object name="ManagementServer" shortname="MGT" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="URL" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="Username" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="Password" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="PeriodicInformEnable" wr_attr="3" valueType="boolean" />
+        <Parameter name="PeriodicInformInterval" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="PeriodicInformTime" wr_attr="3" valueType="dateTime" />
+        <Parameter name="ParameterKey" wr_attr="0" valueType="string" len="32" />
+        <Parameter name="ConnectionRequestURL" wr_attr="1" valueType="string" len="256" />
+        <Parameter name="ConnectionRequestUsername" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="ConnectionRequestPassword" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="UpgradesManaged" wr_attr="0" valueType="boolean" />
+        <Parameter name="KickURL" wr_attr="0" valueType="string" len="256" />
+      </ParameterList>
+	  <ObjectList>
+        <Object name="X_CMCC_JSON" shortname="JS" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="URL" wr_attr="0" valueType="string" len="256" />
+			<Parameter name="IP" wr_attr="3" valueType="string" len="256" />
+			<Parameter name="Port" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="X_CMCC_VXLAN" shortname="VXLAN" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="MaxNumberOfEntries" wr_attr="1" valueType="unsigned int"  />
+        <Parameter name="VXLANNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="VXLANConfig" shortname="VXLANC" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="TunnelKey" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="Enable" wr_attr="3" valueType="boolean"/>
+			<Parameter name="TunnelRemoteIp" wr_attr="3" valueType="string" len="64" />
+			<Parameter name="WorkMode" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="MaxMTUSize" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="IPAddress" wr_attr="3" valueType="string" len="64" />
+			<Parameter name="SubnetMask" wr_attr="3" valueType="string" len="32" />
+			<Parameter name="AddressingType" wr_attr="3" valueType="string" len="8" />
+			<Parameter name="NATEnabled" wr_attr="3" valueType="boolean"/>
+			<Parameter name="DNSServers_Master" wr_attr="3" valueType="string" len="64" />
+			<Parameter name="DNSServers_Slave" wr_attr="3" valueType="string" len="64" />
+			<Parameter name="DefaultGateway" wr_attr="3" valueType="string" len="32" />
+			<Parameter name="X_CMCC_VLANEnable" wr_attr="3" valueType="boolean" />
+			<Parameter name="X_CMCC_VLAN" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="X_CMCC_LanInterface" wr_attr="3" valueType="string" len="512"/>
+			<Parameter name="X_CMCC_WANInterface" wr_attr="3" valueType="string" len="512"/>
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="Time" shortname="SNTP" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="Enable" wr_attr="0" valueType="boolean" />
+        <Parameter name="NTPServer1" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="NTPServer2" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="NTPServer3" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="NTPServer4" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="NTPServer5" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="CurrentLocalTime" wr_attr="3" valueType="dateTime" />
+        <Parameter name="LocalTimeZone" wr_attr="3" valueType="string" len="16" />
+        <Parameter name="LocalTimeZoneName" wr_attr="1" valueType="string" len="64" />
+		<Parameter name="DaylightSavingsUsed" wr_attr="0" valueType="boolean" />
+        <Parameter name="X_CMCC_NTPServerType" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="X_CMCC_NTPInterval" wr_attr="3" valueType="unsigned int" />      
+      </ParameterList>
+    </Object>
+    <Object name="Layer3Forwarding" shortname="LF" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="DefaultConnectionService" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="ForwardNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="Forwarding" shortname="RT" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Status" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="Type" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="DestIPAddress" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="DestSubnetMask" wr_attr="3" valueType="string" len="16" />           
+            <Parameter name="GatewayIPAddress" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="Interface" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>    
+    <Object name="Layer2Bridging" shortname="L2B" objectType="Single" wr_attr="0">
+      <ParameterList>
+        <Parameter name="MaxBridgeEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="MaxFilterEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="MaxMarkingEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="BridgeNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="FilterNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="MarkingNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="AvailableInterfaceNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="Bridge" shortname="L2BBridge" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="BridgeKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="BridgeEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="BridgeStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="BridgeName" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="VLANID" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="Filter" shortname="L2BFilter" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="FilterKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="FilterEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="FilterStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="FilterBridgeReference" wr_attr="3" valueType="int" />
+            <Parameter name="ExclusivityOrder" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="FilterInterface" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="VLANIDFilter" wr_attr="3" valueType="int" />
+            <Parameter name="AdmitOnlyVLANTagged" wr_attr="3" valueType="boolean" />
+            <Parameter name="EthertypeFilterList" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="EthertypeFilterExclude" wr_attr="3" valueType="boolean" />
+            <Parameter name="SourceMACAddressFilterList" wr_attr="3" valueType="string" len="512" />
+            <Parameter name="SourceMACAddressFilterExclude" wr_attr="3" valueType="boolean" />
+            <Parameter name="DestMACAddressFilterList" wr_attr="3" valueType="string" len="512" />
+            <Parameter name="DestMACAddressFilterExclude" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="Marking" shortname="L2BMarking" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="MarkingKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="MarkingEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="MarkingStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="MarkingBridgeReference" wr_attr="3" valueType="int" />
+            <Parameter name="MarkingInterface" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="VLANIDUntag" wr_attr="3" valueType="boolean" />
+            <Parameter name="VLANIDMark" wr_attr="3" valueType="int" />
+            <Parameter name="EthernetPriorityMark" wr_attr="3" valueType="int" />
+            <Parameter name="EthernetPriorityOverride" wr_attr="3" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="AvailableInterface" shortname="L2BAvailIF" objectType="Multi" wr_attr="1">
+          <ParameterList>
+            <Parameter name="AvailableInterfaceKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="InterfaceType" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="InterfaceReference" wr_attr="1" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="QueueManagement" shortname="QOS" objectType="Single" wr_attr="0">
+      <ParameterList>
+        <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+        <Parameter name="Mode" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="MaxClassificationEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="QPEnable" wr_attr="3" valueType="boolean" />
+        <Parameter name="QPAlgorithmName" wr_attr="3" valueType="string" len="16" />
+        <Parameter name="MaxPolicerEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="QQEnable" wr_attr="3" valueType="boolean" />
+        <Parameter name="QQAlgorithmName" wr_attr="3" valueType="string" len="16" />
+        <Parameter name="QQBorrowEnable" wr_attr="3" valueType="boolean" />
+        <Parameter name="QQRate" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="MaxQueueEntries" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="DSCPRemarkEnable" wr_attr="3" valueType="boolean" />
+        <Parameter name="VlanprioRemarkEnable" wr_attr="3" valueType="boolean" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="Classification" shortname="QC" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="ClassificationKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="ClassificationEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="ClassificationStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="ClassificationOrder" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="ClassInterface" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="ClassInterfaceMax" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="ClassInterfaceMin" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="EthernetPriorityCheck" wr_attr="3" valueType="int" />
+            <Parameter name="EthernetPriorityCheckMax" wr_attr="3" valueType="int" />
+            <Parameter name="EthernetPriorityCheckMin" wr_attr="3" valueType="int" />
+            <Parameter name="VLANIDCheck" wr_attr="3" valueType="int" />
+            <Parameter name="VLANIDCheckMax" wr_attr="3" valueType="int" />
+            <Parameter name="VLANIDCheckMin" wr_attr="3" valueType="int" />
+            <Parameter name="Ethertype" wr_attr="3" valueType="int" />
+            <Parameter name="DestMACAddress" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="DestMACMask" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="DestMACAddressMax" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="DestMACAddressMin" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="SourceMACAddress" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="SourceMACMask" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="SourceMACAddressMax" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="SourceMACAddressMin" wr_attr="3" valueType="string" len="17" />
+            <Parameter name="IPLength" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="IPLengthMax" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="IPLengthMin" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="DSCPCheck" wr_attr="3" valueType="int" />
+            <Parameter name="DSCPCheckMax" wr_attr="3" valueType="int" />
+            <Parameter name="DSCPCheckMin" wr_attr="3" valueType="int" />
+            <Parameter name="TOSCheck" wr_attr="3" valueType="int" />
+            <Parameter name="TOSCheckMax" wr_attr="3" valueType="int" />
+            <Parameter name="TOSCheckMin" wr_attr="3" valueType="int" />
+            <Parameter name="DestIP" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="DestMask" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="DestIPMax" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="DestIPMin" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="SourceIP" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="SourceMask" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="SourceIPMax" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="SourceIPMin" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="Protocol" wr_attr="3" valueType="int" />
+            <Parameter name="SourcePort" wr_attr="3" valueType="int" />
+            <Parameter name="SourcePortMax" wr_attr="3" valueType="int" />
+            <Parameter name="SourcePortMin" wr_attr="3" valueType="int" />
+            <Parameter name="DestPort" wr_attr="3" valueType="int" />
+            <Parameter name="DestPortMax" wr_attr="3" valueType="int" />
+            <Parameter name="DestPortMin" wr_attr="3" valueType="int" />
+            <Parameter name="RTPEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="EthernetPriorityMark" wr_attr="3" valueType="int" />
+            <Parameter name="DSCPMark" wr_attr="3" valueType="int" />
+            <Parameter name="ClassPolicer" wr_attr="3" valueType="int" />
+            <Parameter name="ClassQueue" wr_attr="3" valueType="int" />
+          </ParameterList>
+        </Object>
+        <Object name="Policer" shortname="QP" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="PolicerKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="PolicerNum" wr_attr="3" valueType="int" />
+            <Parameter name="PolicerEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="PolicerStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="PolicerDev" wr_attr="3" valueType="string" len="256" />
+            <Parameter name="CommittedRate" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="Queue" shortname="QQ" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="QueueKey" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="QueueNum" wr_attr="3" valueType="int" />
+            <Parameter name="QueueEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="QueueStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="QueueBufferLength" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="QueueWeight" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="IPPingDiagnostics" shortname="IPD" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="32" />
+        <Parameter name="Interface" wr_attr="3" valueType="string" len="256"/>
+        <Parameter name="Host" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="NumberOfRepetitions" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Timeout" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="DataBlockSize" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="DSCP" wr_attr="3" valueType="unsigned int"/>
+        <Parameter name="SuccessCount" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="FailureCount" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="AverageResponseTime" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="MinimumResponseTime" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="MaximumResponseTime" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+    </Object>
+    <Object name="LANDevice" shortname="LD" objectType="Multi" wr_attr="1">
+      <ObjectList>
+        <Object name="LANHostConfigManagement" shortname="HostCfg" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="DHCPServerConfigurable" wr_attr="0" valueType="boolean" isImit="1" defVal="1" />
+            <Parameter name="DHCPServerEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="DHCPRelay" wr_attr="0" valueType="boolean" />
+            <Parameter name="MinAddress" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="MaxAddress" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="ReservedAddresses" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="SubnetMask" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="DNSServers" wr_attr="0" valueType="string" len="64" />
+            <Parameter name="DomainName" wr_attr="0" valueType="string" len="64" />
+            <Parameter name="IPRouters" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="DHCPLeaseTime" wr_attr="3" valueType="int" />
+            <Parameter name="UseAllocatedWAN" wr_attr="0" valueType="string" len="32" />
+            <Parameter name="AssociatedConnection" wr_attr="0" valueType="string" len="256" />
+            <Parameter name="PassthroughLease" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="PassthroughMACAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="AllowedMACAddresses" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="IPInterfaceNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="X_CMCC_OPTION60Enable" wr_attr="0" valueType="boolean" />
+            <Parameter name="X_CMCC_OPTION125Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="X_CMCC_OPTION16Enable" wr_attr="0" valueType="boolean" />
+            <Parameter name="X_CMCC_OPTION17Enable" wr_attr="0" valueType="boolean" />
+            <Parameter name="X_CMCC_STB-MinAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_STB-MaxAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Phone-MinAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Phone-MaxAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Camera-MinAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Camera-MaxAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Computer-MinAddress" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="X_CMCC_Computer-MaxAddress" wr_attr="0" valueType="string" len="16" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="IPInterface" shortname="LAND" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                <Parameter name="IPInterfaceIPAddress" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="IPInterfaceSubnetMask" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="IPInterfaceAddressingType" wr_attr="3" valueType="string" len="16" />
+              </ParameterList>
+              <ObjectList> 
+                <Object name="X_CMCC_IPv6Address" shortname="V6" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="LocalAddress" wr_attr="3" valueType="string" len="64" />
+                  </ParameterList>
+                </Object>
+              </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_IPv6Config" shortname="IPv6Config" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="DomainName" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="IPv6DNSConfigType" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="IPv6DNSWANConnection" wr_attr="3" valueType="string" len="128" />
+            <Parameter name="IPv6DNSServers" wr_attr="3" valueType="string" len="128" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="PrefixInformation" shortname="PrefixLan" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="Mode" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="DelegatedWanConnection" wr_attr="3" valueType="string" len="128" />
+                <Parameter name="Prefix" wr_attr="3" valueType="string" len="128" />
+                <Parameter name="PreferredLifeTime" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="ValidLifeTime" wr_attr="3" valueType="unsigned int" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_DHCPv6Server" shortname="Dhcp6sCfg" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="MinAddress" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="MaxAddress" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="PreferredLifeTime" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="ValidLifeTime" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_RouterAdvertisement" shortname="RACFG" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="MaxRtrAdvInterval" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="MinRtrAdvInterval" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="AdvManagedFlag" wr_attr="3" valueType="boolean" />
+            <Parameter name="AdvOtherConfigFlag" wr_attr="3" valueType="boolean" />
+         </ParameterList>
+        </Object>
+        <Object name="X_CMCC_LoopbackDetection" shortname="LoopBack" objectType="Single" wr_attr="3">
+          <ParameterList>
+          <Parameter name="LoopbackEnable" wr_attr="3" valueType="boolean" />
+	      <Parameter name="LoopExistPeriod" wr_attr="3" valueType="unsigned int" />
+	      <Parameter name="LoopCancelPeriod" wr_attr="3" valueType="unsigned int" />
+		  <Parameter name="VlanTag" wr_attr="3" valueType="string" len="1024" />
+		  <Parameter name="EthernetType" wr_attr="3" valueType="string" len="32" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_DataSpeedLimit" shortname="FlowRL" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="SpeedLimitMode_UP" wr_attr="3" valueType="int" />
+            <Parameter name="InterfaceLimit_UP" wr_attr="3"  valueType="string" len="128" />
+            <Parameter name="VlanTagLimit_UP" wr_attr="3"  valueType="string" len="256" />
+            <Parameter name="IPLimit_UP" wr_attr="3"  valueType="string" len="512" />
+            <Parameter name="SpeedLimitMode_DOWN" wr_attr="0" valueType="int" />
+            <Parameter name="InterfaceLimit_DOWN" wr_attr="0"  valueType="string" len="128" />
+            <Parameter name="VlanTagLimit_DOWN" wr_attr="0"  valueType="string" len="256" />
+            <Parameter name="IPLimit_DOWN" wr_attr="0"  valueType="string" len="512" />
+         </ParameterList>
+        </Object>
+        <Object name="X_CMCC_DataSpeedLimitDown" shortname="FlowRLDW" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="SpeedLimitMode_DOWN" wr_attr="3" valueType="int" />
+            <Parameter name="InterfaceLimit_DOWN" wr_attr="3"  valueType="string" len="128" />
+            <Parameter name="VlanTagLimit_DOWN" wr_attr="3"  valueType="string" len="256" />
+            <Parameter name="IPLimit_DOWN" wr_attr="3"  valueType="string" len="512" />
+         </ParameterList>
+        </Object>
+        <Object name="LANEthernetInterfaceConfig" shortname="ETH" objectType="Multi" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="X_CMCC_Mode" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="X_CMCC_VLAN" wr_attr="0" valueType="string" len="256" />
+            <Parameter name="Status" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="MACAddress" wr_attr="1" valueType="string" len="17" />
+			<Parameter name="X_CMCC_MACAddressNum" wr_attr="0" valueType="string" len="16" />
+            <Parameter name="MaxBitRate" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="TheoryMaxBitRate" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="DuplexMode" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="X_CMCC_EtherTypeFilter" wr_attr="0" valueType="string" len="32" />
+            <Parameter name="X_CMCC_DetectionStatus" wr_attr="1" valueType="unsigned int" />
+ 
+      </ParameterList>
+          <ObjectList>
+            <Object name="Stats" shortname="STATS" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="BytesSent" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="BytesReceived" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="PacketsSent" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="PacketsReceived" wr_attr="1" valueType="unsigned int" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="WLANConfiguration" shortname="WLAN" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Status" wr_attr="1" valueType="string" len="16" />
+			<Parameter name="Name" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="BSSID" wr_attr="1" valueType="string" len="16" />
+		    <Parameter name="MaxBitRate" wr_attr="0" valueType="string" len="4" />
+            <Parameter name="BandWidth" wr_attr="0" valueType="string" len="6" />
+            <Parameter name="Channel" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="ExternelChannel" wr_attr="0" valueType="string" len="6" />
+			<Parameter name="AutoChannelEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="ChannelsInUse" wr_attr="1" valueType="string" len="1024" />
+            <Parameter name="SSID" wr_attr="3" valueType="string" len="32" />
+			<Parameter name="SSIDAdvertisementEnabled" wr_attr="3" valueType="boolean" />
+            <Parameter name="BeaconType" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="MACAddressControlEnabled" wr_attr="0" valueType="boolean" isImit="1" defVal="false" />
+            <Parameter name="Standard" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="WEPKeyIndex" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+            <Parameter name="WEPEncryptionLevel" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="BasicEncryptionModes" wr_attr="3" valueType="string" len="31" />
+            <Parameter name="BasicAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+            <Parameter name="WPAEncryptionModes" wr_attr="3" valueType="string" len="31" />
+            <Parameter name="WPAAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+	        <Parameter name="IEEE11iEncryptionModes" wr_attr="3" valueType="string" len="31" />
+            <Parameter name="IEEE11iAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+            <Parameter name="PossibleChannels" wr_attr="0" valueType="string" len="1024" />            
+            <Parameter name="BasicDataTransmitRates" wr_attr="0" valueType="string" len="256" />
+            <Parameter name="OperationalDataTransmitRates" wr_attr="0" valueType="string" len="256" />
+            <Parameter name="PossibleDataTransmitRates" wr_attr="0" valueType="string" len="256" />
+            <Parameter name="InsecureOOBAccessEnabled" wr_attr="0"  valueType="boolean" isImit="1" defVal="false"  />
+	        <Parameter name="X_CMCC_SSIDHide" wr_attr="0" valueType="boolean" />
+            <Parameter name="X_CMCC_Powerlevel" wr_attr="0" valueType="unsigned int"/>
+            <Parameter name="X_CMCC_APModuleEnable" wr_attr="0" valueType="boolean" />
+            <Parameter name="X_CMCC_RFBand" wr_attr="3" valueType="unsigned int"/>
+            <Parameter name="X_CMCC_ChannelWidth" wr_attr="3" valueType="unsigned int"/>
+            <Parameter name="X_CMCC_GuardInterval" wr_attr="3" valueType="unsigned int"/>
+            <Parameter name="X_CMCC_RetryTimeout" wr_attr="3" valueType="unsigned int"/>
+	        <Parameter name="RadioEnabled" wr_attr="0" valueType="boolean" />
+	        <Parameter name="WMMSupported" wr_attr="1" valueType="boolean" isImit="1" defVal="TRUE"/>
+            <Parameter name="WMMEnable" wr_attr="3" valueType="boolean" />     
+            <Parameter name="X_CMCC_PowerValue" wr_attr="0" valueType="unsigned int" isImit="1" defVal="20" />
+            <Parameter name="X_CMCC_WPSKeyWord" wr_attr="0" valueType="unsigned int" isImit="1" defVal="128" />
+            <Parameter name="AutoRateFallBackEnabled" wr_attr="0" valueType="boolean" />
+            <Parameter name="LocationDescription" wr_attr="0" valueType="string" len="4096" isImit="1" />
+            <Parameter name="RegulatoryDomain" wr_attr="0" valueType="string" len="3" />
+            <Parameter name="TotalPSKFailures" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="TotalIntegrityFailures" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="DeviceOperationMode" wr_attr="0" valueType="string" len="31" />
+            <Parameter name="DistanceFromRoot" wr_attr="0" valueType="unsigned int" isImit="1" />
+            <Parameter name="PeerBSSID" wr_attr="0" valueType="string" len="16" isImit="1" />
+            <Parameter name="AuthenticationServiceMode" wr_attr="0" valueType="string" len="32" isImit="1" />
+			<Parameter name="TransmitPower" wr_attr="3" valueType="unsigned int"/>
+			<Parameter name="X_CMCC_APModuleEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="TotalBytesSent" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalBytesReceived" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalPacketsSent" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalPacketsReceived" wr_attr="1" valueType="unsigned int" />
+			<Parameter name="X_CMCC_DetectionStatus" wr_attr="1" valueType="unsigned int" />
+	        <Parameter name="TotalAssociations" wr_attr="3" valueType="unsigned int" />
+	        <Parameter name="X_CMCC_AssociateNum" wr_attr="0" valueType="unsigned int" />            
+            <Parameter name="MaxUserNum" wr_attr="0" valueType="unsigned int" />    
+            <Parameter name="IsolationEnable" wr_attr="0" valueType="boolean" />  
+            <Parameter name="BeaconAdvertisementEnabled" wr_attr="0" valueType="boolean" isImit="1" defVal="false" />      
+            <Parameter name="X_CMCC_Mode" wr_attr="0" valueType="unsigned int" />
+            <Parameter name="X_CMCC_VLAN" wr_attr="0" valueType="string" len="64" />
+	        <Parameter name="X_CMCC_EtherTypeFilter" wr_attr="0" valueType="string" len="32" />
+          </ParameterList>
+          <ObjectList>
+			<Object name="WPS" shortname="WPS" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                <Parameter name="X_CMCC_WPSRegistrationState" wr_attr="3" valueType="string" len="64" />
+              </ParameterList>
+            </Object>
+            <Object name="AssociatedDevice" shortname="AD" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="AssociatedDeviceMACAddress" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="AssociatedDeviceIPAddress" wr_attr="1" valueType="string" len="64" />
+                <Parameter name="AssociatedDeviceAuthenticationState" wr_attr="1" valueType="boolean" />
+                <Parameter name="LastRequestedUnicastCipher" wr_attr="0" valueType="string" len="256" />
+                <Parameter name="LastRequestedMulticastCipher" wr_attr="0" valueType="string" len="256" />
+                <Parameter name="LastPMKId" wr_attr="0" valueType="string" len="256" />
+              </ParameterList>
+            </Object>
+            <Object name="PreSharedKey" shortname="PSK" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="PreSharedKey" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+		<Parameter name="AssociatedDeviceMACAddress" wr_attr="0" valueType="string" len="16" />
+              </ParameterList>
+            </Object>
+            <Object name="WEPKey" shortname="WEP" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="WEPKey" wr_attr="3" valueType="string" len="128" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="Hosts" shortname="Hosts" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="HostNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="Host" shortname="HI" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="IPAddress" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="AddressSource" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="LeaseTimeRemaining" wr_attr="1" valueType="int" />
+                <Parameter name="MACAddress" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="HostName" wr_attr="1" valueType="string" len="64" />
+                <Parameter name="InterfaceType" wr_attr="1" valueType="string" len="16"/>
+                <Parameter name="Active" wr_attr="1" valueType="boolean"/>                
+                <Parameter name="Layer2Interface" wr_attr="1" valueType="string" len="256"/>
+              </ParameterList>
+			  <ObjectList>
+				<Object name="X_CMCC_Stats" shortname="HISTAT" objectType="Single" wr_attr="1">
+					<ParameterList>
+						<Parameter name="BytesSent" wr_attr="1" valueType="unsigned int" />
+						<Parameter name="BytesReceived" wr_attr="1" valueType="unsigned int" />
+					</ParameterList>
+				</Object>
+			  </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+		<Object name="X_CMCC_WLANShare" shortname="WIFISHARE" objectType="Multi" wr_attr="3">
+          <ParameterList>
+		    <Parameter name="SSIDIndex" wr_attr="1" valueType="unsigned int" isImit="1" defVal="2"/>
+			<Parameter name="PortIsolation" wr_attr="1" valueType="boolean" isImit="1" defVal="TRUE"/>
+			<Parameter name="WifiShareMaxClientNumber" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="STAIsolation" wr_attr="3" valueType="boolean" />
+			<Parameter name="EnableUserId" wr_attr="3" valueType="boolean" />
+			<Parameter name="UserId" wr_attr="3" valueType="string" len="32"/>
+         </ParameterList>
+        </Object>
+		<Object name="X_CMCC_WLANForGuest" shortname="WIFIGUEST" objectType="Multi" wr_attr="3">
+          <ParameterList>
+		    <Parameter name="SSIDIndex" wr_attr="3" valueType="unsigned int"/>
+			<Parameter name="Duration" wr_attr="3" valueType="unsigned int"/>
+			<Parameter name="PortIsolation" wr_attr="3" valueType="boolean"/>
+         </ParameterList>
+        </Object>
+		<Object name="X_CMCC_WLANSwitchTimerControl" shortname="WIFITIMERCTRL" objectType="Multi" wr_attr="3">
+          <ParameterList>
+		    <Parameter name="Active" wr_attr="3" valueType="unsigned int"/>
+			<Parameter name="Enable" wr_attr="3" valueType="unsigned int"/>
+			<Parameter name="Time" wr_attr="3" valueType="string" len="16"/>
+			<Parameter name="Weekday" wr_attr="3" valueType="string" len="16"/>
+         </ParameterList>
+        </Object>
+		<Object name="X_CMCC_HostCustomise" shortname="HOSTCUST" objectType="Multi" wr_attr="3">
+          <ParameterList>
+			<Parameter name="MACAddress" wr_attr="3" valueType="string" len="64"/>
+			<Parameter name="Name" wr_attr="3" valueType="string" len="64"/>
+         </ParameterList>
+        </Object>
+        <Object name="AutoResetConfig" shortname="AResetCfg" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Time" wr_attr="3" valueType="string" len="16" />
+            <Parameter name="Day" wr_attr="3" valueType="string" len="64" />
+            <Parameter name="ForceActive" wr_attr="3" valueType="boolean" />
+            <Parameter name="FlowRateThreshold" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="PreRebootTime" wr_attr="1" valueType="string" len="64" />
+          </ParameterList>
+        </Object>
+	  </ObjectList>
+    </Object>
+    <Object name="WANDevice" shortname="WD" objectType="Multi" wr_attr="1">
+      <ParameterList>
+        <Parameter name="WANConnectionNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+	<Parameter name="X_CMCC_WANIndex" wr_attr="0" valueType="string" len="512" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="WANCommonInterfaceConfig" shortname="WDCommCfg" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="EnabledForInternet" wr_attr="3" valueType="boolean" />
+            <Parameter name="WANAccessType" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="Layer1UpstreamMaxBitRate" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="Layer1DownstreamMaxBitRate" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="PhysicalLinkStatus" wr_attr="1" valueType="string" len="16" />
+            <Parameter name="TotalBytesSent" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalBytesReceived" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalPacketsSent" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="TotalPacketsReceived" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="MaximumActiveConnections" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="NumberOfActiveConnections" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="Connection" shortname="CONN" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="ActiveConnectionDeviceContainer" wr_attr="1" valueType="string" len="256" />
+                <Parameter name="ActiveConnectionServiceID" wr_attr="1" valueType="string" len="256" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="WANConnectionDevice" shortname="WCD" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="WANIPConnectionNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="WANPPPConnectionNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="WANIPConnection" shortname="WCIP" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                <Parameter name="ConnectionStatus" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="PossibleConnectionTypes" wr_attr="0" valueType="string" len="128" />
+                <Parameter name="ConnectionType" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="Name" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Uptime" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="LastConnectionError" wr_attr="1" valueType="string" len="16" isImit="1" defVal="ERROR_NONE"/>
+                <Parameter name="AutoDisconnectTime" wr_attr="0" valueType="unsigned int" isImit="1" defVal="0" />
+                <Parameter name="IdleDisconnectTime" wr_attr="0" valueType="unsigned int" isImit="1" defVal="0" />
+                <Parameter name="WarnDisconnectDelay" wr_attr="0" valueType="unsigned int" isImit="1" defVal="0" />
+                <Parameter name="RSIPAvailable" wr_attr="0" valueType="boolean" isImit="1" defVal="0" />
+                <Parameter name="NATEnabled" wr_attr="3" valueType="boolean" />
+                <Parameter name="AddressingType" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="ExternalIPAddress" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="SubnetMask" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="DefaultGateway" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="DNSEnabled" wr_attr="3" valueType="boolean" isImit="1" defVal="TRUE"/>
+                <Parameter name="DNSOverrideAllowed" wr_attr="0" valueType="boolean" isImit="1" defVal="1" />
+                <Parameter name="DNSServers" wr_attr="3" valueType="string" len="48" />
+                <Parameter name="MaxMTUSize" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="MACAddress" wr_attr="3" valueType="string" len="17" />
+                <Parameter name="MACAddressOverride" wr_attr="0" valueType="boolean" isImit="1" defVal="0" />
+                <Parameter name="ConnectionTrigger" wr_attr="0" valueType="string" len="16" isImit="1" defVal="AlwaysOn"/>
+                <Parameter name="RouteProtocolRx" wr_attr="0" valueType="string" len="16" isImit="1" defVal="Off"/>
+                <Parameter name="ShapingRate" wr_attr="0" valueType="int" isImit="1" />
+                <Parameter name="ShapingBurstSize" wr_attr="0" valueType="unsigned int" isImit="1" />
+                <Parameter name="PortMappingNumberOfEntries" wr_attr="0" valueType="int" />  
+                <Parameter name="X_CMCC_ServiceList" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_LanInterface" wr_attr="3" valueType="string" len="1024" />
+                <Parameter name="X_CMCC_LanInterface-DHCPEnable" wr_attr="3" valueType="boolean" />
+                <Parameter name="X_CMCC_MulticastVlan" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_VLANMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_VLANIDMark" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_802-1pMark" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_IPMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_IPv6ConnStatus" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6IPAddressOrigin" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6IPAddress" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6IPAddressAlias" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6DNSServers" wr_attr="3" valueType="string" len="128" />
+                <Parameter name="X_CMCC_IPv6PrefixDelegationEnabled" wr_attr="3" valueType="boolean" />
+                <Parameter name="X_CMCC_IPv6PrefixAlias" wr_attr="1" valueType="string" len="64" />
+                <Parameter name="X_CMCC_IPv6PrefixOrigin" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6Prefix" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_IPv6PrefixPltime" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="X_CMCC_IPv6PrefixVltime" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="X_CMCC_DefaultIPv6Gateway" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6DomainName" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_Dslite_Enable" wr_attr="3" valueType="boolean"  />
+                <Parameter name="X_CMCC_AftrMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_Aftr" wr_attr="3" valueType="string" len="64" />			
+				<Parameter name="X_CMCC_NPTv6Enable" wr_attr="3" valueType="boolean" />
+              </ParameterList>
+              <ObjectList>
+                <Object name="PortMapping" shortname="FWPM" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="PortMappingEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="PortMappingLeaseDuration" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RemoteHost" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="ExternalPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="InternalPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="PortMappingProtocol" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="InternalClient" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="PortMappingDescription" wr_attr="3" valueType="string" len="256" />
+                  </ParameterList>
+                </Object>
+                <Object name="X_CMCC_DDNSConfiguration" shortname="DDNS" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="DDNSCfgEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="DDNSProvider" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSUsername" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSPassword" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="ServicePort" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSDomainName" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSHostName" wr_attr="3" valueType="string" len="256" />
+                  </ParameterList>
+                </Object>
+                <Object name="X_CMCC_DHCPOPTION60" shortname="E8OPT60S" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="Type" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="Value" wr_attr="3" valueType="string" len="512" />
+                    <Parameter name="ValueMode" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="Account" wr_attr="0" valueType="string" len="128" />
+                    <Parameter name="Password" wr_attr="0" valueType="string" len="128" />
+                  </ParameterList>
+                </Object>
+                <Object name="X_CMCC_DHCPOPTION125" shortname="E8OPT125S" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+		    <Parameter name="Type" wr_attr="3" valueType="unsigned int" />
+		    <Parameter name="Subopt-code" wr_attr="3" valueType="unsigned int" />
+		    <Parameter name="Sub-option-data" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="Value" wr_attr="3" valueType="string" len="128" />
+                  </ParameterList>
+                </Object>
+		<Object name="X_CMCC_DHCPOPTION16" shortname="E8OPT16S" objectType="Multi" wr_attr="0">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="Type" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="Value" wr_attr="3" valueType="string" len="512" />
+                    <Parameter name="ValueMode" wr_attr="3" valueType="unsigned int" />
+                  </ParameterList>
+                </Object>
+		<Object name="X_CMCC_DHCPOPTION17" shortname="E8OPT17S" objectType="Multi" wr_attr="0">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="Type" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="Subopt-code" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="Sub-option-data" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="Value" wr_attr="3" valueType="string" len="128" />
+                  </ParameterList>
+                </Object>
+              </ObjectList>
+            </Object>
+            <Object name="WANPPPConnection" shortname="WCPPP" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                <Parameter name="ConnectionStatus" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="PossibleConnectionTypes" wr_attr="1" valueType="string" len="128" />
+                <Parameter name="ConnectionType" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="Name" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Uptime" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="LastConnectionError" wr_attr="1" valueType="string" len="64" />
+				<Parameter name="AutoDisconnectTime" wr_attr="0" valueType="unsigned int" isImit="1" defVal="0" />
+				<Parameter name="IdleDisconnectTime" wr_attr="0" valueType="unsigned int" />
+				<Parameter name="WarnDisconnectDelay" wr_attr="0" valueType="unsigned int" isImit="1" defVal="0" />
+				<Parameter name="RSIPAvailable" wr_attr="0" valueType="boolean" isImit="1" defVal="0" />
+                <Parameter name="NATEnabled" wr_attr="3" valueType="boolean" />
+                <Parameter name="Username" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="Password" wr_attr="2" valueType="string" len="64" />
+                <Parameter name="PPPEncryptionProtocol" wr_attr="0" valueType="string" len="16" />
+                <Parameter name="PPPCompressionProtocol" wr_attr="0" valueType="string" len="16" />
+                <Parameter name="PPPAuthenticationProtocol" wr_attr="0" valueType="string" len="16" />
+                <Parameter name="ExternalIPAddress" wr_attr="1" valueType="string" len="16" />
+                <Parameter name="RemoteIPAddress" wr_attr="0" valueType="string" len="16" />
+                <Parameter name="MaxMRUSize" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="CurrentMRUSize" wr_attr="0" valueType="unsigned int" />
+                <Parameter name="DNSEnabled" wr_attr="3" valueType="boolean" isImit="1" defVal="TRUE" />
+                <Parameter name="DNSOverrideAllowed" wr_attr="0" valueType="boolean" isImit="1" defVal="0" />
+                <Parameter name="DNSServers" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="MACAddress" wr_attr="3" valueType="string" len="17" />
+                <Parameter name="MACAddressOverride" wr_attr="0" valueType="boolean" isImit="1" defVal="0" />
+                <Parameter name="TransportType" wr_attr="0" valueType="string" len="16" />
+                <Parameter name="PPPoEACName" wr_attr="0" valueType="string" len="256" />
+                <Parameter name="PPPoEServiceName" wr_attr="0" valueType="string" len="256" />
+                <Parameter name="ConnectionTrigger" wr_attr="3" valueType="string" len="16" />
+                <Parameter name="RouteProtocolRx" wr_attr="0" valueType="string" len="16" isImit="1" defVal="Off" />
+                <Parameter name="PPPLCPEcho" wr_attr="0" valueType="unsigned int" />
+                <Parameter name="PPPLCPEchoRetry" wr_attr="0" valueType="unsigned int" />
+                <Parameter name="X_CMCC_ProxyEnable" wr_attr="0" valueType="boolean" />
+                <Parameter name="X_CMCC_MAXUser" wr_attr="0" valueType="unsigned int" />                
+                <Parameter name="X_CMCC_ServiceList" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="PortMappingNumberOfEntries" wr_attr="0" valueType="unsigned int" />
+                <Parameter name="X_CMCC_LanInterface" wr_attr="3" valueType="string" len="1024" />
+                <Parameter name="X_CMCC_LanInterface-DHCPEnable" wr_attr="3" valueType="boolean" />
+                <Parameter name="X_CMCC_MulticastVlan" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_VLANMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_VLANIDMark" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_802-1pMark" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_IPMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_IPv6ConnStatus" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6IPAddressOrigin" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6IPAddress" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6IPAddressAlias" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6DNSServers" wr_attr="3" valueType="string" len="128" />
+                <Parameter name="X_CMCC_IPv6PrefixDelegationEnabled" wr_attr="3" valueType="boolean" />
+                <Parameter name="X_CMCC_IPv6PrefixAlias" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_IPv6PrefixOrigin" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="X_CMCC_IPv6Prefix" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_IPv6PrefixPltime" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="X_CMCC_IPv6PrefixVltime" wr_attr="3" valueType="unsigned int" />
+                <Parameter name="X_CMCC_DefaultIPv6Gateway" wr_attr="3" valueType="string" len="40" />
+                <Parameter name="X_CMCC_IPv6DomainName" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="X_CMCC_Dslite_Enable" wr_attr="3" valueType="boolean"  />
+                <Parameter name="X_CMCC_AftrMode" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_Aftr" wr_attr="3" valueType="string" len="64" />
+				<Parameter name="X_CMCC_NPTv6Enable" wr_attr="3" valueType="boolean" />
+              </ParameterList>
+              <ObjectList>
+                <Object name="PortMapping" shortname="FWPM" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="PortMappingEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="PortMappingLeaseDuration" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RemoteHost" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="ExternalPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="InternalPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="PortMappingProtocol" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="InternalClient" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="PortMappingDescription" wr_attr="3" valueType="string" len="256" />
+                  </ParameterList>
+                </Object>
+                <Object name="X_CMCC_DDNSConfiguration" shortname="DDNS" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="DDNSCfgEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="DDNSProvider" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSUsername" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSPassword" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="ServicePort" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSDomainName" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="DDNSHostName" wr_attr="3" valueType="string" len="256" />
+                  </ParameterList>
+                </Object>
+                <Object name="Stats" shortname="PPPSTATS" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="X_CMCC_Reconnection" wr_attr="1" valueType="unsigned int" />
+                  </ParameterList>
+                </Object>				
+              </ObjectList>
+            </Object>
+        </ObjectList>
+      </Object>
+	  <Object name="X_CMCC_GponInterfaceConfig" shortname="WANCFG" objectType="Single" wr_attr="1" ponType="GPON">
+        <ParameterList>
+          <Parameter name="Status" wr_attr="1" valueType="string" len="32" />
+          <Parameter name="TXPower" wr_attr="1" valueType="int" />
+          <Parameter name="RXPower" wr_attr="1" valueType="int" />
+          <Parameter name="TransceiverTemperature" wr_attr="1" valueType="int" />
+          <Parameter name="SupplyVottage" wr_attr="1" valueType="int" />
+          <Parameter name="BiasCurrent" wr_attr="1" valueType="int" />
+        </ParameterList>
+        <ObjectList>
+          <Object name="Stats" shortname="WANSTA" objectType="Single" wr_attr="1">
+            <ParameterList>
+              <Parameter name="BytesSent" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="BytesReceived" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="PacketsSent" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="PacketsReceived" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SUnicastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RUnicastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SMulticastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RMulticastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SBroadcastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RBroadcastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="FECError" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="HECError" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="DropPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SpausePackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RpausePackets" wr_attr="1" valueType="unsigned int" />
+            </ParameterList>
+          </Object>
+        </ObjectList>
+      </Object>
+      <Object name="X_CMCC_EponInterfaceConfig" shortname="WANCFG" objectType="Single" wr_attr="1" ponType="EPON">
+        <ParameterList>
+          <Parameter name="Status" wr_attr="1" valueType="string" len="32" />
+          <Parameter name="TXPower" wr_attr="1" valueType="int" />
+          <Parameter name="RXPower" wr_attr="1" valueType="int" />
+          <Parameter name="TransceiverTemperature" wr_attr="1" valueType="int" />
+          <Parameter name="SupplyVottage" wr_attr="1" valueType="int" />
+          <Parameter name="BiasCurrent" wr_attr="1" valueType="int" />
+        </ParameterList>
+        <ObjectList>
+          <Object name="Stats" shortname="WANSTA" objectType="Single" wr_attr="1">
+            <ParameterList>
+              <Parameter name="BytesSent" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="BytesReceived" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="PacketsSent" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="PacketsReceived" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SUnicastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RUnicastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SMulticastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RMulticastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SBroadcastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RBroadcastPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="FECError" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="HECError" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="DropPackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="SpausePackets" wr_attr="1" valueType="unsigned int" />
+              <Parameter name="RpausePackets" wr_attr="1" valueType="unsigned int" />
+            </ParameterList>
+          </Object>
+        </ObjectList>
+      </Object>
+    </ObjectList>
+    </Object>
+    <Object name="Services" shortname="SV" objectType="Single" wr_attr="1">
+      <ObjectList>
+        <Object name="VoiceService" shortname="VS" objectType="Multi" wr_attr="1">
+          <ObjectList>                                        
+            <Object name="PhyInterface" shortname="VY" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="InterfaceID" wr_attr="3" valueType="unsigned int" />
+              </ParameterList>
+              <ObjectList>
+                <Object name="Tests" shortname="PT" objectType="Single" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="TestState" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="TestSelector" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="PhoneConnectivity" wr_attr="1" valueType="boolean" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="X_CMCC_SimulateTest" shortname="PM" objectType="Single" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="TestType" wr_attr="3" valueType="string" len="16" />
+                        <Parameter name="CalledNumber" wr_attr="3" valueType="string" len="32" />
+                        <Parameter name="DailDTMFConfirmEnable" wr_attr="3" valueType="boolean" />
+                        <Parameter name="DailDTMFConfirmNumber" wr_attr="3" valueType="string" len="32" />
+                        <Parameter name="DailDTMFConfirmResult" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="Status" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="Conclusion" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="CallerFailReason" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="CalledFailReason" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="FailedResponseCode" wr_attr="1" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+                <Object name="X_CMCC_Stats" shortname="YS" objectType="Single" wr_attr="1">
+                  <ParameterList>
+						<Parameter name="ResetStatistics" wr_attr="3" valueType="boolean" />
+                        <Parameter name="FlashLowMinTime" wr_attr="3" valueType="unsigned int" />
+						<Parameter name="FlashLowMaxTime" wr_attr="3" valueType="unsigned int" />
+                        <Parameter name="PortVoltage" wr_attr="0" valueType="unsigned int" />
+                        <Parameter name="PortCurrent" wr_attr="0" valueType="unsigned int" />
+                        <Parameter name="RingVoltage" wr_attr="0" valueType="unsigned int" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="PoorQualityList" shortname="QL" objectType="Multi" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="StatTime" wr_attr="1" valueType="dateTime" />
+                        <Parameter name="TxPackets" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="RxPackets" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="MeanDelay" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="MeanJitter" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="FractionLoss" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="LocalIPAddress" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="LocalUDPPort" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="FarEndIPAddress" wr_attr="1" valueType="string" len="16" />
+                        <Parameter name="FarEndUDPPort" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="MosLq" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="Codec" wr_attr="1" valueType="string" len="16" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+              </ObjectList>
+            </Object>
+            <Object name="Capabilities" shortname="VC" objectType="Single" wr_attr="1">
+            <ParameterList>
+                <Parameter name="DigitMap" wr_attr="1" valueType="boolean" />
+                <Parameter name="X_CMCC_Heartbeat" wr_attr="1" valueType="boolean" />
+                <Parameter name="SignalingProtocols" wr_attr="1" valueType="string" len="256" />
+            </ParameterList>
+              <ObjectList>
+                <Object name="Codecs" shortname="VCC" objectType="Multi" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="EntryID" wr_attr="1" valueType="int" />
+                    <Parameter name="Codec" wr_attr="1" valueType="string" len="64" />
+                    <Parameter name="PacketizationPeriod" wr_attr="1" valueType="string" len="64" />
+                  </ParameterList>
+                </Object>
+              </ObjectList>
+            </Object> 
+            <Object name="VoiceProfile" shortname="VP" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                 <Parameter name="Enable" wr_attr="0" valueType="string" len="16"/>
+                 <Parameter name="Name" wr_attr="0" valueType="string" len="64" />
+                 <Parameter name="DTMFMethod" wr_attr="0" valueType="string" len="64" />
+                <Parameter name="X_CMCC_ServerType" wr_attr="3" valueType="int" />
+                <Parameter name="ExactDigitMap" wr_attr="3" valueType="string" len="1024" />
+                <Parameter name="DigitMapEnable" wr_attr="3" valueType="boolean" />
+                <Parameter name="DigitMap" wr_attr="3" valueType="string" len="4096" />
+                <Parameter name="X_CMCC_StartDigitTimer" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_InterDigitTimerShort" wr_attr="3" valueType="int" />                
+                <Parameter name="X_CMCC_InterDigitTimerLong" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_HangingReminderToneTimer" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_BusyToneTimer" wr_attr="3" valueType="int" />
+                <Parameter name="X_CMCC_NoAnswerTimer" wr_attr="3" valueType="int" />                
+                <Parameter name="CIDMode" wr_attr="0" valueType="string" len="16" />  
+              </ParameterList>
+              <ObjectList>
+                <Object name="SIP" shortname="PS" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="RegisterExpires" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RegisterRetryInterval" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="InboundAuth" wr_attr="0" valueType="string" len="16" />
+                    <Parameter name="SIPEventSubscribeNumberOfElements" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerT1" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerT2" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerT4" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerA" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerB" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerC" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerD" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerE" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerF" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerG" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerH" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerI" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerJ" wr_attr="0" valueType="unsigned int" />
+                    <Parameter name="TimerK" wr_attr="0" valueType="unsigned int" />               
+                    <Parameter name="ProxyServer" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="ProxyServerPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="ProxyServerTransport" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="X_CMCC_Standby-ProxyServer" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="X_CMCC_Standby-ProxyServerPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_Standby-ProxyServerTransport" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="RegistrarServer" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="RegistrarServerPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RegistrarServerTransport" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="X_CMCC_Standby-RegistrarServer" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="X_CMCC_Standby-RegistrarServerPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_Standby-RegistrarServerTransport" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="OutboundProxy" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="OutboundProxyPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_Standby-OutboundProxy" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="X_CMCC_Standby-OutboundProxyPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="UserAgentDomain" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="UserAgentPort" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="UserAgentTransport" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="VLANIDMark" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_802-1pMark" wr_attr="3" valueType="int" />
+                    <Parameter name="DSCPMark" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_HeartbeatSwitch" wr_attr="3" valueType="boolean" />
+                    <Parameter name="X_CMCC_HeartbeatCycle" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_HeartbeatCount" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_SessionUpdateTimer" wr_attr="3" valueType="int" />
+                    <Parameter name="EventSubscription" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="ImplicitRegistrationEnable" wr_attr="3" valueType="boolean" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="EventSubscribe" shortname="SE" objectType="Multi" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="Event" wr_attr="3" valueType="string" len="32" />
+                        <Parameter name="Notifier" wr_attr="3" valueType="string" len="256" />
+                        <Parameter name="NotifierPort" wr_attr="3" valueType="unsigned int" />
+                        <Parameter name="NotifierTransport" wr_attr="3" valueType="string" len="16" />
+                        <Parameter name="ExpireTime" wr_attr="3" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>                                 
+                </Object>
+                <Object name="X_CMCC_H248" shortname="VZ" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="MediaGatewayControler" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="MediaGatewayControlerPort" wr_attr="3" valueType="int" />
+                    <Parameter name="Standby-MediaGatewayControler" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="Standby-MediaGatewayControlerPort" wr_attr="3" valueType="int" />
+                    <Parameter name="MediaGatewayPort" wr_attr="3" valueType="int" />
+                    <Parameter name="MessageEncodingType" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="DeviceID" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="DeviceIDType" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="PhysicalTermIDConfigMethod" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="PhysicalTermIDPrefix" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="PhysicalTermIDAddLen" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="PhysicalTermID" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RTPPrefix" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="EphemeralTermIDAddLen" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="EphemeralTermIDUniform" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="EphemeralTermIDStart" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="ThreeHandShake" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="LongTimer" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="PendingTimerInit" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RetranIntervalTimer" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="MaxRetranCount" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="HeartbeatMode" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="HeartbeatCycle" wr_attr="3" valueType="int" />
+                    <Parameter name="HeartbeatCount" wr_attr="3" valueType="int" />
+                    <Parameter name="RegisterCycle" wr_attr="3" valueType="int" />
+                    <Parameter name="MandatoryRegister" wr_attr="3" valueType="boolean" />
+                    <Parameter name="AuthenticationMethID" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RetransmissionCycle" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RetransmissionTime" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="MD5AuthMGID" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="RegisterCount" wr_attr="3" valueType="int" />                  
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="auth" shortname="ZA" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="auth" wr_attr="3" valueType="unsigned int" />
+                        <Parameter name="authInitKey" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="authmgid" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="DhPara_P" wr_attr="3" valueType="unsigned int" />
+                        <Parameter name="DhPara_G" wr_attr="3" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+                <Object name="RTP" shortname="VR" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="VLANIDMark" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_802-1pMark" wr_attr="3" valueType="int" />
+                    <Parameter name="DSCPMark" wr_attr="3" valueType="unsigned int" />
+                  </ParameterList>
+                </Object>
+                <Object name="NumberingPlan" shortname="VN" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="X_CMCC_NumberPlan" wr_attr="3" valueType="string" len="8" />
+                  </ParameterList>
+                </Object>
+                <Object name="FaxT38" shortname="VF" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                      </ParameterList>
+                </Object>
+                <Object name="X_CMCC_G711FAX" shortname="VG" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="ControlType" wr_attr="3" valueType="string" len="16" />
+                  </ParameterList>
+                </Object>
+                <Object name="X_CMCC_IADDiagnostics" shortname="PD" objectType="Single" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="IADDiagnosticsState" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="TestServer" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="RegistResult" wr_attr="1" valueType="unsigned int" />
+                    <Parameter name="Reason" wr_attr="1" valueType="unsigned int" />
+                  </ParameterList>
+                </Object>
+                <Object name="Line" shortname="VL" objectType="Multi" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="Status" wr_attr="1" valueType="string" len="16" />
+					<Parameter name="X_CMCC_LastRegisterError" wr_attr="1" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_PBXPrefix" wr_attr="0" valueType="string" len="32" />
+                    <Parameter name="X_CMCC_PBXPrefixEnable" wr_attr="0" valueType="boolean"  />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="SIP" shortname="LS" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="AuthUserName" wr_attr="3" valueType="string" len="128" />
+                        <Parameter name="AuthPassword" wr_attr="3" valueType="string" len="128" />
+                        <Parameter name="URI" wr_attr="3" valueType="string" len="512" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="X_CMCC_H248" shortname="LZ" objectType="Single" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="PhysicalTermID" wr_attr="3" valueType="string" len="64" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="Codec" shortname="LC" objectType="Single" wr_attr="1">
+                      <ObjectList>
+                        <Object name="List" shortname="CL" objectType="Multi" wr_attr="3">
+                          <ParameterList>
+                            <Parameter name="EntryID" wr_attr="1" valueType="int" />
+                            <Parameter name="Codec" wr_attr="1" valueType="string" len="64" />
+                            <Parameter name="Priority" wr_attr="3" valueType="int" />
+                            <Parameter name="PacketizationPeriod" wr_attr="3" valueType="string" len="64" />
+                          </ParameterList>
+                        </Object>
+                      </ObjectList>
+                    </Object>
+                    <Object name="VoiceProcessing" shortname="LV" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="TransmitGain" wr_attr="3" valueType="int" />
+                        <Parameter name="ReceiveGain" wr_attr="3" valueType="int" />
+                        <Parameter name="EchoCancellationEnable" wr_attr="3" valueType="boolean" />
+                        <Parameter name="EchoCancellationInUse" wr_attr="1" valueType="boolean" />
+                        <Parameter name="EchoCancellationTail" wr_attr="1" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="Stats" shortname="LX" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="ResetStatistics" wr_attr="3" valueType="boolean" />
+                        <Parameter name="PacketsSent" wr_attr="1" valueType="int" />
+                        <Parameter name="PacketsReceived" wr_attr="1" valueType="int" />
+                        <Parameter name="BytesSent" wr_attr="1" valueType="int" />
+                        <Parameter name="BytesReceived" wr_attr="1" valueType="int" />
+                        <Parameter name="PacketsLost" wr_attr="1" valueType="int" />
+                        <Parameter name="IncomingCallsReceived" wr_attr="1" valueType="int" />
+                        <Parameter name="IncomingCallsAnswered" wr_attr="1" valueType="int" />
+                        <Parameter name="IncomingCallsConnected" wr_attr="1" valueType="int" />
+                        <Parameter name="IncomingCallsFailed" wr_attr="1" valueType="int" />
+                        <Parameter name="OutgoingCallsAttempted" wr_attr="1" valueType="int" />
+                        <Parameter name="OutgoingCallsAnswered" wr_attr="1" valueType="int" />
+                        <Parameter name="OutgoingCallsConnected" wr_attr="1" valueType="int" />
+                        <Parameter name="OutgoingCallsFailed" wr_attr="1" valueType="int" />
+						<Parameter name="CallsDropped" wr_attr="1" valueType="int" />
+                        <Parameter name="TotalCallTime" wr_attr="1" valueType="int" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="X_CMCC_IMS" shortname="LI" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="dial-tone-pattern" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="mcid-service" wr_attr="3" valueType="unsigned int" />
+                        <Parameter name="no-dialing-behaviour" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="hotline-uri" wr_attr="3" valueType="string" len="128" />
+                        <Parameter name="hold-service" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="three-party-service" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="conference-uri" wr_attr="3" valueType="string" len="128" />
+                        <Parameter name="cw-service" wr_attr="1" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="X_CMCC_LastRegisterError" shortname="LR" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="Reason" wr_attr="1" valueType="string" len="32" />
+                      </ParameterList>
+                    </Object>                                        
+                    <Object name="CallingFeatures" shortname="LF" objectType="Single" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="AntiPole" wr_attr="3" valueType="boolean" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+              </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="X_CMCC_IPTV" shortname="IPTV" objectType="Single" wr_attr="1">
+          <ParameterList>
+			<Parameter name="IGMPEnable" wr_attr="0" valueType="boolean" />		
+            <Parameter name="SnoopingEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="ProxyEnable" wr_attr="3" valueType="boolean" />
+			<Parameter name="MLDProxyEnable" wr_attr="3" valueType="boolean" />
+            <Parameter name="MLDSnoopingEnable" wr_attr="3" valueType="boolean" />
+			<Parameter name="STBNumber" wr_attr="0" valueType="unsigned int" />
+			<Parameter name="STBMAC" wr_attr="0" valueType="string" len="256" />
+			<Parameter name="AutoConfigIPTVEnable" wr_attr="0" valueType="boolean" />
+          </ParameterList>
+        </Object>
+        <Object name="X_CMCC_MWBAND" shortname="MWBAND" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Mode" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="TotalTerminalNumber" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="TerminalType" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="STBRestrictEnable" wr_attr="0" valueType="boolean" />
+			<Parameter name="STBNumber" wr_attr="0" valueType="unsigned int" />
+			<Parameter name="CameraRestrictEnable" wr_attr="0" valueType="boolean" />
+			<Parameter name="CameraNumber" wr_attr="0" valueType="unsigned int" />
+			<Parameter name="ComputerRestrictEnable" wr_attr="0" valueType="boolean" />
+			<Parameter name="ComputerNumber" wr_attr="0" valueType="unsigned int" />
+			<Parameter name="PhoneRestrictEnable" wr_attr="0" valueType="boolean" />
+			<Parameter name="PhoneNumber" wr_attr="0" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="CustomPortal" shortname="CSPT" objectType="Single" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />     
+            <Parameter name="CustomURL" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="TraceRouteDiagnostics" shortname="TRACERT" objectType="Single" wr_attr="1">
+      <ParameterList>
+		<Parameter name="Mode" wr_attr="3" valueType="string" len="32" />
+        <Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="Interface" wr_attr="3" valueType="string" len="256"/>
+        <Parameter name="Host" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="NumberOfTries" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Timeout" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="DataBlockSize" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="DSCP" wr_attr="3" valueType="unsigned int"/>
+        <Parameter name="MaxHopCount" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="ResponseTime" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="HopsNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+	  <ObjectList>
+	  <Object name="RouteHops" shortname="HOPS" objectType="Multi" wr_attr="1">
+		<ParameterList>
+			<Parameter name="HopHost" wr_attr="1" valueType="string" len="256" />
+			<Parameter name="HopHostAddress" wr_attr="1" valueType="string" len="256" />
+			<Parameter name="HopErrorCode" wr_attr="1" valueType="unsigned int"/>
+			<Parameter name="HopRTTimes" wr_attr="1" valueType="string" len="256" />
+		</ParameterList>
+	  </Object>
+	  </ObjectList>
+    </Object>
+    <Object name="DownloadDiagnostics" shortname="DLD" objectType="Single" wr_attr="1">
+      <ParameterList>
+		<Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="Interface" wr_attr="3" valueType="string" len="256"/>
+        <Parameter name="DownloadURL" wr_attr="3" valueType="string" len="256" />
+		<Parameter name="DSCP" wr_attr="3" valueType="unsigned int"/>
+        <Parameter name="EthernetPriority" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="ROMTime" wr_attr="1" valueType="dateTime" />
+		<Parameter name="BOMTime" wr_attr="1" valueType="dateTime" />
+		<Parameter name="EOMTime" wr_attr="1" valueType="dateTime" />
+        <Parameter name="TestBytesReceived" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="TotalBytesReceived" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="TCPOpenRequestTime" wr_attr="1" valueType="dateTime" />
+		<Parameter name="TCPOpenResponseTime" wr_attr="1" valueType="dateTime" />
+	  </ParameterList>
+    </Object>
+	<Object name="LANInterfaces" shortname="LD1" objectType="Single" wr_attr="1">
+		<ObjectList>
+			<Object name="LANEthernetInterfaceConfig" shortname="ETH" objectType="Multi" wr_attr="3">
+				<ParameterList>
+					<Parameter name="X_CMCC_EtherTypeFilter" wr_attr="3" valueType="string" len="64" />
+					<Parameter name="SourceMAC" wr_attr="3" valueType="string" len="64" />
+					<Parameter name="DestinationMAC" wr_attr="3" valueType="string" len="64" />
+					<Parameter name="X_CMCC_MACAddressNum" wr_attr="3" valueType="unsigned int" />
+					<Parameter name="X_CMCC_Mode" wr_attr="3" valueType="unsigned int" />
+					<Parameter name="X_CMCC_VLAN" wr_attr="3" valueType="string" len="64" />
+				</ParameterList>
+			</Object>
+			<Object name="WLANConfiguration" shortname="WLAN" objectType="Multi" wr_attr="3">
+				<ParameterList>
+					<Parameter name="X_CMCC_Mode" wr_attr="3" valueType="unsigned int" />
+					<Parameter name="X_CMCC_VLAN" wr_attr="3" valueType="string" len="64" />
+					<Parameter name="X_CMCC_EtherTypeFilter" wr_attr="3" valueType="string" len="16" />
+					<Parameter name="X_CMCC_AssociateNum" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+   <Object name="X_CMCC_UplinkQoS" shortname="CTCOMQOS" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="Mode" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+        <Parameter name="Bandwidth" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Plan" wr_attr="3" valueType="string" len="32" />
+        <Parameter name="EnableForceWeight" wr_attr="3" valueType="boolean" />
+        <Parameter name="EnableDSCPMark" wr_attr="3" valueType="boolean" />
+        <Parameter name="Enable802-1_P" wr_attr="3" valueType="unsigned int" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="App" shortname="CTCOMQA" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="AppName" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="ClassQueue" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+        <Object name="Classification" shortname="CTCOMQR" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="ClassQueue" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="DSCPMarkValue" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="802-1_P_Value" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="type" shortname="CTCOMQT" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="Type" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Max" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="Min" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="ProtocolList" wr_attr="3" valueType="string" len="32" />
+              </ParameterList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="PriorityQueue" shortname="CTCOMQQ" objectType="Multi" wr_attr="1">
+          <ParameterList>
+            <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="Priority" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="Weight" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+        </Object>
+      </ObjectList>
+    </Object>
+    <Object name="X_CMCC_UserInfo" shortname="CTUSER" objectType="Single" wr_attr="1">
+      <ParameterList>
+      	<Parameter name="UserName" wr_attr="0" valueType="string" len="128" />
+		<Parameter name="UserId" wr_attr="0" valueType="string" len="256" />
+        <Parameter name="Password" wr_attr="3" valueType="string" len="128" />
+        <Parameter name="Status" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Limit" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Times" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="Result" wr_attr="3" valueType="unsigned int" />
+        <Parameter name="ServiceNum" wr_attr="3" valueType="int"/>  
+        <Parameter name="ServiceName" wr_attr="3" valueType="string" len="128" />
+        <Parameter name="RouteStatus" wr_attr="0" valueType="boolean" />
+      </ParameterList>
+    </Object>
+	<Object name="X_CMCC_IPv6Layer3Forwarding" shortname="IPv6LF" objectType="Single" wr_attr="1">
+		<ObjectList>
+			<Object name="Forwarding" shortname="RT" objectType="Multi" wr_attr="3">
+				<ParameterList>
+					<Parameter name="Enable" wr_attr="3" valueType="boolean" />
+					<Parameter name="Alias" wr_attr="3" valueType="string" len="64"/>
+					<Parameter name="DestIPPrefix" wr_attr="3" valueType="string" len="64"/>
+					<Parameter name="NextHop" wr_attr="3" valueType="string" len="64"/>
+					<Parameter name="Interface" wr_attr="3" valueType="string" len="256"/>
+				</ParameterList>
+			</Object>
+		</ObjectList>
+    </Object>
+		<Object name="X_CMCC_PPPOE_EMULATOR" shortname="PPPOEEMU" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="64" />
+		<Parameter name="WANInterface" wr_attr="3" valueType="string" len="256" />	
+		<Parameter name="PPPAuthenticationProtocol" wr_attr="3" valueType="string" len="16" />
+        <Parameter name="Username" wr_attr="3" valueType="string" len="64" />
+        <Parameter name="Password" wr_attr="3" valueType="string" len="64" />	
+        <Parameter name="RetryTimes" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="Result" wr_attr="1" valueType="string" len="64" />		
+        <Parameter name="PPPSessionID" wr_attr="1" valueType="unsigned int" />
+        <Parameter name="ExternalIPAddress" wr_attr="1" valueType="string" len="16" />
+        <Parameter name="DefaultGateway" wr_attr="1" valueType="string" len="16" />		
+      </ParameterList>
+    </Object>
+	<Object name="X_CMCC_IPoEDiagnostics" shortname="IPOEEMU" objectType="Single" wr_attr="1">
+      <ParameterList>
+        <Parameter name="DiagnosticsState" wr_attr="3" valueType="string" len="32" />
+        <Parameter name="WANInterface" wr_attr="3" valueType="string" len="256" />	
+        <Parameter name="UserMac" wr_attr="3" valueType="string" len="32" />
+        <Parameter name="VendorClassID" wr_attr="0" valueType="string" len="64" />	
+        <Parameter name="Result" wr_attr="1" valueType="string" len="128" />
+        <Parameter name="LocalAddress" wr_attr="1" valueType="string" len="16" />
+		<Parameter name="DefaultGateway" wr_attr="1" valueType="string" len="16" />		
+        <Parameter name="PingDestIPAddress" wr_attr="3" valueType="string" len="16" />	
+        <Parameter name="PingNumberOfRepetitions" wr_attr="3" valueType="unsigned int" />		
+		<Parameter name="Timeout" wr_attr="3" valueType="unsigned int" />		
+		<Parameter name="SuccessCount" wr_attr="1" valueType="unsigned int" />	
+		<Parameter name="FailureCount" wr_attr="1" valueType="unsigned int" />	
+		<Parameter name="AverageResponseTime" wr_attr="1" valueType="unsigned int" />
+		<Parameter name="MinimumResponseTime" wr_attr="1" valueType="unsigned int" />
+		<Parameter name="MaximumResponseTime" wr_attr="1" valueType="unsigned int" />		
+      </ParameterList>
+    </Object>
+    <Object name="X_CMCC_ProxyDevice" shortname="CTPD" objectType="Single" wr_attr="0">
+      <ParameterList>
+        <Parameter name="DeviceListNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+      <ObjectList>
+        <Object name="ServiceProfile" shortname="SP" objectType="Single" wr_attr="1">
+          <ParameterList>
+            <Parameter name="ConfigProfileNumberofEntries" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="X_CMCC_RMSConfigOver" wr_attr="3" valueType="unsigned int" />
+            <Parameter name="X_CMCC_ConfigurationMode" wr_attr="3" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="ConfigProfile" shortname="CP" objectType="Multi" wr_attr="3">
+              <ParameterList>
+                <Parameter name="Rule" wr_attr="3" valueType="string" len="512" />
+                <Parameter name="ConfigurationPath" wr_attr="3" valueType="string" len="256" />
+                <Parameter name="ProvisioningCode" wr_attr="3" valueType="string" len="64" />     
+              </ParameterList>
+            </Object>
+            <Object name="ConfigTemplate" shortname="CT" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="X_CMCC_AP_InternetNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_AP_IPTVNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_AP_VoIPNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_STB_InternetNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_STB_IPTVNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_STB_VOIPNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_Screen4_IPTVNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_Screen4_InternetNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_Screen4_VoIPNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_HomeCenter_InternetNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_HomeCenter_NASNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_HomeCenter_IPTVNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+                <Parameter name="X_CMCC_HomeCenter_VoIPNumberOfEntries" wr_attr="1" valueType="unsigned int" />                 
+              </ParameterList>
+              <ObjectList>
+                <Object name="X_CMCC_AP_Internet" shortname="APIN" objectType="Multi" wr_attr="3">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="MaxBitRate" wr_attr="3" valueType="string" len="4" />
+                    <Parameter name="Channel" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="SSID" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="BeaconType" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="MACAddressControlEnabled" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="Standard" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="WEPKeyIndex" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+                    <Parameter name="WEPEncryptionLevel" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="BasicEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="BasicAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="WPAEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="WPAAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="IEEE11iEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="IEEE11iAuthenticationMode" wr_attr="3" valueType="string" len="31" />          
+                    <Parameter name="BasicDataTransmitRates" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="OperationalDataTransmitRates" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="InsecureOOBAccessEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="BeaconAdvertisementEnabled" wr_attr="3" valueType="boolean"  />
+                    <Parameter name="RadioEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="AutoRateFallBackEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="LocationDescription" wr_attr="3" valueType="string" len="512" />
+                    <Parameter name="RegulatoryDomain" wr_attr="3" valueType="string" len="3" />                       
+                    <Parameter name="DeviceOperationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="DistanceFromRoot" wr_attr="3" valueType="unsigned int"  />
+                    <Parameter name="PeerBSSID" wr_attr="3" valueType="string" len="16"  />
+                    <Parameter name="AuthenticationServiceMode" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="X_CMCC_SSIDHide" wr_attr="3" valueType="boolean" />
+                    <Parameter name="X_CMCC_RFBand" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="VLAN" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_ChannelWidth" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_GuardInterval" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_RetryTimeout" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_Powerlevel" wr_attr="3" valueType="unsigned int" />                        
+                    <Parameter name="X_CMCC_PowerValue" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_APModuleEnable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="X_CMCC_WPSKeyWord" wr_attr="3" valueType="unsigned int" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="WEPKey" shortname="WEP" objectType="Multi" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="WEPKey" wr_attr="3" valueType="string" len="128" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="PreSharedKey" shortname="PSK" objectType="Multi" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="PreSharedKey" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+                        <Parameter name="AssociatedDeviceMACAddress" wr_attr="3" valueType="string" len="16" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+                <Object name="X_CMCC_AP_IPTV" shortname="APIP" objectType="Multi" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="Enable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="MaxBitRate" wr_attr="3" valueType="string" len="4" />
+                    <Parameter name="Channel" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="SSID" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="BeaconType" wr_attr="3" valueType="string" len="16" />
+                    <Parameter name="MACAddressControlEnabled" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="Standard" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="WEPKeyIndex" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+                    <Parameter name="WEPEncryptionLevel" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="BasicEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="BasicAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="WPAEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="WPAAuthenticationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="IEEE11iEncryptionModes" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="IEEE11iAuthenticationMode" wr_attr="3" valueType="string" len="31" />          
+                    <Parameter name="BasicDataTransmitRates" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="OperationalDataTransmitRates" wr_attr="3" valueType="string" len="256" />
+                    <Parameter name="InsecureOOBAccessEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="BeaconAdvertisementEnabled" wr_attr="3" valueType="boolean"  />
+                    <Parameter name="RadioEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="AutoRateFallBackEnabled" wr_attr="3" valueType="boolean" />
+                    <Parameter name="LocationDescription" wr_attr="3" valueType="string" len="512" />
+                    <Parameter name="RegulatoryDomain" wr_attr="3" valueType="string" len="3" />                       
+                    <Parameter name="DeviceOperationMode" wr_attr="3" valueType="string" len="31" />
+                    <Parameter name="DistanceFromRoot" wr_attr="3" valueType="unsigned int"  />
+                    <Parameter name="PeerBSSID" wr_attr="3" valueType="string" len="16"  />
+                    <Parameter name="AuthenticationServiceMode" wr_attr="3" valueType="string" len="32" />
+                    <Parameter name="X_CMCC_SSIDHide" wr_attr="3" valueType="boolean" />
+                    <Parameter name="X_CMCC_RFBand" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="VLAN" wr_attr="3" valueType="int" />
+                    <Parameter name="X_CMCC_ChannelWidth" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_GuardInterval" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_RetryTimeout" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_Powerlevel" wr_attr="3" valueType="unsigned int" />                        
+                    <Parameter name="X_CMCC_PowerValue" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="X_CMCC_APModuleEnable" wr_attr="3" valueType="boolean" />
+                    <Parameter name="X_CMCC_WPSKeyWord" wr_attr="3" valueType="unsigned int" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="WEPKey" shortname="WEP" objectType="Multi" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="WEPKey" wr_attr="3" valueType="string" len="128" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="PreSharedKey" shortname="PSK" objectType="Multi" wr_attr="3">
+                      <ParameterList>
+                        <Parameter name="PreSharedKey" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="KeyPassphrase" wr_attr="3" valueType="string" len="63" />
+                        <Parameter name="AssociatedDeviceMACAddress" wr_attr="3" valueType="string" len="16" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+                <Object name="X_CMCC_AP_VoIP" shortname="APVOIP" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_STB_Internet" shortname="STBINTERNET" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_STB_IPTV" shortname="STBIPTV" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_STB_VOIP" shortname="STBVOIP" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_Screen4_IPTV" shortname="SCIPTV" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_Screen4_Internet" shortname="SCINTERNET" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_Screen4_VoIP" shortname="SCVOIP" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_HomeCenter_Internet" shortname="HCINTERNET" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_HomeCenter_NAS" shortname="HCNAS" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_HomeCenter_IPTV" shortname="HCIPTV" objectType="Multi" wr_attr="0">
+                </Object>
+                <Object name="X_CMCC_HomeCenter_VoIP" shortname="HCVOIP" objectType="Multi" wr_attr="0">
+                </Object>
+              </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="SoftwareProfile" shortname="SWP" objectType="Single" wr_attr="0">
+          <ParameterList>
+            <Parameter name="X_CMCC_ RMSConfigOver" wr_attr="1" valueType="unsigned int" />
+            <Parameter name="FileProfileNumberofEntries" wr_attr="1" valueType="unsigned int" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="FileProfile" shortname="FP" objectType="Multi" wr_attr="1">
+              <ParameterList>
+                <Parameter name="Rule" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="FileType" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="URL" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="TimeWindowListNumberofEntries" wr_attr="3" valueType="unsigned int" />
+              </ParameterList>
+              <ObjectList>
+                <Object name="TimeWindowList" shortname="TWL" objectType="Multi" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="WindowStart" wr_attr="1" valueType="unsigned int" />
+                    <Parameter name="WindowEnd" wr_attr="1" valueType="unsigned int" />
+                    <Parameter name="WindowMode" wr_attr="3" valueType="string" len="64" />
+                    <Parameter name="UserMessage" wr_attr="3" valueType="string" len="512" />
+                    <Parameter name="MaxRetries" wr_attr="3" valueType="int" />
+                  </ParameterList>
+                </Object>
+              </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+        <Object name="DeviceList" shortname="DLT" objectType="Multi" wr_attr="1">
+          <ParameterList>
+            <Parameter name="IsOnLine" wr_attr="3" valueType="boolean" />
+            <Parameter name="AttachedPort" wr_attr="1" valueType="string" len="32" />
+          </ParameterList>
+          <ObjectList>
+            <Object name="DeviceInfo" shortname="DINFO" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="FriendlyName" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="DeviceType" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="ProvisioningCode" wr_attr="3" valueType="string" len="32" />
+                <Parameter name="SoftwareVersion" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="SoftwareDescription" wr_attr="1" valueType="string" len="32" />
+                <Parameter name="UpTime" wr_attr="1" valueType="unsigned int" />
+              </ParameterList>
+              <ObjectList>
+                <Object name="PhysicalDevice" shortname="PD" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="HardwareVersion" wr_attr="1" valueType="string" len="64" />
+                  </ParameterList>
+                  <ObjectList>
+                    <Object name="DeviceID" shortname="DID" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="ManufacturerOUI" wr_attr="1" valueType="string" len="32" />
+                        <Parameter name="ProductClass" wr_attr="1" valueType="string" len="32" />
+                        <Parameter name="SerialNumber" wr_attr="1" valueType="string" len="32" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+              </ObjectList>
+            </Object>
+            <Object name="Monitoring" shortname="MONTG" objectType="Single" wr_attr="1">
+              <ObjectList>
+                <Object name="OperatingSystem" shortname="OS" objectType="Single" wr_attr="1">
+                  <ParameterList>
+                    <Parameter name="CurrentTime" wr_attr="3" valueType="dateTime" />
+                    <Parameter name="CPUUsage" wr_attr="3" valueType="unsigned int" />
+                    <Parameter name="MemoryUsage" wr_attr="3" valueType="unsigned int" />
+                  </ParameterList>
+                </Object>
+              </ObjectList>
+            </Object>
+            <Object name="ApplyMode" shortname="AM" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="Mode" wr_attr="3" valueType="string" len="64" />
+                <Parameter name="UserMessage" wr_attr="3" valueType="string" len="256" />
+              </ParameterList>
+            </Object>
+            <Object name="ServiceObject" shortname="SO" objectType="Single" wr_attr="1">
+              <ParameterList>
+                <Parameter name="WLANConfigurationNumberOfEntries" wr_attr="0" valueType="unsigned int" />
+              </ParameterList>
+            </Object>
+            <Object name="ActionList" shortname="AL" objectType="Single" wr_attr="1">
+              <ObjectList>
+                <Object name="BMS" shortname="BMS" objectType="Single" wr_attr="1">
+                <ObjectList>
+                    <Object name="Reboot" shortname="RB" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="InvokeAction" wr_attr="3" valueType="boolean" />
+                        <Parameter name="RebootStatus" wr_attr="1" valueType="string" len="16" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="BaselineReset" shortname="BR" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="InvokeAction" wr_attr="3" valueType="boolean" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="GetDeviceStatus" shortname="GDS" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="InvokeAction" wr_attr="3" valueType="boolean" />
+                        <Parameter name="DeviceStatus" wr_attr="1" valueType="string" len="64" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="X_CMCC_Download" shortname="DL" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="InvokeAction" wr_attr="3" valueType="boolean" />
+                        <Parameter name="FileType" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="URL" wr_attr="3" valueType="string" len="256" />
+                        <Parameter name="SoftwareVersion" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="HardwareVersion" wr_attr="3" valueType="string" len="64" />
+                        <Parameter name="Channel" wr_attr="3" valueType="int" />
+                        <Parameter name="TimeWindow" wr_attr="3" valueType="string" len="1024" />
+                        <Parameter name="Username" wr_attr="3" valueType="string" len="256" />
+                        <Parameter name="Password" wr_attr="3" valueType="string" len="256" />
+                        <Parameter name="DownloadStatus" wr_attr="1" valueType="unsigned int" />
+                        <Parameter name="OperationID" wr_attr="1" valueType="unsigned int" />
+                      </ParameterList>
+                    </Object>
+                    <Object name="X_CMCC_GetDownloadStatus" shortname="GDLS" objectType="Single" wr_attr="1">
+                      <ParameterList>
+                        <Parameter name="InvokeAction" wr_attr="3" valueType="boolean" />
+                        <Parameter name="OperationStatus" wr_attr="1" valueType="string" len="256" />
+                      </ParameterList>
+                    </Object>
+                  </ObjectList>
+                </Object>
+              </ObjectList>
+            </Object>
+          </ObjectList>
+        </Object>
+      </ObjectList>
+    </Object>
+	<Object name="X_CMCC_DNSSpeedLimit" shortname="DNSSpeedLimit" objectType="Single" wr_attr="3">
+	  <ParameterList>
+        <Parameter name="Domain" wr_attr="3" valueType="string" len="256" />
+        <Parameter name="LimitAction" wr_attr="3" valueType="string" len="32" />
+		<Parameter name="HgwInfo" wr_attr="1" valueType="string" len="512" />
+        <Parameter name="DeviceInfo" wr_attr="1" valueType="string" len="512" />
+      </ParameterList>
+	</Object>
+		<Object name="X_CMCC_Security" shortname="FWBASE" objectType="Single" wr_attr="1">
+	  <ParameterList>
+	    <Parameter name="DoSEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="PortScanEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="FirewallEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="FirewallLevel" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="IPFilterInEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="IPFilterInPolicy" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="IPFilterOutEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="IPFilterOutPolicy" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="UrlFilterEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="UrlFilterPolicy" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="MacFilterEnable" wr_attr="3" valueType="boolean" />
+		<Parameter name="MacFilterPolicy" wr_attr="3" valueType="unsigned int" />
+		<Parameter name="IPv6Session Security Enable" wr_attr="3" valueType="boolean" />
+	  </ParameterList>
+	  <ObjectList>
+	    <Object name="IPFilterIn" shortname="FWIPIN" objectType="Multi" wr_attr="3">
+		  <ParameterList>
+		    <Parameter name="Name" wr_attr="3" valueType="string" len="256" />
+			<Parameter name="Enable" wr_attr="3" valueType="boolean" />
+			<Parameter name="SourceIPStart" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="SourceIPEnd" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="DestIPStart" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="DestIPEnd" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="Protocol" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="SourcePortStart" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="SourcePortEnd" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="DestPortStart" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="DestPortEnd" wr_attr="3" valueType="unsigned int" />
+		  </ParameterList>
+		</Object>
+		<Object name="IPFilterOut" shortname="FWIPOUT" objectType="Multi" wr_attr="3">
+		  <ParameterList>
+		    <Parameter name="Name" wr_attr="3" valueType="string" len="256" />
+			<Parameter name="Enable" wr_attr="3" valueType="boolean" />
+			<Parameter name="SourceIPStart" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="SourceIPEnd" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="DestIPStart" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="DestIPEnd" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="Protocol" wr_attr="3" valueType="string" len="16" />
+			<Parameter name="SourcePortStart" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="SourcePortEnd" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="DestPortStart" wr_attr="3" valueType="unsigned int" />
+			<Parameter name="DestPortEnd" wr_attr="3" valueType="unsigned int" />
+		  </ParameterList>
+		</Object>
+		<Object name="UrlFilter" shortname="FWURL" objectType="Multi" wr_attr="3">
+          <ParameterList>
+            <Parameter name="Url" wr_attr="3" valueType="string" len="256" />
+          </ParameterList>
+        </Object>
+		<Object name="MacFilter" shortname="MacFilter" objectType="Multi" wr_attr="3">
+          <ParameterList>
+			<Parameter name="Enable" wr_attr="3" valueType="boolean" />
+            <Parameter name="SourceMACAddress" wr_attr="3" valueType="string" len="32" />
+            <Parameter name="DstMACAddress" wr_attr="3" valueType="string" len="32" />
+          </ParameterList>
+        </Object>
+		<Object name="ParentalCtrl" shortname="PC" objectType="Single" wr_attr="3">
+		    <ObjectList>
+			   <Object name="MAC" shortname="MAC" objectType="Multi" wr_attr="3">
+			        <ParameterList>
+		               <Parameter name="MACAddress" wr_attr="3" valueType="string" len="32" />
+                       <Parameter name="Description" wr_attr="3" valueType="string" len="64" />
+                       <Parameter name="TemplateInst" wr_attr="3" valueType="unsigned int" />
+                    </ParameterList>
+			   </Object>
+			   <Object name="Templates" shortname="TP" objectType="Multi" wr_attr="3">
+			        <ParameterList>
+		               <Parameter name="Name" wr_attr="3" valueType="string" len="32" />
+					   <Parameter name="UrlFilterPolicy" wr_attr="3" valueType="boolean" />
+                       <Parameter name="UrlFilterRight" wr_attr="3" valueType="boolean" />
+                       <Parameter name="DurationPolicy" wr_attr="3" valueType="boolean" />
+                       <Parameter name="DurationRight" wr_attr="3" valueType="boolean" />
+                    </ParameterList>
+					<ObjectList>
+					     <Object name="Duration" shortname="DU" objectType="Multi" wr_attr="3">
+						     <ParameterList>
+		                        <Parameter name="StartTime" wr_attr="3" valueType="string" len="16" />
+                                <Parameter name="EndTime" wr_attr="3" valueType="string" len="16" />
+                                <Parameter name="RepeatDay" wr_attr="3" valueType="string" len="16" />
+                             </ParameterList>
+						 </Object>
+						 <Object name="UrlFilter" shortname="UF" objectType="Multi" wr_attr="3">
+						     <ParameterList>
+		                        <Parameter name="UrlAddress" wr_attr="3" valueType="string" len="64" />
+                             </ParameterList>
+						 </Object>
+					</ObjectList>
+			    </Object>		   
+	        </ObjectList>
+	    </Object>
+	  </ObjectList>
+	</Object>
+	<Object name="SoftwareModules" shortname="SWMDL" objectType="Single" wr_attr="1">
+	  <ParameterList>
+        <Parameter name="ExecEnvNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+		<Parameter name="DeploymentUnitNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+		<Parameter name="ExecutionUnitNumberOfEntries" wr_attr="1" valueType="unsigned int" />
+      </ParameterList>
+	  <ObjectList>
+		<Object name="ExecEnv" shortname="EXEENV" objectType="Multi" wr_attr="1">
+			<ParameterList>
+				<Parameter name="Enable" wr_attr="3" valueType="boolean" />
+				<Parameter name="Status" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="Reset" wr_attr="3" valueType="boolean" />
+				<Parameter name="Name" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="Vendor" wr_attr="1" valueType="string" len="128" />
+				<Parameter name="Version" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="ParentExecEnv" wr_attr="1" valueType="string" len="128" />
+				<Parameter name="Type" wr_attr="1" valueType="string" len="32" />
+			</ParameterList>
+			<ObjectList>
+				<Object name="X_CMCC_APICapabilites" shortname="APICAP" objectType="Multi" wr_attr="1">
+					<ParameterList>
+						<Parameter name="Name" wr_attr="1" valueType="string" len="32" />
+					</ParameterList>
+				</Object>
+			</ObjectList>
+		</Object>
+		<Object name="DeploymentUnit" shortname="DU" objectType="Multi" wr_attr="1">
+			<ParameterList>
+				<Parameter name="UUID" wr_attr="1" valueType="string" len="36" />
+				<Parameter name="DUID" wr_attr="1" valueType="string" len="64" />
+				<Parameter name="Name" wr_attr="1" valueType="string" len="64" />
+				<Parameter name="Status" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="Resolved" wr_attr="1" valueType="boolean" />
+				<Parameter name="URL" wr_attr="1" valueType="string" len="1024" />
+				<Parameter name="Description" wr_attr="1" valueType="string" len="256" />
+				<Parameter name="Vendor" wr_attr="1" valueType="string" len="128" />
+				<Parameter name="Version" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="ExecutionUnitList" wr_attr="1" valueType="string" len="1024" />
+				<Parameter name="ExecutionEnvRef" wr_attr="1" valueType="string" len="256" />
+			</ParameterList>
+		</Object>
+		<Object name="ExecutionUnit" shortname="EU" objectType="Multi" wr_attr="1">
+			<ParameterList>
+				<Parameter name="EUID" wr_attr="1" valueType="string" len="64" />
+				<Parameter name="Name" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="Status" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="RequestedState" wr_attr="3" valueType="string" len="32" />
+				<Parameter name="ExecutionFaultCode" wr_attr="1" valueType="string" len="64" />
+				<Parameter name="ExecutionFaultMessage" wr_attr="1" valueType="string" len="256" />
+				<Parameter name="AutoStart" wr_attr="3" valueType="boolean" />
+				<Parameter name="Vendor" wr_attr="1" valueType="string" len="128" />
+				<Parameter name="Version" wr_attr="1" valueType="string" len="32" />
+				<Parameter name="Description" wr_attr="1" valueType="string" len="256" />
+				<Parameter name="ExecutionEnvRef" wr_attr="1" valueType="string" len="256" />
+			</ParameterList>
+		</Object>
+		<Object name="X_CMCC_DUPermission" shortname="DUPER" objectType="Multi" wr_attr="3">
+			<ParameterList>
+				<Parameter name="DUName" wr_attr="3" valueType="string" len="256" />
+			</ParameterList>
+			<ObjectList>
+				<Object name="API" shortname="API" objectType="Multi" wr_attr="3">
+					<ParameterList>
+						<Parameter name="Name" wr_attr="3" valueType="string" len="256" />
+					</ParameterList>
+				</Object>
+			</ObjectList>
+		</Object>
+	  </ObjectList>
+	</Object>
+	<Object name="UserInterface" shortname="EI" objectType="Single" wr_attr="1">
+		<ParameterList>
+			<Parameter name="WarrantyDate" wr_attr="1" valueType="string" len="64" />
+		</ParameterList>			
+	</Object>
+  </ObjectList>
+</Object>
+

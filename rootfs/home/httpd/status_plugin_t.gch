@@ -1,0 +1,136 @@
+<%
+var FP_HANDLE, FP_OBJNAME,FP_CMDNAME;
+var pluginstatus,pluginname,plugincmd,name,time;
+var plugintext;
+var cmdnum=0;
+var number=0;
+FP_CMDNAME="OBJ_Plugin_cmd";
+var FP_NAME = "OBJ_Plugin_num";
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_NAME, "");
+cmdnum= get_para(FP_HANDLE, "cmdnum");
+number = get_para(FP_HANDLE, "pluginnum");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table id="SrvInfo1"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1">
+<tr class="white_1" >
+<td ><font id="Title_pluginsetup _satus_label">&?ItmsSrv007;</font></td>
+</tr>
+</table>
+<p>
+<table id="SrvInfo2"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2s title_1">
+<td >&?ItmsSrv008;</td>
+<td >&?ItmsSrv009;</td>
+</tr>
+<%
+for(var i=0;number-i>0;i++)
+{
+%>
+<tr class="white">
+<td ><font id="Table_pluginname_<%=i;%>_table"></font></td>
+<td ><font id="Table_pluginstate_<%=i;%>_table"></font></td>
+</tr>
+<%
+}
+%>
+</table>
+<p>
+<div id="div4"></div>
+<table id="SrvInfo3"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1">
+<tr class="white_1">
+<td ><font id="Table_pluginsetup">&?ItmsSrv010;</font></td>
+</tr>
+<tr class="white_1">
+<td ><textarea id="Table_pluginsetup_state_1_table" style="resize:none; height: 150px; width: 400px;" readonly="readonly"></textarea></td>
+</tr>
+</table>
+</div>
+<form id="fSubmit" method="post" action="">
+</form>
+<SCRIPT language="javascript">
+function pageGetValues()
+{
+var pluginstatus,pluginname,temp1,temp2;
+var plugincmd,plugintext,name,time;
+plugintext ="";
+<%
+FP_OBJNAME="OBJ_Plugin_ID";
+for(var i=0;number-i>0;i++)
+{
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, i);
+pluginstatus = get_para(FP_HANDLE, "pluginstatus");
+pluginname = get_para(FP_HANDLE, "pluginname");
+%>
+pluginstatus="<%=pluginstatus;%>";
+pluginname="<%=pluginname;%>";
+
+if(pluginstatus=="1")
+{
+pluginstatus = "启动";
+}
+else
+{
+pluginstatus = "停止";
+}
+temp1="Table_pluginname_<%=i;%>_table";
+temp2="Table_pluginstate_<%=i;%>_table";
+document.getElementById(temp1).innerHTML=pluginname;
+document.getElementById(temp2).innerHTML=pluginstatus;
+<%
+destroy_paralist(FP_HANDLE);
+}
+%>
+<%
+for(var j=0; cmdnum -j >0;j++)
+{
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_CMDNAME, j);
+name = get_para(FP_HANDLE, "pluginname");
+plugincmd = get_para(FP_HANDLE, "plugincmd");
+time = get_para(FP_HANDLE, "time");
+destroy_paralist(FP_HANDLE);
+%>
+plugincmd = "<%=plugincmd;%>";
+name = "<%=name;%>";
+time = "<%=time;%>"
+plugintext+=time+" ";
+if(plugincmd == 1)
+{
+plugintext+="下发";
+}
+else if(plugincmd == 4)
+{
+plugintext+="卸载";
+}
+else if(plugincmd == 5)
+{
+plugintext+="停止";
+}
+else if(plugincmd == 6)
+{
+plugintext+="启动";
+}
+else if(plugincmd == 8)
+{
+plugintext+="列举";
+}
+plugintext+=name+"插件"+"\r\n";
+<%
+}
+%>
+document.getElementById("Table_pluginsetup_state_1_table").innerHTML=plugintext;
+}
+function pageLoad(url)
+{
+document.getElementById("fSubmit").action = url;
+pageGetValues();
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+document.getElementById("fSubmit").submit();
+}
+</SCRIPT>

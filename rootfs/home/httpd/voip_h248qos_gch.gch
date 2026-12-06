@@ -1,0 +1,13 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "voip_rtp_qos_gch.gch";
+IMPORT FILE "voip_h248main_qos_gch.gch";
+create_form_start("fSubmit", "");
+createBasicHidden();
+var FP_ACTION   = request("IF_ACTION");
+var FP_ERRORSTR = "SUCC";
+var FP_INDEX    = 0;
+FP_ERRORSTR = rtp_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = h248main_func(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+%>

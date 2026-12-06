@@ -1,0 +1,147 @@
+<script language="javascript">
+var USERIF_PARA = new Array(
+"Level",
+"AntiAttack",
+"PortScan",
+"DoS",
+"IPv6SS"
+);
+function protectCheck()
+{
+if (getObj("Frm_IsProtect").checked == true)
+{
+jslEnable("Frm_level");
+}
+else
+{
+jslDisable("Frm_level");
+}
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+getObj("Frm_IsProtect").onclick = protectCheck;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var levelObj = getObj("Frm_level");
+var value = getValue("Level");
+jslSetValue("Frm_level","Level");
+var tag = getValue("AntiAttack");
+var portscan = getValue("PortScan");
+var dos = getValue("DoS");
+var IPv6SS = getValue("IPv6SS");
+<%
+var userright = getenv("Right");
+if (1 == userright)
+{
+%>
+if(1 == portscan)
+{
+setChecked("Frm_IsPortScan",true);
+}
+else
+{
+setChecked("Frm_IsPortScan",false);
+}
+if(1 == dos)
+{
+setChecked("Frm_IsDoS",true);
+}
+else
+{
+setChecked("Frm_IsDoS",false);
+}
+if(1 == IPv6SS)
+{
+setChecked("Frm_v6_session",true);
+}
+else
+{
+setChecked("Frm_v6_session",false);
+}
+if(1 == tag)
+{
+setChecked("Frm_IsProtect",true);
+jslEnable("Frm_level");
+}
+else if(0 == tag)
+{
+setChecked("Frm_IsProtect",false);
+jslDisable("Frm_IsDoS");
+jslDisable("Frm_IsPortScan");
+jslDisable("Frm_level");
+}
+else
+{
+}
+<%
+}
+%>
+}
+function pageSetValue()
+{
+HiddenParaInit(USERIF_PARA);
+<%
+var userright = getenv("Right");
+if (1 == userright)
+{
+%>
+if (getObj("Frm_IsPortScan").checked == true)
+{
+setValue("PortScan","1");
+}
+else
+{
+setValue("PortScan","0");
+}
+if (getObj("Frm_IsDoS").checked == true)
+{
+setValue("DoS","1");
+}
+else
+{
+setValue("DoS","0");
+}
+if (getObj("Frm_v6_session").checked == true)
+{
+setValue("IPv6SS","1");
+}
+else
+{
+setValue("IPv6SS","0");
+}
+if (getObj("Frm_IsProtect").checked == true)
+{
+setValue("AntiAttack","1");
+jslEnable("Frm_level");
+}
+else
+{
+setValue("AntiAttack","0");
+jslDisable("Frm_IsDoS");
+jslDisable("Frm_IsPortScan");
+jslDisable("Frm_level");
+}
+<%
+}
+%>
+jslSetValue("Level","Frm_level");
+}
+function pageSubmit()
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>

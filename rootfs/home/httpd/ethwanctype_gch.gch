@@ -1,0 +1,170 @@
+<%
+IMPORT FILE "common_gch.gch";
+function WANC_OMCI_HIDE()
+{
+var FP_HANDLE,IsOMCICreated;
+var FP_IDENTITY;
+var FP_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+var WANC_OBJNAME="OBJ_WANC_OMCI_HIDE";
+var WANCName;
+
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+IsOMCICreated=get_para(FP_HANDLE,"IsOMCICreated");
+WANCName=query_name(i);
+create_hidden_sep(WANCName+"IsOMCICreated", IsOMCICreated);
+destroy_paralist(FP_HANDLE);
+}
+}
+function queryWANCType(identity, WANCTypeModule)
+{
+var webWANCType = "";
+if(""==identity)
+{
+return webWANCType;
+}
+var ipMode = get_IPMode(identity);
+if ( "pppoe" == WANCTypeModule )
+{
+if ( 1 == ipMode )
+{
+webWANCType = "pppoe";
+}
+else if ( 2 == ipMode )
+{
+webWANCType = "ppp";
+}
+else if ( 3 == ipMode )
+{
+webWANCType = "ppp_both";
+}
+else
+{
+}
+}
+else if ( "dhcp/static" == WANCTypeModule )
+{
+if ( 1 == ipMode )
+{
+webWANCType = "dhcp/static";
+}
+else if ( 2 == ipMode )
+{
+webWANCType = "ip";
+}
+else if ( 3 == ipMode )
+{
+webWANCType = "ip_both/static";
+}
+else
+{
+}
+}
+else if ( "bridge" == WANCTypeModule )
+{
+webWANCType = "bridge";
+}
+else
+{
+}
+return webWANCType;
+}
+function WANC_TYPE()
+{
+var FP_TYPE, WANC_HANDLE, WANC_OBJNAME, WANC_IDENTITY,WANC_HANDLEONE;
+var FP_INDEX     = request("IF_INDEX");
+var WANC_ACTION  = request("IF_ACTION");
+var WANC_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+setenv("wanc_type","N/A");
+setenv("wanc_name","N/A");
+setenv("ERROR","N");
+if( WANC_ACTION=="wanctype"
+|| WANC_ACTION=="apply"
+|| WANC_ACTION=="delete"  )
+{
+WANC_HANDLE = create_paralist();
+WANC_HANDLEONE = create_paralist();
+var WANC_MODE = query_identity(FP_INDEX);
+var WANCTypeModule = query_wanctype(FP_INDEX);
+var type=queryWANCType(WANC_MODE, WANCTypeModule);
+if(type=="")
+{
+setenv("wanc_name","&?wan002;");
+setenv("wanc_type","PPPoE");
+setenv("ERROR","Y");
+}
+else
+{
+if(type=="pppoe")
+{
+get_inst(WANC_HANDLE, "OBJ_ETHWANCPPP_ID", WANC_MODE);
+var mode=get_para(WANC_HANDLE, "ATMLinkType");
+FP_TYPE="PPPoE";
+}
+else if(type=="dhcp/static")
+{
+get_inst(WANC_HANDLE, "OBJ_ETHWANCIP_ID", WANC_MODE);
+var mode=get_para(WANC_HANDLE, "Addressingtype");
+FP_TYPE=mode;
+}
+else if(type=="bridge")
+{
+FP_TYPE="BRIDGE";
+}
+else if(type=="ppp")
+{
+FP_TYPE="PPP";
+}
+else if(type=="ip")
+{
+FP_TYPE="IP";
+}
+else if(type=="ip_both/static")
+{
+get_inst(WANC_HANDLEONE, "OBJ_ETHWANCIP_ID", WANC_MODE);
+var mode=get_para(WANC_HANDLEONE, "Addressingtype");
+if(mode == "Static")
+{
+FP_TYPE=mode;
+}
+else
+{
+FP_TYPE = "IP_both";
+}
+}
+else if(type=="ppp_both")
+{
+FP_TYPE="PPP_both";
+}
+else
+{
+}
+setenv("wanc_type",FP_TYPE);
+}
+destroy_paralist(WANC_HANDLE);
+destroy_paralist(WANC_HANDLEONE);
+}
+}
+function WANC_Priority()
+{
+var FP_HANDLE;
+var FP_IDENTITY;
+var FP_PARANUM = 5;
+var WANC_OBJNAME="OBJ_ETHWANC_PRI";
+var FP_INSTNUM = query_list(WANC_OBJNAME, "IGD");
+create_hidden_sep("WANC_PRI_NUM", FP_INSTNUM);
+var PARA[5] = {"ViewName","EstablishMode","ServeType","PriValue","Dscp"};
+
+for(var i = 0; i < FP_INSTNUM; i ++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+create_hidden_multiinstpara(FP_HANDLE, PARA, i, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+}
+%>

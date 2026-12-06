@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_TSERVER_CONF_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 5;
+var PARA[5] =
+{
+"TS_Enable",
+"Wan_Enable",
+"Lan_Enable",
+"TS_UName",
+"TS_UPwd"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+undoDBSave();
+%>

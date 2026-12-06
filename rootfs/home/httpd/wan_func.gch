@@ -1,0 +1,280 @@
+<%
+function wanGetUpLink()
+{
+return getenv("TypeValue");
+}
+function wanGetObjName()
+{
+var objName = "";
+var upLink = wanGetUpLink();
+if (1 == upLink)  
+{
+objName = "OBJ_DSLWANC_ID";
+}
+else if (2 == upLink)  
+{
+objName = "OBJ_ETHWANC_ID";
+}
+return objName;
+}
+function wanOption(identity)
+{
+var OptionIp46Attr = 0;
+var IpMode = get_IPMode(identity);
+switch (IpMode)
+{
+case "1":
+OptionIp46Attr = 1;
+break;
+case "2":
+OptionIp46Attr = 2;
+break;
+case "3":
+OptionIp46Attr = 3;
+break;
+default:
+break;
+}
+var WANLAN_HANDLE = create_paralist();
+get_inst(WANLAN_HANDLE, "OBJ_WANLAN_ID", identity);
+var WANLAN_name = get_para(WANLAN_HANDLE, "Name");
+var HTMLStr = "<option value=\"" + identity
++ "\" ipmode=\"" + OptionIp46Attr + "\" >"
++ encodeHTML(WANLAN_name) + "</option>";
+destroy_paralist(WANLAN_HANDLE);
+return HTMLStr;
+}
+function wanQuery()
+{
+var FP_INSTNUM = "";
+var FP_OBJNAME = wanGetObjName();
+var identity   = "";
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+=wanOption(identity);
+}
+}
+function wanV4Query()
+{
+var FP_INSTNUM = "";
+var FP_OBJNAME = wanGetObjName();
+var identity   = "";
+var IpMode     = "";
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+IpMode   = get_IPMode(identity);
+if (IpMode != "2")
+{
+=wanOption(identity);
+}
+}
+}
+function wanQueryByApp(appName)
+{
+var FP_INSTNUM = "";
+var identity   = "";
+var WANLAN_HANDLE     = null;
+var WANLAN_name       = "";
+FP_INSTNUM = query_list("OBJ_LISTWANC_ID", appName);
+if(FP_INSTNUM >= 1 && FP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+=wanOption(identity);
+}
+}
+}
+function wanV4QueryByApp(appName)
+{
+var FP_INSTNUM = "";
+var identity   = "";
+var WANLAN_HANDLE     = null;
+var WANLAN_name       = "";
+var IpMode            = "";
+FP_INSTNUM = query_list("OBJ_LISTWANC_ID", appName);
+if(FP_INSTNUM >= 1 && FP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+IpMode   = get_IPMode(identity);
+if (IpMode != "2")
+{
+=wanOption(identity);
+}
+}
+}
+}
+function wanV6QueryByApp(appName)
+{
+var FP_INSTNUM = "";
+var identity   = "";
+var WANLAN_HANDLE     = null;
+var WANLAN_name       = "";
+var IpMode            = "";
+FP_INSTNUM = query_list("OBJ_LISTWANC_ID", appName);
+if(FP_INSTNUM >= 1 && FP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+IpMode   = get_IPMode(identity);
+if (IpMode != "1")
+{
+=wanOption(identity);
+}
+}
+}
+}
+function Tunnel46QueryByApp(appName)
+{
+var identity       = "";
+var name           = "";
+var TUN_HANDLE     = null;
+if ( 0 != getenv("DevIPv6Effect") )
+{
+var TUN_INSTNUM = query_list("OBJ_TUNNEL_ID", "IGD");
+if(TUN_INSTNUM >= 1 && TUN_INSTNUM != 888)
+{
+for(var i = 0; i < TUN_INSTNUM; i++ )
+{
+identity = query_identity(i);
+name     = query_name(i);
+="<option value='" + identity + "' >" + encodeHTML(name) + "</option>";
+}
+}
+}
+}
+function Tunnel64Query()
+{
+if ( 0 != getenv("DevIPv6Effect") )
+{
+}
+}
+function LANQueryAsList(LANNameIDList)
+{
+var FP_INSTNUM  = query_list("OBJ_WANLAN_ID", "IGD");
+var FP_HANDLE;
+var identity    = "";
+var LAN_BRType  = "";
+var LAN_Type    = "";
+var WLname      = "";
+for (var i=0; i<FP_INSTNUM; i++)
+{
+identity = query_identity(i);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_WANLAN_ID", identity);
+LAN_BRType= get_para(FP_HANDLE, "BRType");
+LAN_Type  = get_para(FP_HANDLE, "WANLANType");
+WLname    = get_para(FP_HANDLE, "Name");
+destroy_paralist(FP_HANDLE);
+if(LAN_BRType == "0" && LAN_Type == "2")
+{
+set_para(LANNameIDList, WLname, identity);
+}
+}
+}
+function LANQuery()
+{
+var LANCount    = 0;
+var LANName     = "";
+var LANID       = "";
+var FP_HANDLE   = create_paralist();
+LANQueryAsList(FP_HANDLE);
+LANCount = query_paracount(FP_HANDLE);
+for (var i=0; i<LANCount; i++)
+{
+LANName = query_paraname(FP_HANDLE, i);
+LANID = query_paravalue(FP_HANDLE, i);
+="<option value='" + LANID + "' >" + LANName + "</option>";
+}
+destroy_paralist(FP_HANDLE);
+}
+function getOMCICreated()
+{
+var FP_HANDLE,IsOMCICreated;
+var FP_IDENTITY;
+var FP_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+var WANC_OBJNAME="OBJ_WANC_OMCI_HIDE";
+var WANCName_HIDDEN="";
+var NameTmp;
+
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+IsOMCICreated=get_para(FP_HANDLE,"IsOMCICreated");
+if(IsOMCICreated=="1")
+{
+NameTmp=query_name(i);
+if(strstr(NameTmp,0,"VOICE")>=0)
+{
+WANCName_HIDDEN=NameTmp;
+destroy_paralist(FP_HANDLE);
+break;
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+return WANCName_HIDDEN;
+}
+function wanOption_OMCIHidden(identity,HiddenName)
+{
+var OptionIp46Attr = 0;
+var HTMLStr="1";
+var IpMode = get_IPMode(identity);
+switch (IpMode)
+{
+case "1":
+OptionIp46Attr = 1;
+break;
+case "2":
+OptionIp46Attr = 2;
+break;
+case "3":
+OptionIp46Attr = 3;
+break;
+default:
+break;
+}
+var WANLAN_HANDLE = create_paralist();
+get_inst(WANLAN_HANDLE, "OBJ_WANLAN_ID", identity);
+var WANLAN_name = get_para(WANLAN_HANDLE, "Name");
+if(HiddenName!=WANLAN_name)
+{
+HTMLStr = "<option value=\"" + identity
++ "\" ipmode=\"" + OptionIp46Attr + "\" >"
++ encodeHTML(WANLAN_name) + "</option>";
+}
+destroy_paralist(WANLAN_HANDLE);
+return HTMLStr;
+}
+function wanQueryByAppHiddenOMCICreated(appName)
+{
+var FP_INSTNUM = "";
+var identity   = "";
+var WANLAN_HANDLE     = null;
+var WANLAN_name       = "";
+var WAN_HIDE=getOMCICreated();
+FP_INSTNUM = query_list("OBJ_LISTWANC_ID", appName);
+var Html="";
+if(FP_INSTNUM >= 1 && FP_INSTNUM != 888)
+{
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+identity = query_identity(i);
+Html=wanOption_OMCIHidden(identity,WAN_HIDE);
+if(Html!="1")
+{
+=Html;
+}
+}
+}
+}
+%>

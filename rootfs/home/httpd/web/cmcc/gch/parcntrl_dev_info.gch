@@ -1,0 +1,32 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "fw_mac_gch.gch";
+IMPORT FILE "fw_mac_base_gch.gch";
+var FP_OBJNAME = "OBJ_PaControl_ID";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = request("IF_INDEX");
+create_form_start("fSubmit", "");
+createHigherHidden(FP_INDEX);
+var FP_ERRORSTR = "SUCC";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 7;
+var PARA[7] =
+{
+"ViewName",
+"DeviceName",
+"DurationEnable",
+"MacAddr",
+"Week",
+"Startime",
+"EndTime"
+};
+FP_ERRORSTR = getFunctionGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ACTION, FP_INDEX, FP_ERRORSTR);
+set_hidden("IF_INSTNUM", getInstNum(FP_OBJNAME));
+FP_ERRORSTR = Basic_mac(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+
+
+
+
+
+%>

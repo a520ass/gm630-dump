@@ -1,0 +1,364 @@
+<script language="javascript">
+var PARA = new Array(
+"WANCName",
+"MCVlANID",
+"IsADSL"
+);
+var BRIDGE_PARA = new Array(
+"Enable",
+"WANCName",
+"StrServList",
+"ServList",
+"VLANID",
+"Priority",
+"WBDMode",
+"LANDViewName",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"DSCP",
+"dhcpEnable",
+"IPMode",
+"MCVlANID",
+"IsADSL"
+);
+var IP_PARA = new Array(
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"RemainLeaseTime",
+"ConnStatus",
+"Addressingtype",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"DSCP",
+"dhcpEnable",
+"MTU",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"IsPD",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"IsADSL"
+);
+var PPP_PARA = new Array(
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"ConnStatus",
+"UserName",
+"Password",
+"MRU",
+"MTU",
+"ConnTrigger",
+"TransType",
+"AuthType",
+"IdleTime",
+"ConnError",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"EnableProxy",
+"MaxUser",
+"DSCP",
+"EnablePassThrough",
+"ValidWANRx",
+"ValidLANTx",
+"dhcpEnable",
+"HostTrigger",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"IsPD",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"IsADSL"
+);
+var index = "";
+var ObjectName = "";
+var InstID = "";
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(590,110);
+jslDisable("modify");
+jslDisable("Frm_WANCName","Frm_MCVlANID");
+showTable();
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0 && num != -1)
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Special_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 3;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function addline(index)
+{
+var newline = getObj("Special_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var j = 0; j < 2 ; j++)
+{
+if(PARA[j] == "MCVlANID" && getValue(PARA[j]+index) == "-1")
+{
+newline.insertCell(-1).innerHTML = HTMLEnCode(getValue(PARA[j]+index));
+}
+else
+{
+newline.insertCell(-1).innerHTML = HTMLEnCode(getValue(PARA[j]+index));
+}
+}
+newline.insertCell(-1).innerHTML=getImage("img/button_modify.gif", "Modify("+index+")", "Btn_Modify"+index);
+}
+function getImage(src, strmethod,id)
+{
+return ("<input type=\"button\" id=\""+id+"\"  onclick=\""+ strmethod
++"\" class=\"hand\" style=\"width:20px;height:20px;border:0px;padding:2px;cursor:pointer;background:url("+src+");\">");
+}
+function ModifySubmit()
+{
+ReSetValueRmZero("Frm_MCVlANID");
+var number = getValue("IF_INSTNUM");
+if(pageCheckValue() == true)
+{
+DisableALL();
+myHiddenParaInit();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_INDEX",index);
+setValue("IF_ObjectName", ObjectName);
+setValue("IF_InstID", InstID);
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function pageSetValue()
+{
+if(getValue("Frm_MCVlANID") != "")
+{
+jslSetValue("MCVlANID"+index, "Frm_MCVlANID");
+}
+else
+{
+setValue("MCVlANID"+index, "-1");
+}
+setValue("IsADSL"+index, "0");
+}
+function Check_IntegerRange(value,min,max,Frm,Fnt)
+{
+var tem = checkIntegerRange(value,min,max);
+if(tem==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem==-3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function pageCheckValue()
+{
+if(getValue("Frm_MCVlANID") != "")
+{
+if(Check_IntegerRange(getValue("Frm_MCVlANID"),-1,4094,"Frm_MCVlANID","Fnt_MCVlANID")!=true)
+{
+return false;
+}
+}
+return true;
+}
+function ModifyGetValue(i)
+{
+jslEnable("modify","Frm_MCVlANID");
+document.getElementById("back").style.display="";
+jslSetValue("Frm_WANCName", "WANCName"+i);
+if(getValue("MCVlANID"+i) == "-1")
+{
+jslSetValue("Frm_MCVlANID", "MCVlANID"+i);
+}
+else
+{
+jslSetValue("Frm_MCVlANID", "MCVlANID"+i);
+}
+}
+function Modify(i)
+{
+ModifyGetValue(i);
+index=i;
+var temp = getValue("INSTNUM"+i);
+if(temp >= 0 && temp <10)
+{
+ObjectName = "OBJ_ETHWANCPPP_ID";
+InstID = temp;
+}
+else if(temp >=10 && temp < 20)
+{
+ObjectName = "OBJ_ETHWANCIP_ID";
+InstID = temp - 10;
+}
+else if(temp >=20 && temp < 30)
+{
+ObjectName = "OBJ_ETHWANCBRIDGE_ID";
+InstID = temp - 20;
+}
+}
+function back4add()
+{
+var number = getValue("IF_INSTNUM");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function myHiddenParaInit()
+{
+var number = getValue("IF_INSTNUM");
+var temp = 0;
+for (var i=0; i<number; i++)
+{
+temp = getValue("INSTNUM"+i);
+if(temp >= 0 && temp <10)
+{
+
+HiddenMultiInstParaInit(PPP_PARA, i);
+}
+else if(temp >=10 && temp < 20)
+{
+
+HiddenMultiInstParaInit(IP_PARA, i);
+}
+else if(temp >=20 && temp < 30)
+{
+
+HiddenMultiInstParaInit(BRIDGE_PARA, i);
+}
+}
+}
+</script>

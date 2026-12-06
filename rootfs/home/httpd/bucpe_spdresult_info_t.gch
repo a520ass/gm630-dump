@@ -1,0 +1,111 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_SPEEDTEST_ID", "");
+var Status   = get_para(FP_HANDLE,"Status");
+var DestUrl   = get_para(FP_HANDLE,"DestUrl");
+var DestIP   = get_para(FP_HANDLE,"DestIP");
+var Threads  = get_para(FP_HANDLE,"Threads");
+var SpdTable  = get_para(FP_HANDLE,"SpeedTable");
+var errCode  = get_para(FP_HANDLE,"errCode");
+var dnsErrCode  = get_para(FP_HANDLE,"dnsErrCode");
+var netErrCode  = get_para(FP_HANDLE,"netErrCode");
+var httpErrCode  = get_para(FP_HANDLE,"httpErrCode");
+destroy_paralist(FP_HANDLE);
+%>
+<table id="TestContent" class="table" width="500px" border="0">
+<tr>
+<td class="td1_2"><font id="Fnt_Host">&?bu_resinfo_001;</font></td>
+<td class="td2"><input type="text" class="inputId" disabled="true" size="15" id="Frm_Url" value="" /></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_Host">&?bu_resinfo_002;</font></td>
+<td class="td2"><input type="text" class="inputId" disabled="true" size="15" id="Frm_IP" value="" /></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_Hops">&?bu_resinfo_003;</font></td>
+<td class="td2"><input type="text" class="inputId2" disabled="true"  id="Frm_Threads" value="" /></td>
+</tr>
+<tr>
+<td class="td1_2"><font id="Fnt_IdleTime">&?bu_resinfo_005;</font></td>
+<td class="td2"><input type="text" class="inputId2" disabled="true" value="" id="Frm_Errorinfo" /></td>
+</tr>
+<tr>
+<td class="td3" colspan="2">
+<textarea id="textarea_traceroute" cols="" rows="" class="textarea_1" readonly="readonly">
+<%
+= encodeHTML(SpdTable);
+%>
+</textarea>
+</td>
+</tr>
+</table>
+<form id="fSubmit" method="post" action="">
+</form>
+<script language="javascript">
+function pageLoad(url)
+{
+var errorInfo = "&?speed_result_07;";
+var Status  = "<%=Status;%>";
+var errCode  = "<%=errCode;%>";
+var dnsErrCode  = "<%=dnsErrCode;%>";
+var netErrCode  = "<%=netErrCode;%>";
+var httpErrCode  = "<%=httpErrCode;%>";
+var DestUrl   = "<%=DestUrl;%>";
+var DestIP   =  "<%=DestIP;%>";
+var Threads  = "<%=Threads;%>";
+if(Status == 1)
+{
+if(errCode != 0)
+{
+if(errCode == 1)
+{
+if(dnsErrCode == 1)
+{
+errorInfo = "&?speed_result_01;";
+}
+else if(dnsErrCode == 2)
+{
+errorInfo = "&?speed_result_02;";
+}
+}
+if(errCode == 2)
+{
+if(netErrCode == 1)
+{
+errorInfo = "&?speed_result_03;";
+}
+else if(netErrCode == 2)
+{
+errorInfo = "&?speed_result_04;";
+}
+else if(netErrCode == 3)
+{
+errorInfo = "&?speed_result_05;";
+}
+}
+if(errCode == 3)
+{
+errorInfo = "&?speed_result_06;";
+}
+}
+else {
+errorInfo = "&?speed_result_10;";
+}
+}
+else if(Status == "0"){
+errorInfo = "&?speed_result_11;";
+}
+else if(Status == "2"){
+errorInfo = "&?speed_result_12;";
+}
+setValue("Frm_Url",DestUrl);
+setValue("Frm_IP",DestIP);
+setValue("Frm_Threads",Threads);
+setValue("Frm_Errorinfo",errorInfo);
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+document.getElementById("fSubmit").submit();
+}
+</script>

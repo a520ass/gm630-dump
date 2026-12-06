@@ -1,0 +1,168 @@
+<%
+IMPORT FILE "web/cmcc/gch/user_manager_onekey_diag_js.gch";
+%>
+<style type="text/css">
+*{margin: 0;padding: 0;}
+.imglist{
+display: table-cell;
+vertical-align: middle;
+text-align: center;
+}
+.box1{
+background:url(/img/pwdsafebg.jpg);
+width:255px;
+height:160px;
+margin-left:10px;
+margin-top:10px;
+margin-bottom:10px;
+background-repeat: no-repeat;
+background-position: 90% 70%;
+border:1px solid #A8A8A8;
+float:left;
+}
+.box2{
+background:url(/img/netstusbg.jpg);
+width:255px;
+height:160px;
+margin-left:10px;
+margin-top:10px;
+margin-bottom:10px;
+background-repeat: no-repeat;
+background-position: 95% 70%;
+border:1px solid #A8A8A8;
+float:left;
+}
+.box3{
+background:url(/img/hardwarebg.jpg);
+width:255px;
+height:160px;
+margin-left:10px;
+margin-top:10px;
+margin-bottom:10px;
+background-repeat: no-repeat;
+background-position: 88% 66%;
+border:1px solid #A8A8A8;
+float:left;
+}
+.box4{
+background:url(/img/voipstusbg.jpg);
+width:255px;
+height:160px;
+margin-left:10px;
+margin-top:10px;
+margin-bottom:10px;
+background-repeat: no-repeat;
+background-position: 95% 65%;
+border:1px solid #A8A8A8;
+float:left;
+}
+.clear{ clear:both}
+</style>
+<div style="text-align:center">
+<span style="color:#F00"><font color="#B8860B"><b>该诊断方式仅供专业工程师使用，诊断过程中会影响数据业务，请谨慎使用。</b></font></span>
+</div>
+<div id="div4"></div>
+<div class="imglist">
+<div class="imglist">
+<img id="Frm_network" src="/img/internetoff.jpg" width="112px" height="112px">
+</div>
+<!--诊断过程中begin-->
+<div class="imglist" id="Frm_Diaging" style="display:none">
+<div style="position:relative;margin-top: 55px;">
+<img src="/img/actionpress.gif">
+</div>
+<img  style="position:relative;margin-top:-55px;" src="/img/routeron.jpg">
+</div>
+<!--诊断过程中end-->
+<!--诊断开始或诊断结束begin-->
+<div class="imglist" id="Frm_Linkleft" >
+<img id="Frm_graylinkleft" src="/img/graylink.jpg" width="100px" height="6px">
+</div>
+<div class="imglist" id="Frm_Router">
+<img id="Frm_router" src="/img/routeroff.jpg" width="112px" height="112px">
+</div>
+<div class="imglist" id="Frm_LinkRight">
+<img id="Frm_graylinkright" id="imgspec" src="/img/graylink.jpg" width="100px" height="6px">
+</div>
+<!--诊断开始或诊断结束end-->
+<div class="imglist">
+<img id="Frm_homedev" src="/img/homedevoff.jpg" width="112px" height="112px">
+</div>
+</div>
+<div id="div4"></div>
+<div style="text-align:center">
+<input class="button2" id="Frm_OnekeyDiag" onclick="OnekeyDiag()" type="button" value="一键诊断">
+</div>
+<div id="div4"></div>
+<div id="Frm_DiagResultError" style="height:60px;line-height:60px;text-align:center;display:none;border:1px dashed #A8A8A8;">
+<span style="color:#A8A8A8"><b>诊断结果异常,请处理!</b></span>
+</div>
+<div id="Frm_DiagResultOK" style="height:60px;line-height:60px;text-align:center;display:none;border:1px dashed #A8A8A8;">
+<span style="color:#A8A8A8"><b>诊断结果正常!</b></span>
+</div>
+<div id="div4"></div>
+<div class="box1" id="box1">
+<table   border="0" style="border-collapse:separate; border-spacing:0px 20px;">
+<tr>
+<td valign="top" style="width:30px;padding-left:10px;"><img id="Frm_password" src="/img/redwarning.jpg"></td>
+<td height="18" align="left" style="padding-left:5px;"><b>密码安全</b></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_PassUser" src="/img/reddotline.jpg"></td>
+<td id="Fnt_PassUser" height="18" align="left" style="padding-left:5px;"></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_PassSsid" src="/img/reddotline.jpg"></td>
+<td id="Fnt_PassSsid" height="18" align="left" style="padding-left:5px;"></td>
+</tr>
+</table>
+</div>
+<div class="box2" id="box2">
+<table  border="0" style="border-collapse:separate; border-spacing:0px 20px;">
+<tr>
+<td valign="top" style="width:30px;padding-left:10px;"><img id="Frm_Internet" src="/img/redwarning.jpg"></td>
+<td height="18" align="left" style="padding-left:5px;"><b>外网连接状态</b></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_LightPath" src="/img/reddotline.jpg"></td>
+<td id="Fnt_LightPath" height="18" align="left" style="padding-left:5px;"></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_OltRegister" src="/img/reddotline.jpg"></td>
+<td id="Fnt_OltRegister" height="18" align="left" style="padding-left:5px;"></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_Internet" src="/img/reddotline.jpg"></td>
+<td id="Fnt_Internet" height="18" align="left" style="padding-left:5px;"></td>
+</tr>
+</table>
+</div>
+<div class="clear"></div>
+<div class="box3" id="box3">
+<table   border="0" style="border-collapse:separate; border-spacing:0px 20px;">
+<tr>
+<td valign="top" style="width:30px;padding-left:10px;"><img id="Frm_Hardware" src="/img/redwarning.jpg"></td>
+<td height="18" align="left" style="padding-left:5px;"><b>硬件状态</b></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_HardwareSta" src="/img/reddotline.jpg"></td>
+<td height="18" id="Fnt_HardwareSta" align="left" style="padding-left:5px;"></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_SDSta" src="/img/reddotline.jpg"></td>
+<td height="18" id="Fnt_SDSta" align="left" style="padding-left:5px;"></td>
+</tr>
+</table>
+</div>
+<div class="box4" id="box4">
+<table   border="0" style="border-collapse:separate; border-spacing:0px 20px;">
+<tr>
+<td valign="top" style="width:30px;padding-left:10px;"><img id="Frm_Voip" src="/img/redwarning.jpg"></td>
+<td height="18" align="left" style="padding-left:5px;"><b>语音业务状态</b></td>
+</tr>
+<tr>
+<td valign="top" style="width:30px;padding-left:18px;"><img id="Icon_VoipLink" src="/img/reddotline.jpg"></td>
+<td height="18" id="Fnt_VoipLink" align="left" style="padding-left:5px;"></td>
+</tr>
+</table>
+</div>

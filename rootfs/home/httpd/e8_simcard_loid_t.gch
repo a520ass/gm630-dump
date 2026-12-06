@@ -1,0 +1,20 @@
+<script language="javascript">
+function pageLoad(url)
+{
+return true;
+}
+function showSimCardRegStatus()
+{
+top.location.href = "register.gch?simcardreg=1";
+}
+</script>
+<div class="div4"></div>
+<div class="space_0">
+<table id="ponloid"  class="table" width="450px" border="0">
+<tr height="20px">
+<td colspan="2" align="centre">
+<input type="button" class="button" id="Btn_simLoid" value="&?simcard01;" onclick="showSimCardRegStatus()" />
+</td>
+</tr>
+</table>
+</div>

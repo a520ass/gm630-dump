@@ -1,0 +1,91 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "wlan_wepkey_gch.gch";
+IMPORT FILE "wlan_psk_gch.gch";
+IMPORT FILE "wlan_config_gch.gch";
+IMPORT FILE "wlan_driver_gch.gch";
+var FP_HANDLE, FP_VIEWID;
+var PARA[2] =
+{
+"WEPKey",
+"WEPKey"
+};
+create_form_start("fSubmit", "");
+createBasicHidden();
+create_hidden_sep("IF_PSKTAG", "");
+create_hidden_sep("IF_CONFIGTAG", "");
+create_hidden_sep("IF_WEPKEYTAG", "");
+create_hidden_sep("WEPKey", "");
+var wlanportnum = getenv("wlanportnum");
+for (var i = 0; i < wlanportnum; i++)
+{
+create_hidden_multiinstnewpara(FP_HANDLE,PARA, i, 1);
+}
+var FP_PSKTAG = request("IF_PSKTAG");
+var FP_CONFIGTAG = request("IF_CONFIGTAG");
+var FP_WEPKEYTAG = request("IF_WEPKEYTAG");
+var FP_ACTION = request("IF_ACTION");
+var FP_VIEWID = request("IF_VIEWID");
+
+var FP_ERRORSTR = "SUCC";
+var WLAN_OBJNAME = "OBJ_WLANCONFIG_ID";
+var WLAN_INSTNUM = 0;
+var flag = 0;
+var SSID_Exist = 0;
+var VIEWID_START = "IGD.LD1.WLAN1";
+for(var i = 1;i <= wlanportnum; i++)
+{
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, WLAN_OBJNAME, "IGD.LD1.WLAN"+i);
+var LocalSetEnalbe = get_para(FP_HANDLE, "LocalSetEnable");
+if(LocalSetEnalbe == 1)
+{
+create_hidden_sep("WLAN_SSID"+WLAN_INSTNUM, "IGD.LD1.WLAN"+i);
+WLAN_INSTNUM = WLAN_INSTNUM + 1;
+if (FP_VIEWID == "IGD.LD1.WLAN"+i)
+{
+flag = 1;
+}
+if(SSID_Exist == 0)
+{
+VIEWID_START = "IGD.LD1.WLAN"+i;
+SSID_Exist = 1;
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+create_hidden_sep("WLAN_INSTNUM", WLAN_INSTNUM);
+if (FP_VIEWID IS NULL)
+{
+FP_VIEWID = VIEWID_START;
+}
+if (flag == 0)
+{
+FP_PSKTAG    = "N";
+FP_CONFIGTAG = "N";
+FP_WEPKEYTAG = "N";
+FP_VIEWID = VIEWID_START;
+}
+create_hidden_sep("IF_VIEWID", FP_VIEWID);
+if (FP_WEPKEYTAG == "Y" && FP_ACTION == "apply")
+{
+FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "WEPKeyIndex", request("WEPKeyIndex"));
+set_para(FP_HANDLE, "WEPKey", request("WEPKey"));
+set_inst(FP_HANDLE, "OBJ_WLANCURRWEPKEY_ID", FP_VIEWID);
+FP_ERRORSTR = getDisplayInstError(FP_ERRORSTR);
+
+
+}
+FP_ERRORSTR = psk_func(FP_ACTION, FP_PSKTAG, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = config_func(FP_ACTION, FP_CONFIGTAG, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 0, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 1, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 2, FP_VIEWID, FP_ERRORSTR);
+FP_ERRORSTR = wepkey_func(FP_ACTION, FP_WEPKEYTAG, 3, FP_VIEWID, FP_ERRORSTR);
+var FP_BeaconTypeATTR = attr("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.BeaconType");
+create_hidden_sep("IF_BeaconTypeATTR", FP_BeaconTypeATTR);
+FP_VIEWID = VIEWID_START;
+FP_ERRORSTR = driver_func(FP_VIEWID, FP_ERRORSTR);
+create_form_end();
+%>

@@ -1,0 +1,19 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_QOSQR_ID";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 9;
+var PARA[9] =
+{
+"ViewName",
+"Order",
+"Status",
+"ProtocolList",
+"VlanPrioMark",
+"DscpMark",
+"TCMark",
+"PolicerQueue",
+"ClassQueue"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

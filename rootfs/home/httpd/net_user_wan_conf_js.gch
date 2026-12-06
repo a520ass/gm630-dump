@@ -1,0 +1,246 @@
+<script language="javascript">
+var PPP_PARA = new Array(
+"Enable",
+"WANCName",
+"ConnType",
+"LANDViewName",
+"StrServList",
+"ServList",
+"IsNAT",
+"IsDefGW",
+"IsForward",
+"VLANID",
+"Priority",
+"WBDMode",
+"IPAddress",
+"SubnetMask",
+"GateWay",
+"DNS1",
+"DNS2",
+"DNS3",
+"WorkIFMac",
+"UpTime",
+"ConnStatus",
+"UserName",
+"Password",
+"MRU",
+"MTU",
+"ConnTrigger",
+"TransType",
+"AuthType",
+"IdleTime",
+"ConnError",
+"DestAddress",
+"ATMLinkType",
+"ATMEncapsulation",
+"ATMQoS",
+"ATMPeakCellRate",
+"ATMMaxBurstSize",
+"ATMMinCellRate",
+"ATMSCR",
+"ATMCDV",
+"RxPackets",
+"TxPackets",
+"RxBytes",
+"TxBytes",
+"EnableProxy",
+"MaxUser",
+"DSCP",
+"EnablePassThrough",
+"ValidWANRx",
+"ValidLANTx",
+"bitBind",
+"dhcpEnable",
+"HostTrigger",
+"IPMode",
+"GUASrc",
+"DNSv6Src",
+"Gatewayv6Src",
+"MTUv6Src",
+"GUA1",
+"IsOutPreferredLft1",
+"GUA2",
+"IsOutPreferredLft2",
+"GUA3",
+"IsOutPreferredLft3",
+"Gatewayv6",
+"DNS1v6",
+"DNS2v6",
+"DNS3v6",
+"MTUv6",
+"MCVlANID",
+"GuaNum",
+"PdNum",
+"IPv6CPExt",
+"PrefixSrc",
+"Prefix1",
+"Prefix1Len",
+"PrefixNum",
+"IsADSL"
+);
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(128, "&?error_128;");
+str[1]   = new Array(101, "&?error_101;");
+str[2]   = new Array(102, "&?error_102;");
+str[3]   = new Array(103, "&?error_103;");
+str[4]   = new Array(114, "&?error_114;");
+str[5]   = new Array(1004, "&?error_1004;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(590,110);
+pageGetValue();
+}
+function pageGetValue()
+{
+var pwdStr = "";
+var key=getValue("IF_INDEX");
+var wantype;
+if(key == "-1")
+{
+DisableALL();
+jslEnable("Frm_WANCName0","help_button","exit_button");
+}
+else
+{
+setValue("Frm_WANCName0",key);
+wantype = getValue("ConnType"+key);
+setValue("Frm_mode",wantype);
+jslSetValue("Frm_UserName","UserName"+key);
+jslSetValue("Frm_Password","Password"+key,"GET");
+Change_mode();
+}
+return;
+}
+function Change_Link()
+{
+var link   = getValue("Frm_WANCName0");
+if( link == "-1" )
+{
+setValue("IF_INDEX", "-1");
+setValue("IF_ACTION","");
+}
+else              
+{
+var obj  = getObj("Frm_WANCName0");
+var name = obj.options[obj.selectedIndex].text;
+setValue("IF_NAME",name);
+setValue("IF_ACTION","wanctype");
+setValue("IF_INDEX", link);
+setValue("IF_MULTIDISPLAY","0");
+}
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageCheckValue()
+{
+var msg = "";
+if(getValue("Frm_mode") == "PPPoE_Bridged")
+{
+return true;
+}
+var username = getValue("Frm_UserName");
+if(checkGenStringForASC(username)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(Check_StrLengthRange(username,1,64,"Frm_UserName","Fnt_UserName")!=true)
+{
+return false;
+}
+var pass = getValue("Frm_Password");
+if(checkGenStringForASC(pass)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+var pass_range=checkStrLengthRange(pass,0,64);
+if( pass_range == -3 )
+{
+msg =  getmsg(102,0,64);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+var wanc_value=getValue("Frm_WANCName0");
+var index;
+var wantype;
+if(wanc_value!=-1)
+{
+wantype = getValue("Frm_mode");
+index=getValue("Frm_WANCName0");
+HiddenMultiInstParaInit(PPP_PARA, index);
+setValue("ConnType"+index,wantype);
+if(wantype == "IP_Routed")
+{
+jslSetValue("UserName"+index,"Frm_UserName");
+jslSetValue("Password"+index,"Frm_Password","SET");
+}
+setValue("IF_INDEX",index);
+setValue("Enable"+index, "1");
+setValue("IsADSL"+index, "0");
+}
+}
+function pageCancel()
+{
+DisableALL();
+document.getElementById("fSubmit").submit();
+}
+function pageSubmit()
+{
+if( pageCheckValue() == true )
+{
+pageSetValue();
+setValue("IF_ACTION","apply");
+setValue("IF_IDLE","edit");
+setValue("IF_MULTIDISPLAY","0");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function pageDel()
+{
+}
+function Check_StrLengthRange(value,min,max,Frm,Fnt)
+{
+var temp = checkStrLengthRange(value,min,max);
+if( temp == -1 )
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if( temp == -3 )
+{
+msg =  getmsg(102,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Change_mode()
+{
+var wantype=getValue("Frm_mode");
+if(wantype == "PPPoE_Bridged")
+{
+jslDiDisplay("TR_UserName","TR_Password");
+}
+else
+{
+jslEnDisplay("TR_UserName","TR_Password");
+}
+}
+</script>

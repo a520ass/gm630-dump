@@ -1,0 +1,275 @@
+<script language="javascript">
+var VLANBINDING_PARA = ["Mode", "VLAN"];
+var index = "";
+function getmsg(id)
+{
+var str     = [
+[914, "&?error_914;"],
+[915, "&?error_915;"],
+[916, "&?error_916;"]
+];
+return getMsgFormArray(str, arguments)
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(592,40);
+jslDisable("modify", "Frm_Mode");
+jslDiDisplay("vlan_binding_config", "back");
+showTable();
+}
+function getImage(src, strmethod,id)
+{
+return ("<input type=\"button\" id=\""
++id
++"\"  onclick=\""
++ strmethod
++"\" style=\"width:20px;height:20px;border:0px;padding:2px;cursor:pointer;background:url("
++src
++");\">");
+}
+function addline(index)
+{
+var newline;
+var mode =getValue(VLANBINDING_PARA[0]+index);
+newline = getObj("Special_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+newline.insertCell(-1).innerHTML = convertDisplay(index, 0);
+newline.insertCell(-1).innerHTML = convertDisplay(mode, 1);
+newline.insertCell(-1).innerHTML = (mode == 0) ? "" : convertDisplay(index, 2);
+newline.insertCell(-1).innerHTML = getImage("img/button_modify.gif",
+"Modify("+index+")",
+"Btn_Modify"+index);
+}
+function convertDisplay(name, col)
+{
+var port = new Array();
+var lanportnum = <%=getenv("portnum");%>;
+for(var i = 1; i <= lanportnum; i++)
+{
+port.push("LAN"+i);
+}
+var wlanportnum = <%=getenv("wlanportnum");%>;
+for(var i = 1; i <= wlanportnum; i++)
+{
+port.push("SSID"+i);
+}
+var mode = ["&?vlan_m0;", "&?vlan_m1;"];
+if (col == 0)
+{
+return port[name] || "";
+}
+else if (col == 1)
+{
+return mode[name] || mode[0];
+}
+else if (col == 2)
+{
+return getValue(VLANBINDING_PARA[1]+name);
+}
+else
+{
+}
+return value;
+}
+function showTable()
+{
+
+var num = <%=getenv("portnum");%>;
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+var SSID_first = num;
+var SSID_tail  = num + <%=getenv("wlanportnum");%>;
+for(var i = SSID_first; i <SSID_tail; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Special_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 4;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function ModifyGetValue(i)
+{
+var mode = parseInt(trimLRSpaces(getValue("Mode"+i)));
+if (isNaN(mode))
+{
+mode = 0;
+}
+else if (mode < 0 || mode > 1)
+{
+mode = 0;
+}
+else
+{
+}
+var mode = getValue("Mode"+i) || 0;
+getObj("Frm_Mode").value = mode;
+
+var conf_arr = getValue("VLAN"+i).split(",", 4);
+var i = 0, max = 4;
+for (var j = 0; j < conf_arr.length; j++)
+{
+var conf = trimLRSpaces(conf_arr[j]);
+var pair = conf.split("/", 2);
+if (pair.length == 2)
+{
+getObj("Frm_VLAN"+i+"a").value = pair[0];
+getObj("Frm_VLAN"+i+"b").value = pair[1];
+i++;
+}
+}
+for (; i<max; i++)
+{
+getObj("Frm_VLAN"+i+"a").value = "";
+getObj("Frm_VLAN"+i+"b").value = "";
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(VLANBINDING_PARA);
+jslSetValue("Mode", "Frm_Mode");
+if (getValue("Frm_Mode") == 1)
+{
+var conf = [];
+for (var i = 0; i < 4; i++)
+{
+var vlan_a = parseInt(getValue("Frm_VLAN"+i+"a"));
+var vlan_b = parseInt(getValue("Frm_VLAN"+i+"b"));
+if (!isNaN(vlan_a) && !isNaN(vlan_b))
+{
+conf.push(vlan_a + "/" + vlan_b);
+}
+}
+
+getObj("VLAN").value = conf.join(",");
+}
+else
+{
+getObj("VLAN").value = "";
+}
+}
+function pageCheckValue()
+{
+var msg;
+if (getValue("Frm_Mode") != 1)
+{
+return true;
+}
+var vlan_str = ";";
+for (var i = 0; i < 4; i++)
+{
+getObj("Frm_VLAN"+i+"a").value = trimLRSpaces(getValue("Frm_VLAN"+i+"a"));
+getObj("Frm_VLAN"+i+"b").value = trimLRSpaces(getValue("Frm_VLAN"+i+"b"));
+ReSetValueRmZero("Frm_VLAN"+i+"a", "Frm_VLAN"+i+"b");
+var vlan_a = getValue("Frm_VLAN"+i+"a");
+var vlan_b = getValue("Frm_VLAN"+i+"b");
+if (vlan_a.length == 0 && vlan_b.length == 0)
+{
+continue;
+}
+if (vlan_a.length == 0 || vlan_b.length == 0)
+{
+msg = getmsg(914);
+var frm_id = "Frm_VLAN"+i+"a";
+if (vlan_a.length)
+{
+frm_id = "Frm_VLAN"+i+"b"
+}
+ShowErrorForCom( frm_id, null, msg);
+return false;
+}
+if (!checkVLANRange(vlan_a))
+{
+msg = getmsg(915);
+ShowErrorForCom( "Frm_VLAN"+i+"a", null, msg);
+return false;
+}
+else if (!checkVLANRange(vlan_b))
+{
+msg = getmsg(915);
+ShowErrorForCom( "Frm_VLAN"+i+"b", null, msg);
+return false;
+}
+else
+{
+}
+var pair_str = vlan_a + "/" + vlan_b;
+var compareL = ";"+ vlan_a + "/" + vlan_b + ";";
+if ((vlan_str) && (vlan_str.indexOf(compareL) != -1))
+{
+msg = getmsg(916);
+var frm_id = "Frm_VLAN"+i+"a";
+ShowErrorForCom( frm_id, null, msg);
+return false;
+}
+vlan_str = vlan_str + pair_str + ";";
+}
+return true;
+}
+function checkVLANRange(vlan)
+{
+return vlan == parseInt(vlan) && 0 < vlan && vlan < 4095;
+}
+function Modify(i)
+{
+jslEnable("modify", "back", "Frm_Mode");
+jslEnDisplay("back");
+ModifyGetValue(i);
+var ele = getObj("Frm_Mode");
+ele.onchange && ele.onchange();
+index=i;
+}
+function ModifySubmit()
+{
+var number = getValue("IF_INSTNUM");
+if(pageCheckValue())
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_INDEX",index);
+getObj("fSubmit").submit();
+jslDisable("Frm_Mode");
+for (var i = 0; i < 4; i++)
+{
+jslDisable("Frm_VLAN" +i +"a", "Frm_VLAN" +i +"b");
+}
+}
+else
+{
+}
+}
+function back4add()
+{
+var number = getValue("IF_INSTNUM");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function Frm_Mode_OnChange(ele)
+{
+if (ele.value == 1)
+{
+jslEnDisplay("vlan_binding_config");
+}
+else
+{
+jslDiDisplay("vlan_binding_config");
+}
+}
+</script>

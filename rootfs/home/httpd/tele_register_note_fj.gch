@@ -1,0 +1,229 @@
+<%
+if ( "N/A" == getenv("gw_lang") )
+{
+set_language("langcn.conf");
+}
+IMPORT FILE "user_register_gch.gch";
+var curtype=getenv("curtype");
+var FP_INSTNUM = query_list("OBJ_USERINFO_ID", "IGD");
+var Password = "";
+for (var i=0; i<FP_INSTNUM; i++)
+{
+var FP_HANDLE  = create_paralist();
+var FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_USERINFO_ID", FP_IDENTITY);
+var UserType   = get_para(FP_HANDLE, "Type");
+var UserRight  = get_para(FP_HANDLE, "Right");
+if ((UserType == 1) && (UserRight == 1))
+{
+Password  = get_para(FP_HANDLE, "Password");
+}
+destroy_paralist(FP_HANDLE);
+}
+var resetmark = request("resetmark");
+if (resetmark == 2)
+{
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "CmdId", "cmd_devrestoreremote");
+dev_action(FP_HANDLE);
+}
+IMPORT FILE "registerLang.gch";
+var dev_002 = getRegisterLang("dev_002");
+var e8_register_025 = getRegisterLang("e8_register_025");
+var e8_register_034 = getRegisterLang("e8_register_034");
+var e8_register_040 = getRegisterLang("e8_register_040");
+var e8_register_047 = getRegisterLang("e8_register_047");
+var e8_register_048 = getRegisterLang("e8_register_048");
+var e8_register_049 = getRegisterLang("e8_register_049");
+var e8_register_056 = getRegisterLang("e8_register_056");
+var e8_register_057 = getRegisterLang("e8_register_057");
+var e8_register_058 = getRegisterLang("e8_register_058");
+var e8_register_059 = getRegisterLang("e8_register_059");
+var e8_register_060 = getRegisterLang("e8_register_060");
+var e8_register_061 = getRegisterLang("e8_register_061");
+var e8_register_062 = getRegisterLang("e8_register_062");
+var e8_register_063 = getRegisterLang("e8_register_063");
+var e8_register_064 = getRegisterLang("e8_register_064");
+var IPAddr = getenv("Br0IPAddr");
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles.css" TYPE="text/css" />
+<title><%=e8_register_034;%></title>
+<style type="text/css">
+</style>
+</head>
+<script language = "javascript">
+function onFocus()
+{
+var obj = document.getElementById("Frm_ResetPWD");
+if (obj != null)
+{
+obj.focus();
+}
+}
+function back()
+{
+var HostIPAddr = "<%=IPAddr;%>";
+HostIPAddr = "http:\/\/"+HostIPAddr;
+window.open(HostIPAddr,'_parent','');
+}
+function ResetConfirm()
+{
+document.getElementById("resetmark").value=1;
+document.getElementById("fView").submit();
+}
+function DoReset()
+{
+if (document.getElementById("Frm_ResetPWD").value == "<%=Password;%>")
+{
+document.getElementById("error").innerHTML = "";
+document.getElementById("resetmark").value=2;
+document.getElementById("fView").submit();
+}
+else
+{
+document.getElementById("Frm_ResetPWD").value = "";
+document.getElementById("error").innerHTML = "<%=e8_register_056;%>";
+}
+}
+function CancelReset()
+{
+document.getElementById("resetmark").value=1;
+document.getElementById("fView").submit();
+}
+</script>
+<body onload="onFocus();">
+<div id="Layer" class="div_content">
+<div class="head"></div>
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td colspan="2" align="center" valign="top" width="808">
+<form name="fView" id="fView" method="post" onSubmit="return false;">
+<input type="hidden" value="0" id="resetmark" name="resetmark">
+<table border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td rowspan="3" background="img/bg.gif" width="77"></td>
+<td width="653" align="center" height="323"  style="background:url(img/register_content.gif) no-repeat;"  valign="top">
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+<tr><td colspan="2" height="15"></td></tr>
+<tr>
+<td height="20" colspan="2" align="right" ></td>
+</tr>
+<tr>
+<td height="60" colspan="2" align="left">
+<span style="margin-left:140px; font-size:10pt; font-weight:bold; color:#656565">
+<%=curtype;%><%=e8_register_040;%>
+</span>
+</td>
+</tr>
+<%
+if (resetmark == 1)
+{
+%>
+<tr>
+<td align="center" colspan="2" height="100">
+<table  border="0" cellpadding="0" cellspacing="0" width="330px" height="16px">
+<tr>
+<td colspan="2" height="25">&nbsp;&nbsp;<%=e8_register_057;%></td>
+</tr>
+<tr>
+<td align="center" colspan="2" height="15">
+<font style="font-size:12px" id="error" color="#FF0000"></font>
+</td>
+</tr>
+<tr>
+<td align="center" height="25"><%=e8_register_058;%></td>
+<td>
+<input type="text" id="Frm_ResetPWD" name="Frm_ResetPWD" style="height:20px"/>
+<font color="#FF5400" face="黑体">
+<b> * </b>
+</font>
+</td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div><br>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="50" valign ="top">
+<input type="button" value="<%=e8_register_049;%>" id="Frm_DoReset" onclick="DoReset()">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type="button" value="<%=e8_register_064;%>" id="Frm_CancelReset" onclick="CancelReset()">
+</td>
+</tr>
+<%
+}
+else if (resetmark == 2)
+{
+%>
+<tr>
+<td align="center" colspan="2" height="100">
+<table  border="0" cellpadding="0" cellspacing="0" width="300px" height="16px">
+<tr>
+<td width="200px" colspan="2"><%=curtype;%><%=e8_register_059;%><br><br></td>
+</tr>
+<tr>
+<td width="200px" colspan="2"><%=e8_register_060;%><br><br></td>
+</tr>
+<tr>
+<td width="200px" colspan="2"><%=e8_register_061;%><br><br></td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div><br>
+</td>
+</tr>
+<%
+}
+else
+{
+%>
+<tr>
+<td align="center" colspan="2" height="100">
+<table  border="0" cellpadding="0" cellspacing="0" width="300px" height="90px">
+<tr>
+<td colspan="2"><%=e8_register_062;%><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<%=e8_register_047;%><%=curtype;%><%=e8_register_048;%><br></td>
+</tr>
+<tr>
+<td colspan="2"><%=e8_register_063;%><br><br></td>
+</tr>
+</table>
+<div style="height:5px;width:100px;"></div><br>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" valign ="top">
+<input type="button" value="<%=e8_register_025;%>" id="button2" onclick="back()">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type="button" value="<%=dev_002;%>"id="button2" onclick="ResetConfirm()">
+</td>
+</tr>
+<%
+}
+%>
+<tr >
+<td align="center" colspan="2" height="50">&nbsp;</td>
+</tr><br>
+</table>
+</td>
+<td width="78" background="img/bg.gif" rowspan="3">&nbsp;</td>
+</tr>
+<tr>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td bgcolor="#b5b5b5" height="32">&nbsp;</td>
+</tr>
+</table>
+</form>
+</td>
+</TR>
+</TABLE>
+</div>
+</BODY>
+</HTML>

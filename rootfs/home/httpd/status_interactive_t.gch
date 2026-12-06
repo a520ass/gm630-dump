@@ -1,0 +1,174 @@
+<%
+var FP_HANDLE, FP_OBJNAME;
+var distribute,registercenter,plugincenter,distributeIP,registercenterIP,plugincenterIP;
+FP_OBJNAME = "OBJ_Gateway_ID";
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "");
+distribute  = get_para(FP_HANDLE, "distribute");
+distributeIP = get_para(FP_HANDLE, "distributeIP");
+registercenter= get_para(FP_HANDLE, "registercenter");
+registercenterIP= get_para(FP_HANDLE, "registercenterIP");
+plugincenter= get_para(FP_HANDLE, "plugincenter");
+plugincenterIP= get_para(FP_HANDLE, "plugincenterIP");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table id="SrvInfo1"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1">
+<tr class="white_1" >
+<td ><font id="Title_ssms_status_label">&?ItmsSrv003;</font></td>
+</tr>
+</table>
+<p>
+<table id="SrvInfo2"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?ItmsSrv004;</td>
+<td class="tdright"><font id="Table_ssms_1_table"></font></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?ItmsSrv005;</td>
+<td class="tdright"><font id="Table_ssms_2_table"></font></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?ItmsSrv006;</td>
+<td class="tdright"><font id="Table_ssms_3_table"></font></td>
+</tr>
+</table>
+</div>
+<form id="fSubmit" method="post" action="">
+</form>
+<SCRIPT language="javascript">
+function setFontText(id,text)
+{
+document.getElementById(id).innerHTML = text;
+}
+function pageGetValues()
+{
+var distribute = "<%=distribute;%>";
+var registercenter=   "<%=registercenter;%>";
+var plugincenter="<%=plugincenter;%>";
+var distributeIP = "<%=distributeIP;%>";
+var registercenterIP=   "<%=registercenterIP;%>";
+var plugincenterIP="<%=plugincenterIP;%>";
+var temp;
+switch (distribute)
+{
+case "1":
+{
+temp="正在尝试连接"+distributeIP;
+setFontText("Table_ssms_1_table",temp );
+break;
+}
+case "2":
+{
+temp="与"+distributeIP+"保持连接中";
+setFontText("Table_ssms_1_table", temp);
+break;
+}
+case "3":
+{
+temp="与"+distributeIP+"连接结束";
+setFontText("Table_ssms_1_table", temp);
+break;
+}
+case "4":
+{
+temp="尝试连接"+distributeIP+"失败";
+setFontText("Table_ssms_1_table",temp );
+break;
+}
+default :
+{
+setFontText("Table_ssms_1_table", "未连接");
+break;
+}
+}
+switch (registercenter)
+{
+case "6":
+{
+temp="正在尝试连接"+registercenterIP;
+setFontText("Table_ssms_2_table",temp );
+break;
+}
+case "7":
+{
+temp="向"+registercenterIP+"注册中";
+setFontText("Table_ssms_2_table",temp );
+break;
+}
+case "10":
+{
+temp="向"+registercenterIP+"心跳保活中";
+setFontText("Table_ssms_2_table", temp);
+break;
+}
+case "11":
+case "8":
+{
+temp="与"+registercenterIP+"等待下次心跳中";
+setFontText("Table_ssms_2_table",temp );
+break;
+}
+case "9":
+{
+temp="尝试连接"+registercenterIP+"失败";
+setFontText("Table_ssms_2_table", temp);
+break;
+}
+default :
+{
+setFontText("Table_ssms_2_table", "未连接");
+break;
+}
+}
+switch (plugincenter)
+{
+case "1":
+{
+temp="正在尝试连接"+plugincenterIP;
+setFontText("Table_ssms_3_table",temp );
+break;
+}
+case "2":
+{
+temp="向"+plugincenterIP+"注册中";
+setFontText("Table_ssms_3_table", temp);
+break;
+}
+case "5":
+{
+temp="向"+plugincenterIP+"心跳保活中";
+setFontText("Table_ssms_3_table",temp );
+break;
+}
+case "3":
+case "6":
+{
+temp= "与"+plugincenterIP+"等待下次心跳中";
+setFontText("Table_ssms_3_table",temp);
+break;
+}
+case "4":
+{
+temp="尝试连接"+plugincenterIP+"失败";
+setFontText("Table_ssms_3_table",temp );
+break;
+}
+default :
+{
+setFontText("Table_ssms_3_table", "未连接");
+break;
+}
+}
+}
+function pageLoad(url)
+{
+document.getElementById("fSubmit").action = url;
+pageGetValues();
+}
+function pageReFresh()
+{
+jslDisable("btnReFresh");
+document.getElementById("fSubmit").submit();
+}
+</SCRIPT> 

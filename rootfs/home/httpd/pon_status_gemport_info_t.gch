@@ -1,0 +1,175 @@
+
+<SCRIPT LANGUAGE="javascript" src ="./js/common.js"></SCRIPT>
+<SCRIPT LANGUAGE="javascript" src ="./js/common_check.js"></SCRIPT>
+<%
+if (305 == getenv("CountryCode"))
+{
+var FP_HANDLE_WAND = create_paralist();
+get_inst(FP_HANDLE_WAND,"OBJ_WANDStatus_ID","IGD.WD1.WDCommCfg");
+var TotalBytesSent       = get_para(FP_HANDLE_WAND, "TotalBytesSent");
+var TotalBytesReceived   = get_para(FP_HANDLE_WAND, "TotalBytesReceived");
+destroy_paralist(FP_HANDLE_WAND);
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?lan003;</td>
+<td class="tdright">PON0</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?poninfo012_gpon;</td>
+<td class="tdright"><%=TotalBytesReceived;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?poninfo013_gpon;</td>
+<td class="tdright"><%=TotalBytesSent;%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<%
+}
+%>
+<%
+var FP_IDENTITY, FP_HANDLE, FP_OBJNAME, FP_INSTNUM;
+var PortNum            = 0;
+var RxgemFrames        = "";
+var TxgemFrames        = "";
+var RxgemOctects       = "";
+var TxgemOctects       = "";
+var EncrypMode         = 0;
+FP_OBJNAME = "OBJ_PON_GEMPORTSTAT_ID";
+FP_INSTNUM = 1;
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+if(FP_INSTNUM == 0)
+{
+%>
+<div style="text-align:center;width:500px;margin-left:0px">
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:100px;">&?poninfo021;</li>
+</ul>
+</div>
+<%
+}
+else
+{
+for (var i=0; i<FP_INSTNUM; i++)
+{
+PortNum = i+1;
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+RxgemFrames    = get_para(FP_HANDLE, "RxgemFrames");
+TxgemFrames    = get_para(FP_HANDLE, "TxgemFrames");
+RxgemOctects   = get_para(FP_HANDLE, "RxgemOctects");
+TxgemOctects   = get_para(FP_HANDLE, "TxgemOctects");
+EncrypMode         = get_para(FP_HANDLE, "EncrypMode");
+if(EncrypMode=="0")
+{
+EncrypMode="&?vs03;";
+}
+else
+{
+EncrypMode="&?vs02;";
+}
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?lan003;</td>
+<td class="tdright">GEMPORT<%=PortNum;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?poninfo016;</td>
+<td class="tdright"><%=EncrypMode;%></td>
+</tr>
+<tr class="white_1">
+<%
+if(getenv("ponmode")=="GPON")
+{
+%>
+<td class="tdleft">&?poninfo010_gpon;</td>
+<%
+}
+else if(getenv("ponmode")=="EPON")
+{
+%>
+<td class="tdleft">&?poninfo010_epon;</td>
+<%
+}
+%>
+<td class="tdright"><%=RxgemFrames;%></td>
+</tr>
+<tr class="blue_1">
+<%
+if(getenv("ponmode")=="GPON")
+{
+%>
+<td class="tdleft">&?poninfo011_gpon;</td>
+<%
+}
+else if(getenv("ponmode")=="EPON")
+{
+%>
+<td class="tdleft">&?poninfo011_epon;</td>
+<%
+}
+%>
+<td class="tdright"><%=TxgemFrames;%></td>
+</tr>
+<tr class="white_1">
+<%
+if(getenv("ponmode")=="GPON")
+{
+%>
+<td class="tdleft">&?poninfo012_gpon;</td>
+<%
+}
+else if(getenv("ponmode")=="EPON")
+{
+%>
+<td class="tdleft">&?poninfo012_epon;</td>
+<%
+}
+%>
+<td class="tdright"><%=RxgemOctects;%></td>
+</tr>
+<tr class="blue_1">
+<%
+if(getenv("ponmode")=="GPON")
+{
+%>
+<td class="tdleft">&?poninfo013_gpon;</td>
+<%
+}
+else if(getenv("ponmode")=="EPON")
+{
+%>
+<td class="tdleft">&?poninfo013_epon;</td>
+<%
+}
+%>
+<td class="tdright"><%=TxgemOctects;%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<%
+destroy_paralist(FP_HANDLE);
+}
+}
+%>
+<form id="fSubmit" method="post" action="">
+<input type="hidden" id="IF_ERRORSTR" name="IF_ERRORSTR" value="">
+</form>
+<SCRIPT>
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</SCRIPT>

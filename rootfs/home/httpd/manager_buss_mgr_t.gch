@@ -1,0 +1,22 @@
+<%
+IMPORT FILE "manager_buss_mgr_gch.gch";
+IMPORT FILE "manager_buss_mgr_js.gch";
+%>
+<table class="item" cellspacing="1" cellpadding="0" border="0" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?buss_mgr005;</td>
+<td>&?buss_mgr006;</td>
+</tr>
+<tr class="white" classname="white">
+<td class="td1"><font id="Fnt_BroadNum">&?buss_mgr001;</font></td>
+<td class="td2"><input type="text" class="inputId6" id="Frm_BroadNum" name="Frm_BroadNum" value="" size="15" /></td>
+</tr>
+<tr class="white" classname="white">
+<td class="td1"><font id="Fnt_IPTVNum">&?buss_mgr002;</font></td>
+<td class="td2"><input type="text" class="inputId6" id="Frm_IPTVNum" name="Frm_IPTVNum" value="" size="15" /></td>
+</tr>
+<tr class="white" classname="white">
+<td class="td1"><font id="Fnt_VoIPNum">&?buss_mgr003;</font></td>
+<td class="td2"><input type="text" class="inputId6" id="Frm_VoIPNum" name="Frm_VoIPNum" value="" size="15" /></td>
+</tr>
+</table>

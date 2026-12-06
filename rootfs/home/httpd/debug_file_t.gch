@@ -1,0 +1,60 @@
+<%
+IMPORT FILE "debug_file_js.gch";
+IMPORT FILE "common_gch.gch";
+
+var str_content="";
+
+var FP_ACTION    = request("IF_ACTION");
+var FP_ERRORSTR = "SUCC";
+
+var FP_INDEX = request("IF_INDEX");
+var FP_CONTENT=request("IF_CONTENT");
+
+var FP_PATH=request("IF_PATH");
+if(FP_PATH=="NULL")
+{
+FP_PATH="/home/httpd";
+}
+if(FP_INDEX=="NULL")
+{
+FP_INDEX="1";
+}
+create_form_start("fSubmit", "");
+createBasicHidden();
+create_hidden_sep("IF_INDEX", FP_INDEX);
+create_hidden_sep("IF_CONTENT","");
+create_hidden_sep("IF_PATH",FP_PATH);
+create_form_end();
+
+if(FP_ACTION=="new")
+{
+
+if(FP_INDEX=="1")
+{
+str_content=file_read(FP_PATH);
+}else
+{
+str_content=file_write(FP_PATH,FP_CONTENT);
+}
+}
+%>
+<table class="table" width="500px" border="0">
+<tr>
+<td class="td1_2" id="Fnt_Host">File Path</td>
+<td class="td2">
+<input name="textfield22" type="text" id="Frm_Path" class="inputId11" value="" size="15" /></td>
+</tr>
+<tr>
+<td class="td1_2" id="Fnt_Host">Mode</td>
+<td class="td2">
+<select id="Frm_Interface" name="Frm_Interface" class="list_13">
+<option value="1" >Read</option>
+<option value="2" >Write</option>
+</select></td>
+</tr>
+<tr>
+<td class="td3" colspan="2">
+<textarea cols="" rows="" id="textarea_1" class="textarea_1" ><%=str_content;%></textarea>
+</td>
+</tr>
+</table>

@@ -1,0 +1,18 @@
+<%
+IMPORT FILE "common_gch.gch";
+create_form_start("fSubmit", "");
+var FP_IDENTITY, FP_OBJNAME,FP_MULTIDISPLAY,FP_PARANUM;
+var PARA[4] =
+{
+"Enable",
+"ServerUrl",
+"TftpPort",
+"MonitorNumberOfEntries"
+};
+FP_OBJNAME = "OBJ_PONMONITORCONFIG_ID";
+FP_PARANUM = 4;
+FP_IDENTITY = "";
+FP_MULTIDISPLAY = 0;
+getSubmitGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+create_form_end();
+%>

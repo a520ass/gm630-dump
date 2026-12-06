@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "common_gch.gch";
+var UPGRADE_HANDLE = create_paralist();
+get_inst(UPGRADE_HANDLE, "OBJ_UPGRADE_ID", "IGD");
+var Percent         = get_para(UPGRADE_HANDLE, "Percent");
+var UpgardeStatus   = get_para(UPGRADE_HANDLE, "UpgardeStatus");
+destroy_paralist(UPGRADE_HANDLE);
+var xmlStr = "";
+xmlStr += getXMLNodeEntity("Percent", Percent);
+xmlStr += getXMLNodeEntity("UpgardeStatus", UpgardeStatus);
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

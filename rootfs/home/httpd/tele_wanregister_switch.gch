@@ -1,0 +1,52 @@
+<%
+var RegisterPageLangType = getenv("RegisterPageLangType");
+var FileName = "tele_wanregister.gch";
+var IsSimCard = 0;
+var IsCardStatus = 0;
+var IsCardUsed = 0;
+if( IsSimCard == 1 && ( IsCardStatus == 1 || IsCardUsed == 2))
+{
+FileName = "tele_wanregister_simcard.gch";
+}
+else
+{
+if("SC" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_sc.gch";
+var action = request("IF_ACTION");
+if(action == "FR")
+{
+FileName = "tele_wanregister_reset_password.gch";
+}
+else if(action == "SD")
+{
+FileName = "tele_wanregister_self_diagnose.gch";
+}
+}
+else if("GD" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_gd.gch";
+}
+else if ("CQ" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_cq.gch";
+}
+else if ("FJ" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_fj.gch";
+}
+else if("LC" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_lc.gch";
+}
+else if("AH" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_AH.gch";
+}
+else if("HN2" == RegisterPageLangType)
+{
+FileName = "tele_wanregister_hn2.gch";
+}
+}
+IMPORT FILE FileName;
+%>

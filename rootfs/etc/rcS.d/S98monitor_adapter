@@ -1,0 +1,3 @@
+#!/bin/sh
+
+monitor_adapter.sh &

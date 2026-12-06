@@ -1,0 +1,85 @@
+<%
+IMPORT FILE "voip_h248endpoint_gch.gch";
+IMPORT FILE "app_voip_h248endpoint_js.gch";
+%>
+<table id = "h248EndPoint" class="table" width="450px" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td class="td1"><font id="Fnt_">&?endpoint001;</td>
+<td class="td2">
+<select id="Frm_PhysicalTermIDConfigMethod" name="Frm_" size="1" class="list_6" onchange="ChangeEndPointMode()">
+<option value="0">&?endpoint002;</option>
+<option value="1">&?endpoint003;</option>
+</select>
+</td>
+</tr>
+<tr id="TR_PhysicalTermIDPrefix">
+<td class="td1"><font id="Fnt_PhysicalTermIDPrefix">&?endpoint004;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_PhysicalTermIDPrefix" name="Frm_PhysicalTermIDPrefix" value="" /></td>
+</tr>
+<tr id="TR_PhysicalTermIDAddLen">
+<td class="td1"><font id="Fnt_PhysicalTermIDAddLen">&?endpoint005;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_PhysicalTermIDAddLen" name="Frm_PhysicalTermIDAddLen" value="" /></td>
+</tr>
+<tr id="TR_PhysicalTermIDStart">
+<td class="td1"><font id="Fnt_PhysicalTermIDStart">&?endpoint010;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_PhysicalTermIDStart" name="Frm_PhysicalTermIDStart" value="" /></td>
+</tr>
+<%
+var LineNum1 = query_list("OBJ_VOIPVPLINE_ID", "IGD");;
+for(var i = 0; i < LineNum1; i++)
+{
+var inttmp1 = "";
+if(LineNum1 > 1)
+{
+inttmp1 =  integer(i) + integer(1);
+}
+%>
+<tr id="TR_PhysicalTermID<%=i;%>">
+<td class="td1"><font id="Fnt_PhysicalTermID<%=i;%>">&?endpoint006;<%=inttmp1;%></font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_PhysicalTermID<%=i;%>" name="Frm_PhysicalTermID<%=i;%>" value="" /></td>
+</tr>
+<%
+}
+%>
+<tr height="25">
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_EphemeralTermIDPrefix">&?endpoint008;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_EphemeralTermIDPrefix" name="Frm_EphemeralTermIDPrefix" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_EphemeralTermIDAddLen">&?endpoint009;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_EphemeralTermIDAddLen" name="Frm_EphemeralTermIDAddLen" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_EphemeralTermIDStart">&?endpoint010;</font></td>
+<td class="td2"><input type="text" class="inputId" size="15" id="Frm_EphemeralTermIDStart" name="Frm_EphemeralTermIDStart" value="" /></td>
+</tr>
+<tr height="25">
+</tr>
+</table>
+<table id="TBL_SepLine"  class="table" width="450px" border="0" cellpadding="0" cellspacing="0">
+<%
+var LineNum = query_list("OBJ_VOIPVPLINE_ID", "IGD");;
+for(var i = 0; i < LineNum; i++)
+{
+if(LineNum > 1)
+{
+var inttmp =  integer(i) + integer(1);
+%>
+<tr>
+<td id="Fnt_Phone0" class="td1" classname="td1">
+<b>&?voip040;<%=inttmp;%></b>
+</td>
+</tr>
+<%
+}
+%>
+<tr>
+<td class="td1"><font id="Fnt_Enable<%=i;%>">&?voip050;</font></td>
+<td class="td2"><input type="checkbox"  id="Frm_Enable<%=i;%>" name="Frm_Enable<%=i;%>" value=""/></td>
+</tr>
+<%
+}
+%>
+</table>

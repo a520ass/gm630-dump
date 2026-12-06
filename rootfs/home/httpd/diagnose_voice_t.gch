@@ -1,0 +1,37 @@
+<%
+IMPORT FILE "diagnose_voice_gch.gch";
+IMPORT FILE "diagnose_voice_js.gch";
+%>
+<div class="space_0">
+<table class="infor" width="450" border="0">
+<tr>
+<td class="td1_2">&?voice_test1;</label>
+</td>
+<td class="td2">
+<input type="button" class="button4" id="Line_diagnose_star_button" value="&?voice_test2;" onclick="StartVoipDiag()"/>
+</td>
+</tr>
+<tr>
+<td class="td1_2">&?voice_test3;</label></td>
+<td class="td2"><label id="Title_line_diagnose_view_tips_label"></td>
+</tr>
+<tr>
+<td class="td1_2">&?voice_test4;</label>
+</td>
+<td class="td2">
+<input type="button" class="button4" id="Call_diagnose_star_button" value="&?voice_test4;" onclick="StartVoipCall()"/>
+</td>
+</tr>
+<tr>
+<td class="td1_2">&?voice_test5;</label></td>
+<td class="td2">
+<input type="text" class="text" id="Call_diagnose_Number_text" />
+</td>
+</tr>
+<tr>
+<td class="td1_2" style="vertical-align: top;">&?voice_test6;</label></td>
+<td class="td2" style="vertical-align: top;"><label id="Title_call_diagnose_view_tips_label"></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>

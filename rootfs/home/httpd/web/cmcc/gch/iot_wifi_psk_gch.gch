@@ -1,0 +1,232 @@
+<%
+IMPORT FILE "common_gch.gch";
+function getWpa(value)
+{
+switch(value){
+case "TKIPEncryption":
+return "tkip";
+break;
+case "AESEncryption":
+return "aes";
+break;
+case "TKIPandAESEncryption":
+return "tkip+aes";
+break;
+default:
+return	"";
+}
+}
+function getWpa2(value)
+{
+switch(value){
+case "tkip":
+return "TKIPEncryption";
+break;
+case "aes":
+return "AESEncryption";
+break;
+case "tkip+aes":
+return "TKIPandAESEncryption";
+break;
+default:
+return	"";
+}
+}
+function modifyWifiInfo(index,VIEWID)
+{
+log_gch("*********************************************************modifyWifiInfo");
+var PARA_WLAN[12] =
+{
+"wlWpaPsk",
+"wlAuthMode"£¬
+"wlWpaGTKRekey",
+"wlWpa",
+"wlWep",
+"wlPreauth",
+"wlKeyBit",
+"wlKeyIndex",
+"wlKey1",
+"wlKey2",
+"wlKey3",
+"wlKey4"
+};
+
+
+createBasicHidden();
+if(VIEWID == ""){
+VIEWID = "IGD.LD1.WLAN1";
+}
+var FP_OBJNAME1 = "OBJ_WLANWEPKEY_ID";
+var FP_OBJNAME2 = "OBJ_WLANPSK_ID";
+var FP_OBJNAME3 = "OBJ_WLANCONFIG_ID";
+var FP_OBJNAME4 = "OBJ_WLANCONFIGDRV_ID";
+var FP_HANDLE;
+
+if(request("IF_ACTION") == "apply"){
+log_gch("***********************************apply*************");
+var wlAuthMode = request("wlAuthMode"+index);
+var BeaconType;
+var WEPAuthMode;
+var WEPEncryptionLevel;
+var WEPKeyIndex;
+var WPAAuthMode;
+var WPAEncryptType;
+var 11iAuthMode;
+var 11iEncryptType;
+var WPAGroupRekey;
+if(wlAuthMode == "open" || wlAuthMode == "openshared" || wlAuthMode == "shared"){
+var wlWep = request("wlWep"+index);
+if(wlAuthMode == "open" && wlWep == "enabled"){
+BeaconType = "Basic";
+WEPAuthMode = "None";
+}
+if(wlAuthMode == "open" && wlWep == "disabled" ){
+BeaconType = "None";
+WEPAuthMode = "None";
+}
+if(wlAuthMode == "shared"){
+BeaconType = "Basic";
+WEPAuthMode = "SharedAuthentication";
+}
+if(wlAuthMode == "openshared"){
+BeaconType = "Basic";
+WEPAuthMode = "Both";
+}
+if(request("wlKeyBit"+index) == "1"){
+WEPEncryptionLevel = "40-bit";
+}else{
+WEPEncryptionLevel = "104-bit";
+}
+if(wlWep == "enabled"){
+WEPKeyIndex = request("wlKeyIndex"+index);
+log_gch("*******************************************WEPKeyIndex="+WEPKeyIndex);
+var WEPKey = request("wlKey" + WEPKeyIndex + index);
+query_list(FP_OBJNAME1, VIEWID);
+var identify = query_identity(WEPKeyIndex-1);
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE,"WEPKey",WEPKey);
+set_inst(FP_HANDLE,FP_OBJNAME1, identify);
+}
+}
+else if(wlAuthMode == "psk" || wlAuthMode == "psk2" || wlAuthMode == "psk psk2"){
+if(wlAuthMode == "psk"){
+BeaconType = "WPA";
+WPAAuthMode = "PSKAuthentication";
+WPAEncryptType = getWpa2(request("wlWpa"+index));
+}
+if(wlAuthMode == "psk2"){
+BeaconType = "11i";
+11iAuthMode = "PSKAuthentication";
+11iEncryptType = getWpa2(request("wlWpa"+index));
+}
+if(wlAuthMode == "psk psk2"){
+BeaconType = "WPAand11i";
+WPAAuthMode = "PSKAuthentication";
+11iAuthMode = "PSKAuthentication";
+WPAEncryptType = getWpa2(request("wlWpa"+index));
+11iEncryptType = getWpa2(request("wlWpa"+index));
+}
+WPAGroupRekey = request("wlWpaGTKRekey"+index);
+query_list(FP_OBJNAME2, VIEWID);
+
+query_list(FP_OBJNAME2, VIEWID);
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE,"KeyPassphrase",decrypt(request("wlWpaPsk"+index)));
+set_inst(FP_HANDLE,FP_OBJNAME2, query_identity(0));
+}
+
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "BeaconType",BeaconType);
+set_para(FP_HANDLE, "WEPAuthMode",WEPAuthMode);
+set_para(FP_HANDLE, "WEPEncryptionLevel",WEPEncryptionLevel);
+set_para(FP_HANDLE, "WEPKeyIndex",WEPKeyIndex);
+set_para(FP_HANDLE, "WPAAuthMode",WPAAuthMode);
+set_para(FP_HANDLE, "WPAEncryptType",WPAEncryptType);
+set_para(FP_HANDLE, "11iAuthMode",11iAuthMode);
+set_para(FP_HANDLE, "11iEncryptType",11iEncryptType);
+set_para(FP_HANDLE, "WPAGroupRekey",WPAGroupRekey);
+set_inst(FP_HANDLE, FP_OBJNAME3, VIEWID);
+}
+if(1){
+var FP_INSTNUM1 = query_list(FP_OBJNAME1, VIEWID);
+for(var i = 0;i < 4;i++){
+var j = i+1;
+var identity = query_identity(i);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME1, identity);
+create_hidden_sep("wlKey"+j+index,get_para(FP_HANDLE, "WEPKey"));
+destroy_paralist(FP_HANDLE);
+}
+var reTable2 = query_list(FP_OBJNAME2, VIEWID);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME2, query_identity(0));
+var KeyPassphrase = get_para(FP_HANDLE,"KeyPassphrase");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE,FP_OBJNAME3, VIEWID);
+var BeaconType = get_para(FP_HANDLE, "BeaconType");
+var WEPAuthMode = get_para(FP_HANDLE, "WEPAuthMode");
+var WPAAuthMode = get_para(FP_HANDLE, "WPAAuthMode");
+var WPAEncryptType = get_para(FP_HANDLE, "WPAEncryptType");
+var EncryptType = get_para(FP_HANDLE, "11iEncryptType");
+var AuthMode = get_para(FP_HANDLE, "11iAuthMode");
+var WEPEncryptionLevel = get_para(FP_HANDLE, "WEPEncryptionLevel");
+var AutoChannelEnabled = get_para(FP_HANDLE, "AutoChannelEnabled");
+var WEPKeyIndex = get_para(FP_HANDLE, "WEPKeyIndex");
+var wlAuthMode = "open";
+var wlWep = "disabled";
+var wlWpa = "tkip";
+var setable[3]= {
+"TKIPEncryption",
+"AESEncryption",
+"TKIPandAESEncryption"
+};
+if(BeaconType == "None") {
+wlAuthMode = "open";
+wlWep = "disabled";
+}
+else if(BeaconType == "Basic" && WEPAuthMode == "None"){
+wlAuthMode = "open";
+wlWep = "enabled";
+}
+else if(BeaconType == "Basic" && WEPAuthMode == "SharedAuthentication"){
+wlAuthMode = "shared";
+wlWep = "enabled";
+}
+else if(BeaconType == "Basic" && WEPAuthMode == "Both"){
+wlAuthMode = "openshared";
+wlWep = "enabled";
+}
+else if(BeaconType == 'WPA' && WPAAuthMode == "PSKAuthentication"){
+wlAuthMode = "psk";
+wlWpa = getWpa(WPAEncryptType);
+}
+else if(BeaconType == "11i" && AuthMode == "PSKAuthentication"){
+wlAuthMode = "psk2";
+wlWpa = getWpa(EncryptType);
+}
+else if(BeaconType == "WPAand11i" && WPAAuthMode == "PSKAuthentication" && AuthMode == "PSKAuthentication"){
+wlAuthMode = "psk psk2";
+wlWpa = getWpa(WPAEncryptType);
+}
+var wlKeyBit = 0;
+if(WEPEncryptionLevel == "40-bit"){
+wlKeyBit = "1";
+}
+else{
+wlKeyBit = "0";
+}
+create_hidden_sep("wlAuthMode"+index,wlAuthMode);
+create_hidden_sep("wlWpaPsk"+index,KeyPassphrase);
+create_hidden_sep("wlWpaGTKRekey"+index,get_para(FP_HANDLE,"WPAGroupRekey"));
+create_hidden_sep("wlWpa"+index,wlWpa);
+create_hidden_sep("wlWep"+index,wlWep);
+create_hidden_sep("wlPreauth"+index,wlKeyBit);
+create_hidden_sep("wlKeyBit"+index,wlKeyBit);
+create_hidden_sep("wlKeyIndex"+index,get_para(FP_HANDLE,"WEPKeyIndex"));
+create_hidden_sep("viewname"+index,VIEWID);
+destroy_paralist(FP_HANDLE);
+}
+log_gch("*********************************************************modifyWifiInfo end");
+}
+%>

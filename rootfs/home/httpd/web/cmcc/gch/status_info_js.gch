@@ -1,0 +1,122 @@
+<%
+var flag= request("flag");
+if(flag == "1"){
+}
+else {
+flag=0;
+}
+%>
+<script language="javascript">
+var flag = <%=flag;%>;
+function ResizeDisplayOutlineRegion() {
+if ($("#status-display-outline-bg").height() > 0) {
+$("#status-display-outline").height($("#status-display-outline-bg").height());
+} else if ($("img#status-display-bg").height() > 0) {
+$("#status-display-outline").height($("img#status-display-bg").height());
+}
+}
+function ResizeDimensions() {
+ResizeDisplayOutlineRegion();
+}
+function ResetUI() {
+ResizeDimensions();
+}
+function loadstats(statitem) {
+if(flag == 1){
+$.post("status_info_t.gch",
+{
+"item" : statitem,
+"flag" : 1
+},
+function(data, status) {
+$("div.status-content").html(data);
+});
+}
+else {
+$.post("status_info_t.gch",
+{
+"item" : statitem
+},
+function(data, status) {
+$("div.status-content").html(data);
+});
+}
+flag = 0;
+}
+$(document).ready(function(){
+$("#btn-gxkd").bind("click", function() {
+if (!$(this).hasClass("btn-selected-bg")) {
+$(this).addClass("btn-selected-bg");
+}
+if ($(this).hasClass("btn-selected-bg-Hidden")) {
+$(this).removeClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-wdwg").hasClass("btn-selected-bg")) {
+$("#btn-wdwg").removeClass("btn-selected-bg");
+}
+if (!$("#btn-wdwg").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-wdwg").addClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-zdsb").hasClass("btn-selected-bg")) {
+$("#btn-zdsb").removeClass("btn-selected-bg");
+}
+if (!$("#btn-zdsb").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-zdsb").addClass("btn-selected-bg-Hidden");
+}
+loadstats(0);
+});
+$("#btn-wdwg").bind("click", function() {
+if (!$(this).hasClass("btn-selected-bg")) {
+$(this).addClass("btn-selected-bg");
+}
+if ($(this).hasClass("btn-selected-bg-Hidden")) {
+$(this).removeClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-gxkd").hasClass("btn-selected-bg")) {
+$("#btn-gxkd").removeClass("btn-selected-bg");
+}
+if (!$("#btn-gxkd").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-gxkd").addClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-zdsb").hasClass("btn-selected-bg")) {
+$("#btn-zdsb").removeClass("btn-selected-bg");
+}
+if (!$("#btn-zdsb").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-zdsb").addClass("btn-selected-bg-Hidden");
+}
+loadstats(1);
+});
+$("#btn-zdsb").bind("click", function() {
+if (!$(this).hasClass("btn-selected-bg")) {
+$(this).addClass("btn-selected-bg");
+}
+if ($(this).hasClass("btn-selected-bg-Hidden")) {
+$(this).removeClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-gxkd").hasClass("btn-selected-bg")) {
+$("#btn-gxkd").removeClass("btn-selected-bg");
+}
+if (!$("#btn-gxkd").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-gxkd").addClass("btn-selected-bg-Hidden");
+}
+if ($("#btn-wdwg").hasClass("btn-selected-bg")) {
+$("#btn-wdwg").removeClass("btn-selected-bg");
+}
+if (!$("#btn-wdwg").hasClass("btn-selected-bg-Hidden")) {
+$("#btn-wdwg").addClass("btn-selected-bg-Hidden");
+}
+loadstats(2);
+});
+
+
+
+
+
+
+
+$(window).resize(ResetUI());
+if(flag == "1"){
+$("#btn-zdsb").click();
+}
+});
+</script>

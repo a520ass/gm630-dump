@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+#
+#DBUS_VERBOSE=1 
+#export DBUS_VERBOSE
+# /var/lib/dbus/machine-id
+if [ ! -d /var/lib ]
+then
+    mkdir /var/lib
+fi
+if [ ! -d /var/lib/dbus ]
+then
+    mkdir /var/lib/dbus
+fi
+
+if [ ! -d /var/run/dbus ]
+then
+    mkdir /var/run/dbus
+fi
+
+if [ -d /var/run/dbus.pid ]
+then
+    rm -f /var/run/dbus.pid
+fi
+
+
+echo "==================================================================="
+echo "run dbus-uuidgen"
+/usr/bin/dbus-uuidgen --ensure
+
+echo "======================dbus-rcs end============================================"

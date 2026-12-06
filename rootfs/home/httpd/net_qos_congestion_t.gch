@@ -1,0 +1,124 @@
+<%
+IMPORT FILE "qos_qq_gch.gch";
+IMPORT FILE "net_qos_congestion_js.gch";
+%>
+<%
+var FP_IDENTITY, FP_HANDLE, FP_OBJNAME, num ;
+var QQAlgorithmName = "";
+var QQDwrrNum = "";
+FP_OBJNAME = "OBJ_QOSQB_ID";
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = "";
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+num = query_list("OBJ_QOSQQ_ID", "IGD");
+QQAlgorithmName = get_para(FP_HANDLE, "QQAlgorithmName");
+QQDwrrNum = get_para(FP_HANDLE, "QQDwrrNum");
+var Enable = get_para(FP_HANDLE, "Enable");
+var QQEnable = get_para(FP_HANDLE, "QQEnable");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:235px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q001;<%=QQAlgorithmName;%>&?wmedia009;</li>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q006; <%=num;%> &?qos_q005;</li>
+<%
+if(QQAlgorithmName == "DWRR" || QQAlgorithmName == "SP_DWRR")
+{
+%>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q007;</li>
+<%
+}
+else
+{
+%>
+<li style="margin-top:5px;text-align:left; margin-left:50px;"></li>
+<%
+}
+%>
+</ul>
+</div>
+</div>
+<table id="TestContent1"  class="table" width="500px" border="0">
+<tr>
+<td class="td9">&?comm001;</td>
+<td class="td10"><input type="checkbox" name="Frm_QEnable" id="Frm_QEnable" disabled/></td>
+</tr>
+<tr>
+<td class="td9">&?qos_q003;</td>
+<td class="td10"><input type="text" class="inputId9" name="Frm_QueueNum" id="Frm_QueueNum" size="15" value="" disabled/></td>
+</tr>
+<%
+if(QQAlgorithmName == "SP")
+{
+%>
+<tr style="display:none" >
+<%}else{%>
+<tr >
+<%}%>
+<td class="td1"><font id="Fnt_Weight">&?qos_q004;</font></td>
+<td  class="td2"><input type="text" class="inputId9" name="Frm_Weight" id="Frm_Weight" size="15" value="" disabled/>%</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td  class="td2">
+<input type="button" class="button2" value="&?btn003;"  id="modify" style="display:none" onclick="ModifySubmit()" />
+<input name="back" type="button" id="back" value="&?btn004;"  class="button2" onclick="back4add()" style="display:none"/>
+</td>
+</tr>
+</table>
+<div class="space_0">
+<table id="Dhcp_Table" class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<%
+if(QQAlgorithmName == "SP")
+{
+%>
+<tr class="h2_s title_1">
+<td width="200px">&?qos_q003;</td>
+<td width="200px">&?comm001;</td>
+<td width="50px">&?btn003;</td>
+</tr>
+<%}%>
+<%
+if(QQAlgorithmName == "DWRR")
+{
+%>
+<tr class="h2_s title_1">
+<td width="200px">&?qos_q003;</td>
+<td width="200px">&?comm001;</td>
+<td width="100px">&?qos_q004;</td>
+<td width="50px">&?btn003;</td>
+</tr>
+<%}%>
+<%
+if(QQAlgorithmName == "SP_DWRR")
+{
+%>
+<tr class="h2_s title_1">
+<td width="100px">&?qos_q003;</td>
+<td width="100px">&?comm001;</td>
+<td width="100px">&?qos_t015;</td>
+<td width="100px">&?qos_q004;</td>
+<td width="50px">&?btn003;</td>
+</tr>
+<%}%>
+</table>
+<%
+if("1" == Enable && "1" == QQEnable)
+{
+%>
+<div id="div4"></div>
+<table id="TestHref"  class="table" width="500px" border="0">
+<tr>
+<td class="hreftext">
+<a href="javascript:void(0)" onclick="QoSStatistics(); return false;">&?qos_q012;</a>
+</td>
+</tr>
+</table>
+<%
+}
+%>
+</div>

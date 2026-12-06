@@ -1,0 +1,20 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_HANDLE ;
+var FP_ACTION = request("IF_ACTION");
+var flag = request("flag");
+if (FP_ACTION IS NOT NULL )
+{
+if(FP_ACTION == "hltmodechange")
+{
+FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "HLTmode", 2);
+set_inst(FP_HANDLE, "OBJ_PON_HLTMODE_ID", "IGD");
+}
+}
+create_form_start("fSubmit", "");
+createBasicHidden();
+getDisplayInstError("SUCC");
+create_hidden_sep("flag", flag);
+create_form_end();
+%>

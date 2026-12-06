@@ -1,0 +1,78 @@
+<script language="javascript">
+function RedrawCPURateByRate(rate) {
+var _width = $("#CPU_Rate").width();
+var _hegith = $("#CPU_Rate").height();
+var _cx = 0.5 * _width;
+var _cy = 0.5 * _hegith;
+var _cyy = 0.55 * _hegith;
+var _cty = 0.7 * _hegith;
+var _radius = 0.7 * (_cx > _cy ? _cy : _cx);
+var y = rate*_radius*2* Math.PI/100;
+$("#CPU_Rate").empty();
+$("#CPU_Rate").append('<svg id="cpu_svg_cir" class="svg_cir" width="' + _width + 'px" height="' + _hegith + 'px">'
++'<circle cx="' + _cx + '" cy="' + _cy + '" r="' + _radius + '" fill="none" stroke="#25C47A" stroke-width="3" stroke-dasharray="'+y+', 20000" transform="rotate(-90,' + _cx + ',' + _cy + ')"></circle>'
++'<text id="cpu" text-anchor="middle" x="'+_cx+'" y="'+_cyy+'" style="font-size: 25px; undefined;" fill="#25C47A">'+rate+'%</text>'
++'<text id="" text-anchor="middle" x="'+_cx+'" y="'+_cty+'" style="font-size: 16px; undefined;" fill="#25C47A">CPU</text>'
++'</svg>');
+}
+function RedrawMemRateByRate(rate) {
+var _width = $("#MEM_Rate").width();
+var _hegith = $("#MEM_Rate").height();
+var _cx = 0.5 * _width;
+var _cy = 0.5 * _hegith;
+var _cyy = 0.55 * _hegith;
+var _cty = 0.7 * _hegith;
+var _radius = 0.68 * (_cx > _cy ? _cy : _cx);
+var y = rate*_radius*2* Math.PI/100;
+$("#MEM_Rate").empty();
+$("#MEM_Rate").append('<svg id="mem_svg_cir" class="svg_cir" width="' + _width + 'px" height="' + _hegith + 'px">'
++'<circle cx="' + _cx + '" cy="' + _cy + '" r="' + _radius + '" fill="none" stroke="#00BFFF" stroke-width="3" stroke-dasharray="'+y+', 20000" transform="rotate(-90,' + _cx + ',' + _cy + ')"></circle>'
++'<text id="cpu" text-anchor="middle" x="'+_cx+'" y="'+_cyy+'" style="font-size: 25px; undefined;" fill="#00BFFF">'+rate+'%</text>'
++'<text id="" text-anchor="middle" x="'+_cx+'" y="'+_cty+'" style="font-size: 16px; undefined;" fill="#00BFFF">内存</text>'
++'</svg>');
+}
+function RedrawCpuMemRate(cpurate, memrate) {
+RedrawCPURateByRate(cpurate);
+RedrawMemRateByRate(memrate);
+}
+function ResizeCPUMemRegion() {
+if ($("#status-cpu-mem-block-bg").height() > 0) {
+$("#status-cpu-mem").height($("#status-cpu-mem-block-bg").height());
+$("#cpumem_data_show").height($("#status-cpu-mem-block-bg").height());
+}
+$("#cpumem_data_show").width($("#status_cpumem_show").width());
+
+
+
+
+
+
+
+
+$("#CPU_Rate").height(120);
+$("#CPU_Rate").width($("#CPU_Rate").height());
+
+$("#MEM_Rate").width($("#CPU_Rate").width());
+$("#MEM_Rate").height($("#CPU_Rate").height());
+$("#cpu_rate_info").height($("#CPU_Rate").height());
+$("#mem_rate_info").height($("#MEM_Rate").height());
+RedrawCpuMemRate($("#cpuPercent").text(), $("#memPercent").text());
+}
+function imgLoad(url, callback) {
+var img = new Image();
+img.src = url;
+var timer = setInterval(function() {
+if (img.complete) {
+callback(img);
+clearInterval(timer);
+}
+}, 50);
+}
+function imgLoadCpuMemBg() {
+imgLoad("/img/cpu_mem_bg.png", function() {
+
+$("#status_cpumem_show").height($("img#cpu_mem_bg").height());
+ResizeCPUMemRegion();
+});
+}
+</script>

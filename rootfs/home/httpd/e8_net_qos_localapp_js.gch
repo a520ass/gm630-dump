@@ -1,0 +1,44 @@
+<script language="javascript">
+function GoToCongestion()
+{
+DisableALL();
+window.location.href = getURL("net_qos_congestion_t.gch");
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslSetValue("Frm_ClassQueue_TR069", "IF_QUEUENUM_TR069");
+jslSetValue("Frm_ClassQueue_VOIP", "IF_QUEUENUM_VOIP");
+}
+function pageSetValue()
+{
+jslSetValue("IF_QUEUENUM_TR069", "Frm_ClassQueue_TR069");
+jslSetValue("IF_QUEUENUM_VOIP", "Frm_ClassQueue_VOIP");
+}
+function AllCheck()
+{
+return true;
+}
+function pageSubmit()
+{
+if(AllCheck() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>

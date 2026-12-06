@@ -1,0 +1,48 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "app_voip_vpCallTimer_gch.gch";
+IMPORT FILE "app_voip_Dtimer_gch.gch";
+IMPORT FILE "app_voip_SLCTime_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = 0;
+var FP_ERRORSTR = "SUCC";
+create_form_start("fSubmit", "");
+createBasicHidden();
+FP_ERRORSTR = DMTimer(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = VPCallTimer(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = SLCTime(FP_ACTION, FP_INDEX, FP_ERRORSTR);
+create_form_end();
+IMPORT FILE "app_voip_BasicControl_js.gch";
+%>
+<table id="TestContent"  class="table" width="480px" border="0">
+<tr>
+<td class="td6"><font id="Fnt_ShortTimer">&?voip017;</font></td>
+<td class="td2"><input type="text" name="Frm_ShortTimer" id="Frm_ShortTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_LongTimer">&?voip018;</font></td>
+<td class="td2"><input type="text" name="Frm_LongTimer" id="Frm_LongTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_StartTimer">&?voip019;</font></td>
+<td class="td2"><input type="text" name="Frm_StartTimer" id="Frm_StartTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_AlertingTimer">&?voip020;</font></td>
+<td class="td2"><input type="text" name="Frm_AlertingTimer" id="Frm_AlertingTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_HaulToneTimer">&?voip021;</font></td>
+<td class="td2"><input type="text" name="Frm_HaulToneTimer" id="Frm_HaulToneTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6"><font id="Fnt_BusyToneTimer">&?voip022;</font></td>
+<td class="td2"><input type="text" name="Frm_BusyToneTimer" id="Frm_BusyToneTimer" class="inputId"/> &?voip037;</td>
+</tr>
+<tr>
+<td class="td6">&nbsp;</td>
+<td class="td2">&nbsp;</td>
+</tr>
+</table>
+<table id="TBL_FlashLow"  class="table" width="480px" border="0">
+</table>

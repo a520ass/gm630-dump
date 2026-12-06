@@ -1,0 +1,80 @@
+<script>
+var WIFISHARE_PARA = new Array(
+"Enable",
+"Mark"
+);
+
+
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(114, "&?error_114;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(123, "&?error_123;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+if (getValue("Enable") == 1)
+{
+setChecked("Frm_Enable", true);
+}
+else
+{
+setChecked("Frm_Enable", false);
+}
+jslSetValue("Frm_Mark","Mark");
+}
+function pageSetValue()
+{
+HiddenParaInit(WIFISHARE_PARA);
+if (getObj("Frm_Enable").checked == true)
+{
+setValue("Enable",1);
+}
+else
+{
+setValue("Enable",0);
+}
+jslSetValue("Mark","Frm_Mark");
+}
+function pageCheckValue()
+{
+var temp = checkStrLengthRange(getValue("Frm_Mark"), 0, 16);
+if( temp == -3 )
+{
+msg =  getmsg(102,0,16);
+ShowErrorForCom("Frm_Mark", "Fnt_Mark",msg);
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if( pageCheckValue() == true)
+{
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+</script>

@@ -1,0 +1,85 @@
+<%
+IMPORT FILE "vlan_port_binding_gch.gch";
+IMPORT FILE "net_vlan_port_binding_js.gch";
+%>
+<div class="space_0">
+<div id="note" style="text-align:center;width:480px;">
+<div style="position:absolute; left:224px; height:30px;">
+<img src="img/info.gif"/>
+</div>
+<div class="space_0">
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:20px;">&?pdf19;&?colon;&?vlan_h1;</li>
+</ul>
+</div>
+</div>
+</div>
+<br/>
+<br/>
+<%
+%>
+<table class="table" width="450px" border="0" id="vlan_binding">
+<tr>
+<td class="td1"><span>&?vlan_m;</span></td>
+<td class="td2">
+<select name="Frm_Mode" id="Frm_Mode" onchange="Frm_Mode_OnChange(this);">
+<option value="0">&?vlan_m0;</option>
+<option value="1">&?vlan_m1;</option>
+</select>
+</td>
+</tr>
+<tr id="vlan_binding_config">
+<td colspan="2"><table width="100%">
+<tr>
+<td class="td1"><span>1</span></td>
+<td class="td2">
+<input id="Frm_VLAN0a" name="Frm_VLAN0a" size="4" type="text" value="">
+<span style="padding: 0pt 5px;">/</span>
+<input id="Frm_VLAN0b" name="Frm_VLAN0b" size="4" type="text" value="">
+</td>
+</tr>
+<tr>
+<td class="td1"><span>2</span></td>
+<td class="td2">
+<input id="Frm_VLAN1a" name="Frm_VLAN1a" size="4" type="text" value="">
+<span style="padding: 0pt 5px;">/</span>
+<input id="Frm_VLAN1b" name="Frm_VLAN1b" size="4" type="text" value="">
+</td>
+</tr>
+<tr>
+<td class="td1"><span>3</span></td>
+<td class="td2">
+<input id="Frm_VLAN2a" name="Frm_VLAN2a" size="4" type="text" value="">
+<span style="padding: 0pt 5px;">/</span>
+<input id="Frm_VLAN2b" name="Frm_VLAN2b" size="4" type="text" value="">
+</td>
+</tr>
+<tr>
+<td class="td1"><span>4</span></td>
+<td class="td2">
+<input id="Frm_VLAN3a" name="Frm_VLAN3a" size="4" type="text" value="">
+<span style="padding: 0pt 5px;">/</span>
+<input id="Frm_VLAN3b" name="Frm_VLAN3b" size="4" type="text" value="">
+</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td style="height: 24px; text-align: center;" colspan="2">
+<input class="button2" id="modify" value="&?btn003;" onclick="ModifySubmit()" type="button">
+<input name="back" id="back" value="&?btn004;" class="button2" onclick="back4add()" type="button">
+</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td class="td2"></td>
+</tr>
+</table>
+<table id="Special_Table" class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?vlan_p;</td>
+<td>&?vlan_m;</td>
+<td>&?vlan_m1;</td>
+<td>&?btn003;</td>
+</tr>
+</table>

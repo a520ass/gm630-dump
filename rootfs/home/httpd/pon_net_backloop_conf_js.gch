@@ -1,0 +1,218 @@
+<script language="javascript">
+var BACKLOOP_PARA = new Array(
+"DMac",
+"Ethertype",
+"LoopbackEnable",
+"VidStr",
+"Sendinterval",
+"RenewTime",
+"CheckInterval"
+);
+function intCheck(name, value1, value2)
+{
+var check;
+var msg = "";
+check = checkIntegerRange(getValue("Frm_"+name), value1, value2);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116, value1, value2);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+return true;
+}
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(525, "&?error_525;");
+str[8]   = new Array(1001, "&?error_1001;");
+str[9]   = new Array(1002, "&?error_1002;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var Enable=getValue("LoopbackEnable");
+if(0==Enable)
+{
+setChecked("Frm_Enable", false);
+}
+else
+{
+setChecked("Frm_Enable", true);
+}
+var DMac=getValue("DMac");
+if(DMac == "ff:ff:ff:ff:ff:ff")
+{
+setValue("Frm_DMac",0);
+}
+if(DMac == "01:80:C2:00:00:00")
+{
+setValue("Frm_DMac",1);
+}
+var temp=parseInt(getValue("Ethertype")).toString(16);
+var tempLen=temp.length;
+if (tempLen<4)
+{
+for(var i=0;i<4-tempLen;i++)
+{
+temp="0"+temp;
+}
+}
+temp=	"0x"+temp;
+setValue("Frm_Ethertype",temp);
+jslSetValue("Frm_Sendinterval","Sendinterval");
+jslSetValue("Frm_RenewTime","RenewTime");
+jslSetValue("Frm_CheckInterval","CheckInterval");
+jslSetValue("Frm_VidStr","VidStr");
+}
+
+function is16(src)
+{
+var src1=src.match(/\b0x[0-9A-Fa-f]{4}\b/g);  
+if(null!=src1)
+{
+return true;
+}
+return  false;
+}
+function isVidStr(src)
+{
+
+if(src.substring(src.length-1) == ",")
+{
+return false;
+}
+var parts = src.split(",");
+
+if(parts.length>10)
+{
+return false;
+}
+var check;
+for(var i=0; i<parts.length; i++)
+{
+
+check = checkIntegerRange(parts[i], 1, 4094);
+if((check==-1)||(check==-2)||(check==-3))
+{
+return false;
+}
+}
+}
+function pageCheckValue()
+{
+var msg = "";
+if(intCheck("Sendinterval", 1, 5) == false)
+{
+return false;
+}
+if(intCheck("RenewTime", 30, 300) == false)
+{
+return false;
+}
+if(intCheck("CheckInterval", 5, 300) == false)
+{
+return false;
+}
+if(getValue("Frm_Ethertype")!=null && getValue("Frm_Ethertype")!="")
+{
+var iEthertype=getValue("Frm_Ethertype");
+if(is16(iEthertype)!= true)
+{
+msg = getmsg(1001);
+ShowErrorForCom("Frm_Ethertype", "Fnt_Ethertype", msg);
+return false;
+}
+var iEthertype2=parseInt(iEthertype,16);
+var iEthertype2check=checkIntegerRange(iEthertype2.toString(), 0, 65535);
+if (iEthertype2check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_Ethertype", "Fnt_Ethertype",msg);
+return false;
+}
+if (iEthertype2check == -3)
+{
+msg = getmsg(116, "0x0600", "0xffff");
+ShowErrorForCom("Frm_Ethertype", "Fnt_Ethertype",msg);
+return false;
+}
+}
+else
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_Ethertype", "Fnt_Ethertype",msg);
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(BACKLOOP_PARA);
+if (getObj("Frm_Enable").checked == true)
+{
+setValue("LoopbackEnable",1);
+}
+else
+{
+setValue("LoopbackEnable",0);
+}
+if(getValue("Frm_DMac") == 0)
+{
+setValue("DMac","ff:ff:ff:ff:ff:ff");
+}
+else
+{
+setValue("DMac","01:80:c2:00:00:00");
+}
+
+var temp=parseInt(getValue("Frm_Ethertype").substr(2),16);
+setValue("Ethertype",temp);
+jslSetValue("VidStr","Frm_VidStr");
+jslSetValue("Sendinterval","Frm_Sendinterval");
+jslSetValue("RenewTime","Frm_RenewTime");
+jslSetValue("CheckInterval","Frm_CheckInterval");
+}
+function pageSubmit()
+{
+if(pageCheckValue()==true)
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit", "Btn_Cancel");
+getObj("fSubmit").submit();
+}
+</script>

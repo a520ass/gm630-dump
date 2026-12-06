@@ -1,0 +1,453 @@
+<script language="javascript">
+var SIPSERV_PARA=  new Array(
+"ProxyServer1",
+"ProxyServer2",
+"ProxyServerPort1",
+"ProxyServerPort2",
+"OutboundProxy1",
+"OutboundProxy2",
+"OutboundProxyPort1",
+"OutboundProxyPort2",
+"RegistrarServer1",
+"RegistrarServer2",
+"RegistrarServerPort1",
+"RegistrarServerPort2",
+"PublishServer"
+);
+var SIP_PARA=  new Array(
+"UserAgentDoimain",
+"UserAgentPort",
+"UserAgentTransport",
+"100rel",
+"Precondition",
+"EarlySession",
+"Timer",
+"Replace",
+"ExtPath",
+"DNSRetryInterval",
+"RegisterExpires",
+"DeRegister",
+"LinkTest",
+"LinkTestInterval",
+"LineDownTime",
+"PeerCall",
+"RemotePartyID",
+"PPreferredID",
+"PAssertedID",
+"PEarlyMedia",
+"TelUrl",
+"Filter",
+"DNSMode",
+"Organization",
+"InviteExpires",
+"ReInviteExpires",
+"RegistersMinExpires",
+"RegisterRetryInterval",
+"SubscribeRetryInterval",
+"InboundAuth",
+"DSCPMark",
+"VLANIDMark",
+"EthernetPriorityMark",
+"QueueNum",
+"EventSubscribeNumber",
+"Escaped",
+"EventSubscription"
+);
+var VoiceProfile_PARA = new Array(
+"Enable",
+"Name",
+"DigitMap",
+"DigitMapEnable",
+"ServerType"
+);
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(134, "&?error_134;");
+str[2]   = new Array(115, "&?error_115;");
+str[3]   = new Array(116, "&?error_116;");
+str[4]   = new Array(117, "&?error_117;");
+str[5]   = new Array(118, "&?error_118;");
+str[6]   = new Array(119, "&?error_119;");
+str[7]   = new Array(122, "&?error_122;");
+str[8]   = new Array(102, "&?error_102;");
+str[9]   = new Array(103, "&?error_103;");
+str[10]  = new Array(566, "&?error_e566;");
+str[11]  = new Array(167, "&?error_167;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function ChangeValue()
+{
+if (getChecked("Frm_DeRegister") == true)
+{
+setValue("DeRegister", 1);
+}
+else
+{
+setValue("DeRegister", 0);
+}
+}
+function ChangeEscaped()
+{
+if (getChecked("Frm_Escaped") == true)
+{
+setValue("Escaped", 1);
+}
+else
+{
+setValue("Escaped", 0);
+}
+}
+function ChangeTimer()
+{
+if (getChecked("Frm_Timer") == true)
+{
+setValue("Timer", 1);
+}
+else
+{
+setValue("Timer", 0);
+}
+}
+function pageGetValue()
+{
+jslSetValue("Frm_UserAgentPort","UserAgentPort" );
+jslSetValue("Frm_ProxyServer1","ProxyServer1");
+jslSetValue("Frm_OutboundProxy1","OutboundProxy1" );
+jslSetValue("Frm_ProxyServerPort1","ProxyServerPort1");
+jslSetValue("Frm_RegistrarServer1","RegistrarServer1");
+jslSetValue("Frm_ProxyServer2","ProxyServer2");
+jslSetValue("Frm_OutboundProxy2","OutboundProxy2" );
+jslSetValue("Frm_ProxyServerPort2","ProxyServerPort2" );
+jslSetValue("Frm_RegisterExpires","RegisterExpires" );
+jslSetValue("Frm_RegistrarServer2","RegistrarServer2");
+jslSetValue("Frm_RegisterRetryInterval","RegisterRetryInterval" );
+jslSetValue("Frm_ServerType", "ServerType");
+if ("2" == getValue("Enable"))
+{
+setChecked("Frm_Enable", true);
+}
+else
+{
+setChecked("Frm_Enable", false);
+}
+if ("1" == getValue("DeRegister"))
+{
+setChecked("Frm_DeRegister", true);
+}
+else
+{
+setChecked("Frm_DeRegister", false);
+}
+if ("1" == getValue("Escaped"))
+{
+setChecked("Frm_Escaped", true);
+}
+else
+{
+setChecked("Frm_Escaped", false);
+}
+if ("1" == getValue("Timer"))
+{
+setChecked("Frm_Timer", true);
+}
+else
+{
+setChecked("Frm_Timer", false);
+}
+var InviteExpiresTemp = parseInt(parseInt(getValue("InviteExpires"))/60);
+setValue("Frm_InviteExpires",InviteExpiresTemp);
+var lt_var = getValue("LinkTest");
+if("0" == lt_var)
+{
+setChecked("Frm_LinkTest" ,false);
+}
+if("2" == lt_var)
+{
+setChecked("Frm_LinkTest" ,true);
+}
+jslSetValue("Frm_LinkTestInterval","LinkTestInterval" );
+jslSetValue("Frm_SubScribeEnable","EventSubscription" );
+<%
+if(208 == getenv("CountryCode"))
+{
+%>
+DisableALL();
+jslDiDisplay("TR_SubScribeEnable","Note_SubScribeEnable");
+<%
+}
+if (210 == getenv("CountryCode"))
+{
+%>
+jslDisable("Frm_SubScribeEnable" );
+<%
+}
+%>
+}
+function pageSetValue()
+{
+HiddenParaInit(SIPSERV_PARA);
+HiddenParaInit(SIP_PARA);
+HiddenParaInit(VoiceProfile_PARA);
+jslSetValue("UserAgentPort", "Frm_UserAgentPort");
+jslSetValue("ProxyServer1", "Frm_ProxyServer1");
+jslSetValue("OutboundProxy1", "Frm_OutboundProxy1");
+jslSetValue("RegistrarServer1", "Frm_RegistrarServer1");
+jslSetValue("ProxyServerPort1", "Frm_ProxyServerPort1");
+jslSetValue("ProxyServer2", "Frm_ProxyServer2");
+jslSetValue("OutboundProxy2", "Frm_OutboundProxy2");
+jslSetValue("ProxyServerPort2", "Frm_ProxyServerPort2");
+jslSetValue("RegistrarServer2", "Frm_RegistrarServer2");
+jslSetValue("RegisterExpires","Frm_RegisterExpires" );
+jslSetValue("RegisterRetryInterval","Frm_RegisterRetryInterval" );
+jslSetValue("ServerType", "Frm_ServerType");
+ChangeValue();
+ChangeEscaped();
+ChangeTimer();
+if(true == getChecked("Frm_LinkTest"))
+{
+setValue("LinkTest" ,2);
+}
+else
+{
+setValue("LinkTest" ,0);
+}
+var InviteExpiresTemp = parseInt(parseInt(getValue("Frm_InviteExpires")) * 60);
+setValue("InviteExpires",InviteExpiresTemp);
+jslSetValue("LinkTestInterval","Frm_LinkTestInterval" );
+if (getChecked("Frm_Enable") == true)
+{
+setValue("Enable", 2);
+}
+else
+{
+setValue("Enable", 1);
+}
+<%
+if (210 != getenv("CountryCode"))
+{
+%>
+jslSetValue("EventSubscription","Frm_SubScribeEnable" );
+<%
+}
+%>
+}
+function INTParaCheck(FrmParaID, FntParaID, minValue, maxValue)
+{
+var ParaValue = getValue(FrmParaID);
+var msg;
+var CheResult = checkIntegerRange(ParaValue,minValue,maxValue);
+if (CheResult == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else if (CheResult == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else if (CheResult == -3)
+{
+msg = getmsg(116, minValue, maxValue);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+else
+{
+}
+}
+function IPandDomainParaCheck(FrmParaID, FntParaID, minLength, maxLength)
+{
+var srvValue = getValue(FrmParaID);
+if (checkNull(srvValue) == false)
+{
+msg = getmsg(101);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+if (checkStrLengthRange(srvValue,minLength,maxLength) != true)
+{
+msg = getmsg(102,minLength,maxLength);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+if (checkIpAddress(srvValue) != true && checkDomainName_SipServer(srvValue) != true && (checkIPV6Address(srvValue) != true))
+{
+msg = getmsg(134);
+ShowErrorForCom(FrmParaID,FntParaID,msg);
+return -1;
+}
+}
+
+function checkDomainName_SipServer(domain_name)
+{
+var len       = domain_name.length;
+var firstChar = domain_name.substr(0,1);
+var lastChar  = domain_name.substr(len-1,1);
+var leftChar  = "";
+var rightChar = "";
+var iDotCount = 0;
+var i         = 0;
+var preDotPos = 0;
+
+var statu = checkStrLengthRange(domain_name, 1, 64);
+if(statu != true)
+{
+return statu;
+}
+
+if (domain_name.match("[^0-9a-zA-Z_.-]") != null)
+{
+return false;
+}
+
+if(firstChar.match("[^0-9a-zA-Z]") != null)
+{
+return false;
+}
+if(lastChar.match("[^0-9a-zA-Z]") != null)
+{
+return false;
+}
+
+var pos = domain_name.lastIndexOf(".");
+if(pos == -1)        
+{
+var str = domain_name;
+var len = domain_name.length;
+for(var i=0;i<len;i++)
+{
+var value = str.substring(i,i+1);
+if(isNaN(parseInt(value)))
+{
+return true;
+}
+}
+return false;
+}
+else
+{
+var str = domain_name.substr(pos+1);
+var len = domain_name.length - (pos + 1);
+for(var i=0;i<len;i++)
+{
+var value = str.substring(i,i+1);
+if(isNaN(parseInt(value)))
+{
+return true;
+}
+}
+return false;
+}
+return true;
+}
+function pageCheckValue()
+{
+var msg = "";
+var cResult;
+var srvValue;
+var register;
+var pResult;
+var rResult;
+cResult = INTParaCheck("Frm_UserAgentPort","Fnt_UserAgentPort",0,65535);
+if (cResult == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_RegistrarServer1","Fnt_RegistrarServer1",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_ProxyServer1","Fnt_ProxyServer1",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_OutboundProxy1","Fnt_OutboundProxy1",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+cResult = INTParaCheck("Frm_ProxyServerPort1","Fnt_ProxyServerPort1",0,65535);
+if (cResult == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_RegistrarServer2","Fnt_RegistrarServer2",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_ProxyServer2","Fnt_ProxyServer2",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+srvValue = IPandDomainParaCheck("Frm_OutboundProxy2","Fnt_OutboundProxy2",1,63);
+if (srvValue == -1)
+{
+return false;
+}
+cResult = INTParaCheck("Frm_ProxyServerPort2","Fnt_ProxyServerPort2",0,65535);
+if (cResult == -1)
+{
+return false;
+}
+pResult = INTParaCheck("Frm_RegisterExpires","Fnt_RegisterExpires",1,4294967295);
+if(pResult == -1)
+{
+return false;
+}
+pResult = INTParaCheck("Frm_LinkTestInterval","Fnt_LinkTestInterval",1,4294967295);
+if(pResult == -1)
+{
+return false;
+}
+pResult = INTParaCheck("Frm_RegisterRetryInterval","Fnt_RegisterRetryInterval",1,4294967295);
+if(pResult == -1)
+{
+return false;
+}
+rResult = INTParaCheck("Frm_InviteExpires","Fnt_InviteExpires",1,1440);
+if(rResult == -1)
+{
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+ReSetValueRmZero("Frm_UserAgentPort", "Frm_ProxyServerPort1", "Frm_ProxyServerPort2",
+"Frm_RegisterExpires", "Frm_InviteExpires");
+ReSetIpRmZero("Frm_ProxyServer1","Frm_OutboundProxy1","Frm_ProxyServer2",
+"Frm_OutboundProxy2", "Frm_RegistrarServer1", "Frm_RegistrarServer2");
+if (pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

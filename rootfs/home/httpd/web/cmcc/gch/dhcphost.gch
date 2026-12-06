@@ -1,0 +1,716 @@
+﻿<%
+IMPORT FILE "host_gch.gch";
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.checked-switch{
+position: absolute;
+top: 0;
+left: 0;
+opacity: 0;
+}
+.text-switch{
+background-color: white;
+border: 1px solid black;
+border-radius: inherit;
+color: #fff;
+display: block;
+font-size: 15px;
+height: inherit;
+position: relative;
+text-transform: uppercase;
+}
+.text-switch:before, .text-switch:after{
+position: absolute;
+top: 50%;
+margin-top: -.5em;
+line-height: 1;
+-webkit-transition: inherit;
+-moz-transition: inherit;
+-o-transition: inherit;
+transition: inherit;
+}
+.text-switch:before{
+content: attr(data-no);
+color: black;
+right: 11px;
+}
+.text-switch:after{
+content: attr(data-yes);
+left: 11px; color: black;
+opacity: 0;
+}
+.checked-switch:checked ~ .text-switch {
+background-color: white;
+border: 1px solid black;
+}
+.checked-switch:checked ~ .text-switch:before {opacity: 0;}
+.checked-switch:checked ~ .text-switch:after {opacity: 1;}
+.toggle-btn {
+background: MediumSeaGreen ;
+border-radius: 100%;
+height: 20px;
+left: 1px;
+position: absolute;
+top: 1px;
+width: 20px;
+}
+.toggle-btn::before {
+color: #aaaaaa;
+display: inline-block;
+font-size: 12px;
+letter-spacing: -2px;
+padding: 4px 0;
+vertical-align: middle;
+}
+.checked-switch:checked ~ .toggle-btn {left: 51px;}
+.text-switch, .toggle-btn {
+transition: All 0.3s ease;
+-webkit-transition: All 0.3s ease;
+-moz-transition: All 0.3s ease;
+-o-transition: All 0.3s ease;
+}
+.input_ipaddress
+{
+margin: 0 auto;
+width:100%;
+height:25px;
+border:1px solid #0003;
+border-radius:5px;
+background-color:white;
+text-align:left;
+align:left;
+}
+.text_short_input
+{
+margin: 0 auto;
+width:35px;
+height:25px;
+border:1px solid #0003;
+border-radius:5px;
+background-color:white;
+text-align:left;
+align:left;
+}
+.button_green
+{
+width: 180px;
+line-height: 38px;
+text-align: center;
+margin:10px 20px 20px 0;
+position: absolute;
+top:340px;
+left:340px;
+overflow: hidden;
+color: white;
+border:1px solid MediumSeaGreen ;
+background-color:MediumSeaGreen ;
+align:center;
+}
+.wifi_setting_body_class
+{
+margin:auto;
+width:600px;
+height:220px;
+background-color:white;
+text-align:left;
+align:left;
+}
+#wifi_advance_setting
+{
+display:none;
+text-align:left;
+align:left;
+}
+#wifi_simple_setting
+{
+position: relative;
+text-align:left;
+align:center;
+}
+.black_overlay{
+display: none;
+position: absolute;
+top: 0%;
+left: 0%;
+width: 100%;
+height: 100%;
+background-color: #000;
+color:#F00
+z-index:1001;
+-moz-opacity: 0.6;
+opacity:0.6;
+filter: alpha(opacity=60);
+}
+.swift-btn {
+position: relative;
+display: inline-block;
+width: 55px;
+height: 24px;
+}
+.swift-btn input[type='checkbox'] {
+position: absolute;
+width: 55px;
+height: 24px;
+opacity: 0;
+z-index: 9;
+outline: none;
+}
+.swift-btn > label{
+position: absolute;
+display: inline-block;
+width: 55px;
+height: 24px;
+border-radius: 24px;
+border: 1px solid #ddd;
+transition: all 0.3s ease;
+-webkit-transition: all 0.3s ease;
+-moz-transition: all 0.3s ease;
+}
+.swift-btn > label:before {
+content: 'OFF';
+position: absolute;
+display: inline-block;
+left: 40px;
+width: 22px;
+height: 22px;
+border-radius: 20px;
+line-height: 24px;
+text-indent: -13px;
+}
+.swift-btn > label:after {
+content: '';
+position: absolute;
+display: inline-block;
+width: 22px;
+height: 22px;
+left: 1px;
+top: 0px;
+border:1px solid  #dfdfdf;
+border-radius: 1px;
+border-radius: 15px;
+background-color: #fff;
+transition: left 0.3s ease;
+-webkit-transition: left 0.3s ease;
+-moz-transition: left 0.3s ease;
+}
+.swift-btn input[type='checkbox']:checked + label{
+border: 1px solid #dfdfdf;
+background-color: #fff;
+}
+.swift-btn input[type='checkbox']:checked + label::before {
+display: inline-block;
+color: #0000;
+text-indent: -30px;
+content:'ON';
+line-height: 20px;
+}
+.swift-btn input[type='checkbox']:checked + label::after {
+left: 30px;
+top: 0px;
+width: 22px;
+height: 22px;
+border:1px solid  #dfdfdf;
+border-radius: 15px;
+box-shadow: none;
+box-sizing: content-box;
+background-color: #00ff00;
+}
+</style>
+<script type="text/javascript">
+var flagSwitch;
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(108, "&?error_108;");
+str[2]   = new Array(109, "&?error_109;");
+str[3]   = new Array(115, "&?error_115;");
+str[4]   = new Array(145, "&?error_145;");
+str[5]   = new Array(146, "&?error_146;");
+str[6]   = new Array(118, "&?error_118;");
+str[7]   = new Array(119, "&?error_119;");
+str[8]   = new Array(122, "&?error_122;");
+str[9]   = new Array(141, "&?error_141;");
+str[10]   = new Array(127, "&?error_127;");
+str[11]   = new Array(151, "&?error_151;");
+str[12]   = new Array(152, "&?error_152;");
+str[13]   = new Array(153, "&?error_153;");
+str[14]   = new Array(164, "&?error_164;");
+str[15]   = new Array(102, "&?error_102;");
+str[16]   = new Array(104, "&?error_104;");
+str[17]   = new Array(130, "&?error_130;");
+str[18]   = new Array(175, "&?error_175;");
+return getMsgFormArray(str, arguments);
+}
+function hasNullView()
+{
+var flag = 0;
+var num = getValue("IF_INSTNUM");
+if(num > 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IPAddr"+i) == "")
+{
+flag = 1;
+break;
+}
+}
+}
+return flag;
+}
+
+showSwitchStatus = function(value, parent_id) {
+if (value == "0") {
+$("#" + parent_id + " .switch_off_new").show();
+$("#" + parent_id + " .switch_on_new").hide();
+} else {
+$("#" + parent_id + " .switch_on_new").show();
+$("#" + parent_id + " .switch_off_new").hide();
+}
+}
+judgeSwitch = function() {
+if ($(".switch_off_new").css("display") == "block") {
+flagSwitch = "0";
+} else if ($(".switch_on_new").css("display") == "block") {
+flagSwitch = "1";
+}
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+if (0==hasNullView())
+{
+
+}
+pageGetValue();
+
+<%
+if(getenv("CountryCode") == "305")
+{
+%>
+jslDisable("Frm_IPAddress");
+<%
+}
+%>
+}
+function getInput(id,value,len)
+{
+return ("<input id=\""+id+"\" class=\"uiNoBorder\"  type=\"text\"  size=\""+len
++"\" value=\""+HTMLEnCode(value)
++"\" readonly>");
+}
+function addline(index)
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < DHCPHOSTINFO_PARA.length ; i++)
+{
+if("ExpiredTime" == DHCPHOSTINFO_PARA[i])
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == -1 )
+{
+newline.insertCell(-1).innerHTML = "&?dhcp_d011;";
+continue;
+}
+}
+else if ("HostName" == DHCPHOSTINFO_PARA[i])
+{
+var val = getValue(DHCPHOSTINFO_PARA[i]+index);
+newline.insertCell(-1).innerHTML = getInput("hostShow"+index, val,12);
+continue;
+}
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IPAddr"+i) == "")
+{
+continue;
+}
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 5;
+objcell.innerHTML= "&?note_008;";
+}
+}
+function setSelOtherValue(obj, value)
+{
+var flag = 0;
+var num = obj.length;
+for(var i = 0; i < num ; i++)
+{
+if(obj.options[i].value == value && flag == 0)
+{
+flag = 1;
+break;
+}
+}
+if(flag == 0)
+{
+if(value == -1)
+{
+obj.options[num] = new Option("&?dhcp_d011;", value);
+}
+else
+{
+obj.options[num] = new Option(value+"&?wan053;", value);
+}
+}
+}
+function setLeaseTime()
+{
+var tv = getValue("Frm_LeaseTime");
+var tm = 0;
+switch (tv)
+{
+case "minute":
+{
+tm = 60;
+break;
+}
+case "hour":
+{
+tm = 60*60;
+break;
+}
+case "day":
+{
+tm = 24*60*60;
+break;
+}
+case "week":
+{
+tm = 7*24*60*60;
+break;
+}
+default :
+{
+tm = tv;
+break;
+}
+}
+setValue("LeaseTime", tm);
+}
+function getLeaseTime()
+{
+var tm = getValue("LeaseTime");
+tm = parseInt(tm, 10);
+var tv;
+switch (tm)
+{
+case 60:
+{
+tv = "minute";
+break;
+}
+case 60*60:
+{
+tv = "hour";
+break;
+}
+case 24*60*60:
+{
+tv = "day";
+break;
+}
+case 7*24*60*60:
+{
+tv = "week";
+break;
+}
+default :
+{
+tv = tm;
+var leaseObj = getObj("Frm_LeaseTime");
+setSelOtherValue(leaseObj, tm);
+break;
+}
+}
+setValue("Frm_LeaseTime", tv);
+}
+function pageGetValue()
+{
+var Min = getValue("MinAddress").lastIndexOf('.');
+var MinAddress = getValue("MinAddress").substring(Min+1);
+var Max = getValue("MaxAddress").lastIndexOf('.');
+var MaxAddress = getValue("MaxAddress").substring(Max+1);
+var Address_pre = getValue("MinAddress").substring(0,Min+1);
+var DNS1 = getValue("DNSServer1");
+var DNS2 = getValue("DNSServer2");
+var DNS3 = getValue("DNSServer3");
+
+showSwitchStatus(getValue("ServerEnable"),"Frm_ServerEnable");
+jslSetValue("Frm_IPAddress", "BasicIPAddr");
+setValue("Frm_MinAddress", MinAddress);
+setValue("Frm_MaxAddress", MaxAddress);
+document.getElementById('Frm_Address_pre').innerHTML = Address_pre;
+getLeaseTime();
+if(getValue("ServerEnable")=="0")
+{
+jslDisable("Frm_IPAddress", "Frm_LeaseTime", "Frm_MinAddress", "Frm_MaxAddress","dosubmit");
+$("#Frm_IPAddress,#Frm_LeaseTime,#Frm_MinAddress,#Frm_MaxAddress").css("color","grey");
+}
+test();
+}
+function pageSetValue()
+{
+var Min = getValue("MinAddress").lastIndexOf('.');
+var Address_pre = getValue("MinAddress").substring(0,Min+1);
+var MinAddress = Address_pre + getValue("Frm_MinAddress");
+var Max = getValue("MaxAddress").lastIndexOf('.');
+var MaxAddress = Address_pre + getValue("Frm_MaxAddress");
+
+judgeSwitch();
+setValue("ServerEnable",flagSwitch);
+jslSetValue("BasicIPAddr", "Frm_IPAddress");
+setValue("MinAddress", MinAddress);
+setValue("MaxAddress", MaxAddress);
+setLeaseTime();
+jslSetValue("IPRouters", "Frm_IPAddress");
+jslSetValue("DNSServer1", "Frm_IPAddress");
+}
+function check2IP(startip,endip)
+{
+var i;
+var startaddr  = startip.split('.');
+var endaddr  = endip.split('.');
+for (i=0; i<4; i++)
+{
+if ( Number(startaddr[i]) > Number(endaddr[i]))
+{
+return  false;
+}
+else if( Number(startaddr[i]) < Number(endaddr[i]))
+{
+return true;
+}
+}
+return true ;
+}
+function CheckSpecialIp(value)
+{
+var ip;
+ip = value.split('.');
+if(Number(ip[0])==127)
+{
+return false ;
+}
+else if(Number(ip[0])>=224)
+{
+return false ;
+}
+else if(Number(ip[0])<1)
+{
+return false ;
+}
+return true;
+}
+function pageCheckValue()
+{
+var msg = "";
+if(checkNull(getValue("Frm_IPAddress")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_IPAddress","",msg);
+return false;
+}
+if(checkIpAddress(getValue("Frm_IPAddress")) != true)
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_IPAddress","",msg);
+return false;
+}
+if(getValue("Frm_IPAddress") == "0.0.0.0")
+{
+msg = getmsg(141);
+ShowErrorForCom("Frm_IPAddress","",msg);
+return false;
+}
+if(CheckSpecialIp(getValue("Frm_IPAddress")) != true)
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_IPAddress","",msg);
+return false;
+}
+if(checkNull(getValue("Frm_MinAddress")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_MinAddress","",msg);
+return false;
+}
+if(checkNull(getValue("Frm_MaxAddress")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_MaxAddress","",msg);
+return false;
+}
+if(Number(getValue("Frm_MinAddress")) > Number(getValue("Frm_MaxAddress")))
+{
+msg = getmsg(151);
+ShowErrorForCom( "Frm_MinAddress","", msg);
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+ReSetIpRmZero("Frm_IPAddress","Frm_MinAddress","Frm_MaxAddress");
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+$("#myModalSucc").modal({show:true});
+setValue("IF_ACTION", "apply");
+window.setTimeout(function(){setValue("IF_ACTION", "apply");getObj("fSubmit").submit();},1500);
+}
+else
+{
+}
+}
+function test()
+{
+$("#Frm_IPAddress").on('change',function(){
+var ip = document.getElementById('Frm_IPAddress').value;
+var re=/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/;
+if(re.test(ip))
+{
+if( RegExp.$1<256 && RegExp.$2<256 && RegExp.$3<256 && RegExp.$4<256)
+return true;
+}
+alert("IP有误！");
+});
+}
+$(document).ready(function(){
+
+$("#Frm_ServerEnable").bind("click", function() {
+autoAssignedSwitch(this);
+});
+autoAssignedSwitch = function(elm) {
+if ($(elm).find(".switch_off_new").css("display") == "block") {
+$(elm).find(".switch_off_new").hide();
+$(elm).find(".switch_on_new").show();
+jslEnable("Frm_IPAddress", "Frm_LeaseTime", "Frm_MinAddress", "Frm_MaxAddress","dosubmit");
+$("#Frm_IPAddress,#Frm_LeaseTime,#Frm_MinAddress,#Frm_MaxAddress").css("color","");
+} else if ($(elm).find(".switch_on_new").css("display") == "block") {
+$(elm).find(".switch_on_new").hide();
+$(elm).find(".switch_off_new").show();
+jslDisable("Frm_IPAddress", "Frm_LeaseTime", "Frm_MinAddress", "Frm_MaxAddress");
+$("#Frm_IPAddress,#Frm_LeaseTime,#Frm_MinAddress,#Frm_MaxAddress").css("color","grey");
+}
+<%
+if(getenv("CountryCode") == "305")
+{
+%>
+jslDisable("Frm_IPAddress");
+$("#Frm_IPAddress").css("color","grey");
+<%
+}
+%>
+}
+});
+</script>
+</head>
+<body>
+<div>
+<img src="/img/warn_icon.png"/>
+<span>设置局域网内自动分配IP地址</span>
+</div>
+<div class="wifi_setting_body_class">
+<div id="wifi_simple_setting" style="padding-left:190px; padding-top:30px">
+<table>
+<tr>
+<td rowspan="1" colspan="1">
+<table>
+<tr>
+<td style="padding-top:10px;"><b>功能开关</b></td>
+<!--<td style="padding-left:20px;padding-top:10px;">
+<span class="add-item-status swift-btn">
+<input type="checkbox" name="Frm_ServerEnable" id='Frm_ServerEnable' />
+<label class="" for='checkbox'></label>
+</span>
+</td>
+-->
+<td style="padding-left:20px;padding-top:10px;">
+<a href="javascript:void(0)" id="Frm_ServerEnable" class="CLS_A_switch_new middle">
+<span class="switch_off_new left" >OFF</span>
+<span class="switch_on_new right" >ON</span>
+<div class="clear"></div>
+</a>
+</td>
+</tr>
+<tr>
+<td style="padding-top:10px;">IP地址</td>
+<td style="padding-left:20px;padding-top:10px;"><input type="text" class="input_ipaddress" name="Frm_IPAddress" id="Frm_IPAddress"></input></td>
+</tr>
+<tr>
+<td style="padding-top:10px;">租期</td>
+<td style="padding-left:20px;padding-top:10px;">
+<select class="input_ipaddress" name="Frm_LeaseTime" id="Frm_LeaseTime">
+<option value="minute">一分钟</option>
+<option value="hour">一小时</option>
+<option value="day">一天</option>
+<option value="week">一周</option>
+</select>
+</td>
+</tr>
+<tr>
+<td style="padding-top:10px;">IP地址分配</td>
+<td style="padding-left:20px;padding-top:10px;">
+<span  name="Frm_Address_pre" id="Frm_Address_pre"></span>
+<input type="text" class="text_short_input" name="Frm_MinAddress" id="Frm_MinAddress"/>
+<img src="/img/dhcparea_icon.gif"/>
+<input type="text"class="text_short_input" name="Frm_MaxAddress" id="Frm_MaxAddress"/>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div align="center"><button onclick="pageSubmit()" class="btnStyle" id="dosubmit" type=submit></button></div>
+<div class="modal fade" id="myModalSucc" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="position:relative; top:-250px;">
+<div class="modal-dialog" style="width:400px;">
+<div class="modal-content">
+<div class="modal-header" style="border:0px solid;">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+&times;
+</button>
+</div>
+<div class="modal-body" style="padding:10px 15px 60px 15px;">
+<h4 class="modal-title modal-dialog-text" id="myModalLabel" style="text-align:center; color:#00BFFF; padding-bottom:30px;">
+设置成功，请等待
+</h4>
+<!--<font style="text-align:center;left: 100p;position: relative;left: 140px;">页面即将刷新</font> -->
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal -->
+</div>
+</body>
+</html>

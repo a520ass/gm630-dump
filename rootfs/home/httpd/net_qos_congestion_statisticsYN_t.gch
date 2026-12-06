@@ -1,0 +1,70 @@
+<%
+IMPORT FILE "qos_qqstats_entry_gch.gch";
+IMPORT FILE "net_qos_congestion_statistics_js.gch";
+%>
+<%
+var FP_IDENTITY, FP_HANDLE, FP_OBJNAME, num ;
+var QQAlgorithmName = "";
+var QQDwrrNum = "";
+FP_OBJNAME = "OBJ_QOSQB_ID";
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = "";
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+num = query_list("OBJ_QOSQQ_ID", "IGD");
+QQAlgorithmName = get_para(FP_HANDLE, "QQAlgorithmName");
+QQDwrrNum = get_para(FP_HANDLE, "QQDwrrNum");
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<div style="text-align:left;width:500px;margin-left:0px">
+<div style="position:absolute; left:235px; height:30px;margin-top:3px;">
+<img src="img/info.gif"/>
+</div>
+<ul>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q001;<%=QQAlgorithmName;%>&?wmedia009;</li>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q006; <%=num;%> &?qos_q005;</li>
+<%
+if(QQAlgorithmName == "DWRR" || QQAlgorithmName == "SP_DWRR")
+{
+%>
+<li style="margin-top:5px;text-align:left; margin-left:50px;">&?qos_q007;</li>
+<%
+}
+else
+{
+%>
+<li style="margin-top:5px;text-align:left; margin-left:50px;"></li>
+<%
+}
+%>
+</ul>
+</div>
+</div>
+<div class="space_0">
+<table>
+<tr height="15">
+<td>&nbsp;</td>
+</tr>
+</table>
+<table id="TestContent1" class="item" border="0" width="800px" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td width="60px">&?qos_q003;</td>
+<td width="50px">&?comm001;</td>
+<td width="80px">&?qos_q009;</td>
+<td width="80px">&?qos_q008;</td>
+<td width="100px">&?qos_q011;</td>
+<td width="100px">&?qos_q010;</td>
+</tr>
+</table>
+<table id="ResetAndRefresh"  class="table" width="360px" border="0">
+<tr height="15">
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td class="td1"></td>
+<td  class="td2"><input type="button" class="button2" value="&?btn001;"  id="refresh" onclick="refresh()" /></td>
+<td class="td1"></td>
+<td  class="td2"><input type="button" class="button2" value="&?qos_q013;"  id="reset" onclick="reset()" /></td>
+</tr>
+</table>
+</div>

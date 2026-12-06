@@ -1,0 +1,42 @@
+#!/bin/sh
+
+#
+#	Check for flash partition mtd14 and obtain its size
+#
+
+mtd14_valid=0
+if [ -x /bin/mtd_debug -a -e /dev/mtd14 ]; then
+  mtd14_size=`/bin/mtd_debug info /dev/mtd14 | \
+    grep '^mtd\.size' | \
+    sed -e 's/^mtd\.size \= \(.*\)\ (.*)/\1/'`
+  if [ -n "$mtd14_size" ]; then
+    if [ $mtd14_size -gt 0 ]; then
+      mtd14_valid=1
+    fi
+  fi
+fi
+
+#
+#	Check for a jffs2 filesystem on mtd14 and mount mtd14 to /GN25L95_datas
+#
+erase_mtd14=0
+if [ $mtd14_valid = "1" ]; then
+    echo "  Mounting /dev/mtdblock14 to /GN25L95_datas"
+    /bin/mount -n -t jffs2 /dev/mtdblock14 /GN25L95_datas
+      if [ $? = "0" ]; then
+      	echo "  Mount ok!"
+      else	
+        erase_mtd14=1 
+        echo "  Mount failed!!!!"
+      fi  
+fi
+
+#
+# If mtd14 needs erasing, do so and then mount it to /GN25L95_datas
+#
+if [ $mtd14_valid = "1" -a $erase_mtd14 = "1" ]; then
+    echo "  Eraseing & mounting /dev/mtdblock14 to /GN25L95_datas, wait ..."
+    /bin/mount -n -t jffs2 /dev/mtdblock14 /GN25L95_datas
+    mtd14_valid=0
+fi 
+

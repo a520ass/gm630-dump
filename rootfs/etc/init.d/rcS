@@ -1,0 +1,449 @@
+#!/bin/sh
+#	$Id: rcS,v 1.7 2007/10/25 21:58:06 jwessel Exp $
+# This is a minmal rcS file for target startup
+# Make sure that /proc is mounted.
+mount -a
+
+#
+#	Assign an address to the loopback device.
+#
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+LD_LIBRARY_PATH=./Lib
+runlevel=S
+prevlevel=N
+umask 000
+TZ=CST-8
+export PATH runlevel prevlevel LD_LIBRARY_PATH TZ
+
+START_WAN_EXCP_LOG=/db_excp/start_and_wan_operate.txt
+#
+#	Source defaults.
+#
+. /etc/default/rcS
+export VERBOSE
+
+. /etc/default/S00tagparam
+
+#
+#	Trap CTRL-C &c only in this shell so we can interrupt subprocesses.
+#
+trap ":" INT QUIT TSTP
+
+#
+#	check and mount /userconfig
+#
+. /etc/default/S01userconfig
+
+./etc/default/S01GN25L95_datas
+#
+#	Call all parts in order.
+#
+for i in /etc/rcS.d/S??*
+do
+	# Ignore dangling symlinks for now.
+	[ ! -f "$i" ] && continue
+
+	case "$i" in
+		*.sh)
+			# Source shell script for speed.
+			(
+				trap - INT QUIT TSTP
+				set start
+				. $i
+			)
+			;;
+		*)
+			# No sh extension, so fork subprocess.
+			source $i start
+
+			;;
+	esac
+done
+
+#
+# Create log flag file
+#
+if [ ! -f /userconfig/cfg/flag_usrfs ]; then
+	echo `ls -l /userconfig/`  
+	echo `date` > /userconfig/cfg/flag_usrfs
+fi
+
+restore_to_factory() {
+	echo "***************auto recover cfg to factory mode*****************"
+	rm -rf /userconfig/cfg/*
+	rm -f /userconfig/env_param
+	echo "***************auto recover bundle to factory mode*****************"
+	rm -rf /usr/data/BundlePreInstall
+	rm -rf /usr/data/o_ins
+	echo "***************auto recover tagpram to factory mode*****************"
+	sismac 3 2180
+	sismac 3 2181
+	sismac 3 2178
+	rm -f /usr/local/osgi/local/restore
+	rm -f /userconfig/restore
+}
+
+if [ -f /usr/local/osgi/local/restore -o -f /userconfig/restore ] ; then
+	restore_to_factory
+fi	
+# Resume default configuration file
+# 0 - Default, 1 - Russia, 2 - Lithuania, 3 - Romania, 4 - Singapore
+#
+USR_DB_CFG_TYPE_MAX=500
+USR_DB_DEFAULT_CFG_XML=/userconfig/cfg/db_default_cfg.xml
+USR_DB_USER_CFG_XML=/userconfig/cfg/db_user_cfg.xml
+USR_DB_BACKUP_CFG_XML=/userconfig/cfg/db_backup_cfg.xml
+USR_CFG_TYPE_FILE=/userconfig/flag_type
+USR_CFG_TYPE_FILE_BAK=/userconfig/flag_type_bak
+USR_REGION_LOG_FILE=/userconfig/upgradetest.txt
+
+### 国家码
+#ETC_DB_DEFAULT_CFG_XML=/etc/gponcfg/db_default_cfg.xml
+ETC_DB_RUSSIA_CFG_XML=/etc/gponcfg/db_default_Russia_cfg.xml
+ETC_DB_LITHUANIA_CFG_XML=/etc/gponcfg/db_default_Lithuania_cfg.xml
+ETC_DB_ROMANIA_CFG_XML=/etc/gponcfg/db_default_Romania_cfg.xml
+ETC_DB_SINGAPORE_CFG_XML=/etc/gponcfg/db_default_Singapore_cfg.xml
+
+### 地区码, 江苏、新疆、海南电信、四川、湖北、上海、重庆、北京、安徽、山东、广东
+ETC_DB_JIANGSU_CFG_XML=/etc/gponcfg/db_default_Jiangsu_cfg.xml
+ETC_DB_XINJIANG_CFG_XML=/etc/gponcfg/db_default_Xinjiang_cfg.xml
+ETC_DB_HAINANDIANXIN_CFG_XML=/etc/gponcfg/db_default_Hainandianxin_cfg.xml
+ETC_DB_SICHUAN_CFG_XML=/etc/gponcfg/db_default_Sichuan_cfg.xml
+ETC_DB_HUBEI_CFG_XML=/etc/gponcfg/db_default_Hubei_cfg.xml
+ETC_DB_SHANGHAI_CFG_XML=/etc/gponcfg/db_default_Shanghai_cfg.xml
+ETC_DB_CHONGQING_CFG_XML=/etc/gponcfg/db_default_Chongqing_cfg.xml
+ETC_DB_BEIJING_CFG_XML=/etc/gponcfg/db_default_Beijing_cfg.xml
+ETC_DB_ANHUI_CFG_XML=/etc/gponcfg/db_default_Anhui_cfg.xml
+ETC_DB_SHANDONG_CFG_XML=/etc/gponcfg/db_default_Shandong_cfg.xml
+ETC_DB_GUANGDONG_CFG_XML=/etc/gponcfg/db_default_Guangdong_cfg.xml
+ETC_DB_SUZHOU_CFG_XML=/etc/gponcfg/db_default_Suzhou_cfg.xml
+
+ETC_DB_GUIZHOU_CFG_XML=/etc/gponcfg/db_default_Guizhou_cfg.xml
+ETC_DB_SHANXI2_CFG_XML=/etc/gponcfg/db_default_Shanxi2_cfg.xml
+ETC_DB_HEBEI_CFG_XML=/etc/gponcfg/db_default_Hebei_cfg.xml
+ETC_DB_NINGXIA_CFG_XML=/etc/gponcfg/db_default_Ningxia_cfg.xml
+ETC_DB_GUANGXI_CFG_XML=/etc/gponcfg/db_default_Guangxi_cfg.xml
+ETC_DB_JIANGXI_CFG_XML=/etc/gponcfg/db_default_Jiangxi_cfg.xml
+ETC_DB_GANSU_CFG_XML=/etc/gponcfg/db_default_Gansu_cfg.xml
+ETC_DB_QINGHAI_CFG_XML=/etc/gponcfg/db_default_Qinghai_cfg.xml
+ETC_DB_XIAN_CFG_XML=/etc/gponcfg/db_default_Xian_cfg.xml
+ETC_DB_LIAONING_CFG_XML=/etc/gponcfg/db_default_Liaoning_cfg.xml
+ETC_DB_JILIN_CFG_XML=/etc/gponcfg/db_default_Jilin_cfg.xml
+ETC_DB_NEIMENG_CFG_XML=/etc/gponcfg/db_default_Neimeng_cfg.xml
+ETC_DB_HENAN_CFG_XML=/etc/gponcfg/db_default_Henan_cfg.xml
+
+ETC_DB_SHANXI_CFG_XML=/etc/gponcfg/db_default_Shanxi_cfg.xml
+ETC_DB_TIANJIN_CFG_XML=/etc/gponcfg/db_default_Tianjin_cfg.xml
+ETC_DB_FUJIAN_CFG_XML=/etc/gponcfg/db_default_Fujian_cfg.xml
+ETC_DB_ZHEJIANG_CFG_XML=/etc/gponcfg/db_default_Zhejiang_cfg.xml
+ETC_DB_YUNNAN_CFG_XML=/etc/gponcfg/db_default_Yunnan_cfg.xml
+ETC_DB_XIZANG_CFG_XML=/etc/gponcfg/db_default_Xizang_cfg.xml
+ETC_DB_HEILONGJIANG_CFG_XML=/etc/gponcfg/db_default_Heilongjiang_cfg.xml
+ETC_DB_HAINANDIANXIN_CFG_XML=/etc/gponcfg/db_default_Hainandianxin_cfg.xml
+
+#cmdline格式:console=ttyAMA0,115200n8 rdinit=/sbin/init mem=512M vid=0x04010001 region=306; U-Boot V1.1.00.208 20190730112127 0x200000 0x0 0x83 0x83
+#aio历史版本兼容
+current_image_num=`cat /proc/cmdline | awk -F ";" ' { printf $2 }' | awk -F " " ' { printf "%d", $5 }'`
+if [ ! -f /tagparam/aio_ver_$current_image_num ] ;  then
+	mv /tagparam/aio_ver  /tagparam/aio_ver_$current_image_num
+fi
+
+region_code=`cat /proc/cmdline | awk -F"region=" '{ printf $2 }'| awk -F " " '{ printf $1 }'| awk -F ";" '{ printf $1 }'`
+if [ "$region_code" != "" ]; then
+	restore_to_factory
+	if [ "$region_code" != "0" ]; then
+		echo "set region code to $region_code"
+		echo "current : $region_code" > $USR_CFG_TYPE_FILE
+		sismac region_bak_mfr		
+	fi	
+fi
+#zxj add for EPON&GPON版本合一，需要根据pon模式动态拷贝预配置文件
+PON_MODE_FILE=/proc/capability/ponmode
+pon_mode=`cat $PON_MODE_FILE | grep 'ponmode' | sed -e 's/^ponmode: /\1/'`
+if [ -n "$pon_mode" ] ; then
+	if [ $pon_mode -eq 8 ]; then
+
+		ETC_DB_DEFAULT_CFG_XML=/etc/gponcfg/db_default_cfg.xml
+
+	else
+		if [ $pon_mode -eq 4 ] ; then
+
+		ETC_DB_DEFAULT_CFG_XML=/etc/eponcfg/db_default_cfg.xml
+			
+		else
+			echo "/proc/capability/ponmode read Error, db_default_cfg.xml unfind!"
+		fi
+	fi
+else
+	echo "/proc/capability/ponmode read failed! db_default_cfg.xml unfind!"
+
+fi
+
+
+ETC_DB_REGIONCODE=/etc/init.d/regioncode
+
+copy_CFGFILE_by_REGIONCODE() {
+
+	regioncode=$1	
+	regionname=`busybox awk -F: -v regioncode="$regioncode" '$1==regioncode {print $2}' $ETC_DB_REGIONCODE`	
+	echo "region code:$regioncode"	
+	echo "region name:$regionname"			
+	
+	#zxj add for EPON&GPON版本合一，需要根据pon模式动态拷贝预配置文件
+
+	pon_mode=`cat $PON_MODE_FILE | grep 'ponmode' | sed -e 's/^ponmode: /\1/'`
+	if [ -n "$pon_mode" ] ; then
+		if [ $pon_mode -eq 8 ]; then
+  	
+ 			ETC_DB_CFG_XML=/etc/gponcfg/db_default_${regionname}_cfg.xml	  
+  		else
+  		if [ $pon_mode -eq 4 ] ; then
+ 	    		ETC_DB_CFG_XML=/etc/eponcfg/db_default_${regionname}_cfg.xml	
+ 			
+  		else
+  			echo "/proc/capability/ponmode read Error, db_default_cfg.xml unfind!"
+  		fi
+  		fi
+	else
+	  echo "/proc/capability/ponmode read failed! db_default_cfg.xml unfind!"
+  
+	fi
+  
+#	ETC_DB_CFG_XML=/etc/db_default_${regionname}_cfg.xml	
+	if [ -f "$ETC_DB_CFG_XML" ]; then		
+		busybox cmp $ETC_DB_CFG_XML $USR_DB_DEFAULT_CFG_XML 1>/dev/null 2>&1
+		if [ $? -ne 0 ]; then
+			echo "USR_DB_DEFAULT_CFG is different from ETC_DB_CFG!"
+			echo "USR_DB_DEFAULT_CFG is different from ETC_DB_CFG!" >> $START_WAN_EXCP_LOG
+		echo "cp $ETC_DB_CFG_XML to $USR_DB_DEFAULT_CFG_XML "		
+		cp -f $ETC_DB_CFG_XML  $USR_DB_DEFAULT_CFG_XML	
+	else	    
+			echo "USER_CFG is same as ETC_CFG, donot need copy"
+		fi
+	else	    
+		echo "current : 0" > $USR_CFG_TYPE_FILE	
+	fi	
+
+}
+
+if [ ! -f $USR_DB_DEFAULT_CFG_XML ]; then
+  cp -f $ETC_DB_DEFAULT_CFG_XML $USR_DB_DEFAULT_CFG_XML
+  echo "  $USR_DB_DEFAULT_CFG_XML not found" >> $START_WAN_EXCP_LOG
+  if [ -f $USR_DB_BACKUP_CFG_XML ]; then
+	echo "  $USR_DB_BACKUP_CFG_XML found, deleted"
+	echo "  $USR_DB_BACKUP_CFG_XML found, deleted" >> $START_WAN_EXCP_LOG
+    rm -f $USR_DB_BACKUP_CFG_XML
+  fi
+  if [ -f $USR_DB_USER_CFG_XML ]; then
+    echo "  $USR_DB_USER_CFG_XML found, deleted"
+    echo "  $USR_DB_USER_CFG_XML found, deleted" >> $START_WAN_EXCP_LOG
+    rm -f $USR_DB_USER_CFG_XML
+  fi
+fi
+  
+if [ ! -f $USR_CFG_TYPE_FILE ]; then
+	echo "current : 0" > $USR_CFG_TYPE_FILE
+	sismac region_to_cmiot
+        echo "$USR_CFG_TYPE_FILE not found current : 0" >> $START_WAN_EXCP_LOG
+	cp -f $ETC_DB_DEFAULT_CFG_XML $USR_DB_DEFAULT_CFG_XML
+else
+        sismac region_to_cmiot
+	idx=`cat $USR_CFG_TYPE_FILE | grep 'current' | sed -e 's/^current \: /\1/'`
+	if [ -n "$idx" ]; then
+	   
+	  copy_CFGFILE_by_REGIONCODE $idx
+	  
+	  if [ $idx -gt $USR_DB_CFG_TYPE_MAX ]; then
+	    echo "current : 0" > $USR_CFG_TYPE_FILE
+        echo "$idx > $USR_DB_CFG_TYPE_MAX" >> $USR_REGION_LOG_FILE
+        echo "$idx > $USR_DB_CFG_TYPE_MAX" >> $START_WAN_EXCP_LOG
+		echo "  Warning: $idx unsupported, using default setting"
+	  fi
+	else
+	  echo "current : 0" > $USR_CFG_TYPE_FILE
+      echo "$idx is not number" >> $USR_REGION_LOG_FILE
+      echo "$idx is not number" >> $START_WAN_EXCP_LOG
+	fi
+	
+	idx=`cat $USR_CFG_TYPE_FILE | grep 'current' | sed -e 's/^current \: /\1/'`
+	if [ $idx -eq 0 ]; then
+		busybox cmp $ETC_DB_DEFAULT_CFG_XML $USR_DB_DEFAULT_CFG_XML 1>/dev/null 2>&1
+		if [ $? -ne 0 ]; then
+			echo "USR_DB_DEFAULT_CFG is different from ETC_DB_CFG 2 !" >> $START_WAN_EXCP_LOG
+			echo "cp $ETC_DB_DEFAULT_CFG_XML to $USR_DB_DEFAULT_CFG_XML "		
+	  cp -f $ETC_DB_DEFAULT_CFG_XML $USR_DB_DEFAULT_CFG_XML
+		else
+			echo "USER_CFG is same as ETC_CFG, donot need copy"
+		fi
+	fi
+fi
+echo "  Database default setting is [`cat $USR_CFG_TYPE_FILE`]"
+
+copy_Plugin_by_region_and_boardtype(){
+	regioncode=`cat /userconfig/flag_type|grep 'current'|sed -e 's/^current \: /\1/'`
+	boardtype=`cat /proc/zxic/boardtype`
+	preinstall_dir="/usr/local/osgi/local/osgi/felix/bundle/preinstall"
+	boardtype_dir="/usr/data/boardtype/$boardtype"
+	bundle_dir="/usr/local/osgi/local/osgi/felix/bundle/"
+	echo "copy plugin file with region $1 boardtype $2"
+
+	if [ -d "/usr/local/osgi/local/osgi/felix/bundle/boardtype" ]; then
+		mv -f /usr/local/osgi/local/osgi/felix/bundle/boardtype /usr/data/
+		echo "mv -f /usr/local/osgi/local/osgi/felix/bundle/boardtype /usr/data/"
+	else
+		echo "/usr/local/osgi/local/osgi/felix/bundle/boardtype not exit"
+	fi
+
+	if [ -d "$boardtype_dir" ]; then
+		if [ -d "$preinstall_dir/$regioncode" ]; then
+			cp -vf $boardtype_dir/* $preinstall_dir/$regioncode
+			sync
+			sync
+			echo "cp -vf $boardtype_dir/* $preinstall_dir/$regioncode"
+		else
+			cp -vf $boardtype_dir/* $bundle_dir
+			sync
+			sync
+			echo "cp -vf $boardtype_dir/* $bundle_dir"
+		fi
+	else
+		echo "$boardtype_dir not exsit"
+	fi
+
+	if [ -d "$boardtype_dir/$regioncode" ]; then
+		if [ ! -d "$preinstall_dir/$regioncode" ]; then
+			mkdir -p $preinstall_dir/$regioncode
+			echo "mkdir -p $preinstall_dir/$regioncode"
+			chmod 777 $preinstall_dir/$regioncode
+			echo "chmod 777 $preinstall_dir/$regioncode"
+		fi
+		cp -vf $boardtype_dir/$regioncode/* $preinstall_dir/$regioncode
+		sync
+		sync
+		echo "cp -vf $boardtype_dir/$regioncode/* $preinstall_dir/$regioncode"
+	else
+		echo "$boardtype_dir/$regioncode not exsit"
+	fi
+
+	if [ -d "/usr/data/boardtype" ]; then
+		rm -rf /usr/data/boardtype
+		echo "rm -rf /usr/data/boardtype"
+	else
+		echo "/usr/data/boardtype not exist"
+	fi
+
+}
+
+copy_Plugin_by_region_and_boardtype
+
+#
+# copy some files to /var/tmp/linux-igd, used by UPNP and SNTP
+#
+mkdir -p /var/tmp/linux-igd
+cp -f  /etc/gatedesc.skl     /var/tmp/linux-igd/gatedesc.skl
+cp -f  /etc/gateinfoSCPD.xml /var/tmp/linux-igd/gateinfoSCPD.xml
+cp -f  /etc/gateicfgSCPD.xml /var/tmp/linux-igd/gateicfgSCPD.xml
+cp -f  /etc/gateconnSCPD.xml /var/tmp/linux-igd/gateconnSCPD.xml
+
+#
+# auto-start cspd
+#
+
+#mkdir /var/cgroup
+#mount -t tmpfs cgroup /var/cgroup  
+
+#mkdir /var/cgroup/blkio  
+#mount -t cgroup -o blkio blkio /var/cgroup/blkio 
+#mkdir /var/cgroup/cpu
+#mount -t cgroup -o cpu cpu /var/cgroup/cpu 
+#mkdir /var/cgroup/cpuset
+#mount -t cgroup -o cpuset cpuset /var/cgroup/cpuset 
+#mkdir /var/cgroup/memory
+#mount -t cgroup -o memory memory /var/cgroup/memory 
+#mkdir /var/cgroup/devices
+#mount -t cgroup -o devices devices /var/cgroup/devices
+#mkdir /var/cgroup/cpuacct
+#mount -t cgroup -o cpuacct cpuacct /var/cgroup/cpuacct
+#mkdir /var/cgroup/freezer
+#mount -t cgroup -o freezer freezer /var/cgroup/freezer
+
+chown 0:0 -hR /bin /dev /etc /home /kmodule /lib /mnt /root /sbin /webpages /usr/bin /usr/local/ct /usr/sbin
+chown 0:0 /init /usr /usr/local 
+chown 0:0 -h /linuxrc /temp /tmp
+
+
+chmod 777 -R /var
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/telnetd
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/httpd
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/phoneapp
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/voip
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/dnsmasq
+
+/sbin/setcap 'cap_net_bind_service,cap_ipc_owner,cap_syslog,cap_sys_tty_config,cap_chown,cap_dac_override,cap_dac_read_search,cap_fsetid,cap_ipc_lock,cap_kill,cap_net_admin,cap_setgid,cap_setuid,cap_sys_admin,cap_sys_boot,cap_fowner,cap_net_broadcast,cap_net_raw,cap_setfcap,cap_setpcap,cap_sys_rawio,cap_sys_nice,cap_mknod,cap_sys_chroot,cap_sys_module,cap_sys_resource,cap_sys_time,cap_wake_alarm=eip' /sbin/mld_proxy
+
+sysctl -w net.ipv4.ip_nonlocal_bind=1
+sysctl -w net.ipv6.ip_nonlocal_bind=1
+
+echo "*****************pc start********************"
+echo "*****************echo 5000 > /proc/sys/vm/min_free_kbytes********************"
+echo 5000 > /proc/sys/vm/min_free_kbytes
+
+#add by ms : telnet 需要执行 su 命令，需要给予 su 对应的 busybox u+s 权限
+chmod u+s /bin/busybox
+#end by ms
+
+pc&
+
+#
+# hostname
+#
+hostname "CIOT"
+
+mkdir /var/lock
+
+chmod g+w /usr/data
+chmod a+w /usr/data
+chmod a+w /usr/local/osgi
+
+echo 0 > /var/zeroconfigInfo
+
+echo 1 > /proc/sys/kernel/jembench
+
+if [ -f /userconfig/jembench0 ]
+then
+	echo 0 > /proc/sys/kernel/jembench
+fi
+
+if [ -f /userconfig/jembench1 ]
+then
+	echo 1 > /proc/sys/kernel/jembench
+fi
+
+echo 1 > /proc/sys/kernel/jvm_osgi
+
+if [ -f /userconfig/jvm_osgi0 ]
+then
+	echo 0 > /proc/sys/kernel/jvm_osgi
+fi
+
+if [ -f /userconfig/jvm_osgi1 ]
+then
+	echo 1 > /proc/sys/kernel/jvm_osgi
+fi
+
+if [ -f /userconfig/jvm_osgi2 ]
+then
+	echo 2 > /proc/sys/kernel/jvm_osgi
+fi
+
+if [ -f /userconfig/recover ] ; then
+	fw_flashing -c 4 &
+fi
+
+# init slic env
+. /etc/init.d/slic-rcS

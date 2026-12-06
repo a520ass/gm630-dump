@@ -1,0 +1,112 @@
+<%
+header("X-Frame-Options: DENY");
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+var AccessType = "GPON";
+if(getenv("ponmode")=="EPON")
+{
+AccessType = "EPON";
+}
+var CurrentVersion = getenv("RegisterPageLangType");
+var NoteString = "已经注册成功，无需再注册。";
+var TitleString = "逻辑ID注册";
+var TableString = "逻辑ID注册";
+var ImageFile = "register_content.gif";
+if(CurrentVersion == "GD")
+{
+TitleString = "终端注册";
+TableString = "";
+ImageFile = "register_content_gd.gif";
+}
+%>
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu_e8.js";
+%>
+</script>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<LINK REL="stylesheet" HREF="css/mystyles.css" TYPE="text/css" />
+<title><%=TitleString;%></title>
+<style type="text/css">
+</style>
+</head>
+<body>
+<script language = javascript>
+function myDoCancel()
+{
+document.location.href="getpage.gch?pid=1001&logout=1";
+}
+</script>
+<div id="Layer" class="div_content">
+<table id="table1" align="center" border="0" cellpadding="0" cellspacing="0" width="808" height="137">
+<tr height="137" >
+<td background="img/register_banner.gif" align="right">
+</td>
+</tr>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td colspan="2" align="center" valign="top" width="808">
+<form name="fView" id="fView" method="post" onSubmit="return false;">
+<table border="0" cellpadding="0" cellspacing="0" width="808">
+<tr>
+<td rowspan="3" background="img/bg.gif" width="77"></td>
+<td width="653" align="center"  style="background:url(img/<%=ImageFile;%>) no-repeat;">
+<table width="100%" border="0">
+<tr>
+<td height="50" colspan="2"></td>
+</tr>
+<tr>
+<td height="30" colspan="2" align="left">
+<font face="宋体" size="3" style="  position:relative; left:135px; top:8px;"><b><%=TableString;%></b></font>
+</td>
+</tr>
+<tr>
+<td height="20" colspan="2">&nbsp;</td>
+</tr>
+<tr>
+<td height="20" colspan="2">&nbsp;</td>
+</tr>
+<tr>
+<td align="right" height="80"  width="35%" valign="top" >
+<div><img id="ok" src="img/register_ok.gif">&nbsp;&nbsp;</div>
+</td>
+<td align="left" width="65%" valign="top" style="padding-top:5px;">
+<div><font style="font-size:12px" id="ftitle">&nbsp;&nbsp;<%=NoteString;%>&nbsp;&nbsp;</font></div><br>
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="50" valign ="top" >
+<input type="button" class="button1"  value="返回" id="button2" onclick="myDoCancel()">
+</td>
+</tr>
+<tr >
+<td align="center" colspan="2" height="50">&nbsp;</td>
+</tr>
+</table>
+</td>
+<td width="78" background="img/bg.gif" rowspan="3">&nbsp;</td>
+</tr>
+<tr>
+<td >&nbsp;</td>
+</tr>
+<tr>
+<td bgcolor="#b5b5b5" height="32">&nbsp;</td>
+</tr>
+</table>
+</form>
+</td>
+</TR>
+</TABLE>
+</div>
+</BODY>
+</HTML>

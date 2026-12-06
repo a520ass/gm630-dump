@@ -1,0 +1,321 @@
+<script language="javascript">
+var QOSR_PARA = new Array(
+"ViewName",
+"Order",
+"Status",
+"ProtocolList",
+"VlanPrioMark",
+"DscpMark",
+"TCMark",
+"PolicerQueue",
+"ClassQueue"
+);
+var QOSORDER_PARA = new Array(
+"Order"
+);
+var index = "";
+
+
+function getmsg(id)
+{
+
+var str     = new Array();
+str[0]   = new Array(115, "&?error_115;");
+str[1]   = new Array(116, "&?error_116;");
+str[2]   = new Array(117, "&?error_117;");
+str[3]   = new Array(118, "&?error_118;");
+str[4]   = new Array(119, "&?error_119;");
+str[5]   = new Array(122, "&?error_122;");
+str[6]   = new Array(127, "&?error_127;");
+str[7]   = new Array(183, "&?error_183;");
+str[8]   = new Array(912, "&?error_912;");
+
+return getMsgFormArray(str, arguments);
+}
+function intCheck(name, value1, value2)
+{
+var check;
+var msg = "";
+check = checkIntegerRange(getValue("Frm_"+name), value1, value2);
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116, value1, value2);
+ShowErrorForCom("Frm_"+name, "Fnt_"+name, msg);
+return false;
+}
+return true;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var msg = "";
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+document.getElementById("Arch_PolicerQueue").href = getURL("net_qos_speed_t.gch");
+<%
+if(getenv("CountryCode") == 217)
+{
+%>
+document.getElementById("Arch_ClassQueue").href = getURL("e8_net_qos_basic_new_t.gch");
+<%
+}
+else
+{
+%>
+document.getElementById("Arch_ClassQueue").href = getURL("net_qos_congestion_t.gch");
+<%
+}
+%>
+showTable();
+}
+
+
+function getImage(src, strmethod,id)
+{
+return ("<input type=\"button\" id=\""+id+"\"  onclick=\""+ strmethod
++"\" class=\"hand\" style=\"width:20px;height:20px;border:0px;padding:2px;cursor:pointer;background:url("+src+");\">");
+}
+
+function addline(index)
+{
+var newline = getObj("Rule_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < QOSORDER_PARA.length ; i++)
+{
+newline.insertCell(-1).innerHTML = getValue(QOSORDER_PARA[i]+index);
+}
+newline.insertCell(-1).innerHTML = "<span class=" + "hreftext" + "><a href=" + getURL("e8_net_qos_type_t.gch", "IF_ORDER", index) +">"+"&?qos_qp003;"+"</a></span>";
+newline.insertCell(-1).innerHTML=getImage("img/button_modify.gif", "Modify("+index+")","Btn_Modify"+index);
+newline.insertCell(-1).innerHTML=getImage("img/button_delete.gif", "Delete("+index+")","Btn_Delete"+index);
+}
+
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Rule_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 4;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(QOSR_PARA);
+
+if (getValue("Frm_VlanPrioMark") == "")
+{
+setValue("VlanPrioMark", -1);
+}
+else
+{
+jslSetValue("VlanPrioMark", "Frm_VlanPrioMark");
+}
+if (getValue("Frm_DscpMark") == "")
+{
+setValue("DscpMark", -1);
+}
+else
+{
+jslSetValue("DscpMark", "Frm_DscpMark");
+}
+if (getValue("Frm_TCMark") == "")
+{
+setValue("TCMark", -1);
+}
+else
+{
+jslSetValue("TCMark", "Frm_TCMark");
+}
+jslSetValue("PolicerQueue", "Frm_PolicerQueue");
+jslSetValue("ClassQueue", "Frm_ClassQueue");
+}
+function pageCheckValue()
+{
+if (intCheck("VlanPrioMark", 0, 7) == false)
+return false;
+if (intCheck("DscpMark", 0, 63) == false)
+return false;
+if (intCheck("TCMark", 0, 255) == false)
+return false;
+return true;
+}
+function ModifyGetValue(i)
+{
+if (getValue("VlanPrioMark"+i) == "-1")
+{
+setValue("Frm_VlanPrioMark", "");
+}
+else
+{
+jslSetValue("Frm_VlanPrioMark", "VlanPrioMark"+i);
+}
+if (getValue("DscpMark"+i) == "-1")
+{
+setValue("Frm_DscpMark", "");
+}
+else
+{
+jslSetValue("Frm_DscpMark", "DscpMark"+i);
+}
+if (getValue("TCMark"+i) == "-1")
+{
+setValue("Frm_TCMark", "");
+}
+else
+{
+jslSetValue("Frm_TCMark", "TCMark"+i);
+}
+var policerObj = getObj("Frm_PolicerQueue");
+jslDoShowComboBox("Frm_PolicerQueue", "PolicerQueue"+i);
+if(-1 == policerObj.selectedIndex)
+{
+setSelOtherValue(policerObj, "", null);
+policerObj.selectedIndex = 0;
+}
+var incObj = getObj("Frm_ClassQueue");
+jslDoShowComboBox("Frm_ClassQueue", "ClassQueue"+i);
+if(-1 == incObj.selectedIndex)
+{
+setSelOtherValue(incObj, "", null);
+incObj.selectedIndex = 0;
+}
+changeQueue();
+changePolice();
+}
+function Add()
+{
+var number = getValue("IF_INSTNUM");
+document.getElementById("add").style.display="";
+document.getElementById("modify").style.display="none";
+ReSetValueRmZero("Frm_VlanPrioMark");
+ReSetValueRmZero("Frm_DscpMark");
+ReSetValueRmZero("Frm_TCMark");
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "new");
+setValue("IF_INDEX", "-1");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function Modify(i)
+{
+document.getElementById("add").style.display="none";
+document.getElementById("modify").style.display="";
+document.getElementById("back").style.display="";
+ModifyGetValue(i);
+index=i;
+}
+function ModifySubmit()
+{
+var number = getValue("IF_INSTNUM");
+ReSetValueRmZero("Frm_VlanPrioMark");
+ReSetValueRmZero("Frm_DscpMark");
+ReSetValueRmZero("Frm_TCMark");
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_INDEX",index);
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function Delete(i)
+{
+var number = getValue("IF_INSTNUM");
+DisableALL();
+setValue("IF_ACTION", "delete");
+setValue("IF_INDEX",i);
+getObj("fSubmit").submit();
+}
+function changeQueue()
+{
+var queueObj = "";
+var queueIndex = getValue("Frm_ClassQueue") - 1;
+queueObj = getObj("Arch_ClassQueue");
+<%
+if(getenv("CountryCode") == 217)
+{
+%>
+queueObj.href = getURL("e8_net_qos_basic_new_t.gch", "index", queueIndex);
+<%
+}
+else
+{
+%>
+queueObj.href = getURL("net_qos_congestion_t.gch", "index", queueIndex);
+<%
+}
+%>
+}
+function changePolice()
+{
+var policeObj = "";
+var policeIndex = getValue("Frm_PolicerQueue") - 1;
+policeObj = getObj("Arch_PolicerQueue");
+policeObj.href = getURL("net_qos_speed_t.gch", "police", policeIndex);
+}
+function back4add()
+{
+var number = getValue("IF_INSTNUM");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function setSelOtherValue(obj, value, id)
+{
+var flag = 0;
+var mm = "";
+if(id == null)
+{
+mm = "";
+}
+else
+{
+mm = getValue(id);
+}
+if (("" == mm) || ("N/A" == mm) || (null == mm))
+{
+var num = obj.length;
+for (var i = num ;i > 0 ;i-- )
+{
+var name = obj.options[i-1].value;
+var text = obj.options[i-1].text;
+obj.options[i] = new Option(text, text);
+obj.options[i].value = name;
+}
+obj.options[0] = new Option(value,value);
+obj.options[0].value = value;
+obj.options[0].text = value;
+flag = 1;
+}
+return flag;
+}
+</script>

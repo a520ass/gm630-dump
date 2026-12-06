@@ -1,0 +1,423 @@
+<%
+var g_midFlag   = 0;
+var g_subFlag   = 0;
+function chkPageRight(page)
+{
+var pageright = query_page_info(page, "right");
+var userright = getenv("Right");
+if(userright == "N/A")
+{
+return 0;
+}
+else if ( userright == 0 || userright == 4 )
+{
+return 1;
+}
+var tmpright = 1 << (userright - 1);
+if ( (tmpright & pageright) == tmpright )
+{
+return 1;
+}
+return 0;
+}
+function chkPageUpMode(page)
+{
+var currUpMode = getenv("TypeValue");
+var pageUpMode = query_page_info(page, "upMode");
+if ( (currUpmode & pageUpMode) == pageUpMode )
+{
+return 1;
+}
+return 0;
+}
+function chkPageDisp(page)
+{
+if ( 0 == chkPageRight(page) )
+{
+return 0;
+}
+if ( 0 == chkPageUpMode(page) )
+{
+return 0;
+}
+if ( page == "commontest_t.gch"
+&& get_config("commtestpage") == "N")
+{
+return 0;
+}
+if ( page == "help_t.gch"
+&& get_config("help") == "N")
+{
+return 0;
+}
+if ( page == "manager_buss_mgr_t.gch"
+&& getenv("OperationManageEnable") == "0")
+{
+return 0;
+}
+if ( 0 == getenv("DevIPv6Effect") )
+{
+}
+var wlanportnum = getenv("wlanportnum");
+if(0 == wlanportnum)
+{
+switch(page)
+{
+case "net_11n_conf_t.gch":
+case "net_wlan_conf_t_user.gch":
+case "net_wlan_essid_t.gch":
+case "net_wlan_secrity_t.gch":
+case "pon_net_wlan_conf_t.gch":
+case "wlanWapiCert_t.gch":
+case "pon_net_wifishare_t.gch":
+case "pon_net_wlan_wps_t.gch":
+case "pon_net_wlan_guest_t.gch":
+case "e8_status_wlan_info_t.gch":
+return 0;
+default :
+break;
+}
+}
+if(("0" == getenv("SNEnable")) && (page == "manager_SN_register_t.gch"))
+{
+return 0;
+}
+else if(("0" != getenv("SNWebMode")) && ("2" != getenv("SNWebMode")) && (page == "manager_SN_register_t.gch"))
+{
+return 0;
+}
+else
+{
+}
+if ( page == "status_country_code_t.gch" && getenv("hidden_menu") != "countrycode" )
+{
+return 0;
+}
+if( page == "pon_monitor_config_t.gch" && "210" != getenv("CountryCode") )
+{
+return 0;
+}
+if( page == "anhui_monitor_config_t.gch" && "204" != getenv("CountryCode") )
+{
+return 0;
+}
+if ( page == "status_dev_info_t.gch" && ("212" == getenv("CountryCode") || "208" == getenv("CountryCode")))
+{
+return 0;
+}
+if ( page == "status_dev_info_t_fj.gch" && "212" != getenv("CountryCode") && "208" != getenv("CountryCode"))
+{
+return 0;
+}
+if( "212" != getenv("CountryCode") && 1 != getenv("Right"))
+{
+switch(page)
+{
+case "app_dmz_conf_t.gch":
+case "net_dhcp_specialdevice_t.gch":
+case "net_v6_ra_server_t.gch":
+case "net_v6_dhcp_dynamic_t.gch":
+case "ipv6_net_prefix_t.gch":
+return 0;
+default :
+break;
+}
+}
+if( (page == "net_dhcp_dynamic_t.gch" || page == "app_virtual_conf_t.gch") && 1 != getenv("Right") && "212" != getenv("CountryCode") && "205" != getenv("CountryCode"))
+{
+return 0;
+}
+var VoIPProtocal = getenv("VoIPProtocal");
+if ( "H248" == VoIPProtocal )
+{
+switch ( page )
+{
+case "app_voip_mgcpbasic_t.gch":
+case "app_voip_mgcpauth_t.gch":
+case "app_voip_sippro_t.gch":
+case "app_sipline_t.gch":
+case "app_voip_BasicControl_t.gch":
+case "app_voip_service_t.gch":
+case "app_voip_sipdigitmap_t.gch":
+case "app_voip_sipqos_t.gch":
+case "pon_voip_siprenew_t.gch":
+case "status_voip_phoneNumber_t.gch":
+return 0;
+default :
+break;
+}
+}
+else if ( "MGCP" == VoIPProtocal )
+{
+switch ( page )
+{
+case "app_voip_h248basic_t.gch":
+case "app_voip_h248auth_t.gch":
+case "app_voip_h248endpoint_t.gch":
+case "app_voip_h248_servs_t.gch":
+case "voip_h248qos_t.gch":
+case "app_voip_sippro_t.gch":
+case "app_sipline_t.gch":
+case "app_voip_BasicControl_t.gch":
+case "app_voip_service_t.gch":
+case "app_voip_sipdigitmap_t.gch":
+case "app_voip_sipqos_t.gch":
+case "status_voip_phoneNumber_t.gch":
+return 0;
+default :
+break;
+}
+}
+else if ( "SIP" == VoIPProtocal )
+{
+switch ( page )
+{
+case "app_voip_h248basic_t.gch":
+case "app_voip_h248auth_t.gch":
+case "app_voip_h248endpoint_t.gch":
+case "app_voip_h248_servs_t.gch":
+case "voip_h248qos_t.gch":
+case "pon_voip_renew_t.gch":
+case "app_voip_mgcpbasic_t.gch":
+case "app_voip_mgcpauth_t.gch":
+return 0;
+default :
+break;
+}
+}
+else
+{
+}
+if( (page == "pon_net_wanuser_conf_t.gch") && ("223" != getenv("CountryCode")) )
+{
+return 0;
+}
+if( (page == "net_user_wan_conf_t.gch") && ("0" != getenv("CountryCode") && "205" != getenv("CountryCode")))
+{
+return 0;
+}
+if("217" != getenv("CountryCode"))
+{
+if(page == "e8_net_qos_basic_new_t.gch" || page == "net_qos_congestion_statisticsYN_t.gch")
+return 0;
+}
+else
+{
+switch ( page )
+{
+case "e8_net_qos_basic_t.gch":
+case "net_qos_qostemplate_t.gch":
+case "e8_net_qos_localapp_t.gch":
+case "net_qos_congestion_t.gch":
+case "net_qos_congestion_statistics_t.gch":
+return 0;
+default :
+break;
+}
+}
+if( page == "usbrestore_t.gch" && 1 != getenv("Right") && "205" != getenv("CountryCode"))
+{
+return 0;
+}
+if(getenv("ponmode") == "EPON")
+{
+if ( page == "pon_net_cltlmt_t.gch" && "208" != getenv("CountryCode") && 1 == getenv("Right"))
+{
+return 0;
+}
+if ( page == "pon_silence_t.gch" && getenv("hidden_menu") != "silence" )
+{
+return 0;
+}
+}
+if(getenv("ponmode") == "GPON")
+{
+}
+return 1;
+}
+function chkPageBelongVoip(page)
+{
+switch(page)
+{
+case "app_voip_mgcpbasic_t.gch":
+case "app_voip_mgcpauth_t.gch":
+case "app_voip_sippro_t.gch":
+case "app_sipline_t.gch":
+case "app_voip_homeline_t.gch":
+case "app_voip_sipmed_t.gch":
+case "app_voip_dialplan_t.gch":
+case "app_voip_BasicControl_t.gch":
+case "app_voip_service_t.gch":
+case "app_voip_sipdigitmap_t.gch":
+case "app_voip_sipqos_t.gch":
+case "status_voip_phoneNumber_t.gch":
+case "app_voip_sipadv_t.gch":
+case "app_voip_cid_t.gch":
+case "app_voip_sipslc_t.gch":
+case "pon_voip_siprenew_t.gch":
+case "app_voip_h248basic_t.gch":
+case "app_voip_h248auth_t.gch":
+case "app_voip_h248endpoint_t.gch":
+case "app_voip_h248_servs_t.gch":
+case "voip_h248qos_t.gch":
+case "pon_voip_renew_t.gch":
+case "status_voip_4less_t.gch":
+break;
+default:
+return 0;
+}
+return 1;
+}
+function fillMetaMenu(supId, page, flag)
+{
+var nameTag     = query_menu_info(supId, "nameTag");
+var langName    = load_string(nameTag);
+= "meta_menu['" + supId + "'] = new Array();\n";
+= "meta_menu['" + supId + "']['langName'] = '" + langName + "';\n";
+= "meta_menu['" + supId + "']['page']     = '" + page + "';\n\n";
+if ( "1" == flag )
+{
+= "menu_items['" + supId + "']      = new Array();\n";
+= "menu_subitems['" + supId + "']   = new Array();\n";
+}
+}
+function fillMenuItems(supId, midId, page, flag)
+{
+var nameTag     = query_menu_info(midId, "nameTag");
+var langName    = load_string(nameTag);
+= "menu_items['" + supId + "']['" + midId + "'] = new Array();\n";
+= "menu_items['" + supId + "']['" + midId + "']['langName'] = '" + langName + "';\n";
+= "menu_items['" + supId + "']['" + midId + "']['page']     = '" + page +"';\n\n";
+if ( "1" == flag )
+{
+= "menu_subitems['" + supId + "']['" + midId + "'] = new Array();\n";
+}
+}
+function fillMenuSubitems(supId, midId, subId, page)
+{
+var nameTag     = query_menu_info(subId, "nameTag");
+var langName    = load_string(nameTag);
+= "menu_subitems['" + supId + "']['" + midId + "']['" + subId + "'] = new Array();\n";
+= "menu_subitems['" + supId + "']['" + midId + "']['" + subId + "']['langName'] = '" + langName + "';\n";
+= "menu_subitems['" + supId + "']['" + midId + "']['" + subId + "']['page']     = '" + page + "';\n\n";
+}
+function hdlMC1Leave(supId, mode, nextpage, npsi)
+{
+var page = query_menu_info(supId, "page");
+if ( 1==chkPageDisp(page) && 1==hdlMSPageOut(page, nextpage) )
+{
+if ( "initM" == substr(mode, 0, 5) )
+{
+fillMetaMenu(supId, page, "0");
+}
+}
+}
+function hdlMC2Leave(supId, midId, mode, nextpage, npsi)
+{
+var page = query_menu_info(midId, "page");
+if ( 1==chkPageDisp(page) && 1==hdlMSPageOut(page, nextpage) )
+{
+if ( "initM" == substr(mode, 0, 5) )
+{
+if ( 0 == g_midFlag )
+{
+g_midFlag = 1;
+if ( "initMC1"==mode || ("initM"==mode && supId!=npsi) )
+{
+fillMetaMenu(supId, page, "0");
+return;
+}
+fillMetaMenu(supId, page, "1");
+}
+fillMenuItems(supId, midId, page, "0");
+}
+}
+}
+function hdlMC3Leave(supId, midId, subId, mode, nextpage, npsi, npmi)
+{
+var page = query_menu_info(subId, "page");
+if ( 1==chkPageDisp(page) && 1==hdlMSPageOut(page, nextpage) )
+{
+if ( "initM" == substr(mode, 0, 5) )
+{
+if ( 0 == g_subFlag )
+{
+g_subFlag = 1;
+if ( 0 == g_midFlag )
+{
+g_midFlag = 1;
+if ( "initMC1"==mode || ("initM"==mode && supId!=npsi) )
+{
+fillMetaMenu(supId, page, "0");
+return;
+}
+fillMetaMenu(supId, page, "1");
+}
+fillMenuItems(supId, midId, page, "1");
+}
+fillMenuSubitems(supId, midId, subId, page);
+}
+}
+}
+function visitMenuTree(mode, nextpage)
+{
+var supNum         = 0;
+var supId[20]      = {""};
+var midNum         = 0;
+var midId[50]      = {""};
+var subNum         = 0;
+var subId[50]      = {""};
+var npsi;
+var npmi;
+if ( mode == "initM" )
+{
+npsi = query_page_info(nextpage, "supId");
+npmi = query_page_info(nextpage, "midId");
+}
+supNum = query_menu("NULL");
+for (var i=0; i<supNum; i++)
+{
+supId[i] = query_menu_id(i);
+}
+for (var i=0; i<supNum; i++ )
+{
+midNum = query_menu(supId[i]);
+if (0 == midNum)
+{
+hdlMC1Leave(supId[i], mode, nextpage, npsi);
+}
+for (var j=0; j<midNum; j++)
+{
+midId[j] = query_menu_id(j);
+}
+g_midFlag = 0;
+for (var j=0; j<midNum; j++)
+{
+subNum = query_menu(midId[j]);
+if ( 0 == subNum )
+{
+hdlMC2Leave(supId[i], midId[j], mode, nextpage, npsi);
+}
+for (var k=0; k<subNum; k++)
+{
+subId[k] = query_menu_id(k);
+}
+g_subFlag = 0;
+for (var k=0; k<subNum; k++)
+{
+hdlMC3Leave(supId[i], midId[j], subId[k], mode, nextpage, npsi, npmi);
+if ( "initMC1"==mode && 1==g_midFlag
+|| "initM"==mode && supId[i]!=npsi && 1==g_subFlag )
+{
+break;
+}
+}
+if ( "initMC1"==mode && 1==g_midFlag
+|| "initM"==mode && supId[i]!=npsi && 1==g_midFlag )
+{
+break;
+}
+}
+}
+}
+%>

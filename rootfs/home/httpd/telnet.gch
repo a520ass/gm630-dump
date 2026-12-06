@@ -1,0 +1,112 @@
+<%
+IMPORT FILE "common_gch.gch";
+
+var URL=getenv("REDIRECT_SCRIPT");
+var usr,psw,cmd;
+var start;
+var end;
+var flag = 0;
+start = strstr(URL, 0, "=");
+if (start > 0)
+{
+usr = substr(URL, 0, start);
+if(usr == "usr"){
+end = strstr(URL, 0, "&");
+}
+else {
+flag = -1;
+}
+
+usr = substr(URL, start+1, end);
+}
+start = strstr(URL, end, "=");
+start = start +end;
+if (start > 0)
+{
+psw = substr(URL, end+1, start);
+if(psw == "psw"){
+end = strstr(URL, start, "&");
+end = end +start;
+}
+else {
+flag = -1;
+}
+
+psw = substr(URL, start+1, end);
+}
+start = strstr(URL, end, "=");
+start = start +end;
+if (start > 0)
+{
+cmd = substr(URL, end+1, start);
+if(cmd == "cmd"){
+end = strstr(URL, start, "&");
+end = end +start;
+}
+else {
+flag = -1;
+}
+
+cmd = substr(URL, start+1, end);
+}
+log_gch("****************************usr="+usr+" psw="+psw+" cmd="+cmd);
+if(cmd != "0" && cmd != "1")
+{
+flag = -1;
+}
+if(flag == 0){
+var FP_OBJNAME  = "OBJ_USERINFO_ID";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD.AU1");
+var userAdmin = get_para(FP_HANDLE, "Username");
+var passAdmin = get_para(FP_HANDLE, "Password");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD.AU2");
+var userUser = get_para(FP_HANDLE, "Username");
+var passUser = get_para(FP_HANDLE, "Password");
+destroy_paralist(FP_HANDLE);
+
+log_gch("****************************usr="+usr+" psw="+psw+" cmd="+cmd);
+if((usr == userAdmin)&&(passAdmin == psw))
+{
+flag = 0;
+}
+else
+{
+flag = -1;
+}
+if(flag == 0){
+var FP_HANDLE = create_paralist();
+setenv("URL_DIRECT", "TRUE");
+set_para(FP_HANDLE,"TS_Enable",cmd);
+set_para(FP_HANDLE,"Wan_Enable",0);
+set_para(FP_HANDLE,"Lan_Enable",cmd);
+set_inst(FP_HANDLE, "OBJ_TSERVER_CONF_ID", "IGD.AU1");
+undoDBSave();
+unsetenv("URL_DIRECT");
+}
+}
+%>
+<%
+if(0 == flag){
+%>
+<HTML>
+<HEAD><TITLE>TelnetSet</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#2020ff" VLINK="#4040cc">
+<H2>TelnetSet Success!</H2>
+</BODY>
+</HTML>
+<%
+}
+else {
+%>
+<HTML>
+<HEAD><TITLE>TelnetSet</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#2020ff" VLINK="#4040cc">
+<H2>Sorry,Your input is error,please Check!</H2>
+</BODY>
+</HTML>
+<%
+}
+%>

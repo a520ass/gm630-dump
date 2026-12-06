@@ -1,0 +1,94 @@
+<SCRIPT LANGUAGE="javascript" src ="./js/common.js"></SCRIPT>
+<SCRIPT LANGUAGE="javascript" src ="./js/common_check.js"></SCRIPT>
+<%
+IMPORT FILE "common_gch.gch";
+create_form_start("fSubmit", "");
+var STAT_HANDLE = create_paralist();
+var STAT_PARA[10] =
+{
+"FECErrors",
+"DropPackets",
+"PacketSent",
+"PacketRecv",
+"UniPacketSent",
+"UniPacketRecv",
+"MulPacketSent",
+"MulPacketRecv",
+"BroadPacketSent",
+"BroadPacketRecv"
+};
+var STAT_PARANUM = 10;
+get_inst(STAT_HANDLE, "OBJ_PON_STAT_ID", "IGD");
+create_hidden_para(STAT_HANDLE, STAT_PARA, STAT_PARANUM);
+var FECErrors          = get_para(STAT_HANDLE,"FECErrors");
+var DropPackets        = get_para(STAT_HANDLE,"DropPackets");
+var PacketSent         = get_para(STAT_HANDLE,"PacketSent");
+var PacketRecv         = get_para(STAT_HANDLE,"PacketRecv");
+var UniPacketSent      = get_para(STAT_HANDLE,"UniPacketSent");
+var UniPacketRecv      = get_para(STAT_HANDLE,"UniPacketRecv");
+var MulPacketSent      = get_para(STAT_HANDLE,"MulPacketSent");
+var MulPacketRecv      = get_para(STAT_HANDLE,"MulPacketRecv");
+var BroadPacketSent    = get_para(STAT_HANDLE,"BroadPacketSent");
+var BroadPacketRecv    = get_para(STAT_HANDLE,"BroadPacketRecv");
+destroy_paralist(STAT_HANDLE);
+create_form_end();
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?stat001;</td>
+<td class="tdright"><%=FECErrors;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?stat002;</td>
+<td class="tdright"><%=DropPackets;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?stat003;</td>
+<td class="tdright"><%=PacketSent;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?stat004;</td>
+<td class="tdright"><%=PacketRecv;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?stat005;</td>
+<td class="tdright"><%=UniPacketSent;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?stat006;</td>
+<td class="tdright"><%=UniPacketRecv;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?stat007;</td>
+<td class="tdright"><%=MulPacketSent;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?stat008;</td>
+<td class="tdright"><%=MulPacketRecv;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?stat009;</td>
+<td class="tdright"><%=BroadPacketSent;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?stat010;</td>
+<td class="tdright"><%=BroadPacketRecv;%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>
+<form id="fSubmit" method="post" action="">
+<input type="hidden" id="IF_ERRORSTR" name="IF_ERRORSTR" value="">
+</form>
+<SCRIPT>
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</SCRIPT>

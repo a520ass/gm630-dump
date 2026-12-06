@@ -1,0 +1,136 @@
+<script language="javascript">
+var CONFIG_PARA = new Array(
+"Enable",
+"RadioStatus",
+"Standard",
+"BeaconInterval",
+"RtsCts",
+"Fragment",
+"DTIM",
+"TxPower",
+"CountryCode",
+"TxRate",
+"Channel",
+"ESSID",
+"ESSIDPrefix",
+"ACLPolicy",
+"BeaconType",
+"WEPAuthMode",
+"WEPEncryptionLevel",
+"WEPKeyIndex",
+"WPAAuthMode",
+"WPAEncryptType",
+"WPAGroupRekey",
+"WPAEAPServerIp",
+"RadiusPort",
+"RadiusServerPort",
+"WPAEAPSecret",
+"PossibleChannels",
+"BasicDataRates",
+"OpDataRates",
+"PossibleTxRates",
+"OOBAccessEnabled",
+"BeaconEnabled",
+"ESSIDHideEnable",
+"RegulatoryDomain",
+"WlanMode",
+"DistanceFromRoot",
+"PeerBSSID",
+"AuthServiceMode",
+"QosType",
+"Priority",
+"UAPSDEnabled",
+"AutoChannelEnabled",
+"ChannelsInUse",
+"11iAuthMode",
+"11iEncryptType",
+"MaxUserNum",
+"SSIDIsolationEnable",
+"VapIsolationEnable"
+);
+var VersionCode = "<%=getenv("CountryCode");%>";
+function pageLoad(url)
+{
+moveErrLayer(580,95);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+if (errstr != "SUCC" && errpara != "SUCC")
+{
+if((errpara == "BasicDataRates") || (errpara == "OpDataRates"))
+{
+errpara = "DataRates";
+}
+if((errpara == "Channel") || (errpara == "AutoChannelEnabled"))
+{
+errpara = "Channel";
+}
+}
+ProcessRet(errstr, errpara);
+pageGetValue();
+if(VersionCode == "208")
+{
+jslDisable("Frm_TxPower");
+}
+}
+function pageGetValue()
+{
+if(getValue("TxPower") == "")
+{
+setValue("Frm_TxPower", "100%");
+}
+else
+{
+jslSetValue("Frm_TxPower","TxPower");
+}
+if(getValue("RadioStatus") == "1")
+{
+setChecked("Frm_RadioStatus", true);
+}
+else
+{
+setChecked("Frm_RadioStatus", false);
+}
+Wireless_switch();
+}
+function pageSetValue()
+{
+HiddenParaInit(CONFIG_PARA);
+if(getChecked("Frm_RadioStatus") == true)
+{
+setValue("RadioStatus", "1");
+}
+else
+{
+setValue("RadioStatus", "0");
+}
+jslSetValue("TxPower","Frm_TxPower");
+}
+function pageSubmit()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_CONFIGTAG", "Y");
+getObj("fSubmit").submit();
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function Wireless_switch()
+{
+if(getChecked("Frm_RadioStatus")==true)
+{
+if(VersionCode != "208")
+{
+jslEnable("Frm_TxPower");
+}
+}
+else
+{
+jslDisable("Frm_TxPower");
+}
+}
+</SCRIPT>

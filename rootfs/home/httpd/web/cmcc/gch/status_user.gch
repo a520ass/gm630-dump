@@ -1,0 +1,14 @@
+﻿<body>
+<div id="workspace">
+<%
+
+IMPORT FILE "web/cmcc/gch/status_display_t.gch";
+%>
+<div  class="status-content" align="center">
+<%
+IMPORT FILE "web/cmcc/gch/status_info_t.gch";
+IMPORT FILE "web/cmcc/gch/status_info_js.gch";
+%>
+</div>
+</div>
+</body>

@@ -1,0 +1,25 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_SgwBlockType_ID";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX = request("IF_INDEX");
+var FP_ERRORSTR = "SUCC";
+var FP_MULTIDISPLAY = 1;
+var FP_PARANUM      = 3;
+var FP_IDENTITY = "";
+var PARA[3] =
+{
+"Mac",
+"InetAcc_dev",
+"StgAcc_dev"
+};
+create_form_start("fSubmit", "");
+createSubmitHidden(FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_INDEX);
+if ("new" == FP_ACTION)
+{
+setInst(FP_OBJNAME, FP_IDENTITY, PARA, FP_PARANUM);
+}
+FP_ERRORSTR=getNewInstError(FP_ERRORSTR);
+getDisplayInstError(FP_ERRORSTR);
+create_form_end();
+%>

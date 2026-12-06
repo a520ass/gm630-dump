@@ -1,0 +1,17 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_BACKLOOP_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_PARANUM      = 7;
+var PARA[7] =
+{
+"DMac",
+"Ethertype",
+"LoopbackEnable",
+"VidStr",
+"Sendinterval",
+"RenewTime",
+"CheckInterval"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

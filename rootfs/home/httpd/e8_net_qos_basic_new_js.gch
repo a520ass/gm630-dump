@@ -1,0 +1,526 @@
+<%
+var FP_IDENTITY, FP_HANDLE, FP_OBJNAME, FP_INSTNUM ;
+var QQAlgorithmName = "";
+var QQDwrrNum = "";
+FP_OBJNAME = "OBJ_QOSQB_ID";
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = "";
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+QQAlgorithmName = get_para(FP_HANDLE, "QQAlgorithmName");
+QQDwrrNum = get_para(FP_HANDLE, "QQDwrrNum");
+destroy_paralist(FP_HANDLE);
+var QUEUE_INDEX = request("index");
+if( (QUEUE_INDEX IS NULL) || (QUEUE_INDEX == "") )
+{
+QUEUE_INDEX = "-1";
+}
+var mm = request("mm");
+%>
+<script language="javascript">
+var QOSBASIC_PARA = new Array(
+"Enable",
+"Mode",
+"MaxQCNum",
+"QPEnable",
+"QPAlgorithmName",
+"MaxQPNum",
+"QQEnable",
+"QQAlgorithmName",
+"QQBorrowEnable",
+"QQRate",
+"MaxQQNum",
+"DSCPRemarkEnable",
+"VlanprioRemarkMode"
+);
+var MaxQCNumValue,QPEnableValue,QPAlgorithmNameValue,MaxQPNumValue,QQEnableValue,MaxQQNumValue;
+var QOSC_PARA = new Array(
+"ViewName",
+"QueueNum",
+"QEnable",
+"Status",
+"Length",
+"Weight",
+"Rate",
+"Burst",
+"Ceil"
+);
+<%if(QQAlgorithmName =="SP"){%>
+var QOSCONGESTION_PARA = new Array(
+"QEnable",
+"QueueNum"
+);
+<%}else{%>
+var QOSCONGESTION_PARA = new Array(
+"QEnable",
+"QueueNum",
+"Weight"
+);
+<%}%>
+var index ="";
+
+
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(232, "&?error_232;");
+
+return getMsgFormArray(str, arguments);
+}
+function QQRateCheck()
+{
+var check;
+
+check = checkIntegerRange(getValue("Frm_QQRate"), 64, 1000000);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+return false;
+}
+if (check == -3)
+{
+var qqrate = getValue("Frm_QQRate");
+if (0 == qqrate)
+{
+return true;
+}
+
+msg = getmsg(232);
+ShowErrorForCom("Frm_QQRate", "Fnt_QQRate", msg);
+
+return false;
+}
+return true;
+}
+function Change_QQAlgorithmName()
+{
+if((getValue("Frm_QQAlgorithmName") == "SP")||(getValue("Frm_QQAlgorithmName") == "SP_DWRR"))
+{
+jslDiDisplay("Wrrtr");
+}
+else
+{
+jslEnDisplay("Wrrtr");
+}
+}
+function Change_Mode()
+{
+
+jslDisable("Btn_Basic_Modify","Btn_Basic_Cancel");
+HiddenParaInit(QOSBASIC_PARA);
+jslSetValue("Mode","Frm_Mode");
+setValue("IF_QA_INDEX",0);
+setValue("IF_ACTION", "QB_apply");
+getObj("fSubmit").submit();
+}
+function pageLoad(url)
+{
+moveErrLayer(590,110);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+
+pagelocalappGetValue();
+
+showTable();
+var queue_index = "";
+queue_index = <%=QUEUE_INDEX;%>;
+if( queue_index >=0 )
+{
+Modify(queue_index);
+}
+}
+function pageGetValue()
+{
+MaxQCNumValue = getValue("MaxQCNum");
+QPEnableValue = getValue("QPEnable");
+QPAlgorithmNameValue = getValue("QPAlgorithmName");
+MaxQPNumValue = getValue("MaxQPNum");
+QQEnableValue = getValue("QQEnable");
+MaxQQNumValue = getValue("MaxQQNum");
+jslSetValue("Frm_Mode","Mode");
+jslPostToViewCheckBox("Frm_Enable", "Enable");
+jslSetValue("Frm_QQRate", "QQRate");
+jslDoShowComboBox("Frm_QQAlgorithmName", "QQAlgorithmName");
+if(getValue("Frm_QQAlgorithmName") == "")
+{
+setValue("Frm_QQAlgorithmName", "SP");
+}
+jslPostToViewCheckBox("Frm_QQBorrowEnable", "QQBorrowEnable");
+jslPostToViewCheckBox("Frm_DSCPRemarkEnable", "DSCPRemarkEnable");
+if(getValue("VlanprioRemarkMode") == "QosVlanRemarkUnused" )
+{
+setValue("Frm_VlanprioRemarkMode", "0");
+}
+else if(getValue("VlanprioRemarkMode") == "QosVlanRemarkTransparency" )
+{
+setValue("Frm_VlanprioRemarkMode", "1");
+}
+else if(getValue("VlanprioRemarkMode") == "QosVlanRemarkUsed" )
+{
+setValue("Frm_VlanprioRemarkMode", "2");
+}
+if(getValue("Frm_VlanprioRemarkMode") == "")
+{
+setValue("Frm_VlanprioRemarkMode", "0");
+}
+Change_QQAlgorithmName();
+}
+function pageSetValue()
+{
+HiddenParaInit(QOSBASIC_PARA);
+setValue("MaxQCNum",MaxQCNumValue);
+setValue("QPEnable",QPEnableValue);
+setValue("QPAlgorithmName",QPAlgorithmNameValue);
+setValue("MaxQPNum",MaxQPNumValue);
+setValue("QQEnable",QQEnableValue);
+setValue("MaxQQNum",MaxQQNumValue);
+jslSetValue("Mode", "Frm_Mode");
+jslViewToPostCheckBox("Enable", "Frm_Enable");
+jslSetValue("QQRate", "Frm_QQRate");
+jslSetValue("QQAlgorithmName", "Frm_QQAlgorithmName");
+if(getValue("Frm_QQAlgorithmName") == "DWRR")
+{
+jslViewToPostCheckBox("QQBorrowEnable", "Frm_QQBorrowEnable");
+}
+else
+{
+setValue("QQBorrowEnable", "0");
+}
+jslViewToPostCheckBox("DSCPRemarkEnable", "Frm_DSCPRemarkEnable");
+if(getValue("Frm_VlanprioRemarkMode") == "0")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkUnused");
+}
+else if(getValue("Frm_VlanprioRemarkMode") == "1")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkTransparency");
+}
+else if(getValue("Frm_VlanprioRemarkMode") == "2")
+{
+setValue("VlanprioRemarkMode", "QosVlanRemarkUsed");
+}
+}
+function pageCheckValue()
+{
+if (QQRateCheck() == false)
+return false;
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+ReSetValueRmZero("Frm_QQRate");
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "QB_apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+
+
+
+function getImage(src, strmethod,id)
+{
+return ("<input type=\"image\" id=\""+id+"\" onclick=\""+ strmethod +"\" src=\""+src+"\" class=\"hand\">");
+}
+
+function addline(index)
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+var number = getValue("IF_INSTNUM");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var k = 0 ; k< number-<%=QQDwrrNum;%> ; k++ )
+{
+<%if(QQAlgorithmName =="SP_DWRR")
+{%>
+setValue(QOSCONGESTION_PARA[2]+k,"");
+<%}%>
+}
+<%if(QQAlgorithmName =="SP_DWRR")
+{%>
+newline.insertCell(-1).innerHTML = getValue("QueueNum"+index);
+newline.insertCell(-1).innerHTML = getValue("QEnable"+index);
+if(index<(number-<%=QQDwrrNum;%>))
+{
+newline.insertCell(-1).innerHTML = "SP";
+}
+else
+newline.insertCell(-1).innerHTML = "DWRR";
+newline.insertCell(-1).innerHTML = getValue("Weight"+index);
+<%}%>
+<%if(QQAlgorithmName =="DWRR")
+{%>
+newline.insertCell(-1).innerHTML = getValue("QueueNum"+index);
+newline.insertCell(-1).innerHTML = getValue("QEnable"+index);
+newline.insertCell(-1).innerHTML = getValue("Weight"+index);
+<%}%>
+<%if(QQAlgorithmName =="SP")
+{%>
+newline.insertCell(-1).innerHTML = getValue("QueueNum"+index);
+newline.insertCell(-1).innerHTML = getValue("QEnable"+index);
+<%}%>
+newline.insertCell(-1).innerHTML=getImage("img/button_modify.gif", "Modify("+index+")","Btn_Modify"+index);
+}
+
+function showTable()
+{
+var num = getValue("IF_QQ_INSTNUM");
+if(num != 0 )
+{
+for(var i = 0; i < num; i++)
+{
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+for(var i = 0; i < 3; i++)
+{
+var objcelltmp = newline.insertCell(-1);
+objcelltmp.parentNode.removeChild(objcelltmp);
+}
+objcell.colSpan = i + 1;
+objcell.innerHTML= "&?note_007;"
+}
+}
+function ModifyGetValue(i)
+{
+var number = getValue("IF_QQ_INSTNUM");
+jslPostToViewCheckBox("Frm_Q_Enable", "QEnable"+i);
+jslSetValue("Frm_QueueNum", "QueueNum"+i);
+if(i<(number-<%=QQDwrrNum;%>))
+{
+<%if(QQAlgorithmName =="SP_DWRR")
+{%>
+jslEnable("Frm_Weight");
+setValue("Frm_Weight","");
+jslDisable("Frm_Weight");
+<%}%>
+<%if(QQAlgorithmName =="DWRR")
+{%>
+jslEnable("Frm_Weight");
+jslSetValue("Frm_Weight","Weight"+i);
+<%}%>
+}
+else
+{
+jslEnable("Frm_Weight");
+jslSetValue("Frm_Weight", "Weight"+i);
+}
+}
+function Modify(i)
+{
+document.getElementById("modify").style.display="";
+document.getElementById("back").style.display="";
+jslEnable("Frm_Q_Enable");
+jslEnable("Frm_Weight");
+ModifyGetValue(i);
+index=i;
+}
+
+function pagelocalappGetValue()
+{
+
+var appnameobj = getObj("Frm_AppName");
+var app_namenum = getValue("IF_QA_INSTNUM");
+var j=0,k=0,q=0;
+for(var i=0; i< app_namenum; i++)
+{
+var name = getValue("AppName"+i);
+appnameobj.options[j] = new Option(name,i);
+j++;
+}
+jslSetValue("Frm_AppName", "IF_QA_INDEX");
+var app=getValue("IF_APPNAME");
+if(getValue("Frm_AppName") == "")
+{
+setValue("Frm_AppName", 0);
+}
+appnamechange();
+}
+function appnamechange()
+{
+var app=getValue("Frm_AppName");
+jslSetValue("Frm_ClassQueue","ClassQueue"+app)
+}
+function BtnBasicModify()
+{
+ReSetValueRmZero("Frm_QQRate");
+if(pageCheckValue() == true)
+{
+jslDisable("Btn_Basic_Modify","Btn_Basic_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "QB_apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function BtnBasicCancel()
+{
+jslDisable("Btn_Basic_Modify","Btn_Basic_Cancel");
+getObj("fSubmit").submit();
+}
+function pageLocalSetValue()
+{
+var i    = getValue("Frm_AppName");
+var name = getValue("AppName"+i);
+var vname = getValue("ViewName"+i);
+if(name == "TR069" || name == "VOIP")
+{
+setValue("IF_APPNAME",name);
+}
+else
+{
+setValue("IF_APPNAME",vname);
+}
+setValue("IF_QA_INDEX",i);
+jslSetValue("IF_QUEUENUM", "Frm_ClassQueue");
+}
+function BtnLocalModify()
+{
+jslDisable("Btn_Local_Modify","Btn_Local_Cancel");
+pageLocalSetValue();
+setValue("IF_ACTION", "Local_apply");
+getObj("fSubmit").submit();
+}
+function BtnLocalCancel()
+{
+jslDisable("Btn_Local_Modify","Btn_Local_Cancel");
+getObj("fSubmit").submit();
+}
+function pageCongestionSetValue()
+{
+HiddenParaInit(QOSC_PARA);
+jslViewToPostCheckBox("QEnable", "Frm_Q_Enable");
+jslSetValue("QueueNum", "Frm_QueueNum");
+<%if(QQAlgorithmName =="DWRR"){%>
+jslSetValue("Weight", "Frm_Weight");
+<%}%>
+<%if(QQAlgorithmName =="SP_DWRR"){%>
+jslSetValue("Weight", "Frm_Weight");
+<%}%>
+}
+function pageCongestionCheckValue()
+{
+var msg = "";
+<%if(QQAlgorithmName =="DWRR"){%>
+if(checkNull(getValue("Frm_Weight")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+if(checkInteger(getValue("Frm_Weight")) == false)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+var value = getValue("Frm_Weight");
+if(checkIntegerRange(value, 0, 100) != true)
+{
+msg = getmsg(116,0,100);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+<%}%>
+<%if(QQAlgorithmName =="SP_DWRR"){%>
+if(checkNull(getValue("Frm_Weight")) != true)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+if(checkInteger(getValue("Frm_Weight")) == false)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+var value = getValue("Frm_Weight");
+if(checkIntegerRange(value, 0, 100) != true)
+{
+msg = getmsg(116,0,100);
+ShowErrorForCom("Frm_Weight","Fnt_Weight",msg);
+return false;
+}
+<%}%>
+return true;
+}
+function ModifySubmit()
+{
+var number = getValue("IF_QQ_INSTNUM");
+if(getValue("Frm_Weight")=="")
+setValue("Frm_Weight",0);
+ReSetValueRmZero("Frm_Weight");
+if(pageCongestionCheckValue() == true)
+{
+for(var i = 0; i < number; i++)
+{
+jslDisable("Btn_Modify" + i);
+}
+jslDisable("modify", "back");
+pageCongestionSetValue();
+setValue("IF_ACTION", "QQ_apply");
+setValue("IF_INDEX",index);
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function QoSStatistics()
+{
+var number = getValue("IF_QQ_INSTNUM");
+for(var i = 0; i < number; i++)
+{
+jslDisable("Btn_Modify" + i);
+}
+jslDisable("modify", "back");
+window.location.href = getURL("net_qos_congestion_statisticsYN_t.gch");
+}
+function back4add()
+{
+var number = getValue("IF_QQ_INSTNUM");
+jslDisable("modify", "back");
+for(var i = 0; i < number; i++)
+{
+jslDisable("Btn_Modify" + i);
+}
+getObj("fSubmit").submit();
+}
+</script>

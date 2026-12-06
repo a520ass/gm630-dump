@@ -1,0 +1,78 @@
+<script language="javascript">
+var USERINFO_PARA = new Array(
+"BANDAccess",
+"IPTVAccess",
+"VOIPAccess"
+);
+function getmsg(id)
+{
+var str     = new Array();
+str[0]   = new Array(102, "&?error_102;");
+str[1]   = new Array(103, "&?error_103;");
+str[2]   = new Array(101, "&?error_101;");
+str[3]   = new Array(202, "&?error_202;");
+str[4]   = new Array(203, "&?error_203;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+moveErrLayer(595,93);
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslSetValue("Frm_BroadNum", USERINFO_PARA[0]);
+jslSetValue("Frm_IPTVNum", USERINFO_PARA[1]);
+jslSetValue("Frm_VoIPNum", USERINFO_PARA[2]);
+}
+function pageSetValue()
+{
+jslSetValue(USERINFO_PARA[0], "Frm_BroadNum");
+jslSetValue(USERINFO_PARA[1], "Frm_IPTVNum");
+jslSetValue(USERINFO_PARA[2], "Frm_VoIPNum");
+}
+function pageCheckValue()
+{
+var Broad = getValue("Frm_BroadNum");
+var IPTV  = getValue("Frm_IPTVNum");
+if (checkStrLengthRange(Broad, 0, 64) == -3)
+{
+msg = getmsg(102, 0, 64);
+ShowErrorForCom("Frm_BroadNum", "Fnt_BroadNum", msg);
+return false;
+}
+if (checkStrLengthRange(IPTV, 0, 64) == -3)
+{
+msg = getmsg(102, 0, 64);
+ShowErrorForCom("Frm_IPTVNum", "Fnt_IPTVNum", msg);
+return false;
+}
+var VoIP  = getValue("Frm_VoIPNum");
+if (checkStrLengthRange(VoIP, 0, 64) == -3)
+{
+msg = getmsg(102, 0, 64);
+ShowErrorForCom("Frm_VoIPNum", "Fnt_VoIPNum", msg);
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+</script>

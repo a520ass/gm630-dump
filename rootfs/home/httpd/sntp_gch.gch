@@ -1,0 +1,65 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_SNTP_ID";
+var FP_OBJNAME2     = "OBJ_MANUAL_TIME_SET_ID";
+var FP_PARANUM      = 21;
+var FP_PARANUM2     = 5;
+var FP_ACTION;
+var PARA[21] =
+{
+"Enable",
+"NtpServer1",
+"NtpServer2",
+"NtpServer3",
+"NtpServer4",
+"NtpServer5",
+"WeekDay",
+"CurrentLocalTime",
+"DayTimeType",
+"LocalTimeZone",
+"LocalTimeZoneName",
+"DaylightSavingsUsed",
+"DaylightSavingsStart",
+"DaylightSavingsEnd",
+"PollTimeInterval",
+"Dscp",
+"isSynchronized",
+"ZoneIndex",
+"AutoSetTzname",
+"PosixTimeZoneName",
+"NTPServerType"
+};
+var PARA2[5] =
+{
+"tm_min",
+"tm_hour",
+"tm_mday",
+"tm_mon",
+"tm_year"
+};
+create_form_start("fSubmit", "");
+create_hidden_sep("IF_ACTION", "");
+FP_ACTION = request("IF_ACTION");
+if(FP_ACTION == "apply")
+{
+var FP_HANDLE = create_paralist();
+for(var i=0; i < FP_PARANUM; i++)
+{
+set_para(FP_HANDLE, PARA[i], request(PARA[i]));
+}
+set_inst(FP_HANDLE, FP_OBJNAME,"");
+var FP_HANDLE = create_paralist();
+for(var i=0; i < FP_PARANUM2; i++)
+{
+set_para(FP_HANDLE, PARA2[i], request(PARA2[i]));
+}
+set_inst(FP_HANDLE, FP_OBJNAME2,"");
+}
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "");
+create_hidden_para(FP_HANDLE, PARA, FP_PARANUM);
+get_inst(FP_HANDLE, FP_OBJNAME2, "");
+create_hidden_para(FP_HANDLE, PARA2, FP_PARANUM2);
+destroy_paralist(FP_HANDLE);
+create_form_end();
+%>

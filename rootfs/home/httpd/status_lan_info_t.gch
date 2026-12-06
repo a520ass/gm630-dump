@@ -1,0 +1,355 @@
+<SCRIPT LANGUAGE="javascript" src ="./js/common.js"></SCRIPT>
+<SCRIPT LANGUAGE="javascript" src ="./js/common_check.js"></SCRIPT>
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "dhcp_hostinfo_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX  = request("IF_INDEX");
+create_form_start("fSubmit", "");
+createHigherHidden(FP_INDEX);
+var FP_ERRORSTR = "SUCC";
+FP_ERRORSTR = hostinfo_func(FP_ACTION,FP_INDEX, FP_ERRORSTR);
+
+create_form_end();
+var FP_IDENTITY, FP_HANDLE, FP_OBJNAME, FP_INSTNUM;
+var PacketsReceived = "";
+var BytesReceived   = "";
+var PacketsSent     = "";
+var BytesSent       = "";
+var ErrorFrames     = "";
+var PortNum         = 0;
+var Frm_MACAddress  = "";
+var Frm_Status      = "";
+var Frm_IPAddress = "";
+var Frm_IPv6Address = "";
+var Frm_IPv6PrefLen = "";
+var Frm_Duplex = "";
+var Frm_Speed = "";
+var BRGRP_INSTNUM = 1;
+BRGRP_INSTNUM = query_list("OBJ_BRGRP_ID", "IGD");
+for (var i=0; i<BRGRP_INSTNUM; i++)
+{
+var BRGRP_HANDLE = create_paralist();
+var BRGRP_IDENTITY = query_identity(i);
+get_inst(BRGRP_HANDLE, "OBJ_BRGRP_ID", BRGRP_IDENTITY);
+Frm_IPAddress = get_para(BRGRP_HANDLE, "IPAddr");
+if (Frm_IPAddress==""||Frm_IPAddress==null)
+{
+Frm_IPAddress = "0.0.0.0";
+}
+Frm_IPv6Address = get_para(BRGRP_HANDLE, "IPv6Addr");
+if (Frm_IPv6Address==""||Frm_IPv6Address==null)
+{
+Frm_IPv6Address = "::";
+}
+Frm_IPv6PrefLen = get_para(BRGRP_HANDLE, "IPv6PrefLen");
+destroy_paralist(BRGRP_HANDLE);
+}
+FP_OBJNAME = "OBJ_PON_ETH_ID";
+FP_INSTNUM = 1;
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for (var i=0; i<FP_INSTNUM; i++)
+{
+PortNum = i+1;
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+if(getenv("ponmode") == "EPON")
+{
+PacketsReceived = get_para(FP_HANDLE, "PacketsReceived");
+BytesReceived   = get_para(FP_HANDLE, "BytesReceived");
+PacketsSent     = get_para(FP_HANDLE, "PacketsSent");
+BytesSent       = get_para(FP_HANDLE, "BytesSent");
+ErrorFrames     = get_para(FP_HANDLE, "ErrorFrames");
+}
+else if(getenv("ponmode") == "GPON")
+{
+PacketsReceived = get_para(FP_HANDLE, "InPkts");
+BytesReceived   = get_para(FP_HANDLE, "InOctets");
+PacketsSent     = get_para(FP_HANDLE, "OutPkts");
+BytesSent       = get_para(FP_HANDLE, "OutOctets");
+ErrorFrames     = get_para(FP_HANDLE, "CRC");
+}
+Frm_Status      = get_para(FP_HANDLE, "Status");
+Frm_MACAddress  = get_para(FP_HANDLE, "MACAddress");
+Frm_Duplex      = get_para(FP_HANDLE, "Duplex");
+Frm_Speed       = get_para(FP_HANDLE, "Speed");
+if (Frm_MACAddress==""||Frm_MACAddress==null)
+{
+Frm_MACAddress = "00:00:00:00:00";
+}
+if (Frm_Status == "0")
+{
+Frm_Status = "&?wan061;";
+}
+else if (Frm_Status == "1")
+{
+Frm_Status = "&?wan062;";
+}
+else if (Frm_Status == "3")
+{
+Frm_Status = "&?wan064;";
+}
+else
+{
+Frm_Status = "&?wan063;";
+}
+if (Frm_Duplex == "0")
+{
+Frm_Duplex = "&?ponlan01;";
+}
+else if (Frm_Duplex == "1")
+{
+Frm_Duplex = "&?ponlan02;";
+}
+else
+{
+Frm_Duplex = "Auto";
+}
+var CountryCode = getenv("CountryCode");
+if (Frm_Speed == "0")
+{
+if(CountryCode == 325 || CountryCode == 307)
+{
+Frm_Speed = "&?ponlan05;";
+}
+else
+{
+Frm_Speed = "10M";
+}
+}
+else if (Frm_Speed == "1")
+{
+Frm_Speed = "100M";
+}
+else if (Frm_Speed == "2")
+{
+Frm_Speed = "1000M";
+}
+else
+{
+Frm_Duplex = "Auto";
+}
+%>
+<!--分端口显示的内容开始-->
+<div class="space_0">
+<table id="TestContent"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?lan003;</td>
+<td class="tdright">&?lan004;<%=PortNum;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?wan094;</td>
+<td class="tdright"><%=Frm_IPAddress;%>/<%=Frm_IPv6Address;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dhcp_d006;</td>
+<td class="tdright"><%=Frm_MACAddress;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?sr06;</td>
+<td class="tdright"><%=Frm_Status;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?ponlan03;</td>
+<td class="tdright"><%=Frm_Duplex;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?ponlan04;</td>
+<td class="tdright"><%=Frm_Speed;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?lan001;</td>
+<td class="tdright"><%=PacketsReceived;%>/<%=BytesReceived;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?lan002;</td>
+<td class="tdright"><%=PacketsSent;%>/<%=BytesSent;%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?poneth001;</td>
+<td class="tdright"><%=ErrorFrames;%></td>
+</tr>
+</table>
+</div>
+<!--分端口显示的内容结束-->
+<div id="div4"></div>
+<%
+destroy_paralist(FP_HANDLE);
+}
+%>
+<div class="space_0">
+<table id="TestContent1">
+<tr>
+<td witch="410px">&?status_dhcp_001;</td>
+</tr>
+</table>
+</div>
+<div class="space_0">
+<table id="Dhcp_Table"  class="item" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="h2_s title_1">
+<td>&?status_dhcp_002;</td>
+<td>&?dhcp_d006;</td>
+<td>&?wan035;</td>
+<td>&?wan047;</td>
+<td>&?devinfo_001;</td>
+<%
+if("307" == getenv("CountryCode"))
+{
+%>
+<td>&?wlan018;</td>
+<td>&?wlan020;</td>
+<%
+}
+%>
+</tr>
+</table>
+</div>
+<SCRIPT>
+var DHCPHOSTINFO_PARA = new Array(
+"HostName",
+"MACAddr",
+"IPAddr",
+"ExpiredTime",
+"PhyPortName"
+<%
+if("307" == getenv("CountryCode"))
+{
+%>
+,"RSSI"
+,"NegotiationRate"
+<%
+}
+%>
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+showTable();
+}
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IPAddr"+i) == "")
+{
+continue;
+}
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = DHCPHOSTINFO_PARA.length;
+objcell.innerHTML= "&?note_008;";
+}
+}
+function addline(index)
+{
+var iseth= 0;
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < DHCPHOSTINFO_PARA.length ; i++)
+{
+
+if("ExpiredTime" == DHCPHOSTINFO_PARA[i])
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == -1 )
+{
+newline.insertCell(-1).innerHTML = "&?dhcp_d011;";
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+continue;
+}
+<%
+if ("307" == getenv("CountryCode"))
+{
+%>
+if("PhyPortName" == DHCPHOSTINFO_PARA[i])
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index).search("LAN") != -1)
+{
+iseth= 1;
+}
+}
+if ("RSSI" == DHCPHOSTINFO_PARA[i])
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == 0)
+{
+newline.insertCell(-1).innerHTML = "NA";
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index)+"dBm";
+}
+continue;
+}
+else if("NegotiationRate" == DHCPHOSTINFO_PARA[i]);
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == 0)
+{
+newline.insertCell(-1).innerHTML = "NA";
+}
+else
+{
+if(1 == iseth)
+{
+if(getValue(DHCPHOSTINFO_PARA[i]+index) == 1)
+{
+newline.insertCell(-1).innerHTML = "100";
+}
+else if(getValue(DHCPHOSTINFO_PARA[i]+index) == 2)
+{
+newline.insertCell(-1).innerHTML = "1000";
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+}
+continue;
+}
+<%
+}
+%>
+if ("HostName" == DHCPHOSTINFO_PARA[i])
+{
+var val = getValue(DHCPHOSTINFO_PARA[i]+index);
+newline.insertCell(-1).innerHTML = getInput("hostShow"+index, val,12);
+continue;
+}
+else
+{
+newline.insertCell(-1).innerHTML = getValue(DHCPHOSTINFO_PARA[i]+index);
+}
+}
+}
+function getInput(id,value,len)
+{
+return ("<input id=\""+id+"\" class=\"uiNoBorder\"  type=\"text\"  size=\""+len
++"\" value=\""+HTMLEnCode(value)
++"\" readonly>");
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</SCRIPT>

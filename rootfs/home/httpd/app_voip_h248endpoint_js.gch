@@ -1,0 +1,199 @@
+<script language="javascript">
+var H248Main_PARA = new Array(
+"MGMIDType",
+"MGMID",
+"LocalPort",
+"MGCAddr1",
+"MGCPort1",
+"MGCAddr2",
+"MGCPort2",
+"ServiceChangeType",
+"RestartInterval",
+"HeartBeatInterval",
+"HeartBeatMessageType",
+"ThreeHandShake",
+"LongTimer",
+"MaxExecTimer",
+"PendingTimerInit",
+"MaxPendingTimes",
+"PendingType",
+"RetranIntervalTimer",
+"MaxRetranCount",
+"RetranTimerType",
+"AuthenticationMethID",
+"MD5AuthMGIDType",
+"MD5AuthMGID",
+"InitPublicKey",
+"DhPara_P",
+"DhPara_G",
+"PhysicalTermIDConfigMethod",
+"PhysicalTermIDPrefix",
+"PhysicalTermIDAddLen",
+"PhysicalTermIDStart",
+"EphemeralTermIDPrefix",
+"EphemeralTermIDAddLen",
+"EphemeralTermIDUniform",
+"EphemeralTermIDStart",
+"DSCPMark",
+"QueueNum",
+"EthernetPriorityMark"
+);
+var H248Line_PARA = new Array(
+"PhysicalTermID",
+"RegStatus",
+"DNSStatus"
+);
+var VoipVPLine_PARA = new Array(
+"TermID",
+"Enable"
+);
+var lineNUM = getValue("IF_INSTNUM");
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errparam = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errparam);
+moveErrLayer(592,40);
+pageGetValue();
+}
+function pageGetValue()
+{
+jslSetValue("Frm_PhysicalTermIDConfigMethod", "PhysicalTermIDConfigMethod");
+ChangeEndPointMode();
+jslSetValue("Frm_PhysicalTermIDPrefix", "PhysicalTermIDPrefix");
+jslSetValue("Frm_PhysicalTermIDAddLen", "PhysicalTermIDAddLen");
+jslSetValue("Frm_PhysicalTermIDStart", "PhysicalTermIDStart");
+for(i=0; i< lineNUM; i++)
+{
+jslSetValue("Frm_PhysicalTermID"+i, "PhysicalTermID"+i);
+if(getValue("Enable"+i) == "2")
+{
+setChecked("Frm_Enable"+i, true);
+}
+else
+{
+setChecked("Frm_Enable"+i, false);
+}
+}
+jslSetValue("Frm_EphemeralTermIDPrefix", "EphemeralTermIDPrefix");
+jslSetValue("Frm_EphemeralTermIDAddLen", "EphemeralTermIDAddLen");
+jslSetValue("Frm_EphemeralTermIDStart", "EphemeralTermIDStart");
+<%
+if(208 == getenv("CountryCode"))
+{
+%>
+for(var i=0; i< lineNUM; i++)
+{
+jslDisable("Frm_Enable"+i);
+}
+<%
+}
+%>
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+pageSetValue();
+DisableALL();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(H248Main_PARA);
+for(var i=0; i<lineNUM; i++)
+{
+HiddenMultiInstParaInit(H248Line_PARA, i);
+HiddenMultiInstParaInit(VoipVPLine_PARA, i);
+}
+jslSetValue("PhysicalTermIDConfigMethod", "Frm_PhysicalTermIDConfigMethod");
+if(getValue("Frm_PhysicalTermIDConfigMethod") == 0)
+{
+jslSetValue("PhysicalTermIDPrefix","Frm_PhysicalTermIDPrefix");
+jslSetValue("PhysicalTermIDAddLen","Frm_PhysicalTermIDAddLen");
+jslSetValue("PhysicalTermIDStart", "Frm_PhysicalTermIDStart");
+}
+else if(getValue("Frm_PhysicalTermIDConfigMethod") == 1)
+{
+for(var i=0; i< lineNUM; i++)
+{
+jslSetValue("PhysicalTermID"+i,"Frm_PhysicalTermID"+i);
+}
+}
+else
+{
+}
+jslSetValue("EphemeralTermIDPrefix", "Frm_EphemeralTermIDPrefix");
+jslSetValue("EphemeralTermIDAddLen", "Frm_EphemeralTermIDAddLen");
+jslSetValue("EphemeralTermIDStart", "Frm_EphemeralTermIDStart");
+for(var i=0; i< lineNUM; i++)
+{
+if(getChecked("Frm_Enable"+i) == true)
+{
+setValue("Enable"+i, "2");
+}
+else
+{
+setValue("Enable"+i, "1");
+}
+}
+}
+function pageCheckValue()
+{
+if(checkNull(getValue("Frm_EphemeralTermIDStart")) == false)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_EphemeralTermIDStart", "Fnt_EphemeralTermIDStart", msg);
+return false;
+}
+if(getValue("Frm_PhysicalTermIDConfigMethod") == 0)
+{
+if(checkNull(getValue("Frm_PhysicalTermIDStart")) == false)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_PhysicalTermIDStart", "Fnt_PhysicalTermIDStart", msg);
+return false;
+}
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+document.getElementById("fSubmit").submit();
+}
+function ChangeEndPointMode()
+{
+if(getValue("Frm_PhysicalTermIDConfigMethod") == 0)
+{
+jslEnDisplay("TR_PhysicalTermIDPrefix","TR_PhysicalTermIDAddLen","TR_PhysicalTermIDStart");
+for(var i=0; i < lineNUM; i++)
+{
+jslDiDisplay("TR_PhysicalTermID"+i);
+}
+}
+else if(getValue("Frm_PhysicalTermIDConfigMethod") == 1)
+{
+jslDiDisplay("TR_PhysicalTermIDPrefix","TR_PhysicalTermIDAddLen","TR_PhysicalTermIDStart");
+for(var i=0; i < lineNUM; i++)
+{
+jslEnDisplay("TR_PhysicalTermID"+i);
+}
+}
+else
+{
+}
+}
+</script>

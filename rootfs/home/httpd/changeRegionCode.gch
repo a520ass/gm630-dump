@@ -1,0 +1,232 @@
+<html>
+<head>
+<title>切换地区码配置</title>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<style type="text/css">
+table.solid {border-style: solid; position: relative; top: 50px;}
+button.commit{border-width: 2px; width: 90px; height: 25px; font-size: 16px;}
+font.tip{color:#00B6FF; font-weight:bold; font-size:30px; }
+font.note{color:red; font-weight:bold; font-size:20px;}
+.HighBlueButtonId {
+background: #337AB7 none repeat scroll 0% 0%;
+border: 0px none;
+width: 80px;
+height: 30px;
+border-radius: 4px;
+color: #FFFFFF;
+font-size:14;
+cursor:pointer;
+}
+.LitterBlueButtonId {
+background: #78A5CB none repeat scroll 0% 0%;
+border: 0px none;
+width: 80px;
+height: 30px;
+border-radius: 4px;
+color: #FFFFFF;
+font-size:14;
+cursor:pointer;
+}
+.SelectBlueButtonId {
+background: #204D78 none repeat scroll 0% 0%;
+border: 0px none;
+width: 80px;
+height: 30px;
+border-radius: 4px;
+color: #FFFFFF;
+font-size:14;
+cursor:pointer;
+}
+</style>
+</head>
+<body onload="pageLoad();">
+<center>
+<%
+set_language("langcn.conf");
+var SubmitFlag = request("SubmitFlag");
+var SubmitRegion = request("SubmitRegion");
+var CurrRegion = getenv("CountryCode");
+if(SubmitFlag IS NULL)
+{
+SubmitFlag = 0;
+}
+if(SubmitRegion IS NULL)
+{
+SubmitRegion = 0;
+}
+function devchangeRegion()
+{
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "CmdId", "cmd_regioncode");
+set_para(FP_HANDLE, "Identity", SubmitRegion);
+dev_action(FP_HANDLE);
+}
+if(SubmitFlag == 1)
+{
+devchangeRegion();
+}
+%>
+<table style="position:relative;top:20px;border-collapse:collapse;">
+<tr id="tr_restoreNote">
+<td>
+<font class="tip">请选择所在地区：</font>
+</td>
+</tr>
+</table>
+<table id="table_regioncode" style="position:relative;top:40px;border-collapse:collapse;">
+<tr>
+<td><button id="btn_1" type="button" class="HighBlueButtonId" onclick="changeCountryCode(1)">北京</button></td>
+<td><button id="btn_2" type="button" class="HighBlueButtonId" onclick="changeCountryCode(2)">上海</button></td>
+<td><button id="btn_3" type="button" class="HighBlueButtonId" onclick="changeCountryCode(3)">天津</button></td>
+<td><button id="btn_4" type="button" class="HighBlueButtonId" onclick="changeCountryCode(4)">重庆</button></td>
+<td><button id="btn_5" type="button" class="HighBlueButtonId" onclick="changeCountryCode(5)">安徽</button></td>
+</tr>
+<tr>
+<td><button id="btn_6" type="button" class="HighBlueButtonId" onclick="changeCountryCode(6)">福建</button></td>
+<td><button id="btn_7" type="button" class="HighBlueButtonId" onclick="changeCountryCode(7)">甘肃</button></td>
+<td><button id="btn_8" type="button" class="HighBlueButtonId" onclick="changeCountryCode(8)">广东</button></td>
+<td><button id="btn_9" type="button" class="HighBlueButtonId" onclick="changeCountryCode(9)">广西</button></td>
+<td><button id="btn_10" type="button" class="HighBlueButtonId" onclick="changeCountryCode(10)">贵州</button></td>
+</tr>
+<tr>
+<td><button id="btn_11" type="button" class="HighBlueButtonId" onclick="changeCountryCode(11)">海南</button></td>
+<td><button id="btn_12" type="button" class="HighBlueButtonId" onclick="changeCountryCode(12)">河北</button></td>
+<td><button id="btn_13" type="button" class="HighBlueButtonId" onclick="changeCountryCode(13)">河南</button></td>
+<td><button id="btn_14" type="button" class="HighBlueButtonId" onclick="changeCountryCode(14)">湖北</button></td>
+<td><button id="btn_15" type="button" class="HighBlueButtonId" onclick="changeCountryCode(15)">湖南</button></td>
+</tr>
+<tr>
+<td><button id="btn_16" type="button" class="HighBlueButtonId" onclick="changeCountryCode(16)">吉林</button></td>
+<td><button id="btn_17" type="button" class="HighBlueButtonId" onclick="changeCountryCode(17)">江苏</button></td>
+<td><button id="btn_18" type="button" class="HighBlueButtonId" onclick="changeCountryCode(18)">江西</button></td>
+<td><button id="btn_19" type="button" class="HighBlueButtonId" onclick="changeCountryCode(19)">辽宁</button></td>
+<td><button id="btn_20" type="button" class="HighBlueButtonId" onclick="changeCountryCode(20)">宁夏</button></td>
+</tr>
+<tr>
+<td><button id="btn_21" type="button" class="HighBlueButtonId" onclick="changeCountryCode(21)">青海</button></td>
+<td><button id="btn_22" type="button" class="HighBlueButtonId" onclick="changeCountryCode(22)">山东</button></td>
+<td><button id="btn_23" type="button" class="HighBlueButtonId" onclick="changeCountryCode(23)">山西</button></td>
+<td><button id="btn_24" type="button" class="HighBlueButtonId" onclick="changeCountryCode(24)">陕西</button></td>
+<td><button id="btn_25" type="button" class="HighBlueButtonId" onclick="changeCountryCode(25)">四川</button></td>
+</tr>
+<tr>
+<td><button id="btn_26" type="button" class="HighBlueButtonId" onclick="changeCountryCode(26)">西藏</button></td>
+<td><button id="btn_27" type="button" class="HighBlueButtonId" onclick="changeCountryCode(27)">新疆</button></td>
+<td><button id="btn_28" type="button" class="HighBlueButtonId" onclick="changeCountryCode(28)">云南</button></td>
+<td><button id="btn_29" type="button" class="HighBlueButtonId" onclick="changeCountryCode(29)">浙江</button></td>
+<td><button id="btn_30" type="button" class="HighBlueButtonId" onclick="changeCountryCode(30)">黑龙江</button></td>
+</tr>
+<tr>
+<td><button id="btn_31" type="button" class="HighBlueButtonId" onclick="changeCountryCode(31)">内蒙古</button></td>
+</tr>
+</table>
+<table id="table_tip" style="position:relative;left:60px;top:70px;border-collapse:collapse;display:none;">
+<tr>
+<td>
+<font class="note">正在切换地区配置，请稍等......</font>
+</td>
+</tr>
+</table>
+<form name="fWrite" id="fWrite" method="post"  onsubmit="return false;" action="">
+<input type="hidden" name="SubmitFlag" id="SubmitFlag">
+<input type="hidden" name="SubmitRegion" id="SubmitRegion">
+</form>
+<script language = javascript>
+var areaCode = [
+["1","307","Beijing","北京"],
+["2","305","Shanghai","上海"],
+["3","303","Tianjin","天津"],
+["4","306","Chongqing","重庆"],
+["5","304","Anhui","安徽"],
+["6","312","Fujian","福建"],
+["7","326","Gansu","甘肃"],
+["8","310","Guangdong","广东"],
+["9","324","Guangxi","广西"],
+["10","320","Guizhou","贵州"],
+["11","302","Hainan","海南"],
+["12","322","Hebei","河北"],
+["13","332","Henan","河南"],
+["14","311","Hubei","湖北"],
+["15","316","Hunan","湖南"],
+["16","330","Jilin","吉林"],
+["17","300","Jiangsu","江苏"],
+["18","325","Jiangxi","江西"],
+["19","329","Liaoning","辽宁"],
+["20","323","Ningxia","宁夏"],
+["21","327","Qinghai","青海"],
+["22","309","Shandong","山东"],
+["23","315","Shanxi","山西"],
+["24","321","Shanxi2","陕西"],
+["25","308","Sichuan","四川"],
+["26","318","Xizang","西藏"],
+["27","301","Xinjiang","新疆"],
+["28","317","Yunnan","云南"],
+["29","314","Zhejiang","浙江"],
+["30","319","Heilongjiang","黑龙江"],
+["31","331","Neimeng","内蒙古"]
+];
+function pageFresh()
+{
+document.location.reload();
+}
+function doRefresh()
+{
+setTimeout("pageFresh()", 45000);
+}
+function pageLoad(url)
+{
+var SubmitFlag = <%=SubmitFlag;%>;
+var SubmitRegion = <%=SubmitRegion;%>;
+if(SubmitFlag == 1){
+document.getElementById("table_tip").style.display = "block";
+doRefresh();
+}
+for(var i=1;i<32;i++){
+if(SubmitFlag == 1){
+var id = "btn_" + i;
+document.getElementById(id).setAttribute("disabled", "true");
+document.getElementById(id).setAttribute("class", "LitterBlueButtonId");
+
+if(areaCode[i-1][1] == <%=SubmitRegion;%>){
+var indexID = "btn_" + i;
+document.getElementById(indexID).setAttribute("class", "SelectBlueButtonId");
+}
+}
+else
+{
+
+if(areaCode[i-1][1] == <%=CurrRegion;%>)
+{
+var id = "btn_" + i;
+document.getElementById(id).setAttribute("class", "SelectBlueButtonId");
+}
+}
+}
+}
+function changeCountryCode(city)
+{
+if(city >=1 && city <= 32){
+var id = "btn_" + city;
+document.getElementById(id).setAttribute("class", "SelectBlueButtonId");
+var tip = "确认修改为" + areaCode[city-1][3] + "?";
+var rlt = confirm(tip);
+if(rlt){
+document.getElementById("table_tip").style.display = "block";
+document.getElementById("SubmitFlag").value=1;
+document.getElementById("SubmitRegion").value=areaCode[city-1][1];
+document.fWrite.submit();
+}
+else{
+document.getElementById(id).setAttribute("class", "HighBlueButtonId");
+}
+}
+else {
+alert("输入有误，请重新输入");
+}
+}
+</script>
+</center>
+</body>
+</html>

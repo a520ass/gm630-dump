@@ -1,0 +1,99 @@
+<script language="javascript">
+var ajaxObjDiag_dip = new AJAXObj();
+var OK = "0";
+var NOK = "1";
+var xmlDoc3;
+$(document).ready(function(){
+setInterval("ajaxDiagRequest_dip()", 1000);
+
+});
+
+
+
+
+
+function DiagnoseOver_dip(xmlDoc3)
+{
+var strus_tmp=xmlDoc3.getXMLNodeValue("BandwidthTx");
+var strus=parseFloat(parseInt(strus_tmp)*8/1024).toFixed(2);
+var strds_tmp=xmlDoc3.getXMLNodeValue("BandwidthRx");
+var strds=parseFloat(parseInt(strds_tmp)*8/1024).toFixed(2);
+var strlos=xmlDoc3.getXMLNodeValue("LosInfo");
+document.getElementById("stup_speed").innerHTML = strus;
+document.getElementById("stdn_speed").innerHTML = strds;
+if(strlos==0)
+{
+<%
+if(0 != getenv("wlanportnum"))
+{
+%>
+jslEnDisplay("status-block-speed","status-block-ssid");
+<%
+}
+else
+{
+%>
+jslEnDisplay("status-block-speed");
+<%
+}
+%>
+jslDiDisplay("status-block-los");
+}
+else if(strlos==1)
+{
+<%
+if(0 != getenv("wlanportnum"))
+{
+%>
+jslDiDisplay("status-block-speed","status-block-ssid");
+<%
+}
+else
+{
+%>
+jslDiDisplay("status-block-speed");
+<%
+}
+%>
+jslEnDisplay("status-block-los");
+}
+var infonum=xmlDoc3.getXMLNodeValue("infonum");
+document.getElementById("client_on_num").innerHTML = infonum;
+
+}
+function ajaxDiagRequest_dip()
+{
+var devURL = "status_bandwidth_gch.gch";
+ajaxObjDiag_dip.post(devURL, updatePageDiag_dip);
+}
+function updatePageDiag_dip()
+{
+if ( ajaxObjDiag_dip.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag_dip.getStatus())
+{
+xmlDoc3 = new XMLDocObj(ajaxObjDiag_dip.getResponseText());
+if (xmlDoc3.xmlDoc == null)
+{
+}
+else
+{
+if (xmlDoc3.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+}
+else
+{
+
+DiagnoseOver_dip(xmlDoc3);
+}
+}
+}
+else if ( 0 != ajaxObjDiag_dip.getStatus() )
+{
+}
+}
+else
+{
+}
+}
+</script>

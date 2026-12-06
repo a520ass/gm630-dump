@@ -1,0 +1,156 @@
+<script language="javascript">
+var PPP_PARA = new Array(
+"WANCName",
+"ServList",
+"UserName",
+"Password",
+"IsADSL"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(590,110);
+pageGetValue();
+}
+function pageGetValue()
+{
+var wannameobj = getObj("Frm_WANCName0");
+var wan_namenum = getValue("IF_INSTNUM_PPP");
+for(var i=0; i< wan_namenum; i++)
+{
+WANNAME  = getValue("IF_WANNAME"+i);
+wannameobj.options[i] = new Option(WANNAME,i);
+}
+var index = getValue("IF_INDEX");
+if( index != -1)
+{
+setValue("Frm_WANCName0",index);
+}
+var key=getValue("Frm_WANCName0");
+if ( key!="" )
+{
+jslSetValue("Frm_UserName","UserName"+key);
+jslDiDisplay("tr_note");
+jslEnDisplay("TR_UserName","TR_Password","TR_CfmPassword");
+}
+else
+{
+jslEnDisplay("tr_note");
+jslDiDisplay("TR_UserName","TR_Password","TR_CfmPassword");
+}
+}
+function Change_Link()
+{
+var index=getValue("Frm_WANCName0");
+setValue("IF_INDEX",index);
+disableAllbutton();
+getObj("fSubmit").submit();
+}
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(114, "&?error_114;");
+str[3]   = new Array(124, "&?error_124;");
+str[4]   = new Array(100, "&?error_100;");
+return getMsgFormArray(str, arguments);
+}
+function pageCheckValue()
+{
+if ( getValue("Frm_WANCName0") == "" )
+{
+msg = getmsg(100);
+ShowErrorForCom("Frm_WANCName0","Fnt_WANCName0",msg);
+return false;
+}
+var username = getValue("Frm_UserName");
+if(checkGenStringForASC(username)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_UserName","Fnt_UserName",msg);
+return false;
+}
+if(Check_StrLengthRange(username,1,64,"Frm_UserName","Fnt_UserName")!=true)
+{
+return false;
+}
+var pass = getValue("Frm_Password");
+var Frm_CfmPassword = getValue("Frm_CfmPassword");
+if(checkGenStringForASC(pass)!=true)
+{
+msg = getmsg(114);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+var pass_range=checkStrLengthRange(pass,0,64);
+if(pass_range==-3)
+{
+msg =  getmsg(102,0,64);
+ShowErrorForCom("Frm_Password","Fnt_Password",msg);
+return false;
+}
+if(pass != Frm_CfmPassword)
+{
+msg =getmsg(124);
+ShowErrorForCom("Frm_CfmPassword",null,msg);
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+var index=getValue("Frm_WANCName0");
+if (index !="")
+{
+jslSetValue("UserName"+index,"Frm_UserName");
+jslSetValue("Password"+index,"Frm_Password");
+setValue("ServList"+index,getValue("ServList"+index));
+setValue("IsADSL"+index, "0");
+}
+}
+function pageCancel()
+{
+disableAllbutton();
+document.getElementById("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue()==true)
+{
+pageSetValue();
+setValue("IF_ACTION","apply");
+setValue("IF_MULTIDISPLAY","0");
+var obj=getObj("Frm_WANCName0");
+var name=obj.options[obj.selectedIndex].text;
+setValue("IF_NAME",name);
+jslSetValue("IF_INDEX","Frm_WANCName0");
+disableAllbutton();
+getObj("fSubmit").submit();
+}
+}
+function disableAllbutton()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+}
+function Check_StrLengthRange(value,min,max,Frm,Fnt)
+{
+var temp = checkStrLengthRange(value,min,max);
+if(temp==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(temp==-3)
+{
+msg =  getmsg(102,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+</script>

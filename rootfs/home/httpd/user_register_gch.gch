@@ -1,0 +1,189 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_ACTION, FP_IDENTITY, FP_HANDLE, FP_INDEX, FP_OBJNAME, FP_ERRORSTR,FP_ERRORTYPE;
+var FP_MULTIDISPLAY, FP_INSTNUM, FP_PARANUM, FP_ERRORPARAM;
+var FP_ServiceNum = "";
+var FP_RegisterStatus = "";
+var FP_Result = "";
+var FP_ErrorCode = "";
+var PARA[11] =
+{
+"UserID",
+"UserName",
+"RegisterStatus",
+"ErrorCode",
+"Result",
+"Status",
+"Limit",
+"Times",
+"NeedReboot",
+"ServiceNum",
+"ServiceName"
+};
+FP_OBJNAME = "OBJ_USER_REGISTER";
+FP_PARANUM = 11;
+FP_IDENTITY = "";
+FP_INDEX = request("IF_INDEX");
+if (FP_INDEX IS NULL)
+{
+FP_INDEX = -1;
+}
+FP_MULTIDISPLAY = 0;
+FP_ACTION = request("IF_ACTION");
+if (FP_INSTNUM != 888 && FP_INSTNUM >0 && FP_INDEX >=0 && FP_ACTION != "new")
+{
+FP_IDENTITY = query_identity(FP_INDEX);
+}
+if (FP_ACTION == "apply" || FP_ACTION == "new")
+{
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+setpara(FP_HANDLE, PARA[i]);
+}
+FP_IDENTITY = set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+if (FP_ACTION == "new")
+{
+if (get_cmret() != "SUCC")
+{
+FP_INDEX = -1;
+FP_IDENTITY = "";
+}
+}
+setenv("bStartRegister",1);
+setenv("freshNum",1);
+}
+create_form_start("fSubmit", "");
+create_hidden_newpara(PARA, FP_PARANUM);
+if (FP_MULTIDISPLAY == 0)
+{
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+cover_hidden(FP_HANDLE, PARA, FP_PARANUM);
+setenv("Status",get_para(FP_HANDLE, "Status"));
+setenv("Limit",get_para(FP_HANDLE, "Limit"));
+setenv("Times",get_para(FP_HANDLE, "Times"));
+setenv("NeedReboot",get_para(FP_HANDLE, "NeedReboot"));
+setenv("RegisterTime",get_para(FP_HANDLE, "RegisterTime"));
+setenv("ServiceName",get_para(FP_HANDLE, "ServiceName"));
+FP_Result = get_para(FP_HANDLE, "Result");
+if(FP_Result != "")
+{
+setenv("Result",FP_Result);
+}
+FP_ServiceNum = get_para(FP_HANDLE, "ServiceNum");
+if(FP_ServiceNum != "")
+{
+setenv("ServiceNum",FP_ServiceNum);
+}
+FP_RegisterStatus = get_para(FP_HANDLE, "RegisterStatus");
+if(FP_RegisterStatus != "")
+{
+setenv("RegisterStatus",FP_RegisterStatus);
+}
+FP_ErrorCode = get_para(FP_HANDLE, "ErrorCode");
+if(FP_ErrorCode != "")
+{
+setenv("ErrorCode",FP_ErrorCode);
+}
+destroy_paralist(FP_HANDLE);
+}
+else if (FP_MULTIDISPLAY == 1)
+{
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for (var i=0; i<FP_INSTNUM; i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_multiinstpara(FP_HANDLE, PARA, i, FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+}
+}
+create_hidden_sep("IF_ACTION", "");
+create_hidden_sep("IF_ERRORSTR", "SUCC");
+create_hidden_sep("IF_ERRORPARAM", "SUCC");
+create_hidden_sep("IF_ERRORTYPE", -1);
+create_hidden_sep("IF_INDEX", FP_INDEX);
+create_hidden_sep("IF_INSTNUM", FP_INSTNUM);
+create_hidden_sep("flashNum", "");
+create_hidden_sep("submitFlag", "");
+create_hidden_sep("lastStatus", "");
+setenv("errorStr", "SUCC");
+setenv("errorPara","SUCC");
+FP_ERRORSTR = get_cmret();
+if (FP_ERRORSTR != "SUCC")
+{
+if (FP_ERRORSTR != "FAIL")
+{
+var cmret = "cmret_"+FP_ERRORSTR;
+FP_ERRORSTR = load_string(cmret);
+}
+FP_ERRORPARAM = get_errorparam();
+FP_ERRORTYPE = get_cmret_type();
+set_hidden("IF_ERRORSTR", FP_ERRORSTR);
+set_hidden("IF_ERRORPARAM", FP_ERRORPARAM);
+set_hidden("IF_ERRORTYPE", FP_ERRORTYPE);
+setenv("errorStr", FP_ERRORSTR);
+setenv("errorPara", FP_ERRORPARAM);
+}
+create_form_end();
+var WANType_HANDLE = create_paralist();
+var INSTNUM = query_list("OBJ_CurUpType_ID", "IGD");
+var WANType_IDENTITY = "";
+if (INSTNUM == 1)
+{
+var identity = query_identity(0);
+if (identity != "")
+{
+WANType_IDENTITY = identity + ".WDCommCfg";
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+get_inst(WANType_HANDLE, "OBJ_CurUpType_ID", WANType_IDENTITY);
+var curtype = get_para(WANType_HANDLE, "WANAccessType");
+destroy_paralist(WANType_HANDLE);
+if(curtype == "DSL")
+{
+setenv("curtype","DSL");
+setenv("TypeValue", 1);
+setenv("ObjWancId", "OBJ_DSLWANC_ID");
+}
+else if(curtype == "Ethernet")
+{
+setenv("curtype","Ethernet");
+setenv("TypeValue", 2);
+setenv("ObjWancId", "OBJ_ETHWANC_ID");
+}
+else if (curtype == "3GDongle")
+{
+setenv("curtype","3GDongle");
+setenv("TypeValue", 4);
+setenv("ObjWancId", "OBJ_TTYWANCPPP_ID");
+setenv("DevIPv6Effect", 0);
+}
+else if(curtype == "GPON")
+{
+setenv("curtype","GPON");
+setenv("TypeValue", 2);
+setenv("ObjWancId", "OBJ_ETHWANC_ID");
+}
+else if(curtype == "EPON")
+{
+setenv("curtype","EPON");
+setenv("TypeValue", 2);
+setenv("ObjWancId", "OBJ_ETHWANC_ID");
+}
+else
+{
+setenv("TypeValue", 2);
+setenv("ObjWancId", "OBJ_ETHWANC_ID");
+}
+%>

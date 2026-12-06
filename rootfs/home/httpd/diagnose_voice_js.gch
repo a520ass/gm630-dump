@@ -1,0 +1,143 @@
+<script language="javascript">
+var CMDPARA = new Array(
+"port",
+"item",
+"obligate",
+"port_type",
+"num",
+"omci_item",
+"cmd",
+"flg"
+);
+var CALLPARA = new Array(
+"CallAction",
+"Port",
+"Role",
+"DurationTime",
+"DialNumber",
+"CTCallerTestResult"
+);
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(1, "&?error_950;");
+
+return getMsgFormArray(str, arguments);
+}
+var VoiceState = new Array(
+"&?voice_test7;",
+"&?voice_test8;",
+"&?voice_test9;",
+"&?voice_test10;",
+"&?voice_test11;",
+"&?voice_test12;",
+"",
+"&?voice_test13;",
+"&?voice_test14;",
+"&?voice_test15;",
+"&?voice_test16;",
+"&?voice_test17;",
+"&?voice_test18;"
+);
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+ProcessRet(errstr, errpara);
+pageGetValue();
+}
+function NumSetValue()
+{
+jslSetValue("DialNumber", "Call_diagnose_Number_text");
+jslSetValue("IF_NUMBER", "Call_diagnose_Number_text");
+}
+function NumValueCheck()
+{
+var num=getValue("Call_diagnose_Number_text");
+if(checkInteger(num)==false || checkStrLengthRange(num,1,20) != true)
+{
+return false;
+}
+return true;
+}
+function StartVoipDiag()
+{
+DisableALL();
+setValue("IF_ACTION", "StartVoipDiag");
+getObj("fSubmit").submit();
+}
+function StartVoipCall()
+{
+if(NumValueCheck()==false)
+{
+msg = getmsg(1);
+ShowErrorForCom("","",msg);
+return false;
+}
+DisableALL();
+NumSetValue();
+setValue("IF_ACTION", "StartVoipCall");
+getObj("fSubmit").submit();
+}
+function refresh()
+{
+getObj("fSubmit").submit();
+}
+function pageGetValue()
+{
+var action = getValue("IF_ACTION");
+if(action == "StartVoipDiag"|| action == "DaRefresh")
+{
+var status = getValue("TestStatus0");
+if( status == "1")
+{
+getObj("Title_line_diagnose_view_tips_label").innerHTML = "&?voice_test19;";
+setValue("IF_ACTION", "DaRefresh");
+jslDisable("Line_diagnose_star_button");
+jslDisable("Call_diagnose_star_button","Call_diagnose_Number_text");
+setTimeout("refresh()", 3000);
+}
+else if( status == "2")
+{
+var vdc=getValue("vdc_tr0");
+var res =getValue("res_tr0");
+var trueres = parseInt(res)/1000;
+getObj("Title_line_diagnose_view_tips_label").innerHTML = "&?voice_test20;"+vdc+"&?voice_test21;"+trueres+"Kohm";
+}
+else if( status == "3")
+{
+getObj("Title_line_diagnose_view_tips_label").innerHTML = "&?voice_test22;";
+}
+}
+if(action == "StartVoipCall" || action == "CallRefresh")
+{
+var Result = getValue("CTCallerTestResult0");
+var status    = parseInt(Result);
+jslSetValue("Call_diagnose_Number_text", "IF_NUMBER");
+if(status < 6 && status > 0)
+{
+getObj("Title_call_diagnose_view_tips_label").innerHTML = VoiceState[status];
+}
+else if((status <= 12&& status >=6) || status == 0)
+{
+if(status == 0)
+{
+getObj("Title_call_diagnose_view_tips_label").innerHTML =VoiceState[0];
+}
+else
+{
+getObj("Title_call_diagnose_view_tips_label").innerHTML   =VoiceState[status];
+}
+setValue("IF_ACTION", "CallRefresh");
+jslDisable("Line_diagnose_star_button","Call_diagnose_star_button","Call_diagnose_Number_text");
+setTimeout("refresh()", 3000);
+}
+}
+else
+{
+getObj("Title_call_diagnose_view_tips_label").innerHTML=	VoiceState[0];
+}
+}
+</script>

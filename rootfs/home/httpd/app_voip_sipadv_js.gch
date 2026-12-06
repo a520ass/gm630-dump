@@ -1,0 +1,322 @@
+
+<script language="javascript">
+var VPDTMF_PARA = new Array(
+"DTMFMethod",
+"DTMFRedEnable"
+);
+var RTPADV_PARA= new Array(
+"JitMode",
+"FixedJitLen",
+"AdaptJitMin",
+"AdaptJitMax",
+"SupppressRTPOnSilence",
+"G726Endian",
+"711NRedundance"
+);
+var VOICEPROC_PARA =  new Array(
+"ReceiveGain",
+"TransmitGain",
+"EchoCancellationTail",
+"EchoCancellationEnable",
+"DCFDisable",
+"FixedTransmitGain",
+"ReceiveToneGain",
+"TransmitToneGain"
+);
+var RTP_PARA = new Array(
+"LocalPortMin",
+"EthernetPriorityMark",
+"TelephoneEventPT",
+"DSCPMark",
+"VLANIDMark",
+"QueueNum"
+);
+var RTPRED_PARA = new Array(
+"FaxAndModemRedundancy",
+"PayloadType"
+);
+var FAXMODEMRPT_PARA = new Array(
+"MGInteract",
+"CNGRpt"
+);
+var FAXMT38_PARA = new Array(
+"Enable",
+"PLC"
+);
+var VPCODEC_PARA = new Array(
+"G726Type",
+"G711Fax",
+"Afax",
+"AT38Fax",
+"RFC3264",
+"MediaDest",
+"BandWidth",
+"G726_32Type",
+"G726DPT",
+"MaxPTime",
+"RFC3108Voice",
+"RFC3108Fax",
+"G723Rate",
+"RTPPT"
+);
+var VOPHYINTERFACE_PARA = new Array(
+"AntiPoleProCancel",
+"NULL"
+);
+var LineNumber = parseInt(getValue("IF_INSTNUM"));
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(118, "&?error_118;");
+str[1]   = new Array(119, "&?error_119;");
+str[2]   = new Array(122, "&?error_122;");
+str[3]   = new Array(101, "&?error_101;");
+str[4]   = new Array(115, "&?error_115;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+str[7]   = new Array(159, "&?error_159;");
+str[8]   = new Array(913, "&?error_913;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(580,40);
+pageGetValue();
+change_mode();
+}
+function change_mode()
+{
+var mode = getValue("Frm_JitMode");
+switch (mode)
+{
+case "0":
+{
+jslDiDisplay("TR_AdaptJitMax","TR_AdaptJitMin");
+jslEnDisplay("TR_FixedJitLen");
+jslSetValue("Frm_FixedJitLen", "FixedJitLen");
+break;
+}
+case "1":
+{
+jslEnDisplay("TR_AdaptJitMax","TR_AdaptJitMin");
+jslDiDisplay("TR_FixedJitLen");
+jslSetValue("Frm_AdaptJitMax", "AdaptJitMax");
+jslSetValue("Frm_AdaptJitMin", "AdaptJitMin");
+break;
+}
+default:
+break;
+}
+}
+function pageGetValue()
+{
+if(getValue("Enable") == 1)
+{
+setChecked("Frm_T38",true);
+}
+else if(getValue("Enable") == 0)
+{
+setChecked("Frm_T38",false);
+}
+else
+{
+}
+if(getValue("AT38Fax") == 1)
+{
+setChecked("Frm_AT38Fax",true);
+}
+else if(getValue("AT38Fax") == 0)
+{
+setChecked("Frm_AT38Fax",false);
+}
+else
+{
+}
+jslSetValue("Frm_DTMFMethod", "DTMFMethod");
+jslSetValue("Frm_JitMode", "JitMode");
+jslSetValue("Frm_711NRedundance", "711NRedundance");
+for(var i=0; i < LineNumber; i++)
+{
+jslSetValue("Frm_EchoCancellationEnable"+i, "EchoCancellationEnable"+i);
+if( getValue("AntiPoleProCancel"+i) == 0)
+{
+setChecked("Frm_AntiPoleProCancel"+i, false);
+}
+else
+{
+setChecked("Frm_AntiPoleProCancel"+i, true);
+}
+var RealTransmitGain1 = (parseInt(getValue("TransmitGain"+i), 10)/10) -14;
+var RealReceiveGain1 = (parseInt(getValue("ReceiveGain"+i), 10)/10) -14;
+setValue("Frm_TransmitGain"+i,RealTransmitGain1);
+setValue("Frm_ReceiveGain"+i,RealReceiveGain1);
+}
+jslSetValue("Frm_LocalPortMin","LocalPortMin");
+jslSetValue("Frm_TelephoneEventPT","TelephoneEventPT");
+jslSetValue("Frm_FaxModemRptCtrl","MGInteract");
+}
+function pageSetValue()
+{
+HiddenParaInit(VPDTMF_PARA);
+HiddenParaInit(RTPADV_PARA);
+for(var i=0; i < LineNumber; i++)
+{
+HiddenMultiInstParaInit(VOICEPROC_PARA, i);
+}
+HiddenParaInit(RTP_PARA);
+HiddenParaInit(RTPRED_PARA);
+HiddenParaInit(FAXMODEMRPT_PARA);
+HiddenParaInit(FAXMT38_PARA);
+HiddenParaInit(VPCODEC_PARA);
+jslSetValue("DTMFMethod", "Frm_DTMFMethod");
+for(var i=0; i < LineNumber; i++)
+{
+jslSetValue("EchoCancellationEnable"+i, "Frm_EchoCancellationEnable"+i);
+if( getChecked("Frm_AntiPoleProCancel"+i) == true)
+{
+setValue("AntiPoleProCancel"+i, 1);
+}
+else
+{
+setValue("AntiPoleProCancel"+i, 0);
+}
+var RealTransmitGain = (parseInt(getValue("Frm_TransmitGain"+i), 10) +14) * 10;
+var RealReceiveGain = (parseInt(getValue("Frm_ReceiveGain"+i), 10) +14) * 10;
+setValue("TransmitGain"+i, RealTransmitGain);
+setValue("ReceiveGain"+i, RealReceiveGain);
+}
+jslSetValue("LocalPortMin", "Frm_LocalPortMin");
+jslSetValue("TelephoneEventPT", "Frm_TelephoneEventPT");
+if(getChecked("Frm_T38") == true)
+{
+setValue("Enable",1);
+}
+else
+{
+setValue("Enable",0);
+}
+if(getChecked("Frm_AT38Fax") == true)
+{
+setValue("AT38Fax",1);
+}
+else
+{
+setValue("AT38Fax",0);
+}
+jslSetValue("MGInteract", "Frm_FaxModemRptCtrl");
+jslSetValue("JitMode", "Frm_JitMode");
+var mode = getValue("Frm_JitMode");
+switch (mode)
+{
+case "0":
+{
+jslSetValue("FixedJitLen", "Frm_FixedJitLen");
+break;
+}
+case "1":
+{
+jslSetValue("AdaptJitMax", "Frm_AdaptJitMax");
+jslSetValue("AdaptJitMin", "Frm_AdaptJitMin");
+break;
+}
+default:
+break;
+}
+jslSetValue("711NRedundance", "Frm_711NRedundance");
+}
+function checkRange(Frm_Str, Fnt_Str, min, max)
+{
+var Str = getValue(Frm_Str);
+var Tmp = checkIntegerRange(Str, min, max);
+if(-1 == Tmp)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm_Str,Fnt_Str,msg);
+return false;
+}
+else if(-2 == Tmp)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm_Str,Fnt_Str,msg);
+return false;
+}
+else if(-3 == Tmp)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm_Str,Fnt_Str,msg);
+return false;
+}
+}
+function pageCheckValue()
+{
+var msg = "";
+for(var i=0; i < LineNumber; i++)
+{
+if(checkRange("Frm_TransmitGain"+i,"Fnt_TransmitGain"+i,-14,6) == false)
+{
+return false;
+}
+if(checkRange("Frm_ReceiveGain"+i,"Fnt_ReceiveGain"+i,-14,6) == false)
+{
+return false;
+}
+}
+if(checkRange("Frm_TelephoneEventPT","Fnt_TelephoneEventPT",96,127) == false)
+{
+return false;
+}
+var mode = getValue("Frm_JitMode");
+if ("0" == mode)
+{
+if(checkRange("Frm_FixedJitLen","Fnt_FixedJitLen",0,200) == false)
+{
+return false;
+}
+}
+else
+{
+var MaxLen = getValue("Frm_AdaptJitMax");
+var MinLen = getValue("Frm_AdaptJitMin");
+var mm1 = checkIntegerRange(MaxLen, 0, 200);
+var mm2 = checkIntegerRange(MinLen, 0, 200);
+if(checkRange("Frm_AdaptJitMin","Fnt_AdaptJitMin",0,200) == false)
+{
+return false;
+}
+if(checkRange("Frm_AdaptJitMax","Fnt_AdaptJitMax",0,200) == false)
+{
+return false;
+}
+if (parseInt(MaxLen) < parseInt(MinLen))
+{
+msg = getmsg(159);
+ShowErrorForCom(null,null,msg);
+return false;
+}
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+ReSetValueRmZero("Frm_AdaptJitMax","Frm_AdaptJitMin","Frm_FixedJitLen");
+if(pageCheckValue() == true)
+{
+pageSetValue();
+setValue("IF_ACTION", "apply");
+DisableALL();
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

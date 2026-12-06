@@ -1,0 +1,101 @@
+<script>
+var IGMPSNOOP_PARA = new Array(
+"Enable",
+"MtoU",
+"GrpTimeout"
+);
+
+
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(118, "&?error_118;");
+str[1]   = new Array(119, "&?error_119;");
+str[2]   = new Array(122, "&?error_122;");
+str[3]   = new Array(101, "&?error_101;");
+str[4]   = new Array(115, "&?error_115;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+pageGetValue();
+}
+function pageGetValue()
+{
+var tem1 = getValue("Enable");
+if (tem1 == 1)
+{
+getObj("Frm_Enable").checked = true;
+}
+else
+{
+getObj("Frm_Enable").checked = false;
+}
+jslSetValue("Frm_GrpTimeout", "GrpTimeout");
+}
+function pageSetValue()
+{
+HiddenParaInit(IGMPSNOOP_PARA);
+if (getObj("Frm_Enable").checked == true)
+{
+setValue("Enable",1);
+setValue("MtoU",1);
+}
+else
+{
+setValue("Enable",0);
+setValue("MtoU",0);
+}
+jslSetValue("GrpTimeout", "Frm_GrpTimeout");
+}
+function pageCheckValue()
+{
+var checkValue = getValue("Frm_GrpTimeout");
+var check = checkIntegerRange(checkValue, 1, 604800);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_GrpTimeout","Fnt_GrpTimeout",msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_GrpTimeout","Fnt_GrpTimeout",msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116,1,604800);
+ShowErrorForCom("Frm_GrpTimeout","Fnt_GrpTimeout",msg);
+return false;
+}
+return true;
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+else
+{
+}
+}
+</script>

@@ -1,0 +1,107 @@
+<div class="space_0">
+<%
+
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_INTERFACE_ID", "");
+var WanifNum   = get_para(FP_HANDLE,"WanifNum");
+for(var i=0;i < integer(WanifNum);i++){
+var InterName   = get_para(FP_HANDLE,"InterName"+i);
+var PhyAddr   = get_para(FP_HANDLE,"PhyAddr"+i);
+var LocalIP  = get_para(FP_HANDLE,"LocalIP"+i);
+var RemoteIP  = get_para(FP_HANDLE,"RemoteIP"+i);
+var IPMask    = get_para(FP_HANDLE,"IPMask"+i);
+var MTU = get_para(FP_HANDLE,"MTU"+i);
+%>
+<table  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_001;</td>
+<td id="Fnt_InterName" name="Fnt_InterName" class="tdright"><%=encodeHTML(InterName);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_002;</td>
+<td id="Fnt_PhyAddr" name="Fnt_PhyAddr" class="tdright"><%=encodeHTML(PhyAddr);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_003;</td>
+<td id="Fnt_LocalIP" name="Fnt_LocalIP" class="tdright"><%=encodeHTML(LocalIP);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_004;</td>
+<td id="Fnt_RemoteIP" name="Fnt_RemoteIP" class="tdright"><%=encodeHTML(RemoteIP);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_005;</td>
+<td id="Fnt_IPMask" name="Fnt_IPMask" class="tdright"><%=encodeHTML(IPMask);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_006;</td>
+<td id="Fnt_MTU" name="Fnt_MTU" class="tdright"><%=encodeHTML(MTU);%></td>
+</tr>
+</table>
+<div id="div4"></div>
+<%
+}
+destroy_paralist(FP_HANDLE);
+%>
+<%
+
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_INTERFACE_ID", "");
+var RouteNum   = get_para(FP_HANDLE,"RouteNum");
+for(var i=0;i < integer(RouteNum);i++){
+var DestIP = get_para(FP_HANDLE,"DestIP"+i);
+var Gateway = get_para(FP_HANDLE,"Gateway"+i);
+var RouteMask = get_para(FP_HANDLE,"RouteMask"+i);
+var RouteFlag  = get_para(FP_HANDLE,"RouteFlag"+i);
+var RouteMetric  = get_para(FP_HANDLE,"RouteMetric"+i);
+var RouteIface  = get_para(FP_HANDLE,"RouteIface"+i);
+%>
+<table  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_007;</td>
+<td id="Fnt_DestIP" name="Fnt_DestIP" class="tdright"><%=encodeHTML(DestIP);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_008;</td>
+<td id="Fnt_Gateway" name="Fnt_Gateway" class="tdright"><%=encodeHTML(Gateway);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_009;</td>
+<td id="Fnt_RouteMask" name="Fnt_RouteMask"  class="tdright"><%=encodeHTML(RouteMask);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_010;</td>
+<td id="Fnt_RouteFlag" name="Fnt_RouteFlag" class="tdright"><%=encodeHTML(RouteFlag);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_011;</td>
+<td id="Fnt_RouteMetric" name="Fnt_RouteMetric"  class="tdright"><%=encodeHTML(RouteMetric);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_012;</td>
+<td id="Fnt_RouteIface" name="Fnt_RouteIface" class="tdright"><%=encodeHTML(RouteIface);%></td>
+</tr>
+</table>
+<div id="div4"></div>
+<%
+}
+destroy_paralist(FP_HANDLE);
+%>
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_INTERFACE_ID", "");
+var DNS1  = get_para(FP_HANDLE,"DNS1");
+var DNS2  = get_para(FP_HANDLE,"DNS2");
+destroy_paralist(FP_HANDLE);
+%>
+<table  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft_1">&?bu_infinfo_013;</td>
+<td id="Fnt_DNS1" name="Fnt_DNS1"  class="tdright"><%=encodeHTML(DNS1);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft_1">&?bu_infinfo_014;</td>
+<td id="Fnt_DNS2" name="Fnt_DNS2"  class="tdright"><%=encodeHTML(DNS2);%></td>
+</tr>
+</table>
+</div>

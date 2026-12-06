@@ -1,0 +1,696 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "pageinfo_func.gch";
+var FP_INSTNUM  = query_list("OBJ_BRGRP_ID", "IGD");
+var FP_IDENTITY = "";
+var IPAddr = "";
+if(FP_INSTNUM != 888 && FP_INSTNUM >= 1)
+{
+FP_IDENTITY = query_identity(0);
+}
+var GET_HANDLE = create_paralist();
+if("" != FP_IDENTITY)
+{
+get_inst(GET_HANDLE, "OBJ_BRGRP_ID", FP_IDENTITY);
+IPAddr = get_para(GET_HANDLE, "IPAddr");
+}
+destroy_paralist(GET_HANDLE);
+setenv("Br0IPAddr",IPAddr);
+var sess_id = auth_sessid();
+session_start(sess_id, 0);
+var is_login = 0;
+var is_banned = 0;
+setenv("isadmin",0);
+if (getenv("Right") == 1)
+{
+setenv("isadmin",1);
+if (session_count() > 1)
+{
+puts("enter auth_logout_common with sess_id("+ session_id()+")");
+session_destroy(session_id());
+}
+else
+{
+%>
+<SCRIPT LANGUAGE="javascript">
+top.location.href = "/";
+</script>
+<%
+}
+}
+if (auth_check(sess_id) == 0)
+{
+var login_status = auth_get_status("login");
+if (login_status == "logined")
+{
+is_login = 1;
+}
+else if (login_status == "banned")
+{
+user_auth_logout();
+is_banned = 1;
+}
+}
+if (is_login == 0)
+{
+setenv("request/is_banned", is_banned);
+IMPORT FILE "auth/timeout_ctl.gch";
+return;
+}
+else
+{
+session_start(sess_id, -1);
+}
+auth_env_sync();
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!--[if gte IE 9]>
+<meta http-equiv="X-UA-Compatible" content="IE=11"></meta>
+<![endif]-->
+<link href="/css/user_template_cmcc.css" rel="stylesheet" type="text/css" />
+<link href="/css/user_common.css" rel="stylesheet" type="text/css" />
+<link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<!--[if IE]>
+<script src="/jquery/jquery-1.12.4.min.js"></script>
+<![endif]-->
+<!–-[if gte IE 11]>
+<script src="/jquery/jquery-2.1.1.min.js"></script>
+<![endif]–>
+<script type="text/javascript" src="/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="/library/Article.js"></script>
+<script type="text/javascript" src="/library/echarts.min.js"></script>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=&?LANG;" />
+<title><%=getenv("WEBTitle");%></title>
+</head>
+<style>
+<%
+IMPORT FILE "&?css2path;";
+IMPORT FILE "&?csslang;";
+%>
+.dropbtn {
+background-color: rgba(0,0,0,0);
+color: black;
+padding: 1px;
+font-size: 12px;
+border: none;
+cursor: pointer;
+margin-top:12px;
+}
+.dropdown {
+position: relative;
+display: inline-block;
+}
+.dropdown-content {
+display: none;
+position: absolute;
+right: 0;
+background-color: #f9f9f9;
+min-width: 80px;
+box-shadow: 0px 8px 16px 0px ;
+z-index:9999;
+}
+.dropdown-content a {
+color: black;
+padding: 10px 10px;
+text-decoration: none;
+display: block;
+}
+.dropdown-content a:hover {background-color: #f1f1f1}
+.dropdown:hover .dropdown-content {
+display: block;
+}
+.dropdown:hover .dropbtn {
+background-color: rgba(0,0,0,0);
+}
+</style>
+<%
+var nextpage = raw_request("nextpage");
+log_gch("***************************************nextpage="+nextpage);
+switch(nextpage)
+{
+case "NULL":
+case "web/cmcc/gch/status_user.gch":
+case "web/cmcc/gch/dhcphost.gch":
+case "web/cmcc/gch/wlanguest.gch":
+case "web/cmcc/gch/safemanager.gch":
+case "web/cmcc/gch/parentcontrol.gch":
+case "web/cmcc/gch/usbstoremanagement.gch":
+case "web/cmcc/gch/network_speedtest.gch":
+case "web/cmcc/gch/signaloutwall.gch":
+case "web/cmcc/gch/singnalcontrol.gch":
+case "web/cmcc/gch/user_manager_onekey_diag_t.gch":
+case "web/cmcc/gch/user_ethwan_t.gch":
+case "web/cmcc/gch/iot_wifi_setting_t.gch":
+case "web/cmcc/gch/iot_advance_setting_t.gch":
+case "web/cmcc/gch/iot_modify_password_t.gch":
+break;
+default :
+is_login = 0;
+break;
+}
+if(nextpage == "" || nextpage IS NULL || nextpage == NULL)
+{
+nextpage = "web/cmcc/gch/status_user.gch";
+log_gch("***************************************nextpage="+nextpage);
+}
+log_gch("***************************************nextpage="+nextpage);
+IMPORT FILE "dmenu_func.gch";
+session_set("nextpage", nextpage);
+setenv("nextpage", nextpage);
+
+var selectSupId = "mmStatus";
+setenv("selectSupId", selectSupId);
+
+var menu011 = load_string("menu011");
+var menu012 = load_string("menu012");
+%>
+<SCRIPT LANGUAGE="javascript">
+var g_errorInfo = "&?ErrRep;";
+var timeid;
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu.js";
+IMPORT FILE "js/events.js";
+if(is_login == 0)
+{
+user_auth_logout();
+%>
+top.location.href = "/";
+<%
+}
+setenv("request/callback", "relogin()");
+IMPORT FILE "auth/timeout_ctl_js.gch";
+%>
+function relogin()
+{
+
+
+var ipaddr = "<%=encodeJS(getenv("Br0IPAddr"));%>";
+var jqxhr=$.post("setlang.gch",
+{
+"logout" : 1,
+},
+function(data, status) {
+if (status==false)
+{
+flag=0;
+}
+else
+{
+top.location.href = "http://"+ipaddr;
+}
+});
+}
+meta_menu = new Array();
+menu_items = new Array();
+var path="web/cmcc/gch/";
+meta_menu['mmStatus'] = new Array();
+meta_menu['mmStatus']['langName'] = '状态';
+var page =path + "status_user.gch";
+meta_menu['mmStatus']['page'] = page;
+meta_menu['mmStatus']['URL'] = 'template_user.gch?nextpage='+page;
+meta_menu['mmTools'] = new Array();
+meta_menu['mmTools']['langName'] = '工具';
+page =path + "dhcphost.gch";
+meta_menu['mmTools']['page'] = page;
+meta_menu['mmTools']['URL'] = 'template_user.gch?nextpage='+page;
+meta_menu['mmTools']['ICON-ON'] = '/img/lan-on.gif';
+meta_menu['mmTools']['ICON-OFF'] = '/img/lan-off.gif';
+menu_items['mmTools'] = new Array();
+menu_items['mmTools']['smLAN'] = new Array();
+menu_items['mmTools']['smLAN']['langName']="&nbsp&nbsp局域网设置&nbsp";
+page =path + "dhcphost.gch";
+menu_items['mmTools']['smLAN']['page']= page;
+menu_items['mmTools']['smLAN']['URL']='template_user.gch?nextpage='+page;
+menu_items['mmTools']['smLAN']['ICON-ON'] = "/img/lan-on.gif";
+menu_items['mmTools']['smLAN']['ICON-OFF'] = "/img/lan-off.gif";
+menu_items['mmTools']['smGuest'] = new Array();
+menu_items['mmTools']['smGuest']['langName']="&nbsp&nbsp访客管理&nbsp";
+page =path + "wlanguest.gch";
+menu_items['mmTools']['smGuest']['page']= page;
+menu_items['mmTools']['smGuest']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smGuest']['ICON-ON']="/img/guest-on.gif";
+menu_items['mmTools']['smGuest']['ICON-OFF']="/img/guest-off.gif";
+menu_items['mmTools']['smSecurity'] = new Array();
+menu_items['mmTools']['smSecurity']['langName']="&nbsp&nbsp安全设置&nbsp";
+page =path + "safemanager.gch";
+menu_items['mmTools']['smSecurity']['page']= page;
+menu_items['mmTools']['smSecurity']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smSecurity']['ICON-ON']="/img/safe-on.gif";
+menu_items['mmTools']['smSecurity']['ICON-OFF']="/img/safe-off.gif";
+menu_items['mmTools']['smParentCtrl'] = new Array();
+menu_items['mmTools']['smParentCtrl']['langName']="&nbsp&nbsp家长管理&nbsp";
+page =path + "parentcontrol.gch";
+menu_items['mmTools']['smParentCtrl']['page']=page;
+menu_items['mmTools']['smParentCtrl']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smParentCtrl']['ICON-ON']="/img/parent-on.gif";
+menu_items['mmTools']['smParentCtrl']['ICON-OFF']="/img/parent-off.gif";
+menu_items['mmTools']['smStorage'] = new Array();
+menu_items['mmTools']['smStorage']['langName']="&nbsp&nbsp储存管理&nbsp";
+page =path + "usbstoremanagement.gch";
+menu_items['mmTools']['smStorage']['page']=page;
+menu_items['mmTools']['smStorage']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smStorage']['ICON-ON']="/img/store-on.gif";
+menu_items['mmTools']['smStorage']['ICON-OFF']="/img/store-off.gif";
+menu_items['mmTools']['smNetworkSpeed'] = new Array();
+menu_items['mmTools']['smNetworkSpeed']['langName']="&nbsp&nbsp网速测试&nbsp";
+page =path + "network_speedtest.gch";
+menu_items['mmTools']['smNetworkSpeed']['page']=page;
+menu_items['mmTools']['smNetworkSpeed']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smNetworkSpeed']['ICON-ON']="/img/speed-on.gif";
+menu_items['mmTools']['smNetworkSpeed']['ICON-OFF']="/img/speed-off.gif";
+menu_items['mmTools']['smPower'] = new Array();
+menu_items['mmTools']['smPower']['langName']="&nbsp&nbsp一键穿墙&nbsp";
+page =path + "signaloutwall.gch";
+menu_items['mmTools']['smPower']['page']=page;
+menu_items['mmTools']['smPower']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smPower']['ICON-ON']="/img/powersupper-on.gif";
+menu_items['mmTools']['smPower']['ICON-OFF']="/img/powersupper-off.gif";
+menu_items['mmTools']['smSingal'] = new Array();
+menu_items['mmTools']['smSingal']['langName']="&nbsp&nbsp信号调节&nbsp";
+page =path + "singnalcontrol.gch";
+menu_items['mmTools']['smSingal']['page']=page;
+menu_items['mmTools']['smSingal']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['smSingal']['ICON-ON']="/img/signal-on.gif";
+menu_items['mmTools']['smSingal']['ICON-OFF']="/img/signal-off.gif";
+<%
+if(getenv("CountryCode") == 307){
+%>
+menu_items['mmTools']['diagnosis'] = new Array();
+menu_items['mmTools']['diagnosis']['langName']="&nbsp&nbsp一键诊断&nbsp";
+page =path + "user_manager_onekey_diag_t.gch";
+menu_items['mmTools']['diagnosis']['page']=page;
+menu_items['mmTools']['diagnosis']['URL']="template_user.gch?nextpage="+page;
+menu_items['mmTools']['diagnosis']['ICON-ON']="/img/signal-on.gif";
+menu_items['mmTools']['diagnosis']['ICON-OFF']="/img/signal-off.gif";
+<%
+}
+%>
+meta_menu['mmHigh'] = new Array();
+meta_menu['mmHigh']['langName'] = '上网';
+page =path + "user_ethwan_t.gch";
+meta_menu['mmHigh']['page'] = page;
+meta_menu['mmHigh']['URL'] = 'template_user.gch?nextpage='+page;
+meta_menu['mmWIFI'] = new Array();
+meta_menu['mmWIFI']['langName'] = 'Wi-Fi';
+page =path + "iot_wifi_setting_t.gch";
+meta_menu['mmWIFI']['page']=page;
+meta_menu['mmWIFI']['URL']="template_user.gch?nextpage="+page;
+meta_menu['mmUser'] = new Array();
+meta_menu['mmUser']['langName'] = '&nbsp;用户&nbsp;&nbsp;';
+page =path + "iot_advance_setting_t.gch";
+meta_menu['mmUser']['page']=page;
+meta_menu['mmUser']['URL']="template_user.gch?nextpage="+page;
+function onClickLogout()
+{
+var ipaddr = "<%=encodeJS(getenv("Br0IPAddr"));%>";
+var jqxhr=$.post("setlang.gch",
+{
+"logout" : 2,
+},
+function(data, status) {
+if (status==false)
+{
+flag=0;
+}
+else
+{
+top.location.href = "http://"+ipaddr;
+}
+});
+}
+function onClickSetLang()
+{
+var parm="pid=1002?";
+var lang = "<%=getenv("gw_lang");%>";
+if ("English" == lang)
+{
+getObj("_lang").value = "Chinese";
+}
+else if ("Chinese" == lang)
+{
+getObj("_lang").value = "English";
+}
+getObj("action").value = "Change_Lang";
+document.fLangSet.submit();
+}
+top.topFrame.location.reload();
+function setenter(e)
+{
+e = window.event?window.event:e;
+if( e == "[object]")
+{
+if (event.keyCode == 13 && event.srcElement.type == "text")
+{
+event.keyCode = 9;
+}
+}
+}
+</SCRIPT>
+<!--增加iframe使错误提示框不被不被下拉菜单给遮盖-->
+<body id="htmlBody">
+<!-- myLayer 为错误弹出框 -->
+<div id="myLayer" onmousedown="setinner('hidden')">
+<iframe id="myiframe" style="position: absolute; width: 179px; height: 88px; border: 1px none #000000; z-index: -1; filter:alpha(opacity=0); -moz-opacity:0">
+</iframe>
+<div id="layer_err_title">
+<div style="position:relative; left:35px; top:8px;" >
+<font  class="note" id="errnote" >&nbsp;&?ErrRep;</font>
+</div>
+</div>
+<div id="layer_err_content">
+<font id="errmsg" class="notecontent" >&nbsp;</font>
+</div>
+</div>
+</div>
+<div id="container">
+<div class="divide_line"></div>
+<div id="Top">
+<div class="Toolbar1">
+<div class="CentreBox">
+<div class="Logo" style="position: relative;left: -120px;"><img alt="logo" src="/img/nav_logo1.png"></div>
+<div id="menu1" class="Menu">
+<!-- 一级菜单位置 -->
+</div>
+<div id="Rightmenu" align="center" style="height: 14px;width:60px;margin-top:22px;margin-right:5px; float: left;">
+<img src="/img/person.gif" >
+</div>
+<div class="dropdown" style="height: 50px;width:50px;margin-top:7px; float: left;">
+<button class="dropbtn" >▼</button>
+<div class="dropdown-content">
+<a href="#" onclick="javascript:openLink('template_user.gch?nextpage=web/cmcc/gch/iot_modify_password_t.gch')">修改密码</a>
+<a href="#" onclick="javascript:onClickLogout()">用户注销</a>
+</div>
+</div>
+</div>
+</div>
+<div class="Toolbar2" id="Toolbar2">
+<div class="CentreBox">
+<div id="menu2" class="Menu" style="z-index: 999;">
+<!-- 二级菜单位置 -->
+</div>
+</div>
+</div>
+</div>
+<!--content部分开始-->
+<div class="content" id="content">
+<%
+if(is_login != 0)
+{
+log_gch("************************************nextpage="+nextpage);
+var page = getenv("REDIRECT_SCRIPT");
+if(strstr(nextpage,0,"/") > 0)
+{
+log_gch("************************************ok");
+}
+else {
+nextpage = "web/cmcc/gch/"+ nextpage;
+}
+IMPORT FILE nextpage;
+}
+%>
+</div>
+<br>
+<!--content部分结束-->
+<div class="copyright">
+<input style="width: 1000px;background: gainsboro;border: 0px;color: grey;text-align: center;height: 30px; width:808px; position: relative;left: 0px;" value="中移物联网有限公司版权所有 COPYRIGHT © 2013-2020 IOT.10086.CN ALL RIGHTS RESERVED" type="text">
+<br><br>
+</div>
+<!--bottom部分结束-->
+</div>
+<input type="hidden" id="IF_UPLOADING" name="IF_UPLOADING" value="<%=getenv("Uploading");%>">
+<input type="hidden" id="temClickURL" name="temClickURL" value="">
+<form name="flogout" id="flogout" method="post"  onsubmit="return false;" action="/" target="_top">
+<input type="hidden" name="logout" id="logout" value="" >
+</form>
+<form name="fLangSet" id="fLangSet" method="post"  onsubmit="return false;" action="/">
+<input type="hidden" name="_lang" id="_lang" value="">
+<input type="hidden" name="action" id="action" value="">
+</form>
+<script language="javascript">
+<%
+IMPORT FILE "pagefunc_js.gch";
+%>
+function altMenuClass(ele,flag)
+{
+if (flag)
+{
+ele.className += " bghover";
+}
+else
+{
+ele.className = ele.className.replace(/(^|\s)bghover\b/, "");
+}
+}
+function getSupId(meta_menu,nextpage){
+for ( var supId in meta_menu )
+{
+if(meta_menu[supId]['page'] == nextpage ){
+return supId;
+}
+for ( var midId in menu_items[supId] )
+{
+if(menu_items[supId][midId]['page'] == nextpage)
+{
+return supId;
+}
+}
+}
+}
+function getMidId(meta_menu,nextpage){
+for ( var supId in meta_menu )
+{
+if(meta_menu[supId]['page'] == nextpage && !menu_items[supId]){
+return "";
+}
+for ( var midId in menu_items[supId] )
+{
+if(menu_items[supId][midId]['page'] == nextpage)
+{
+return midId;
+}
+}
+}
+}
+var nextpage = "<%=nextpage;%>";
+var selectSupId = getSupId(meta_menu,nextpage);
+var selectMidId = getMidId(meta_menu,nextpage);
+function Level1menuUpdate()
+{
+var TOPmenuText = "<ul class='List1'>";
+for(var supId in meta_menu)
+{
+<%
+if (0 == getenv("wlanportnum"))
+{
+%>
+if (supId == "mmWIFI")
+{
+continue;
+}
+<%
+}
+%>
+var styleClass = "";
+if( supId != selectSupId )
+{
+styleClass = "";
+}
+else
+{
+styleClass = "Select";
+}
+if (supId == "mmUser")
+{
+var TOPmenuTemp = "<li class='" + styleClass + "' style='cursor:pointer;width:100px' onclick=\"javascript:openLink('" + meta_menu[supId]['URL'] + "')\">"
++ meta_menu[supId]['langName']
++ "</li>";
+}
+else{
+var TOPmenuTemp = "<li class='" + styleClass + "' style='cursor:pointer' onclick=\"javascript:openLink('" + meta_menu[supId]['URL'] + "')\">"
++ meta_menu[supId]['langName']
++ "</li>";
+}
+TOPmenuText += TOPmenuTemp;
+}
+TOPmenuText += "</ul>"
+getObj("menu1").innerHTML= TOPmenuText;
+
+}
+function Level2menuUpdate()
+{
+if(selectMidId =="")
+{
+jslDiDisplay("Toolbar2");
+return;
+}
+var supId = selectSupId;
+var text = "<ul>";
+for ( var midId in menu_items[supId] )
+{
+<%
+if (0 == getenv("wlanportnum"))
+{
+%>
+if (midId == "smGuest" || midId == "smPower" || midId == "smSingal")
+{
+continue;
+}
+<%
+}
+%>
+var styleClass = "";
+var spanClass = "";
+var icon = "";
+if( midId != selectMidId )
+{
+styleClass = "";
+spanClass = "";
+icon="ICON-OFF";
+}
+else
+{
+styleClass = "Select";
+spanClass = "SelectSpan";
+icon="ICON-ON";
+}
+var menuTemp = "<li class='" + styleClass + "' style='cursor:pointer' onclick=\"javascript:openLink('" + menu_items[supId][midId]['URL'] + "')\">"
++ "<img src='" + menu_items[supId][midId][icon] +"'/><span class='" + spanClass +"'>"
++ menu_items[supId][midId]['langName']
++ "</span></li>";
+text += menuTemp;
+}
+text += "</ul>";
+getObj("menu2").innerHTML=text;
+}
+function menuUserDisp()
+{
+
+Level1menuUpdate();
+Level2menuUpdate();
+
+}
+function myOnLoad()
+{
+menuUserDisp();
+addEvent(getObj("htmlBody"), "keydown", setenter);
+addEvent(getObj("htmlBody"), "keyup", setinnerHidden);
+addEvent(getObj("htmlBody"), "mousedown", setinnerHidden);
+fnBreakWordAll({word:15,re:'[\\w]'});
+
+
+<%
+if (getenv("ieversion") == 0)
+{
+%>
+alert("请使用chrome,firefox浏览器或者升级你的浏览器为最新版本！");
+<%
+}
+%>
+framedispalay('myiframe');
+<%
+if(is_login != 0)
+{
+if (get_config("showerror")=="Y")
+{
+%>
+ShowError();
+<%
+}
+if ("DBSaveTimeout" == getenv("g_systemBusyStatus"))
+{
+unsetenv("g_systemBusyStatus");
+%>
+try
+{
+var clds = parent.document.getElementById("fSubmit").childNodes;
+for (var i=0; i<clds.length; i++)
+{
+var nodeName = clds[i].nodeName;
+if (nodeName.match(/Input/i) != null)
+{
+try
+{
+setValue(clds[i].id, clds[i].value);
+}
+catch(e)
+{
+appendHiddenInput("fSubmit", clds[i].id, clds[i].value);
+}
+}
+}
+}
+catch(e)
+{
+
+}
+<%
+}
+%>
+
+
+pageLoad(getURL("<%=nextpage;%>"));
+<%
+}
+%>
+}
+<%
+var session_token = get_csrf_session_token();
+session_set("_SESSION_TOKEN_USER", session_token);
+setenv("_SESSION_TOKEN_USER", session_token);
+%>
+function addToken2AllForms()
+{
+function doAddLogic()
+{
+var session_token = "<%=encodeJS(getenv("_SESSION_TOKEN_USER"));%>";
+var forms = document.getElementsByTagName("form");
+for ( var i=0; i<forms.length; i++ )
+{
+var tempform = forms[i];
+var sEnctype = tempform.getAttribute("enctype");
+if ( sEnctype != null &&
+"multipart/form-data" == sEnctype.toLowerCase() )
+{
+continue;
+}
+var tokenInput = document.createElement("input");
+tokenInput.setAttribute("id", "_SESSION_TOKEN_USER");
+tokenInput.setAttribute("name", "_SESSION_TOKEN_USER");
+tokenInput.setAttribute("type", "hidden");
+tokenInput.setAttribute("value", session_token);
+tempform.appendChild(tokenInput);
+}
+}
+if( window.onload == null )
+{
+window.onload=function(){
+doAddLogic();
+myOnLoad();
+}
+}
+else
+{
+var tempfunction = window.onload;
+window.onload=function(){
+tempfunction();
+doAddLogic();
+myOnLoad();
+}
+}
+}
+addToken2AllForms();
+</script>
+</body>
+</html>

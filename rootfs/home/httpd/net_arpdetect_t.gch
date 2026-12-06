@@ -1,0 +1,24 @@
+<%
+IMPORT FILE "arpdetect_gch.gch";
+IMPORT FILE "net_arpdetect_js.gch";
+%>
+<table id="Tbl_arpdetect"  class="table" width="450px" border="0">
+<tr>
+<td id="Fnt_ArpDetectEnable" class="td1">&?e8_arpdetect_001;</td>
+<td class="td2">
+<input name="Frm_ArpDetectEnable" id="Frm_ArpDetectEnable" type="checkbox" value=""  onclick="EnablerpDetect()"/>
+</td>
+</tr>
+<tr>
+<td id="Fnt_ArpDetecttime" class="td1">&?e8_arpdetect_002;</td>
+<td class="td2">
+<input name="Frm_ArpDetecttime" id="Frm_ArpDetecttime" type="text" class="inputId"  value="" size="15" />(60~900)&?wan053;
+</td>
+</tr>
+<tr>
+<td id="Fnt_ArpAging" class="td1">&?e8_arpdetect_005;</td>
+<td class="td2">
+<input name="Frm_ArpDetecttime" id="Frm_ArpAging" type="text" class="inputId"  value="" size="15" />(60~900)&?wan053;
+</td>
+</tr>
+</table>

@@ -1,0 +1,167 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName    = get_para(FP_HANDLE,"ModelName");
+var SerialNumber = get_para(FP_HANDLE,"SerialNumber");
+var HardwareVer  = get_para(FP_HANDLE,"HardwareVer");
+var SoftwareVer  = get_para(FP_HANDLE,"SoftwareVer");
+var BootVer      = get_para(FP_HANDLE,"BootVer");
+var VerDate      = get_para(FP_HANDLE,"VerDate");
+var ManuFacturerOui = get_para(FP_HANDLE,"ManuFacturerOui");
+var DeviceID = "";
+var DeviceType = get_para(FP_HANDLE,"DeviceType");
+var AccessType = get_para(FP_HANDLE,"AccessType");
+if(getenv("CountryCode") == "305")
+{
+DeviceID = ManuFacturerOui+"-"+SerialNumber;
+}
+else
+{
+DeviceID = SerialNumber;
+}
+var SoftwareVerExtent  = get_para(FP_HANDLE,"SoftwareVerExtent");
+destroy_paralist(FP_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_SgwGateWay_ID", "IGD");
+var Mac    = get_para(FP_HANDLE,"Mac");
+var Mac_len = strlen(Mac);
+var Mac_new="";
+for(var i=0;i<Mac_len;i=i+3)
+{
+Mac_new=Mac_new+substr(Mac,i,i+2);
+if(i!=15)
+{
+Mac_new=Mac_new+"-";
+}
+}
+destroy_paralist(FP_HANDLE);
+var OPTICAL_HANDLE = create_paralist();
+get_inst(OPTICAL_HANDLE, "OBJ_PON_OPTICALPARA_ID", "");
+var RxPower = get_para(OPTICAL_HANDLE,"RxPower");
+destroy_paralist(OPTICAL_HANDLE);
+var LOSINFO_HANDLE = create_paralist();
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+var LosInfo = get_para(LOSINFO_HANDLE, "LosInfo");
+destroy_paralist(LOSINFO_HANDLE);
+var WLANINFO_HANDLE = create_paralist();
+get_inst(WLANINFO_HANDLE , "OBJ_WLANSETTING_ID", "IGD.LD1.WLANBase1");
+var WlanRoamStatus = get_para(WLANINFO_HANDLE , "WlanRoamStatus");
+destroy_paralist(WLANINFO_HANDLE );
+%>
+<div class="space_0">
+<table id="TestContent"  class="infor" id="TABLE_DEV" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<%
+if( getenv("DevInfoEnable") == "1" && getenv("CountryCode") == 217)
+{
+%>
+<tr class="white_1">
+<td class="tdleft">&?devinfo_001;</td>
+<td id="Frm_ModeType" name="Frm_ModeType" class="tdright"><%=DeviceType;%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?devinfo_002;</td>
+<td id="Frm_ModeAccessType" name="Frm_ModeAccessType" class="tdright"><%=AccessType;%>
+</td>
+</tr>
+<%
+}
+%>
+<tr class="white_1">
+<td class="tdleft">&?dein006;</td>
+<td id="Frm_CarrierName" name="Frm_CarrierName" class="tdright">&?dein007;</td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?dein001;</td>
+<td id="Frm_ModelName" name="Frm_ModelName" class="tdright"><%=encodeHTML(ModelName);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?dein002;</td>
+<td id="Frm_SerialNumber" name="Frm_SerialNumber" class="tdright"><%=encodeHTML(DeviceID);%>
+</td>
+</tr>
+<%
+if(getenv("CountryCode") == "305")
+{
+%>
+<tr class="white_1">
+<td class="tdleft">&?domain_004;</td>
+<td id="Frm_Mac_new" name="Frm_Mac_new" class="tdright"><%=encodeHTML(Mac_new);%>
+</td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?poninfo004;(&?poninfo022;)</td>
+<td id="Frm_RxPowerdBm" name="Frm_RxPowerdBm" class="tdright">
+</td>
+</tr>
+<%
+}
+%>
+<tr class="white_1">
+<td class="tdleft">&?dein003;</td>
+<td id="Frm_HardwareVer" name="Frm_HardwareVer" class="tdright"><%=encodeHTML(HardwareVer);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?dein004;</td>
+<td id="Frm_SoftwareVer" name="Frm_SoftwareVer" class="tdright"><%=encodeHTML(SoftwareVer);%></td>
+</tr>
+<tr style="display:none" class="white_1">
+<td class="tdleft">&?dein005;</td>
+<td id="Frm_BootVer" name="Frm_BootVer"  class="tdright"><%=encodeHTML(BootVer);%></td>
+</tr>
+<%
+if(getenv("CountryCode") == "314")
+{
+%>
+<tr class="white_1">
+<td class="tdleft">&?dein008;</td>
+<%
+if(WlanRoamStatus == 0)
+{
+%>
+<td id="Frm_WlanRoamStatus" name="Frm_WlanRoamStatus" class="tdright">&?vs03;</td>
+<%
+}
+else
+{
+%>
+<td id="Frm_WlanRoamStatus" name="Frm_WlanRoamStatus" class="tdright">&?dtmf_008;</td>
+<%
+}
+%>
+</tr>
+<%
+}
+%>
+<%
+if(getenv("hidden_menu") == "upgrade"){
+%>
+<tr class="white_1">
+<td class="tdleft">&?dev_0001;</td>
+<td id="Frm_VerDate" name="Frm_VerDate"  class="tdright"><%=encodeHTML(VerDate);%></td>
+</tr>
+<%
+}
+%>
+</table>
+</div>
+<div id="div4"></div>
+<%
+if(getenv("CountryCode") == "305")
+{
+%>
+<SCRIPT>
+var LosInfo = "<%=LosInfo;%>";
+var RxPower = "<%=RxPower;%>";
+RxPower = parseFloat(RxPower/10000).toFixed(1);
+if(LosInfo == "1")
+{
+document.getElementById("Frm_RxPowerdBm").innerHTML = "--";
+}
+else
+{
+document.getElementById("Frm_RxPowerdBm").innerHTML =RxPower;
+}
+</SCRIPT>
+<%
+}
+%>

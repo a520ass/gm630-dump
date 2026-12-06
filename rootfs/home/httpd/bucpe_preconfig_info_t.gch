@@ -1,0 +1,65 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_BUCPE_PRECONCFG_ID", "");
+var ManPrimDomain   = get_para(FP_HANDLE,"ManPrimDomain");
+var ManBakpDomain   = get_para(FP_HANDLE,"ManBakpDomain");
+var PrimReportPath  = get_para(FP_HANDLE,"PrimReportPath");
+var BakpReportPath  = get_para(FP_HANDLE,"BakpReportPath");
+var ReportPeriod    = get_para(FP_HANDLE,"ReportPeriod");
+var ExecPeriod      = get_para(FP_HANDLE,"ExecPeriod");
+var PrimSpeedtest   = get_para(FP_HANDLE,"PrimSpeedtest");
+var BakpSpeedtest   = get_para(FP_HANDLE,"BakpSpeedtest");
+var Traceroute      = get_para(FP_HANDLE,"Traceroute");
+var NtpTimeUrl      = get_para(FP_HANDLE,"NtpTimeUrl");
+
+destroy_paralist(FP_HANDLE);
+%>
+<div class="space_0">
+<table id="TABLE_PRECONF"  class="infor" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_001;</td>
+<td class="tdright">&?preconfinfo_002;</td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?preconfinfo_003;</td>
+<td id="Fnt_ManPrimDomain" name="Fnt_ManPrimDomain" class="tdright"><%=encodeHTML(ManPrimDomain);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_004;</td>
+<td id="Fnt_ManBakpDomain" name="Fnt_ManBakpDomain" class="tdright"><%=encodeHTML(ManBakpDomain);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?preconfinfo_005;</td>
+<td id="Fnt_PrimReportPath" name="Fnt_PrimReportPath" class="tdright"><%=encodeHTML(PrimReportPath);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_006;</td>
+<td id="Fnt_BakpReportPath" name="Fnt_BakpReportPath" class="tdright"><%=encodeHTML(BakpReportPath);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?preconfinfo_007;</td>
+<td id="Fnt_ReportPeriod" name="Fnt_ReportPeriod" class="tdright"><%=encodeHTML(ReportPeriod);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_008;</td>
+<td id="Fnt_ExecPeriod" name="Fnt_ExecPeriod" class="tdright"><%=encodeHTML(ExecPeriod);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?preconfinfo_009;</td>
+<td id="Fnt_PrimSpeedtest" name="Fnt_PrimSpeedtest" class="tdright"><%=encodeHTML(PrimSpeedtest);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_010;</td>
+<td id="Fnt_BakpSpeedtest" name="Fnt_BakpSpeedtest"  class="tdright"><%=encodeHTML(BakpSpeedtest);%></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?preconfinfo_011;</td>
+<td id="Fnt_Traceroute" name="Fnt_Traceroute" class="tdright"><%=encodeHTML(Traceroute);%></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?preconfinfo_012;</td>
+<td id="Fnt_ManPlatform" name="Fnt_ManPlatform"  class="tdright"><%=encodeHTML(NtpTimeUrl);%></td>
+</tr>
+</table>
+</div>
+<div id="div4"></div>

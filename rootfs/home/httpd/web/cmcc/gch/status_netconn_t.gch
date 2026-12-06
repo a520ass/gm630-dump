@@ -1,0 +1,691 @@
+<div id="status_netconn_data">
+<table class="table_ip" id="Intnet_Table" >
+<caption><b>联网服务情况</b></caption>
+<tr class="" style="border-bottom:1px solid #dfdfdf;">
+<td class="td_internet" width="10%" align="center"><font color="#999">连接</font></td>
+<td class="td_internet" width="35%"><font color="#999">服务名称</font></td>
+<td class="td_internet" width="15%" align="center"><font color="#999">上网方式</font></td>
+<td class="td_internet" width="15%" align="center"><font color="#999">上网状态</font></td>
+<td class="td_internet" width="25%"><font color="#999">地址</font></td>
+</tr>
+<%
+var IsVerifyEnable = 1;
+var IsCardUsed     = 0;
+var IsSimCard      = 0;
+var IsCardStatus   = 0;
+var IsTr069;
+var FP_HANDLE,IsOMCICreated;
+var FP_IDENTITY;
+var FP_INSTNUM = query_list("OBJ_ETHWANC_ID", "IGD");
+var WANC_OBJNAME="OBJ_WANC_OMCI_HIDE";
+var WANCName_HIDDEN[16];
+var WANCName_HIDDEN_NUM = 0;
+var NameTmp;
+
+for(var i = 0; i < FP_INSTNUM; i++ )
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY= query_identity(i);
+get_inst(FP_HANDLE, WANC_OBJNAME, FP_IDENTITY);
+IsOMCICreated=get_para(FP_HANDLE,"IsOMCICreated");
+IsTr069=get_para(FP_HANDLE,"IsRMSCreated");
+if(getenv("CountryCode") == 307){
+if(IsOMCICreated=="1" || IsTr069 == "1")
+{
+NameTmp=query_name(i);
+
+if(strstr(NameTmp,0,"VOIP")>=0)
+{
+WANCName_HIDDEN[WANCName_HIDDEN_NUM]=NameTmp;
+WANCName_HIDDEN_NUM++;
+
+}
+}
+}
+else
+{
+if(IsOMCICreated=="1")
+{
+NameTmp=query_name(i);
+
+if(strstr(NameTmp,0,"VOIP")>=0)
+{
+WANCName_HIDDEN[WANCName_HIDDEN_NUM]=NameTmp;
+WANCName_HIDDEN_NUM++;
+
+}
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+%>
+<%
+var PPP_NUM,PPP_OBJNAME,PPP_IDENTITY,PPP_HANDLE;
+var PPP_TransType,PPP_WANCName,PPP_IsNAT,PPP_StrServList;
+var PPP_IPAddress,PPP_ConnStatus,PPP_UpTime,PPP_DNS1,PPP_DNS2,PPP_DNS3,PPP_WorkIFMac,PPP_ConnError;
+var PPP_Mode,PPP_GateWay;
+var NUM =0;
+PPP_OBJNAME="OBJ_ETHWANCPPP_ID";
+PPP_NUM = query_list(PPP_OBJNAME, "IGD");
+for(var i=0;i<PPP_NUM;i++)
+{
+PPP_HANDLE = create_paralist();
+PPP_IDENTITY = query_identity(i);
+get_inst(PPP_HANDLE, PPP_OBJNAME, PPP_IDENTITY);
+PPP_Mode        = get_para(PPP_HANDLE, "IPMode");
+PPP_WANCName    = get_para(PPP_HANDLE, "WANCName");
+PPP_TransType   = get_para(PPP_HANDLE, "TransType");
+PPP_IsNAT       = get_para(PPP_HANDLE, "IsNAT");
+PPP_StrServList = get_para(PPP_HANDLE, "StrServList");
+var Found;
+for(var j=0;j<WANCName_HIDDEN_NUM;j++)
+{
+Found = 0;
+if(WANCName_HIDDEN[j]==PPP_WANCName)
+{
+Found = 1;
+break;
+}
+}
+if(1==Found)
+{
+destroy_paralist(PPP_HANDLE);
+continue;
+}
+if(PPP_IsNAT=="1")
+{
+PPP_IsNAT="&?wan049;";
+}
+else
+{
+PPP_IsNAT="&?wan050;";
+}
+PPP_IPAddress  = get_para(PPP_HANDLE, "IPAddress");
+PPP_ConnStatus = get_para(PPP_HANDLE, "ConnStatus");
+PPP_DNS1       = get_para(PPP_HANDLE, "DNS1");
+PPP_DNS2       = get_para(PPP_HANDLE, "DNS2");
+PPP_DNS3       = get_para(PPP_HANDLE, "DNS3");
+PPP_GateWay    = get_para(PPP_HANDLE, "GateWay");
+if(PPP_ConnStatus=="Connected")
+{
+PPP_ConnStatus="正常";
+}
+else if(PPP_ConnStatus=="Demand")
+{
+PPP_ConnStatus="流量空闲断开";
+}
+else if(PPP_ConnStatus=="Unconfigured")
+{
+PPP_ConnStatus = "未配置";
+}
+else if(PPP_ConnStatus=="Connecting")
+{
+PPP_ConnStatus = "连接中";
+}
+else if(PPP_ConnStatus=="Authenticating")
+{
+PPP_ConnStatus = "认证中";
+}
+else if(PPP_ConnStatus=="PendingDisconnect")
+{
+PPP_ConnStatus = "等待断开连接";
+}
+else
+{
+PPP_ConnStatus="断开";
+}
+PPP_UpTime    = get_para(PPP_HANDLE, "UpTime");
+PPP_WorkIFMac = get_para(PPP_HANDLE, "WorkIFMac");
+PPP_ConnError = get_para(PPP_HANDLE, "ConnError");
+if(PPP_ConnError=="ERROR_NONE")
+{
+PPP_ConnError="";
+}
+else if(PPP_ConnError=="ERROR_ISP_TIME_OUT")
+{
+PPP_ConnError="&?wan069;";
+}
+else if(PPP_ConnError=="ERROR_USER_DISCONNECT")
+{
+PPP_ConnError="&?wan070;";
+}
+else if(PPP_ConnError=="ERROR_ISP_DISCONNECT")
+{
+PPP_ConnError="&?wan071;";
+}
+else if(PPP_ConnError=="ERROR_IDLE_DISCONNECT")
+{
+PPP_ConnError="&?wan072;";
+}
+else if(PPP_ConnError=="ERROR_FORCED_DISCONNECT")
+{
+PPP_ConnError="&?wan073;";
+}
+else if(PPP_ConnError=="ERROR_AUTHENTICATION_FAILURE")
+{
+PPP_ConnError="&?wan074;";
+}
+else if(PPP_ConnError=="ERROR_UNKNOWN")
+{
+PPP_ConnError="&?wan076;";
+}
+else
+{
+PPP_ConnError="&?wan076;";
+}
+if (PPP_Mode!="2")
+{
+NUM++;
+%>
+<!--PPPoE表单信息开始-->
+<tr class="">
+<td class="td_internet" width="5%" align="center"><%=NUM;%></td>
+<td class="td_internet" width="40%">
+<%
+if(PPP_WANCName!=""||PPP_WANCName!="NULL")
+{
+if((strstr(PPP_WANCName,0,"INTERNET")!=-1)&&(strstr(PPP_WANCName,0,"TR069")==-1)&&(strstr(PPP_WANCName,0,"VOIP")==-1))
+{
+="互联网";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")!=-1)&&(strstr(PPP_WANCName,0,"TR069")!=-1)&&(strstr(PPP_WANCName,0,"VOIP")==-1))
+{
+="互联网与中国移动家庭管理中心";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")!=-1)&&(strstr(PPP_WANCName,0,"TR069")==-1)&&(strstr(PPP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+语音";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")!=-1)&&(strstr(PPP_WANCName,0,"TR069")!=-1)&&(strstr(PPP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+管理+语音";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")==-1)&&(strstr(PPP_WANCName,0,"TR069")!=-1)&&(strstr(PPP_WANCName,0,"VOIP")==-1))
+{
+="中国移动宽带管理中心";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")==-1)&&(strstr(PPP_WANCName,0,"TR069")==-1)&&(strstr(PPP_WANCName,0,"VOIP")!=-1))
+{
+="语音";
+}
+if((strstr(PPP_WANCName,0,"INTERNET")==-1)&&(strstr(PPP_WANCName,0,"TR069")!=-1)&&(strstr(PPP_WANCName,0,"VOIP")!=-1))
+{
+="管理+语音";
+}
+if(strstr(PPP_WANCName,0,"OTHER")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(PPP_WANCName,0,"OTT")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(PPP_WANCName,0,"IPTV")!=-1)
+{
+="IPTV";
+}
+if((strstr(PPP_WANCName,0,"OTT")==-1)&&(strstr(PPP_WANCName,0,"IPTV")==-1)&&(strstr(PPP_WANCName,0,"INTERNET")==-1)&&(strstr(PPP_WANCName,0,"TR069")==-1)&&(strstr(PPP_WANCName,0,"VOIP")==-1)&&(strstr(PPP_WANCName,0,"OTHER")==-1)) 
+{
+=encodeHTML(PPP_WANCName);
+}
+}
+else
+{
+="";
+}
+%>
+</td>
+<td class="td_internet" width="15%" align="center">拨号上网</td>
+<td class="td_internet" width="15%" align="center"><%=PPP_ConnStatus;%></td>
+<%
+if(PPP_IPAddress=="0.0.0.0")
+{
+%>
+<td class="td_internet" width="25%">暂无</td>
+<%
+}
+else
+{
+%>
+<td class="td_internet" width="25%">IP:<%=PPP_IPAddress;%></td>
+<%
+if(PPP_DNS2=="0.0.0.0"&&PPP_DNS1!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS:<%=PPP_DNS1;%></td>
+<%
+}
+if(PPP_DNS2!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS1:<%=PPP_DNS1;%></td>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS2:<%=PPP_DNS2;%></td>
+<%
+}
+if(PPP_DNS3!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS3:<%=PPP_DNS3;%></td>
+<%
+}
+}
+%>
+</tr>
+<%
+}
+destroy_paralist(PPP_HANDLE);
+}
+%>
+<!--static 和 dhcp-->
+<%
+var IP_NUM,IP_OBJNAME,IP_IDENTITY,IP_HANDLE;
+var IP_Addressingtype,IP_WANCName,IP_IsNAT,IP_StrServList;
+var IP_IPAddress,IP_SubnetMask,IP_GateWay,IP_ConnStatus,IP_RemainLeaseTime,IP_DNS1,IP_DNS2,IP_DNS3,IP_WorkIFMac;
+var IP_Mode;
+IP_OBJNAME="OBJ_ETHWANCIP_ID";
+IP_NUM = query_list(IP_OBJNAME, "IGD");
+for(var i=0;i<IP_NUM;i++)
+{
+IP_HANDLE = create_paralist();
+IP_IDENTITY = query_identity(i);
+get_inst(IP_HANDLE, IP_OBJNAME, IP_IDENTITY);
+IP_Mode           = get_para(IP_HANDLE,"IPMode");
+IP_Addressingtype = get_para(IP_HANDLE,"Addressingtype");
+IP_WANCName       = get_para(IP_HANDLE,"WANCName");
+IP_IsNAT          = get_para(IP_HANDLE, "IsNAT");
+IP_StrServList    = get_para(IP_HANDLE, "StrServList");
+var Found;
+for(var j=0;j<WANCName_HIDDEN_NUM;j++)
+{
+Found = 0;
+if(WANCName_HIDDEN[j]==IP_WANCName)
+{
+Found = 1;
+break;
+}
+}
+if(1==Found)
+{
+destroy_paralist(IP_HANDLE);
+continue;
+}
+if(IP_IsNAT=="1")
+{
+IP_IsNAT="&?wan049;";
+}
+else
+{
+IP_IsNAT="&?wan050;";
+}
+IP_IPAddress     = get_para(IP_HANDLE, "IPAddress");
+IP_SubnetMask    = get_para(IP_HANDLE, "SubnetMask");
+IP_GateWay       = get_para(IP_HANDLE, "GateWay");
+IP_RemainLeaseTime=get_para(IP_HANDLE, "RemainLeaseTime");
+IP_ConnStatus    = get_para(IP_HANDLE, "ConnStatus");
+IP_DNS1          = get_para(IP_HANDLE, "DNS1");
+IP_DNS2          = get_para(IP_HANDLE, "DNS2");
+IP_DNS3          = get_para(IP_HANDLE, "DNS3");
+IP_WorkIFMac     = get_para(IP_HANDLE, "WorkIFMac");
+if(IP_ConnStatus=="Connected")
+{
+IP_ConnStatus="正常";
+}
+else if (IP_ConnStatus=="Connecting")
+{
+IP_ConnStatus="连接中";
+}
+else
+{
+IP_ConnStatus="断开";
+}
+if(IP_Addressingtype=="Static")
+{
+NUM++;
+%>
+<!--Static表单信息开始-->
+<tr class="">
+<td class="td_internet" width="5%" align="center"><%=NUM;%></td>
+<td class="td_internet" width="40%">
+<%
+if(IP_WANCName!=""||IP_WANCName!="NULL")
+{
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="互联网";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="互联网与中国移动家庭管理中心";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+管理+语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="中国移动宽带管理中心";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="管理+语音";
+}
+if(strstr(IP_WANCName,0,"OTHER")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(IP_WANCName,0,"OTT")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(IP_WANCName,0,"IPTV")!=-1)
+{
+="IPTV";
+}
+if((strstr(IP_WANCName,0,"OTT")==-1)&&(strstr(IP_WANCName,0,"IPTV")==-1)&&(strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")==-1)&&(strstr(IP_WANCName,0,"OTHER")==-1)) 
+{
+=encodeHTML(IP_WANCName);
+}
+}
+else
+{
+="";
+}
+%>
+</td>
+<td class="td_internet" width="15%" align="center">静态连接</td>
+<td class="td_internet" width="15%" align="center"><%=IP_ConnStatus;%></td>
+<%
+if(IP_IPAddress=="0.0.0.0")
+{
+%>
+<td class="td_internet" width="25%">暂无</td>
+<%
+}
+else
+{
+%>
+<td class="td_internet" width="25%">IP:<%=IP_IPAddress;%></td>
+<%
+if(IP_DNS2=="0.0.0.0"&&IP_DNS1!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS:<%=IP_DNS1;%></td>
+<%
+}
+if(IP_DNS2!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS1:<%=IP_DNS1;%></td>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS2:<%=IP_DNS2;%></td>
+<%
+}
+if(IP_DNS3!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS3:<%=IP_DNS3;%></td>
+<%
+}
+}
+%>
+</tr>
+<%
+}
+else if(IP_Addressingtype=="DHCP" && IP_Mode !="2")
+{
+NUM++;
+%>
+<!--DHCP表单信息开始-->
+<tr class="">
+<td class="td_internet" width="5%" align="center"><%=NUM;%></td>
+<td class="td_internet" width="40%">
+<%
+if(IP_WANCName!=""||IP_WANCName!="NULL")
+{
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="互联网";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="互联网与中国移动家庭管理中心";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")!=-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="互联网+管理+语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")==-1))
+{
+="中国移动宽带管理中心";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="语音";
+}
+if((strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")!=-1)&&(strstr(IP_WANCName,0,"VOIP")!=-1))
+{
+="管理+语音";
+}
+if(strstr(IP_WANCName,0,"OTHER")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(IP_WANCName,0,"OTT")!=-1)
+{
+="中国移动互联网电视中心";
+}
+if(strstr(IP_WANCName,0,"IPTV")!=-1)
+{
+="IPTV";
+}
+if((strstr(IP_WANCName,0,"OTT")==-1)&&(strstr(IP_WANCName,0,"IPTV")==-1)&&(strstr(IP_WANCName,0,"INTERNET")==-1)&&(strstr(IP_WANCName,0,"TR069")==-1)&&(strstr(IP_WANCName,0,"VOIP")==-1)&&(strstr(IP_WANCName,0,"OTHER")==-1)) 
+{
+=encodeHTML(IP_WANCName);
+}
+}
+else
+{
+="";
+}
+%>
+</td>
+<td class="td_internet" width="15%" align="center">自动获取</td>
+<td class="td_internet" width="15%" align="center"><%=IP_ConnStatus;%></td>
+<%
+if(IP_IPAddress=="0.0.0.0")
+{
+%>
+<td class="td_internet" width="25%">暂无</td>
+<%
+}
+else
+{
+%>
+<td class="td_internet" width="25%">IP:<%=IP_IPAddress;%></td>
+<%
+if(IP_DNS2=="0.0.0.0"&&IP_DNS1!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS:<%=IP_DNS1;%></td>
+<%
+}
+if(IP_DNS2!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS1:<%=IP_DNS1;%></td>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS2:<%=IP_DNS2;%></td>
+<%
+}
+if(IP_DNS3!="0.0.0.0")
+{
+%>
+</tr>
+<tr>
+<td class="td_internet" width="5%" align="center"></td>
+<td class="td_internet" width="40%"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="15%" align="center"></td>
+<td class="td_internet" width="25%" style="padding-top:0px;">DNS3:<%=IP_DNS3;%></td>
+<%
+}
+}
+%>
+</tr>
+<%
+}
+destroy_paralist(IP_HANDLE);
+}
+%>
+<!--bridge-->
+<%
+var BRIDGE_NUM,BRIDGE_OBJNAME,BRIDGE_IDENTITY,BRIDGE_HANDLE;
+var BRIDGE_WANCName,BRIDGE_StrServList;
+var BRIDGE_IP_Mode;
+BRIDGE_OBJNAME="OBJ_ETHWANCBRIDGE_ID";
+BRIDGE_NUM = query_list(BRIDGE_OBJNAME, "IGD");
+for(var i=0;i<BRIDGE_NUM;i++)
+{
+BRIDGE_HANDLE = create_paralist();
+BRIDGE_IDENTITY = query_identity(i);
+get_inst(BRIDGE_HANDLE, BRIDGE_OBJNAME, BRIDGE_IDENTITY);
+BRIDGE_WANCName    = get_para(BRIDGE_HANDLE, "WANCName");
+BRIDGE_IP_Mode  = get_para(BRIDGE_HANDLE, "IPMode");
+BRIDGE_StrServList    = get_para(BRIDGE_HANDLE, "StrServList");
+if(BRIDGE_WANCName==IP_WANCName)
+{
+destroy_paralist(BRIDGE_HANDLE);
+continue;
+}
+if(BRIDGE_IP_Mode!="2")
+{
+NUM++;
+%>
+<!--桥接表单信息开始-->
+<tr class="">
+<td class="td_internet" width="5%" align="center"><%=NUM;%></td>
+<td class="td_internet" width="40%">
+<%
+if(BRIDGE_WANCName!=""||BRIDGE_WANCName!="NULL")
+{
+if(BRIDGE_StrServList=="OTT")
+{
+="中国移动互联网电视中心";
+}
+else if(BRIDGE_StrServList=="INTERNET")
+{
+="互联网";
+}
+else if(BRIDGE_StrServList=="IPTV")
+{
+="IPTV";
+}
+else if(BRIDGE_StrServList=="OTHER"){
+="中国移动互联网电视中心";
+}
+if((BRIDGE_StrServList!="OTHER")&&(BRIDGE_StrServList!="INTERNET")&&(BRIDGE_StrServList!="OTT")&&(BRIDGE_StrServList!="IPTV"))
+{
+=encodeHTML(BRIDGE_WANCName);
+}
+}
+else
+{
+="";
+}
+%>
+</td>
+<td class="td_internet" width="15%" align="center">桥接模式</td>
+<td class="td_internet" width="15%" align="center">正常</td>
+<td class="td_internet" width="25%">暂无</td>
+</tr>
+<%
+}
+destroy_paralist(BRIDGE_HANDLE);
+}
+if( NUM == 0)
+{
+%>
+<tr>
+<td align="center" colspan="5">没有建立任何连接！</td>
+</tr>
+<%
+}
+%>
+</table>
+</div>

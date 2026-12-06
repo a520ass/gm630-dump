@@ -1,0 +1,196 @@
+<%
+IMPORT FILE "common_gch.gch";
+var username=request("username");
+var password=request("passwd");
+var sninterface=request("sn");
+var FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "Type",        1);
+set_para(FP_HANDLE, "Enable",      1);
+set_para(FP_HANDLE, "Username",    username);
+set_para(FP_HANDLE, "Password",    password);
+set_para(FP_HANDLE, "Right",       1);
+var FP_RESULT = login(FP_HANDLE, "OBJ_LOGIN_ID");
+%>
+<%
+if(("1" == getenv("SNEnable"))&&(("1" == getenv("SNWebMode"))||("2" == getenv("SNWebMode"))))
+{
+if(0==FP_RESULT)
+{
+%>
+<html>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=&?LANG;" />
+<script type="text/javascript" language="JavaScript">
+function Transfer_meaning(id,value)
+{
+document.getElementById(id).value=value;
+}
+function getObj(id)
+{
+return(document.getElementById(id));
+}
+function jslSetValue(src, dst)
+{
+var ss = document.getElementById(dst).value;
+document.getElementById(src).value= ss;
+}
+function setValue(id,value)
+{
+document.getElementById(id).value = value;
+}
+function getValue(id)
+{
+return(document.getElementById(id).value);
+}
+function getDisabled(id)
+{
+return(document.getElementById(id).disabled);
+}
+function getDisplay(id)
+{
+if(document.getElementById(id).style.display == "none")
+{
+return false;
+}
+else
+{
+return true;
+}
+}
+function jslDiDisplay(id)
+{
+var i;
+var num=arguments.length;
+if(num==0) return;
+for(i=0;i < num; i++)
+{
+document.getElementById(arguments[i]).style.display = "none";
+}
+}
+function jslEnDisplay(id)
+{
+var i;
+var num=arguments.length;
+if(num==0)
+{
+return;
+}
+for(i=0;i < num; i++)
+{
+document.getElementById(arguments[i]).style.display = "";
+}
+}
+function jslDisable(id)
+{
+var i;
+var num=arguments.length;
+if(num==0)
+{
+return;
+}
+for(i=0;i < num; i++)
+{
+document.getElementById(arguments[i]).disabled=true;
+}
+}
+function jslEnable(id)
+{
+var i = 0;
+var num=arguments.length;
+if(num==0)
+{
+return;
+}
+for(i=0;i < num; i++)
+{
+document.getElementById(arguments[i]).disabled=false;
+}
+}
+</script>
+</head>
+<style>
+body {
+text-align: center;
+}
+.cls1 {
+width: 600px;
+height: 300px;
+border: 2px solid gray;
+padding: 20px;
+margin: 0 auto;
+background: #dde2cc;
+}
+.cls2 {
+height: 150px;
+border: 2px solid gray;
+margin-bottom: 50px;
+background: #dde2cc;
+line-height: 150px;
+vertical-align:bottom
+}
+.btn {
+cursor: pointer;
+vertical-align: middle;
+text-align: center;
+border-width: 2px;
+width: 90px;
+height: 30px;
+font-size: 16px;
+}
+</style>
+<body onload="pageLoad();">
+<%
+IMPORT FILE "SN_write_gch.gch";
+IMPORT FILE "write_sninterface_js.gch";
+%>
+<div class="cls1">
+<div class="cls2" valign="middle">
+<tr>
+<td class="td1_2"><font id="Fnt_UserName" size="5">&?e8_sninterface001;</font></td>
+<td class="td2"><input type="text" style="font-size: 150%"  size ="15" class="inputId11" name="Frm_UserName" id="Frm_UserName" value=<%=sninterface;%> /></td>
+</tr>
+</div>
+<tr>
+<td>
+<input name="Btn_SNReg" type="button" id="Btn_SNReg" class="btn" value="&?btn005;" onclick="SNReg()" />&nbsp;&nbsp;&nbsp;&nbsp;
+</td>
+<td>
+<input name="Btn_Cancel" type="button" id="Btn_Cancel" onclick="pageCancel()"  class="btn" value="&?btn004;"/>&nbsp;
+</td>
+</tr>
+</div>
+<div id="div4"></div>
+</body>
+</html>
+<%
+}
+else
+{
+%>
+<html>
+<body>
+<p>您输入的用户名密码错误，请在URL中重新输入。</p>
+</body>
+</html>
+<%
+}
+}
+else
+{
+header("HTTP/1.1 404 Not Found");
+var request_uri = getenv("REQUEST_URI");
+%>
+<html>
+<head><title>404 Not Found</title></head>
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#2020ff" VLINK="#4040cc">
+<H2>404 Not Found</H2>
+The requested URL '<%=request_uri;%>' was not found on this server.
+<HR>
+<ADDRESS><A HREF="http://iot.10086.cn">Mini web server 1.0 CMIOT corp 2018.</A></ADDRESS>
+</BODY>
+</HTML>
+<%
+}
+%>

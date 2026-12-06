@@ -1,0 +1,100 @@
+<%
+IMPORT FILE "e8_qos_qb_gch.gch";
+IMPORT FILE "net_qos_qostemplate_js.gch";
+%>
+<div id="note" style="text-align:center;width:400px;margin-top:10px;">
+<div style="position:absolute; left:210px; height:30px;">
+<img src="img/info.gif">
+</div>
+<div class="space_0">
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:15px;">&?QosBasic_001;</li>
+</ul>
+<ul>
+<li style="padding-top:8px;text-align:left; margin-left:15px;">&?QosBasic_002;</li>
+</ul>
+</div>
+</div>
+<br>
+<br>
+<br>
+<div>
+<div style="margin-left:50px;height:15px;">
+&?QosBasic_003;
+</div>
+<div style="margin-left:235px;margin-top:-15px;">
+&?QosBasic_004;
+</div>
+</div>
+<table style="height:100px;">
+<tr>
+<td>
+<table id="table_left" style="width:120px; margin-left:50px; border:1px solid #B1B1B1; background-color:#F7F7F7; padding:3px;">
+<tr>
+<td class="QoSmoduSeleTD_left">
+<input id="btn_voip" class="QoSmoduSeleButton_left" name="btn_voip" type="button" value=" VOIP " onclick="ActionLeftButton('VOIP')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_left">
+<input id="btn_iptv" class="QoSmoduSeleButton_left" name="btn_iptv" type="button" value=" IPTV " onclick="ActionLeftButton('IPTV')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_left">
+<input id="btn_tr069" class="QoSmoduSeleButton_left" name="btn_tr069" type="button" value=" TR069 " onclick="ActionLeftButton('TR069')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_left">
+<input id="btn_internet" class="QoSmoduSeleButton_left" name="btn_internet" type="button" value=" INTERNET " onclick="ActionLeftButton('INTERNET')">
+</td>
+</tr>
+</table>
+</td>
+<td>
+<table id="table_middle" style="width:40px; margin-left:10px;">
+<tr>
+<td class="QoSmoduSeleTD_middle">
+>>>
+</td>
+</tr>
+</table>
+</td>
+<td>
+<table id="table_right" style="width:120px;margin-left:10px;">
+<tr style="border:1px solid #B1B1B1;">
+<td class="QoSmoduSeleTD_right">
+<input id="btn_firstPRI" class="QoSmoduSeleButton_blue"  name="btn_firstPRI" type="button" value="  " onclick="ActionRightButton('btn_firstPRI')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_right">
+<input id="btn_secondPRI" class="QoSmoduSeleButton_white" name="btn_secondPRI" type="button" value="  " onclick="ActionRightButton('btn_secondPRI')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_right">
+<input id="btn_thirdPRI" class="QoSmoduSeleButton_blue" name="btn_thirdPRI" type="button" value="  " onclick="ActionRightButton('btn_thirdPRI')">
+</td>
+</tr>
+<tr>
+<td class="QoSmoduSeleTD_right">
+<input id="btn_fourthPRI" class="QoSmoduSeleButton_white" name="btn_fourthPRI" type="button" value="  " onclick="ActionRightButton('btn_fourthPRI')">
+</td>
+</tr>
+</table>
+</td>
+<td>
+<div style="margin-left:10px;width:20px;">
+&?QosBasic_005;
+<br>
+<br>
+↓
+<br>
+<br>
+&?QosBasic_006;
+</div>
+</td>
+</tr>
+</table>

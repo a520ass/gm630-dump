@@ -1,0 +1,218 @@
+<script language="javascript">
+var ajaxObj = new AJAXObj();
+var ajaxObjDiag = new AJAXObj();
+var xmlDoc2;
+var current_status = 0;
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(1, "&?note_012;");
+str[1]   = new Array(4, "&?note_004;");
+str[2]   = new Array(5, "&?note_011;");
+str[3]   = new Array(6, "&?note_013;");
+str[4]   = new Array(118, "&?error_118;");
+str[5]   = new Array(119, "&?error_119;");
+str[6]   = new Array(122, "&?error_122;");
+str[7]   = new Array(110, "&?msg_110;");
+str[8]   = new Array(108, "&?msg_108;");
+str[9]   = new Array(109, "&?msg_109;");
+str[10]   = new Array(199, "&?note_104;");
+str[11]   = new Array(200, "&?note_105;");
+str[12]   = new Array(201, "&?error_165;");
+str[13]   = new Array(202, "&?csp_token_expired;");
+return getMsgFormArray(str, arguments)
+}
+function msgCallback()
+{
+DisableALL();
+setValue("IF_ACTION", "devrestart");
+setValue("flag", "1");
+getObj("fSubmit").submit();
+}
+function msgCallback2()
+{
+DisableALL();
+setValue("IF_ACTION", "devrestore");
+setValue("flag", "2");
+getObj("fSubmit").submit();
+}
+function DevRestartSubmit()
+{
+msg = getmsg(199);
+var att = getmsg(110);
+var confirm = getmsg(108);
+var cancel = getmsg(109);
+var msgJSONData = {
+title:att,
+content:msg,
+confirmLabel:confirm,
+cancelLabel:cancel,
+confirmCallback:'msgCallback()',
+cancelDisplay:'yes',
+focusButtun:'Cancel'
+};
+msgbox(msgJSONData);
+}
+function DevRestoreLocalSubmit()
+{
+msg = getmsg(200);
+var att = getmsg(110);
+var confirm = getmsg(108);
+var cancel = getmsg(109);
+var msgJSONData = {
+title:att,
+content:msg,
+confirmLabel:confirm,
+cancelLabel:cancel,
+confirmCallback:'msgCallback2()',
+cancelDisplay:'yes',
+focusButtun:'Cancel'
+};
+msgbox(msgJSONData);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+if( getValue("flag") == "1" )
+{
+jslDisable("Submit2");
+jslDiDisplay("setting_form");
+jslEnDisplay("restarting");
+AutoReloginNew("restart");
+}
+if( getValue("flag") == "2" )
+{
+jslDisable("Submit2");
+jslDiDisplay("setting_form");
+jslEnDisplay("restarting");
+AutoReloginNew("restore");
+}
+pageGetValue();
+}
+function OnSubmit()
+{
+location.reload(true);
+}
+function jump()
+{
+parent.top.location.href = "/";
+}
+function pageGetValue()
+{
+setHTML("Fnt_CurrentLocalTime", getValue("CurrentLocalTime"));
+}
+function myUploadFile()
+{
+if (document.getElementById("VersionUpload").value != "")
+{
+checkSessionToken(checkPassUploadFile);
+}
+else
+{
+msg = getmsg(201);
+alert(msg);
+}
+}
+function checkPassUploadFile()
+{
+document.getElementById("IF_UPLOADING").value = "1";
+document.getElementById("fUpload").action="../../../getpage.gch?pid=300";
+document.fUpload.submit();
+document.getElementById("myupgrade").style.display="none";
+document.getElementById("upload_status").style.display="table";
+current_status = 1;
+setTimeout("ajaxDiagRequest();", 1500);
+}
+function checkSessionToken(successCall)
+{
+var ajaxObj = new AJAXObj();
+ajaxObj.post("../../../checkSessionToken.gch", checkSessionTokenCallBack);
+function checkSessionTokenCallBack()
+{
+if ( ajaxObj.getReadyState() == xmlHTTPStatus['Loaded']
+&& 200 == ajaxObj.getStatus() )
+{
+var resultText = ajaxObj.getResponseText();
+successCall();
+return;
+if( -1 != resultText.indexOf("SUCC"))
+{
+successCall();
+}
+else
+{
+msg = getmsg(202);
+alert(msg);
+}
+}
+}
+}
+function ajaxDiagRequest()
+{
+var devURL = "get_upload_status.gch";
+ajaxObjDiag.post(devURL, updatePageDiag);
+}
+function updatePageDiag()
+{
+if ( ajaxObjDiag.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObjDiag.getStatus())
+{
+xmlDoc2 = new XMLDocObj(ajaxObjDiag.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+}
+else
+{
+var Percent = xmlDoc2.getXMLNodeValue("Percent");
+var UpgardeStatus = xmlDoc2.getXMLNodeValue("UpgardeStatus");
+if (Percent == "500")
+{
+if (UpgardeStatus == "SUCC")
+{
+document.getElementById("upload_status").style.display="table";
+current_status = 1;
+setTimeout("ajaxDiagRequest();", 1000);
+}
+else if (UpgardeStatus == "UPLOAD_FINISH" || UpgardeStatus == "REBOOTING")
+{
+document.getElementById("upload_status").style.display="none";
+document.getElementById("upgrade_status").style.display="table";
+current_status = 2;
+setTimeout("jump();", 90*1000);
+}
+}
+else
+{
+document.getElementById("upload_status").style.display="none";
+document.getElementById("upgrade_error").style.display="table";
+current_status = 0;
+}
+}
+}
+}
+}
+function div_reset()
+{
+document.getElementById("myupgrade").style.display="none";
+document.getElementById("upload_status").style.display="none";
+document.getElementById("upgrade_status").style.display="none";
+document.getElementById("upgrade_error").style.display="none";
+if (current_status == 0)
+{
+document.getElementById("myupgrade").style.display="table";
+}
+else if (current_status == 1)
+{
+document.getElementById("upload_status").style.display="table";
+}
+else if (current_status == 2)
+{
+document.getElementById("upgrade_status").style.display="table";
+}
+}
+</SCRIPT>

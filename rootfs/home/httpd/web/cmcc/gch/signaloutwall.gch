@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>一键穿墙</title>
+<script type="text/javascript" src="/jquery/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="/js/common.js"></script>
+</head>
+<body>
+<div>
+<img src="/img/warn_icon.png"/>
+<span>开启3秒后网关加强信号的功能</span>
+</div>
+<div id="div4"></div>
+<div class="keyoutwall" style="position: relative;left: 150px;top: -15px;">
+<div class="keyoutwallturnover">
+<!--
+<p><b>一键穿墙</b></p>
+<span class="add-item-status swift-btn">
+<input type="checkbox" name="" id='checkbox' />
+<label class="" for='checkbox'></label>
+</span>
+-->
+<span style="float:left"><b>一键穿墙</b></span>
+<div style="float:left;margin-left:45px;">
+<a href="javascript:void(0)" id="Frm_ServerEnable" class="CLS_A_switch_new middle">
+<span class="switch_off_new left" >OFF</span>
+<span class="switch_on_new right" >ON</span>
+</a>
+</div>
+</div>
+<p style="position: absolute;top: 60px;"><b>频段选择</b></p>
+<select    id="Frm_wifimode" style="position: absolute;top: 60px;left: 100px;width: 200px;width: 7%;height: 25px;border: 1px solid #0003;border-radius: 5px;background-color: white;">
+<option value="IGD.LD1.WLAN1" selected="selected">2.4G</option>
+<%
+if(getenv("wlanportnum") == 8){
+%>
+<option value="IGD.LD1.WLAN5">5G</option>
+<%
+}
+%>
+</select>
+<div class="photo" style="padding-top: 100px; padding-left:30px;">
+<div><img id="pic" src="/img/throwwall1.jpg" alt=""/>
+<p id="second" style="position: relative;top:-340px;left: 390px;color: red;"><p>
+</div>
+</div>
+<div style="padding-left:150px;top:480px;">
+<input id="open" type="button" class="btnStyle" />
+</div>
+</div>
+<style>.wrap {
+position: relative;
+background-color: #fff;
+}
+.mode {
+text-align: center;
+width: 100px;
+position: absolute;
+top: 30px;
+left: 100px;
+height: 40px;
+}
+.mode  input[type="button"] {
+font-size: 15px;
+font-weight: 700;
+padding: 12px 0;
+display: inline-block;
+width: 100%;
+outline: none;
+cursor: pointer;
+text-transform: uppercase;
+}
+.keybutton {
+text-align: center;
+color: #0a5916cc;
+width: 270px;
+position: absolute;
+top: 500px;
+left: 110px;
+}
+.keybutton input[type="button"]{
+font-size: 15px;
+font-weight: 700;
+color: #fff;
+padding: 13px 0;
+background: #1d7e47;
+display: inline-block;
+width: 100%;
+outline: none;
+border: 2px solid #13931e;
+cursor: pointer;
+text-transform: uppercase;
+}
+.swift-btn {
+position: relative;
+display: inline-block;
+width: 55px;
+height: 24px;
+top: -35px;
+left: 100px;
+}
+.swift-btn input[type='checkbox'] {
+position: absolute;
+width: 55px;
+height: 24px;
+opacity: 0;
+z-index: 9;
+outline: none;
+}
+.swift-btn > label{
+position: absolute;
+display: inline-block;
+width: 55px;
+height: 24px;
+border-radius: 24px;
+border: 1px solid #ddd;
+transition: all 0.3s ease;
+-webkit-transition: all 0.3s ease;
+-moz-transition: all 0.3s ease;
+}
+.swift-btn > label:before {
+content: 'OFF';
+position: absolute;
+display: inline-block;
+left: 40px;
+width: 22px;
+height: 22px;
+border-radius: 20px;
+line-height: 24px;
+text-indent: -13px;
+}
+.swift-btn > label:after {
+content: '';
+position: absolute;
+display: inline-block;
+width: 22px;
+height: 22px;
+left: 1px;
+top: 0px;
+border:1px solid  #dfdfdf;
+border-radius: 1px;
+border-radius: 15px;
+background-color: #fff;
+transition: left 0.3s ease;
+-webkit-transition: left 0.3s ease;
+-moz-transition: left 0.3s ease;
+}
+.swift-btn input[type='checkbox']:checked + label{
+border: 1px solid #dfdfdf;
+background-color: #fff;
+}
+.swift-btn input[type='checkbox']:checked + label::before {
+display: inline-block;
+color: #0000;
+text-indent: -30px;
+content:'ON';
+line-height: 20px;
+}
+.swift-btn input[type='checkbox']:checked + label::after {
+left: 30px;
+top: 0px;
+width: 22px;
+height: 22px;
+border:1px solid  #dfdfdf;
+border-radius: 15px;
+box-shadow: none;
+box-sizing: content-box;
+background-color: #00ff00;
+}
+</style>
+<%
+IMPORT FILE "common_gch.gch";
+var FP_OBJNAME      = "OBJ_WLANCONFIG_ID";
+var FP_MULTIDISPLAY = 0;
+var FP_IDENTITY     = "";
+var FP_PARANUM      = 1;
+var FP_ERRORSTR;
+var PARA[1]         =
+{
+"TxPower",
+};
+var FP_INDEX;
+var FP_VIEWID = request("IF_VIEWID");
+var FP_ACTION = request("IF_ACTION");
+create_form_start("fSubmit", "");
+createBasicHidden();
+if (FP_VIEWID IS NULL)
+{
+FP_IDENTITY = "IGD.LD1.WLAN1";
+}
+else
+{
+FP_IDENTITY = FP_VIEWID;
+}
+
+if(FP_ACTION == "apply")
+{
+applyOrNewInst(FP_OBJNAME, FP_ACTION, FP_IDENTITY, PARA, FP_PARANUM, FP_ERRORSTR);
+}
+
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE,FP_OBJNAME,FP_IDENTITY);
+create_hidden_para(FP_HANDLE,PARA,FP_PARANUM);
+destroy_paralist(FP_HANDLE);
+create_hidden_sep("IF_VIEWID",FP_IDENTITY);
+if(FP_ACTION == "apply" && request("TxPower") == "100%"){
+if(getenv("signaloutflag") != "setted"){
+setenv("signaloutflag","setted");
+}
+}
+create_form_end();
+%>
+<script>
+var flagSwitch;
+function pageLoad()
+{
+pageGetValue();
+jslSetValue("Frm_wifimode","IF_VIEWID");
+}
+showSwitchStatus = function(value, parent_id) {
+if (value == "0") {
+$("#" + parent_id + " .switch_off_new").show();
+$("#" + parent_id + " .switch_on_new").hide();
+} else {
+$("#" + parent_id + " .switch_on_new").show();
+$("#" + parent_id + " .switch_off_new").hide();
+}
+}
+judgeSwitch = function() {
+if ($(".switch_off_new").css("display") == "block") {
+flagSwitch = "0";
+} else if ($(".switch_on_new").css("display") == "block") {
+flagSwitch = "1";
+}
+}
+$("#Frm_ServerEnable").bind("click", function() {
+autoAssignedSwitch(this);
+});
+autoAssignedSwitch = function(elm) {
+if ($(elm).find(".switch_off_new").css("display") == "block") {
+$(elm).find(".switch_off_new").hide();
+$(elm).find(".switch_on_new").show();
+} else if ($(elm).find(".switch_on_new").css("display") == "block") {
+$(elm).find(".switch_on_new").hide();
+$(elm).find(".switch_off_new").show();
+}
+}
+function pageGetValue()
+{
+
+var txpower= getValue("TxPower");
+switch(txpower){
+case "200%":
+case "100%":
+showSwitchStatus(1,"Frm_ServerEnable");
+
+break;
+default:
+showSwitchStatus(0,"Frm_ServerEnable");
+
+}
+}
+$("#Frm_wifimode").change(function(){
+DisableALL();
+jslSetValue("IF_VIEWID","Frm_wifimode");
+getObj("fSubmit").submit();
+});
+$("#open").click(function(){
+
+setoutwall();
+});
+function setoutwall()
+{
+judgeSwitch();
+setValue("IF_ACTION","apply");
+jslSetValue("IF_VIEWID","Frm_wifimode");
+if(flagSwitch == 1)
+{
+setValue("TxPower","100%");
+if("<%=getenv("signaloutflag");%>" != "setted"){
+$("#pic").attr("src","/img/keyoutwall3.jpg");
+window.setTimeout(function(){$("#second").text("3");$("#pic").attr("src","/img/keyoutwall2.jpg");},0);
+window.setTimeout(function(){$("#second").text("2");$("#pic").attr("src","/img/keyoutwall1.jpg");} ,1000);
+window.setTimeout(function(){$("#second").text("1");$("#pic").attr("src","/img/keyoutwall0.jpg");} ,2000);
+window.setTimeout(function(){
+$("#second").text("0");
+$("#pic").attr("src","/img/keyoutwall.jpg");
+setValue("IF_ACTION","apply");
+jslSetValue("IF_VIEWID","Frm_wifimode");
+getObj("fSubmit").submit();
+} ,3000);
+}
+else{
+setValue("IF_ACTION","apply");
+jslSetValue("IF_VIEWID","Frm_wifimode");
+getObj("fSubmit").submit();
+}
+}
+else
+{
+setValue("TxPower","60%");
+getObj("fSubmit").submit();
+}
+
+}
+
+</script>
+<!-- Generated by RunJS (Tue Aug 22 10:29:59 CST 2017) 2ms --></body></html>

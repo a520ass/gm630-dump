@@ -1,0 +1,278 @@
+<%
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_USER_REGISTER", "");
+var password = get_para(FP_HANDLE,"UserName");
+destroy_paralist(FP_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName    = get_para(FP_HANDLE,"ModelName");
+var SerialNumber = get_para(FP_HANDLE,"SerialNumber");
+var HardwareVer  = get_para(FP_HANDLE,"HardwareVer");
+var SoftwareVer  = get_para(FP_HANDLE,"SoftwareVer");
+
+var ManuFacturerOui = get_para(FP_HANDLE,"ManuFacturerOui");
+var UpTime       = get_para(FP_HANDLE,"UpTime");
+var usbDevNum  = get_para(FP_HANDLE,"UsbDevNum");
+var DeviceID = "";
+if(getenv("CountryCode") == "305")
+{
+DeviceID = ManuFacturerOui+"-"+SerialNumber;
+}
+else
+{
+DeviceID = SerialNumber;
+}
+var SoftwareVerExtent  = get_para(FP_HANDLE,"SoftwareVerExtent");
+destroy_paralist(FP_HANDLE);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_SgwGateWay_ID", "IGD");
+var Mac    = get_para(FP_HANDLE,"Mac");
+var Mac_len = strlen(Mac);
+var Mac_new="";
+for(var i=0;i<Mac_len;i=i+3)
+{
+Mac_new=Mac_new+substr(Mac,i,i+2);
+if(i!=15)
+{
+Mac_new=Mac_new+"-";
+}
+}
+destroy_paralist(FP_HANDLE);
+var LOSINFO_HANDLE = create_paralist();
+if(getenv("ponmode") == "EPON")
+{
+get_inst(LOSINFO_HANDLE, "OBJ_LOS_INFO_ID", "");
+}
+else if(getenv("ponmode") == "GPON")
+{
+get_inst(LOSINFO_HANDLE, "OBJ_GPON_LOS_INFO_ID", "");
+}
+var LosInfo = get_para(LOSINFO_HANDLE, "LosInfo");
+destroy_paralist(LOSINFO_HANDLE);
+%>
+<div id="status-sysinfo-outline" width="660px" height="350px">
+<div class="pon_1" id="" >
+<table class="table_pon">
+<tr>
+<td width="25%" align="center">
+<%
+if(LosInfo == 0)
+{
+%>
+<p style="padding-top: 0;">
+<div><img src="/img/lan_blue.png"/></div>
+<div style="padding:8px;"><img src="/img/lan_blue_sub.png"/></div>
+<div style="text-align: center;"><font color="#CDCDCD">光口</font></div>
+</p>
+<%
+}
+else
+{
+%>
+<p style="padding-top: 0;">
+<div><img src="/img/lan_grey.png"/></div>
+<div style="padding:8px;"><img src="/img/lan_grey_sub.png"/></div>
+<div style="text-align: center;"><font color="#CDCDCD">光口</font></div>
+</p>
+<%
+}
+%>
+</td>
+<%
+var FP_OBJNAME = "OBJ_PON_ETH_ID";
+var FP_INSTNUM = 1;
+var PortNum = 0;
+var FP_IDENTITY = 0;
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+for (var i=0; i<FP_INSTNUM; i++)
+{
+PortNum = i+1;
+var FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+var Frm_Status  = get_para(FP_HANDLE, "Status");
+%>
+<td width="10%" align="center">
+<%
+if(Frm_Status == "0")
+{
+%>
+<p style="padding-top: 0;">
+<div><img id ="wan1" src="/img/lan_green.png"/></div>
+<div style="padding:8px;"><img id ="wan_sub1" src="/img/lan_green_sub.png"/></div>
+<div style="text-align: center;"><font color="#E2E2E2">网口<%=PortNum;%></font></div>
+</p>
+<%
+}
+else
+{
+%>
+<p style="padding-top: 0;">
+<div><img id ="wan4" src="/img/lan_red.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">网口<%=PortNum;%></font></div>
+</p>
+<%
+}
+destroy_paralist(FP_HANDLE);
+}
+%>
+</td>
+<td width="5%"></td>
+<%
+var FP_IDENTITY, FP_HANDLE,FP_INSTNUM;
+var DevName,DevID,ClassInfoStr;
+FP_INSTNUM = query_list("OBJ_USBSTORAGE_ID", "IGD");
+if(FP_INSTNUM == 0 || FP_INSTNUM == "0")
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_grey.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB1</font></div>
+</p>
+</td>
+<%
+if (getenv("wlanportnum") == 8)
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_grey.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB2</font></div>
+</p>
+</td>
+<%
+}
+}
+else
+{
+var port_1=0;
+var port_2=0;
+for (var i=0; i<FP_INSTNUM; i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, "OBJ_USBSTORAGE_ID",FP_IDENTITY);
+var PanelPort = get_para(FP_HANDLE,"IPanelPortNum");
+destroy_paralist(FP_HANDLE);
+if( PanelPort == 1)
+{
+port_1=1;
+}
+else if(PanelPort == 2)
+{
+port_2=1;
+}
+}
+if(port_1==1)
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_port.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB1</font></div>
+</p>
+</td>
+<%
+}
+else
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_grey.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB1</font></div>
+</p>
+</td>
+<%
+}
+if (getenv("wlanportnum") == 8)
+{
+if(port_2==1)
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_port.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB2</font></div>
+</p>
+</td>
+<%
+}
+else
+{
+%>
+<td width="12%" align="center">
+<p style="padding-top: 0;">
+<div><img src="/img/usb_grey.png"/></div>
+<div><br></div>
+<div style="text-align: center;"><font color="#E2E2E2">USB2</font></div>
+</p>
+</td>
+<%
+}
+}
+}
+%>
+<td width="11%"></td>
+</tr>
+</table>
+</div>
+<div class="clear"></div>
+<div class="" id="" width="640px" height="155px" style="padding:40px;">
+<table class="table_dev" id="dev_Info"  bgcolor="">
+<caption style="text-indent:9px;"><b>本地信息</b></caption>
+<tr>
+<td class="td_title">硬件型号</td>
+<td class="td_content" id="Frm_ModelName" name="Frm_ModelName"><%=encodeHTML(ModelName);%></td>
+<td class="td_title">固件版本</td>
+<td class="td_content" id="SoftwareVer" name="SoftwareVer"><%=encodeHTML(SoftwareVer);%></td>
+</tr>
+<tr>
+<td class="td_title">运行时间</td>
+<td class="td_content" id="Frm_Runtime" name="Frm_Runtime"><%=encodeHTML(UpTime/3600);%>小时</td>
+<td class="td_title">物理地址</td>
+<td class="td_content" id="Frm_IP" name="Frm_IP"><%=encodeHTML(Mac_new);%></td>
+</tr>
+<tr>
+<td class="td_title">设备标识号</td>
+<td class="td_content" id="Frm_Mac" name="Frm_Mac"><%=encodeHTML(DeviceID);%></td>
+<td class="td_title"></td>
+<td class="td_content"></td>
+</tr>
+</table>
+<%
+if(getenv("CountryCode") == "312")
+{
+%>
+<table class="table_dev" id="dev_Info"  bgcolor="">
+<caption style="text-indent:9px;"><b>远程管理</b></caption>
+<tr>
+<td class="td_title">Password</td>
+<%
+if (password > 0)
+{
+%>
+<td class="td_content" id="Frm_ModelName" name="Frm_ModelName"><%=encodeHTML(password);%></td>
+<%
+}
+else
+{
+%>
+<td class="td_content" id="Frm_ModelName" name="Frm_ModelName">无(未注册)</td>
+<%
+}
+}
+%>
+<td class="td_title"></td>
+<td class="td_content"></td>
+</tr>
+</table>
+</div>
+</div>

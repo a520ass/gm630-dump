@@ -1,0 +1,23 @@
+# /etc/profile: system-wide .profile file for the Bourne shell (sh(1))
+# and Bourne compatible shells (bash(1), ksh(1), ash(1), ...).
+
+PATH="/sbin:/usr/sbin:/usr/bin:/bin"
+HOSTNAME=`/bin/hostname`
+TZ=CST-8
+export TERM=vt100
+export TZ
+
+export  PS1="\u@\h:\w\\ # "
+export  PS2='> '
+
+export PATH
+export HOSTNAME
+
+umask 000
+
+#
+# j2re support
+#
+PATH=$PATH:/usr/local/osgi/local/j2re/bin
+export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/local/osgi/local/j2re/lib:/usr/local/osgi/local/j2re/lib/aarch32:/usr/local/osgi/local/j2re/lib/aarch32/jli:/usr/local/osgi/local/j2re/lib/aarch32/client
+ln -s /usr/local/osgi/local/j2re/lib/aarch32/jli/libjli.so /lib/libjli.so

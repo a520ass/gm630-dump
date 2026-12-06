@@ -1,0 +1,75 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_IDENTITY    = "";
+var FP_INSTNUM     = 0;
+var FP_HANDLE      = "";
+var RegStatus = "";
+var RegStatusAll = "0";
+FP_INSTNUM   = query_list( "OBJ_VOIPVPLINE_ID", "IGD");
+for(var i = 0; i < FP_INSTNUM; i++)
+{
+FP_IDENTITY  = query_identity(i);
+FP_HANDLE    = create_paralist();
+get_inst(FP_HANDLE, "OBJ_VOIPVPLINE_ID", FP_IDENTITY);
+RegStatus    = get_para(FP_HANDLE,"IsOnline");
+if(1 == RegStatus)
+{
+RegStatusAll = "1";
+}
+destroy_paralist(FP_HANDLE);
+}
+%>
+<div class="space_0">
+<table  class="infor" id="TABLE_DEV" width="410" border="0" cellpadding="0" cellspacing="1" bgcolor="#979797">
+<tr class="white_1">
+<td class="tdleft">&?alarm_001;</td>
+<td id="Frm_ModelName" name="Frm_ModelName" class="tdright"></td>
+</tr>
+<tr class="blue_1">
+<td class="tdleft">&?alarm_002;</td>
+<td id="Frm_SerialNumber" name="Frm_SerialNumber" class="tdright"></td>
+</tr>
+<tr class="white_1">
+<td class="tdleft">&?alarm_003;</td>
+<td id="Frm_HardwareVer" name="Frm_HardwareVer" class="tdright"></td>
+</tr>
+<%
+if(RegStatusAll == "0")
+{
+%>
+<tr class="blue_1">
+<td class="tdleft">&?alarm_004;</td>
+<td id="Frm_SoftwareVer" name="Frm_SoftwareVer" class="tdright">&?alarm_005;</td>
+</tr>
+<%
+}
+else
+{
+%>
+<tr class="blue_1">
+<td class="tdleft">&?alarm_004;</td>
+<td id="Frm_SoftwareVer" name="Frm_SoftwareVer" class="tdright"></td>
+</tr>
+<%
+}
+%>
+<tr class="white_1">
+<td class="tdleft">&?alarm_006;</td>
+<td id="Frm_BootVer" name="Frm_BootVer"  class="tdright"></td>
+</tr>
+</table>
+</div>
+<form id="fSubmit" method="post" action="">
+<input type="hidden" id="IF_ERRORSTR" name="IF_ERRORSTR" value="">
+</form>
+<script language="javascript">
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+}
+function pageReFresh()
+{
+jslDisable("Btn_ReFresh");
+getObj("fSubmit").submit();
+}
+</script>

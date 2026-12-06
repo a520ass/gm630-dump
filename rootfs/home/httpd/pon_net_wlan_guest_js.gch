@@ -1,0 +1,152 @@
+<%
+var GuestNum;
+var GUEST_HANDLE;
+var GUEST_IDENTITY;
+var GUEST_INDEX;
+var GUEST_ENABLE;
+var GUEST_24G_index = 0;
+var GUEST_5G_index = 0;
+var FP_OBJNAME      = "OBJ_WIFIGUEST_ID";
+GuestNum = query_list(FP_OBJNAME, "IGD");
+for(var i=0;i<GuestNum;i++)
+{
+GUEST_HANDLE = create_paralist();
+GUEST_IDENTITY = query_identity(i);
+get_inst(GUEST_HANDLE, FP_OBJNAME, GUEST_IDENTITY);
+GUEST_INDEX = get_para(GUEST_HANDLE, "Index");
+GUEST_ENABLE = get_para(GUEST_HANDLE, "Enable");
+if( 1 == GUEST_ENABLE){
+if(GUEST_INDEX >=1 && GUEST_INDEX <=4){
+GUEST_24G_index = GUEST_INDEX;
+}
+else if(GUEST_INDEX >=5 && GUEST_INDEX <=8){
+GUEST_5G_index = GUEST_INDEX;
+}
+}
+destroy_paralist(GUEST_HANDLE);
+}
+%>
+<script language="javascript">
+var gp_ssidPre = "";
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(114, "&?error_114;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr  = getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+pageGetValue();
+}
+function pageGetValue()
+{
+if( getValue("Enable") == 1)
+{
+setChecked("Frm_RadioStatus", true);
+}
+else
+{
+setChecked("Frm_RadioStatus", false);
+}
+jslSetValue("Frm_SSID","InstName");
+
+jslSetValue("Frm_pass","KeyPassphrase");
+jslSetValue("Frm_duration","Duration");
+if( getValue("SSIDIsolationEnable") == 1)
+{
+setChecked("Frm_Isolate", true);
+}
+else
+{
+setChecked("Frm_Isolate", false);
+}
+gp_ssidPre = getValue("ESSIDPrefix");
+getObj("ssid_header").innerHTML = gp_ssidPre;
+var tmplen    = getValue("ESSIDPrefix").length;
+var tmpvalue  = getValue("ESSID");
+if(tmplen != 0)
+{
+getObj("Frm_guestName").maxLength = 32 - tmplen;
+setValue("Frm_guestName", tmpvalue.substring(tmplen, 32));
+}
+else
+{
+getObj("Frm_guestName").maxLength = 32;
+jslSetValue("Frm_guestName","ESSID");
+}
+if(<%=GUEST_24G_index;%> != 0)
+{
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN1");
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN3");
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN4");
+addSelectOption("Frm_SSID","IGD.LD1.WLAN" + <%=GUEST_24G_index;%>, "SSID" + <%=GUEST_24G_index;%> );
+}
+if(<%=GUEST_5G_index;%> != 0)
+{
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN5");
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN6");
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN7");
+deleteSelectOption("Frm_SSID","IGD.LD1.WLAN8");
+addSelectOption("Frm_SSID","IGD.LD1.WLAN" + <%=GUEST_5G_index;%>, "SSID" + <%=GUEST_5G_index;%> );
+}
+jslSetValue("Frm_SSID","InstName");
+}
+function pageCheckValue()
+{
+return true;
+}
+function pageSetValue()
+{
+if( getChecked("Frm_RadioStatus") == true)
+{
+setValue("Enable", 1);
+}
+else
+{
+setValue("Enable", 0);
+}
+jslSetValue("InstName","Frm_SSID");
+
+setValue("ESSID", gp_ssidPre+getValue("Frm_guestName"));
+jslSetValue("KeyPassphrase","Frm_pass");
+jslSetValue("Duration","Frm_duration");
+if( getChecked("Frm_Isolate") == true)
+{
+setValue("SSIDIsolationEnable", 1);
+}
+else
+{
+setValue("SSIDIsolationEnable", 0);
+}
+}
+function SSIDSelect()
+{
+DisableALL();
+setValue("InstName", getValue("Frm_SSID"));
+
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</SCRIPT>
+</SCRIPT>

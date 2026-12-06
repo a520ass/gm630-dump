@@ -1,0 +1,34 @@
+<%
+IMPORT FILE "common_gch.gch";
+function qq_stats(FP_ACTION)
+{
+var FP_OBJNAME      = "OBJ_QOSQQSTATS_ID";
+var FP_PARANUM      = 4;
+var FP_IDENTITY     = "";
+var FP_MULTIDISPLAY = 1;
+var FP_ERRORSTR     = "SUCC";
+var FP_HANDLE;
+var PARA[4]     =
+{
+"DroppedPackets",
+"OutputPackets",
+"DroppedBytes",
+"OutputBytes"
+};
+create_hidden_newpara(PARA, FP_PARANUM);
+if("reset" == FP_ACTION)
+{
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+set_para(FP_HANDLE, PARA[i], "1");
+}
+set_para(FP_HANDLE, "Reset", "1");
+set_para(FP_HANDLE, "Interface", "WAN");
+FP_IDENTITY = set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+undoDBSave();
+}
+FP_ERRORSTR = getDisplayInstError(FP_ERRORSTR);
+displayInst(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM, FP_ERRORSTR);
+}
+%>

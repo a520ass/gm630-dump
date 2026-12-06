@@ -1,0 +1,51 @@
+﻿
+<div ">
+<p style="margin:0 auto; width:200px;" >当前配置地区 </p>
+<p style="margin:0 auto; width:150px; color:red;" id ="regioncode" > </p>
+</div>
+<script>
+var Country = new Array();
+Country[0]  = new Array(300,"江苏");
+Country[1]  = new Array(301,"新疆");
+Country[2]  = new Array(302,"海南");
+Country[3]  = new Array(303,"天津");
+Country[4]  = new Array(304,"安徽");
+Country[5]  = new Array(305,"上海");
+Country[6]  = new Array(306,"重庆");
+Country[7]  = new Array(307,"北京");
+Country[8]  = new Array(308,"四川");
+Country[9]  = new Array(309,"山东");
+Country[10]  = new Array(310,"广东");
+Country[11]  = new Array(311,"湖北");
+Country[12]  = new Array(312,"福建");
+Country[13]  = new Array(313,"苏州");
+Country[14]  = new Array(314,"浙江");
+Country[15]  = new Array(315,"陕西");
+Country[16]  = new Array(316,"湖南");
+Country[17]  = new Array(317,"云南");
+Country[18]  = new Array(318,"西藏");
+Country[19]  = new Array(319,"黑龙江");
+Country[20]  = new Array(320,"贵州");
+Country[21]  = new Array(321,"山西");
+Country[22]  = new Array(322,"河北");
+Country[23]  = new Array(323,"宁夏");
+Country[24]  = new Array(324,"广西");
+Country[25]  = new Array(325,"江西");
+Country[26]  = new Array(326,"甘肃");
+Country[27]  = new Array(327,"青海");
+Country[28]  = new Array(329,"辽宁");
+Country[29]  = new Array(330,"吉林");
+Country[30]  = new Array(331,"内蒙");
+Country[31]  = new Array(332,"河南");
+Country[32]  = new Array(0,"空");
+var CountryCode = <%=getenv("CountryCode");%>;
+var oPNode = document.getElementById('regioncode');
+for(var i=0;i<Country.length;i++)
+{
+if(CountryCode == Country[i][0])
+{
+oPNode.innerHTML += Country[i][1];
+break;
+}
+}
+</script>

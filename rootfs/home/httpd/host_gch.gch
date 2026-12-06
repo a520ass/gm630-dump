@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "dhcp_host_gch.gch";
+IMPORT FILE "dhcp_hostinfo_gch.gch";
+IMPORT FILE "dhcp_basic_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+var FP_INDEX  = request("IF_INDEX");
+create_form_start("fSubmit", "");
+createHigherHidden(FP_INDEX);
+var FP_ERRORSTR = "SUCC";
+FP_ERRORSTR = host_func(FP_ACTION,FP_INDEX , FP_ERRORSTR);
+FP_ERRORSTR = hostinfo_func(FP_ACTION,FP_INDEX, FP_ERRORSTR);
+FP_ERRORSTR = basic_func(FP_ACTION,FP_INDEX,FP_ERRORSTR);
+
+create_form_end();
+%>

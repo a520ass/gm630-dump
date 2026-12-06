@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<%
+set_language("langcn.conf");
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE,"OBJ_UPGRADE_PUSH_ID","");
+var UpgradePushEn = get_para(FP_HANDLE,"UpgradePushEn");
+var UpgradeMode = get_para(FP_HANDLE,"UpgradeMode");
+destroy_paralist(FP_HANDLE);
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+var ModelName = get_para(FP_HANDLE,"ModelName");
+destroy_paralist(FP_HANDLE);
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<title><%=getenv("WEBTitle");%></title>
+<LINK REL="stylesheet" HREF="css/login.css" TYPE="text/css" />
+<LINK REL="stylesheet" HREF="css/stylech.css" TYPE="text/css" />
+<link rel="stylesheet" href="css/user_login.css" />
+<script language = "javascript">
+<%
+IMPORT FILE "js/common.js";
+%>
+</script>
+</head>
+<body onload="onFocus();">
+<div id="container">
+<div id="myLayer" onmousedown="setinner('hidden')" style="position:absolute; width:185px; height:91px; z-index:9; left: 50%; margin-left: 155px; top: 35%; background: url(img/pop_up.gif) no-repeat; border: 1px none #000000; visibility: hidden;">
+<div id="Layer1" style="position:absolute; width:180px; height:45px; z-index:10; left: 2px; top: 28px;">
+<table width="183" border="0">
+<tr>
+<td width="183">&nbsp;&nbsp;<font id="errmsg" class="notecontent" ></font><span id="time" style="color:red;display:none;"></span></td>
+</tr>
+</table>
+</div>
+<div id="Layer3" style="position:absolute; width:140px; height:10px; z-index:11; left: 34px; top: 9px; font-size: 8pt;">
+<font  class="note" id="errnote">&nbsp;错误信息</font>
+</div>
+</div>
+<!--head部分开始-->
+<div id="head" style="display:none">
+<div class="type"><font id="">F460</font></div>
+<div id="banner" style="background-image:url(img/bg.png); background-repeat:no-repeat"></div>
+</div>
+<!--head部分结束-->
+<!--content部分开始-->
+<div id="MAIN_DIV_top">
+</div>
+<%
+var welcomeMsg = "天翼";;
+if(ModelName == "F450G" || ModelName == "F650G")
+{
+welcomeMsg = "悦me";
+%>
+<div class="CLS_pageContent CLS_pageContentMe">
+<%
+}
+else
+{
+%>
+<div class="CLS_pageContent CLS_pageContentTY">
+<%
+}
+%>
+<form name="fLogin" id="fLogin" method="post"  onsubmit="return false;" class="CLS_formTable" action="">
+<input type="hidden" name="_lang" id="_lang" value="" disabled>
+<input type="hidden" name="frashnum" id="frashnum" value="">
+<input type="hidden" name="action" id="action" value="login">
+<input type="hidden" name="Frm_Logintoken" id="Frm_Logintoken" value="">
+<p class="CLS_formTableHeader" data-text="loginWelcomes">欢迎使用<%=welcomeMsg;%>智能网关</p>
+<!--内容开始-->
+<table class="CLS_TB_operable" style="min-height: 100px">
+<tr>
+<td colspan="3">
+<font id="NoteMsg" class="font_large font_bold"><%=welcomeMsg;%>智能网关提示您，当前有新版本，是否升级？</font>
+</td>
+</tr>
+<tr style="height:20px">
+</tr>
+<tr id>
+<td><input type="button" class="blueBtn submitBtn" id="btnUpgrade" onclick="pageSubmit(1)" value="升级"/></td>
+<td><input type="button" class="blueBtn submitBtn" id="btnNoteLater" onclick="pageSubmit(2)" value="暂不升级"/></td>
+<td><input type="button" class="blueBtn submitBtn" id="btnNoUpgrade" onclick="pageSubmit(0)" value="不升级"/></td>
+</tr>
+</table>
+<!--内容结束-->
+</form>
+</div>
+<img src="img/bg.png" class="LOGIN_IMG_contentBg"/>
+<div id="MAIN_DIV_footer" class="center">
+<div class="center middle" id="MAIN_DIV_copyRightInfo">
+<span class="font_chara left">Copyright&copy;2012 2DNN.com - All rights reserved</span>
+<img src="img/ct_logo.png" class="left" />
+<div class="clear"></div>
+</div>
+</div>
+</body>
+</html>
+<script language = javascript>
+var ajaxObj    = new AJAXObj();
+var UpgradePushEn = "<%=UpgradePushEn;%>";
+var UpgradeMode = "<%=UpgradeMode;%>";
+var submitFlag = 0;
+window.onbeforeunload =  beforUnload;
+function onFocus()
+{
+if(UpgradePushEn == 0)
+{
+getObj("NoteMsg").innerHTML = "<%=welcomeMsg;%>智能网关提示您，当前版本无需升级，请关闭页面！";
+disableButton();
+}
+}
+function beforUnload()
+{
+if(submitFlag == 0)
+{
+disableButton();
+ajaxObj.addPostItem("UpgradeMode", 0);
+ajaxObj.addPostItem("IF_ACTION","apply")
+ajaxObj.post("ajax_upgrade_info.gch",doNothing);
+}
+}
+function doNothing()
+{
+}
+function pageUpdate()
+{
+if ( ajaxObj.getReadyState() == xmlHTTPStatus['Loaded'] )
+{
+if (200 == ajaxObj.getStatus())
+{
+var xmlDoc2 = new XMLDocObj(ajaxObj.getResponseText());
+if (xmlDoc2.xmlDoc == null)
+{
+ShowErrorForCom(null, null, "&?error_167;");
+}
+else
+{
+progressDate(xmlDoc2);
+}
+}
+else
+{
+
+}
+}
+}
+function progressDate(xmlDoc)
+{
+if (xmlDoc.getXMLNodeValue("IF_ERRORSTR") != "SUCC")
+{
+if(submitFlag)
+{
+getObj("NoteMsg").innerHTML = "已经有其他用户选择过升级方式，请关闭页面！";
+}
+}
+else
+{
+UpgradePushEn = xmlDoc.getXMLNodeValue("UpgradePushEn");
+UpgradeMode = xmlDoc.getXMLNodeValue("UpgradeMode");
+if(UpgradeMode == "1")
+{
+getObj("NoteMsg").innerHTML = "<%=welcomeMsg;%>智能网关升级后会自动重启，请稍候使用业务。";
+}
+else
+{
+getObj("NoteMsg").innerHTML = "谢谢使用，请关闭页面！";
+}
+}
+}
+function pageSubmit(value)
+{
+disableButton();
+ajaxObj.addPostItem("UpgradeMode", value);
+ajaxObj.addPostItem("IF_ACTION","apply")
+ajaxObj.post("ajax_upgrade_info.gch", pageUpdate);
+submitFlag = 1;
+}
+function disableButton()
+{
+jslDisable("btnUpgrade","btnNoteLater","btnNoUpgrade");
+getObj("btnUpgrade").className = "grayBtn submitBtn";
+getObj("btnNoteLater").className = "grayBtn submitBtn";
+getObj("btnNoUpgrade").className = "grayBtn submitBtn";
+}
+</script>

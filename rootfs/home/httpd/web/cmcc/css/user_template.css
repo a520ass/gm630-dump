@@ -1,0 +1,215 @@
+@charset "utf-8";
+/* CSS Document */
+
+* {
+	margin: auto;
+	padding: 0px;
+	font-size: 14px;
+	font-family: "微软雅黑";
+}
+a img{ 
+	border:none;
+}
+a{
+	text-decoration:none;
+}
+.PicMiddle {
+	vertical-align:middle;
+}
+.ClearFloat {
+	clear:both;
+}
+.Hide {
+	display:none;
+}
+#Top .Toolbar1 {
+	height: 60px;
+	border:1px solid #E3E3E3;
+}
+#Top .Toolbar1 .CentreBox {
+	width: 1210px;
+	height: 60px;
+}
+#Top .Toolbar1 .CentreBox .Logo {
+	float: left;
+	height: 60px;
+	width: 146px;
+	margin-left: 160px;
+	margin-top: 5px;
+}
+
+#Top .Toolbar1 .CentreBox .Menu {
+	height: 50px;
+	width: 400px;
+	float: left;
+}
+#Top .Toolbar1 .CentreBox .Menu .List1 {
+	float: left;
+	text-align: center;
+	list-style-type: none;
+	height: 50px;
+	position: relative;
+	left: 110px;
+}
+#Top .Toolbar1 .CentreBox .Menu .List1 li {
+	width: 73px;
+	float: left;
+	height: 59px;
+	line-height: 59px;
+}
+
+#Top .Toolbar1 .CentreBox .Menu .List1 li  a{
+	color: #000000 ;
+	text-decoration:none;
+}
+#Top .Toolbar1 .CentreBox .Menu .List1 .Select {
+	background-image: url(../img/background_3.png);
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+#Top .Toolbar1 .CentreBox .Menu .List1 a {
+	font-size: 15px;
+}
+
+
+#Top .Toolbar1 .CentreBox .Menu .List2 {
+	float: left;
+	position: relative;
+	right: 20px;
+	list-style-type: none;
+	height: 50px;
+	text-align: center;
+}
+#Top .Toolbar1 .CentreBox .Menu .List2 li {
+	float: left;
+	width: 63px;
+	line-height: 50px;
+}
+#Top .Toolbar1 .CentreBox .Menu .List2 a {
+	color: #FFFFFF;
+}
+
+
+#Top .Toolbar1 .CentreBox .Menu .List3 {
+	float: left;
+	text-align: center;
+	list-style-type: none;
+	height: 50px;
+	position: relative;
+	left: 20px;
+}
+#Top .Toolbar1 .CentreBox .Menu .List3 li {
+	width: 73px;
+	float: left;
+	height: 50px;
+	line-height: 50px;
+}
+#Top .Toolbar1 .CentreBox .Menu .List3 .Select {
+	background-image: url(../img/background_3.png);
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+#Top .Toolbar1 .CentreBox .Menu .List3 a {
+	color: #FFFFFF;
+	font-size: 15px;
+}
+
+
+
+
+#Top .Toolbar1 .CentreBox .UserInfo {
+	height: 50px;
+	width: 70px;
+	float: left;
+}
+#Top .Toolbar1 .CentreBox .UserInfo .NickName {
+	background-image: url(../img/Arrow_2.png);
+	background-repeat: no-repeat;
+	text-align: right;
+	padding-right: 25px;
+	background-position: 160px 8px;
+	position: relative;
+	top: 17px;
+	overflow: hidden;
+}
+#Top .Toolbar1 .CentreBox .UserInfo .NickName a {
+}
+#Top .Toolbar1 .CentreBox .Setting {
+	float: left;
+	height: 16px;
+	width: 16px;
+	position: relative;
+	top: 17px;
+	background-image: url(../img/Setting.png);
+	background-repeat: no-repeat;
+	margin-right: 10px;
+	margin-left: 10px;
+}
+#Top .Toolbar1 .CentreBox .Setting a {
+	height: 16px;
+	width: 16px;
+	display: block;
+}
+
+
+#Top .Toolbar1 .CentreBox .Message {
+	height: 16px;
+	width: 16px;
+	float: left;
+	position: relative;
+	top: 17px;
+	background-image: url(../img/Message.png);
+	background-repeat: no-repeat;
+	margin-left: 10px;
+}
+#Top .Toolbar1 .CentreBox .Message a {
+	height: 16px;
+	width: 16px;
+	display: block;
+}
+#Top .Toolbar2 {
+	background-image: url(../img/background_4.png);
+	background-repeat: repeat-x;
+	height: 39px;
+	clear: both;
+}
+#Top .Toolbar2 .CentreBox {
+	height: 39px;
+	width: 1210px;
+}
+#Top .Toolbar2 .CentreBox .Menu {
+	position: relative;
+	overflow: hidden;
+	height: 39px;
+	width: 910px;
+	left: 120px;
+	float: left;
+}
+#Top .Toolbar2 .CentreBox .Menu ul {
+	list-style-type: none;
+	height: 39px;
+	position: absolute;
+}
+#Top .Toolbar2 .CentreBox .Menu ul li {
+	float: left;
+	height: 39px;
+	width: 85px;
+	text-align: center;
+	line-height: 39px;
+}
+#Top .Toolbar2 .CentreBox .Menu ul li a {
+	
+	font-size: 12px;
+	text-decoration: none; 
+}
+#Top .Toolbar2 .CentreBox .Menu ul .Select{
+	border-bottom:2px solid #00FF00;
+}
+
+#Top .Toolbar2 .CentreBox .Menu ul .Select a{
+	text-decoration: none;
+	color:#00FF00;
+}
+

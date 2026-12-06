@@ -1,0 +1,43 @@
+<%
+IMPORT FILE "e8_qos_qb_gch.gch";
+IMPORT FILE "e8_net_qos_basic_js.gch";
+%>
+<div class="space_paddingL1">
+<table width="450px" border="0" class="table" id="TABLE_basic">
+<tr>
+<td class="td1">&?qos_b002;</td>
+<td class="td2"><input type="checkbox"  id="Frm_Enable" name="Frm_Enable" value="" /></td>
+</tr>
+<tr>
+<td class="td1"><font id="Fnt_QQRate">&?qos_b010;</font></td>
+<td class="td2"><input type="text" class="inputId2" id="Frm_QQRate" name="Frm_QQRate" size="15" value=""/>&?qos_b017;</td>
+</tr>
+<tr>
+<td class="td1">&?qos_b008;</td>
+<td class="td2" >
+<select size="1" class="list_6" id="Frm_QQAlgorithmName" name="Frm_QQAlgorithmName" onchange="Change_QQAlgorithmName()">
+<option value="SP">SP</option>
+<option value="DWRR">DWRR</option>
+</select>
+</td>
+</tr>
+<tr id="Wrrtr">
+<td class="td1"><font id="Fnt_QQBorrowEnable">&?qos_b011;</font></td>
+<td class="td2"><input type="checkbox" id="Frm_QQBorrowEnable" name="Frm_QQBorrowEnable" value=""/></td>
+</tr>
+<tr>
+<td class="td1">&?qos_b016;</td>
+<td class="td2"><input type="checkbox" id="Frm_DSCPRemarkEnable" name="Frm_DSCPRemarkEnable"/></td>
+</tr>
+<tr>
+<td class="td1">&?qos_b012;</td>
+<td class="td2" >
+<select size="1" class="list_6" id="Frm_VlanprioRemarkMode" name="Frm_VlanprioRemarkMode">
+<option value="0">&?qos_b013;</option>
+<option value="1">&?qos_b014;</option>
+<option value="2">&?qos_b015;</option>
+</select>
+</td>
+</tr>
+</table>
+</div>

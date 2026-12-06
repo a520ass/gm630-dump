@@ -1,0 +1,309 @@
+<script language="javascript">
+var DIGITMAP_PARA = new Array(
+"Enable",
+"Name",
+"DigitMap",
+"DigitMapEnable",
+"ExactDigitMap",
+"ExactDigitMapEnable",
+"BlackDigitMap",
+"BlackDigitMapEnable",
+"DigitMapLongMatch",
+"FastMatchEnable"
+);
+var VPCALLFEATURE_PARA = new Array(
+"PBXPrefixEnable",
+"PBXPrefix"
+);
+var linenum =0;
+var CountryCode = "<%=getenv("CountryCode");%>";
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(115, "&?error_115;");
+str[4]   = new Array(116, "&?error_116;");
+str[5]   = new Array(117, "&?error_117;");
+str[6]   = new Array(118, "&?error_118;");
+str[7]   = new Array(122, "&?error_122;");
+return getMsgFormArray(str, arguments)
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(350,300);
+if(CountryCode == "208")
+{
+jslDisable("Frm_DigitMap");
+}
+pageGetValue();
+}
+function pageGetValue()
+{
+if (getValue("DigitMapEnable") == 1)
+{
+setChecked("Frm_DigitMapEnable",true);
+jslEnable("Frm_ExactDigitMap");
+}
+else
+{
+setChecked("Frm_DigitMapEnable",false);
+jslDisable("Frm_DigitMap");
+}
+jslSetValue("Frm_DigitMap","DigitMap");
+if (getValue("ExactDigitMapEnable") == 1)
+{
+setChecked("Frm_ExactDigitMapEnable",true);
+jslEnable("Frm_ExactDigitMap");
+}
+else
+{
+setChecked("Frm_ExactDigitMapEnable",false);
+jslDisable("Frm_ExactDigitMap");
+}
+jslSetValue("Frm_ExactDigitMap","ExactDigitMap");
+if (getValue("BlackDigitMapEnable") == 1)
+{
+setChecked("Frm_BlackDigitMapEnable",true);
+jslEnable("Frm_BlackDigitMap");
+}
+else
+{
+setChecked("Frm_BlackDigitMapEnable",false);
+jslDisable("Frm_BlackDigitMap");
+}
+jslSetValue("Frm_BlackDigitMap","BlackDigitMap");
+if (getValue("FastMatchEnable") == 1)
+{
+setChecked("Frm_FastMatchEnable",true);
+}
+else
+{
+setChecked("Frm_FastMatchEnable",false);
+}
+jslSetValue("Frm_DigitMapLongMatch", "DigitMapLongMatch");
+linenum = getValue("LINE_INSTNUM");
+for( var i = 0; i < linenum; i++)
+{
+if (getValue("PBXPrefixEnable"+i) == 1)
+{
+setChecked("Frm_PBXPrefixEnable"+i,true);
+jslEnable("Frm_PBXPrefix"+i);
+}
+else
+{
+setChecked("Frm_PBXPrefixEnable"+i,false);
+jslDisable("Frm_PBXPrefix"+i);
+}
+jslSetValue("Frm_PBXPrefix"+i, "PBXPrefix"+i);
+}
+}
+function pageSetValue()
+{
+HiddenParaInit(DIGITMAP_PARA);
+if (getChecked("Frm_DigitMapEnable") == true)
+{
+setValue("DigitMapEnable",1);
+jslSetValue("DigitMap","Frm_DigitMap");
+}
+else
+{
+setValue("DigitMapEnable",0);
+}
+if (getChecked("Frm_ExactDigitMapEnable") == true)
+{
+setValue("ExactDigitMapEnable",1);
+jslSetValue("ExactDigitMap","Frm_ExactDigitMap");
+}
+else
+{
+setValue("ExactDigitMapEnable",0);
+}
+if (getChecked("Frm_BlackDigitMapEnable") == true)
+{
+setValue("BlackDigitMapEnable",1);
+jslSetValue("BlackDigitMap","Frm_BlackDigitMap");
+}
+else
+{
+setValue("BlackDigitMapEnable",0);
+}
+if (getChecked("Frm_FastMatchEnable") == true)
+{
+setValue("FastMatchEnable",1);
+}
+else
+{
+setValue("FastMatchEnable",0);
+}
+jslSetValue("DigitMapLongMatch","Frm_DigitMapLongMatch");
+for(var i = 0; i < linenum; i++)
+{
+HiddenMultiInstParaInit(VPCALLFEATURE_PARA, i);
+}
+for(var i = 0; i < linenum; i++)
+{
+if (getChecked("Frm_PBXPrefixEnable"+i) == true)
+{
+setValue("PBXPrefixEnable"+i,1);
+jslSetValue("PBXPrefix"+i,"Frm_PBXPrefix"+i);
+}
+else
+{
+setValue("PBXPrefixEnable"+i,0);
+}
+}
+}
+function pageCheckValue()
+{
+var cResult;
+if (getChecked("Frm_DigitMapEnable") == true)
+{
+var  DigitMap_Result = checkStrLengthRange(getValue("Frm_DigitMap"),1,4096);
+if(DigitMap_Result == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_DigitMap","",msg);
+return false;
+}
+else if(DigitMap_Result == -3)
+{
+msg = getmsg(102,1,4096);
+ShowErrorForCom("Frm_DigitMap","",msg);
+return false;
+}
+}
+if (getChecked("Frm_ExactDigitMapEnable") == true)
+{
+var len=getValue("Frm_ExactDigitMap").length;
+if( 0!=len)
+{
+var  ExactDigitMap_Result = checkStrLengthRange(getValue("Frm_ExactDigitMap"),0,127);
+if(ExactDigitMap_Result == -3)
+{
+msg = getmsg(102,0,127);
+ShowErrorForCom("Frm_ExactDigitMap","Fnt_ExactDigitMap",msg);
+return false;
+}
+}
+}
+if (getChecked("Frm_BlackDigitMapEnable") == true)
+{
+var  BlackDigitMap_Result = checkStrLengthRange(getValue("Frm_BlackDigitMap"),1,4096);
+if(BlackDigitMap_Result == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_BlackDigitMap","",msg);
+return false;
+}
+else if(BlackDigitMap_Result == -3)
+{
+msg = getmsg(102,1,4096);
+ShowErrorForCom("Frm_BlackDigitMap","",msg);
+return false;
+}
+}
+for(var i = 0; i < linenum; i++)
+{
+if (true==getChecked("Frm_PBXPrefixEnable"+i))
+{
+var len=getValue("Frm_PBXPrefix"+i).length;
+if(0 == len)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_PBXPrefix"+i,"Fnt_PBXPrefix"+i,msg);
+return false;
+}
+else
+{
+var temp=getValue("Frm_PBXPrefix"+i);
+cResult = checkIntegerRange(temp,0,9);
+if(cResult == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_PBXPrefix"+i,"Fnt_PBXPrefix"+i,msg);
+return false;
+}
+else if(cResult == -3)
+{
+msg = getmsg(116,0,9);
+ShowErrorForCom("Frm_PBXPrefix"+i,"Fnt_PBXPrefix"+i,msg);
+return false;
+}
+}
+}
+}
+return true;
+}
+function pageSubmit()
+{
+if( pageCheckValue() == true )
+{
+for(var i = 0; i < linenum; i++)
+{
+jslDisable("Frm_PBXPrefixEnable"+i,"Frm_PBXPrefix"+i);
+}
+jslDisable("Btn_Submit","Btn_Cancel");
+pageSetValue();
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function Enable_ExactDigitMap()
+{
+if(true == getChecked("Frm_ExactDigitMapEnable"))
+{
+jslEnable("Frm_ExactDigitMap");
+}
+else
+{
+jslDisable("Frm_ExactDigitMap");
+}
+}
+function Enable_DigitMap()
+{
+if(true == getChecked("Frm_DigitMapEnable"))
+{
+jslEnable("Frm_DigitMap");
+}
+else
+{
+jslDisable("Frm_DigitMap");
+}
+}
+function Enable_BlackDigitMap()
+{
+if(true == getChecked("Frm_BlackDigitMapEnable"))
+{
+jslEnable("Frm_BlackDigitMap");
+}
+else
+{
+jslDisable("Frm_BlackDigitMap");
+}
+}
+function Enable_PBXPrefix()
+{
+for( var i = 0; i < linenum; i++)
+{
+if (true==getChecked("Frm_PBXPrefixEnable"+i))
+{
+jslEnable("Frm_PBXPrefix"+i);
+}
+else
+{
+jslDisable("Frm_PBXPrefix"+i);
+}
+}
+}
+</script>

@@ -1,0 +1,39 @@
+<%
+IMPORT FILE "app_voip_sipslc_gch.gch";
+IMPORT FILE "app_voip_sipslc_js.gch";
+%>
+<table id="Tableslc"  class="table" width="450px" border="0" cellpadding="0" cellspacing="10" style="margin-top:20px;">
+<tr id="Tr_VoipRingVoltage">
+<td class="td1">&?proc_sipslc_001;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_2" id="Frm_RingVoltage" onchange="">
+<option value="55">55</option>
+<option value="65">65</option>
+<option value="70">70</option>
+<option value="75">75</option>
+<option value="85">85</option>
+</select>&nbsp;&?proc_sipslc_005;
+</td>
+</tr>
+<tr id="Tr_PortCurrent">
+<td class="td1">&?proc_sipslc_002;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_2" id="Frm_PortCurrent" onchange="">
+<option value="20">20</option>
+<option value="24">24</option>
+<option value="28">28</option>
+<option value="32">32</option>
+</select>&nbsp;&?proc_sipslc_006;
+</td>
+</tr>
+<tr id="Tr_PortVoltage">
+<td class="td1">&?proc_sipslc_003;</td>
+<td class="td2">
+<select name="" size="1" tabIndex="1"  class="list_2" id="Frm_PortVoltage" onchange="">
+<option value="48">48</option>
+<option value="52">52</option>
+</select>&nbsp;&?proc_sipslc_007;
+</td>
+</tr>
+</table>
+<div id="div4"></div>

@@ -1,0 +1,16 @@
+<%
+IMPORT FILE "common_gch.gch";
+IMPORT FILE "qos_qq_basic_gch.gch";
+IMPORT FILE "qos_qq_stats_gch.gch";
+var FP_ACTION = request("IF_ACTION");
+if(FP_ACTION IS NULL)
+{
+FP_ACTION = "";
+}
+create_form_start("fSubmit", "");
+createBasicHidden();
+qq_basic();
+qq_stats(FP_ACTION);
+getDisplayInstError("SUCC");
+create_form_end();
+%>

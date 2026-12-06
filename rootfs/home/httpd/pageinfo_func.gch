@@ -1,0 +1,238 @@
+<%
+function getDevModeName()
+{
+var FP_HANDLE;
+var ModelName;
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_DEVINFO_ID", "");
+ModelName = get_para(FP_HANDLE,"ModelName");
+destroy_paralist(FP_HANDLE);
+return ModelName;
+}
+function initEnvWanType(defaultTypeValue, defaultObjWancId)
+{
+var WANType_HANDLE = create_paralist();
+var INSTNUM = query_list("OBJ_CurUpType_ID", "IGD");
+var WANType_IDENTITY = "";
+if (INSTNUM == 1)
+{
+var identity = query_identity(0);
+if (identity != "")
+{
+WANType_IDENTITY = identity + ".WDCommCfg";
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+}
+else
+{
+WANType_IDENTITY = "IGD.WD1.WDCommCfg";
+}
+get_inst(WANType_HANDLE, "OBJ_CurUpType_ID", WANType_IDENTITY);
+var curtype = get_para(WANType_HANDLE, "WANAccessType");
+destroy_paralist(WANType_HANDLE);
+if (curtype == "3GDongle")
+{
+setenv("TypeValue", 4);
+setenv("ObjWancId", "OBJ_TTYWANCPPP_ID");
+setenv("DevIPv6Effect", 0);
+}
+else if(curtype == "GPON" || curtype == "EPON")
+{
+setenv("TypeValue", 2);
+setenv("ObjWancId", "OBJ_ETHWANC_ID");
+}
+else
+{
+setenv("TypeValue", defaultTypeValue);
+setenv("ObjWancId", defaultObjWancId);
+}
+}
+function getDevLang()
+{
+var language  = "";
+var FP_HANDLE = "";
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_USERIF_ID", "");
+language = get_para(FP_HANDLE,"Language");
+destroy_paralist(FP_HANDLE);
+return language;
+}
+function setDevLang()
+{
+var language = getDevLang();
+if (language == "English")
+set_language("langen.conf");
+else
+set_language("langcn.conf");
+}
+function setWebSkinInfo()
+{
+var SkinColor = "";
+var css_path_login = "";
+var css_path_template ="";
+var css_path_singlepage ="";
+css_path_login      =  "css/login.css";
+css_path_template   =  "css/template.css";
+css_path_singlepage =  "css/singlepage.css";
+setenv("css_path_login",css_path_login);
+setenv("css_path_template",css_path_template);
+setenv("css_path_singlepage",css_path_singlepage);
+}
+function initOnceEnv()
+{
+if (getenv("system/initialized") == 1)
+{
+return;
+}
+setenv("system/initialized", 1);
+if ("N/A" == getenv("IsLogin"))
+{
+setenv("IsLogin", 0);
+}
+if ("N/A" == getenv("errLoginNum"))
+{
+setenv("errLoginNum", 0);
+}
+if ("N/A" == getenv("errLoginNum_g"))
+{
+setenv("errLoginNum_g", 0);
+}
+if ("N/A" == getenv("errLoginNumMax"))
+{
+setenv("errLoginNumMax", 3);
+}
+if ("N/A" == getenv("errLoginTime"))
+{
+setenv("errLoginTime", 0);
+}
+if ("N/A" == getenv("errLoginTime_g"))
+{
+setenv("errLoginTime_g", 0);
+}
+if ("N/A" == getenv("WEBTitle"))
+{
+setenv("WEBTitle", getDevModeName());
+}
+if ( "N/A" == getenv("TypeValue") || "N/A" == getenv("ObjWancId") )
+{
+var defaultTypeValue = 2;
+var defaultObjWancId = "OBJ_ETHWANC_ID";
+var pdtDefaultTypeValue = getenv("DefaultTypeValue");
+var pdtDefaultObjWancId = getenv("DefaultObjWancId");
+if (pdtDefaultTypeValue != "N/A")
+{
+defaultTypeValue = pdtDefaultTypeValue;
+}
+if (pdtDefaultObjWancId != "N/A")
+{
+defaultObjWancId = pdtDefaultObjWancId;
+}
+initEnvWanType(defaultTypeValue, defaultObjWancId);
+}
+var handle = create_paralist();
+get_inst(handle, "OBJ_USER_REGISTER", "");
+var RegMode = get_para(handle, "RegMode");
+destroy_paralist(handle);
+setenv("RegMode", RegMode);
+var FP_OBJNAME = "OBJ_PROCFG_ID";
+var FP_IDENTITY = "IGD";
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+var Tr069WebConfigEnable = get_para(FP_HANDLE, "Tr069WebConfigEnable");
+var RegisterPageLangType = get_para(FP_HANDLE, "RegisterPageLangType");
+var OperationManageEnable = get_para(FP_HANDLE, "OperationManageEnable");
+var SNWebMode = get_para(FP_HANDLE, "SNWebMode");
+var RegisterPwdEnable = get_para(FP_HANDLE, "RegisterPwdEnable");
+var TelnetWebEnable = get_para(FP_HANDLE, "TelnetWebEnable");
+var DevInfoEnable = get_para(FP_HANDLE, "DevInfoEnable");
+destroy_paralist(FP_HANDLE);
+if (Tr069WebConfigEnable != "1")
+{
+Tr069WebConfigEnable= "0";
+}
+setenv("Tr069WebConfigEnable",Tr069WebConfigEnable);
+setenv("RegisterPageLangType",RegisterPageLangType);
+setenv("SNWebMode",SNWebMode);
+setenv("OperationManageEnable",OperationManageEnable);
+setenv("DevInfoEnable",DevInfoEnable);
+setenv("RegisterPwdEnable",RegisterPwdEnable);
+setenv("TelnetWebEnable",TelnetWebEnable);
+setenv("DevIPv6Effect", 1);
+var handle = create_paralist();
+get_inst(handle, "OBJ_USER_REGISTER", "");
+var SNEnable = get_para(handle, "SNEnable");
+if((SNEnable IS NULL) || (SNEnable == ""))
+{
+SNEnable = "1";
+}
+destroy_paralist(handle);
+setenv("SNEnable", SNEnable);
+var FP_HANDLE = create_paralist();
+var FP_OBJNAME = "OBJ_PON_VERSION_SWITCH_ID";
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+var CountryCode = get_para(FP_HANDLE,"CountryCode");
+destroy_paralist(FP_HANDLE);
+setenv("CountryCode",CountryCode);
+if( (RegisterPageLangType=="LC") && CountryCode=="223")
+{
+RegisterPageLangType="DEF";
+setenv("RegisterPageLangType",RegisterPageLangType);
+}
+var LAN_INSTNUM = query_list("OBJ_PON_ETH_ID", "IGD");
+setenv("portnum",LAN_INSTNUM);
+var WLAN_INSTNUM = query_list("OBJ_WLANCONFIG_ID", "IGD");
+setenv("wlanportnum",WLAN_INSTNUM);
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, "OBJ_WLAN_CHIPTYPE_ID", "IGD");
+var WLAN_CHIPTYPE = get_para(FP_HANDLE, "WlanChipType");
+destroy_paralist(FP_HANDLE);
+setenv("chiptype",WLAN_CHIPTYPE);
+if ("" == WLAN_CHIPTYPE)
+{
+setenv("wlanportnum",0);
+}
+setWebSkinInfo();
+unsetenv("gw_saveurl");
+unsetenv("gw_refreshtime");
+}
+function initEnv()
+{
+initOnceEnv();
+if ("N/A" == getenv("gw_lang"))
+{
+setenv("gw_lang", getDevLang());
+setDevLang();
+}
+var FP_OBJNAME = "OBJ_VOIPEXT_ID";
+var FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+var FP_IDENTITY = "";
+if ( FP_INSTNUM > 0 )
+{
+FP_IDENTITY = query_identity(0);
+}
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+var ProtocolSet = get_para(FP_HANDLE,"ProtocolSet");
+destroy_paralist(FP_HANDLE);
+if ( "1" == ProtocolSet )
+{
+ProtocolSet = "H248";
+}
+else if ( "2" == ProtocolSet )
+{
+ProtocolSet = "MGCP";
+}
+else if ( "4" == ProtocolSet )
+{
+ProtocolSet = "SIP";
+}
+else
+{
+ProtocolSet = "N/A";
+}
+setenv("VoIPProtocal", ProtocolSet);
+}
+%>

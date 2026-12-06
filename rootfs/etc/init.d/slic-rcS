@@ -1,0 +1,14 @@
+#!/bin/bash
+
+SlicType=`cat /var/slicType`
+
+echo "slic type:["${SlicType}"]"
+if [ "${SlicType}" = "intel" ];then
+	rm -f kmodule/slc/usrline.ko
+	ln -fs /kmodule/slc/usr_line_dxs.ko /kmodule/slc/usrline.ko
+
+	insmod /kmodule/slc/drv_ifxos.ko
+	insmod /kmodule/slc/drv_tapi.ko
+	insmod /kmodule/slc/drv_dxs.ko
+fi
+

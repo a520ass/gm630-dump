@@ -1,0 +1,434 @@
+<script language="javascript">
+var DHCPDYNAMIC_PARA = new Array(
+"ViewName",
+"LandViewName",
+"ServerEnable",
+"MinAddress",
+"MaxAddress",
+"DnsRefreshTime",
+"Prefer",
+"ConflictAddrHoldingTime",
+"DomainName"
+);
+var DHCPHOSTINFO_PARA = new Array(
+"Duid",
+"IpAddr",
+"ExpiredTime"
+);
+var DHCPBASIC_PARA = new Array(
+"ETHIfNum",
+"USBIfNum",
+"WLANIfNum",
+"Enable",
+"BasicIPAddr",
+"SubMask",
+"AddressingType",
+"IPv6Addr",
+"IPv6PrefLen"
+);
+var DHCPDNS_PARA = new Array(
+"IPv6DNSConfigType",
+"IPv6DNSWANC",
+"SerIPv6Address3",
+"SerIPv6Address4",
+"SerIPv6Address5"
+);
+
+
+function getmsg(id)
+{
+
+var str      = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(115, "&?error_115;");
+str[2]   = new Array(116, "&?error_116;");
+str[3]   = new Array(117, "&?error_117;");
+str[4]   = new Array(200, "&?error_200;");
+str[5]   = new Array(1003, "&?error_1003;");
+str[6]   = new Array(1004, "&?error_1004;");
+
+return getMsgFormArray(str, arguments)
+}
+function hasNullView()
+{
+var flag = 0;
+var num = getValue("IF_INSTNUM");
+if(num > 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IpAddr" + i) == "")
+{
+flag = 1;
+break;
+}
+}
+}
+return flag;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+if(0 == hasNullView())
+{
+OldProcessRet(errstr, errpara);
+}
+pageGetValue();
+showTable();
+}
+function getInput(id,value,len)
+{
+return ("<input id=\""+id+"\" class=\"uiNoBorder\"  type=\"text\"  size=\""+len
++"\" value=\""+HTMLEnCode(value)
++"\" readonly>");
+}
+
+function addline(index)
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+for(var i = 0; i < DHCPHOSTINFO_PARA.length ; i++)
+{
+var val = getValue(DHCPHOSTINFO_PARA[i] + index);
+if("ExpiredTime" == DHCPHOSTINFO_PARA[i])
+{
+if(val == -1 )
+{
+val = "infinity";
+}
+newline.insertCell(-1).innerHTML = getInput("ExpireTimeShow"+index, val, 8);
+}
+else if ("Duid" == DHCPHOSTINFO_PARA[i])
+{
+newline.insertCell(-1).innerHTML = getInput("DuidShow"+index, val, 8);
+}
+else if ("IpAddr" == DHCPHOSTINFO_PARA[i])
+{
+newline.insertCell(-1).innerHTML = getInput("IpAddrShow"+index,val, 20);
+}
+}
+}
+
+function showTable()
+{
+var num = getValue("IF_INSTNUM");
+if(num != 0)
+{
+for(var i = 0; i < num; i++)
+{
+if (getValue("IpAddr"+i) == "")
+{
+continue;
+}
+addline(i);
+}
+}
+else
+{
+var newline = getObj("Dhcp_Table").insertRow(-1);
+newline.setAttribute("align", "center");
+newline.setAttribute("class", "white");
+newline.setAttribute("className", "white");
+var objcell =  newline.insertCell(-1);
+objcell.colSpan = 3;
+objcell.innerHTML= "&?note_008;"
+}
+}
+function setSelOtherValue(obj, value, id)
+{
+var flag = 0;
+var mm = getValue("IPv6DNSWANC");
+if (("" == mm) || ("N/A" == mm) || (null == mm))
+{
+var num = obj.length;
+for (var i = num ;i > 0 ;i-- )
+{
+var name = obj.options[i-1].value;
+var text = obj.options[i-1].text;
+obj.options[i] = new Option(text, text);
+obj.options[i].value = name;
+}
+obj.options[0] = new Option(value,value);
+obj.options[0].value = value;
+flag = 1;
+}
+return flag;
+}
+function pageGetValue()
+{
+jslSetValue("Frm_IPv6Addr", "IPv6Addr");
+jslSetValue("Frm_IPv6PrefLen", "IPv6PrefLen");
+jslPostToViewCheckBox("Frm_ServerEnable", "ServerEnable");
+GetIPv6MinMaxAddress();
+jslSetValue("Frm_DnsRefreshTime", "DnsRefreshTime");
+jslDoShowComboBox("Frm_IPv6DNSConfigType","IPv6DNSConfigType");
+var obj = getObj("Frm_IPv6DNSWANC");
+setSelOtherValue(obj,"","Frm_IPv6DNSWANC");
+jslDoShowComboBox("Frm_IPv6DNSWANC","IPv6DNSWANC");
+if(getValue("Frm_IPv6DNSConfigType") == "Static")
+{
+for(var i=3;i<=5;i++)
+{
+if(getValue("SerIPv6Address"+i)=="::")
+{
+setValue("Frm_SerIPv6Address"+i,"");
+}
+else
+{
+jslSetValue("Frm_SerIPv6Address"+i,"SerIPv6Address"+i);
+}
+}
+}
+Change_DNSType();
+}
+function pageSetValue()
+{
+HiddenParaInit(DHCPDYNAMIC_PARA);
+HiddenParaInit(DHCPBASIC_PARA);
+HiddenParaInit(DHCPDNS_PARA);
+jslSetValue("IPv6Addr", "Frm_IPv6Addr");
+jslSetValue("IPv6PrefLen", "Frm_IPv6PrefLen");
+jslViewToPostCheckBox("ServerEnable", "Frm_ServerEnable");
+SetIPv6MinMaxAddress();
+jslSetValue("DnsRefreshTime", "Frm_DnsRefreshTime");
+jslSetValue("IPv6DNSConfigType","Frm_IPv6DNSConfigType");
+var DNSType = getValue("Frm_IPv6DNSConfigType");
+if(DNSType == "WANConnection")
+{
+jslSetValue("IPv6DNSWANC","Frm_IPv6DNSWANC");
+}
+else if(DNSType == "Static")
+{
+for(var i=3;i<=5;i++)
+{
+if(getValue("Frm_SerIPv6Address"+i)=="")
+{
+setValue("SerIPv6Address"+i,"::");
+}
+else
+{
+jslSetValue("SerIPv6Address"+i,"Frm_SerIPv6Address"+i);
+}
+}
+}
+}
+function Check_PrefixValue(FrmPrefix, FntPrefix, FrmPrefixLen, min, max)
+{
+var msg;
+var prefixValue = getValue(FrmPrefix);
+var prefixLenValue = getValue(FrmPrefixLen);
+if(false == checkNull(prefixValue))
+{
+msg = getmsg(101);
+ShowErrorForCom(FrmPrefix, FntPrefix, msg);
+return false;
+}
+if(false == checkNull(prefixLenValue))
+{
+msg = getmsg(101);
+ShowErrorForCom(FrmPrefixLen, FntPrefix, msg);
+return false;
+}
+if((false == checkIPV6Address(prefixValue)) || ("::" == prefixValue))
+{
+msg = getmsg(200);
+ShowErrorForCom(FrmPrefix, FntPrefix, msg);
+return false;
+}
+var ret = checkIntegerRange(prefixLenValue, 48, 64);
+if(-2 == ret)
+{
+msg = getmsg(115);
+ShowErrorForCom(FrmPrefixLen, FntPrefix, msg);
+return false;
+}
+else if(-3 == ret)
+{
+msg = getmsg(116, 48, 64);
+ShowErrorForCom(FrmPrefixLen, FntPrefix, msg);
+return false;
+}
+return true;
+}
+function Check_IntegerRange(value, min, max, Frm, Fnt)
+{
+var tem = checkIntegerRange(value, min, max);
+if(tem == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(tem == -3)
+{
+msg = getmsg(116,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function Check_Ipv6Value(FrmIpv6, FntIpv6){
+var msg,temp1,temp2;
+var FrmIpv6MinAddress=getValue(FrmIpv6);
+var addrParts = FrmIpv6MinAddress.split(":");
+tmp1 = FrmIpv6MinAddress.substr(0, 1);
+tmp2 = FrmIpv6MinAddress.substr(1, 1);
+if( (tmp1==":" && tmp2==":" && addrParts.length==4)|| (tmp1==":" && tmp2!=":" && addrParts.length==3)|| (tmp1!=":" && tmp2!=":" && addrParts.length==2) ){
+msg = getmsg(200);
+ShowErrorForCom(FrmIpv6, FntIpv6, msg);
+pageGetValue();
+return false;
+}
+return true;
+}
+function pageCheckValue()
+{
+if(Check_PrefixValue("Frm_IPv6Addr", "Fnt_IPv6Addr", "Frm_IPv6PrefLen", 48, 64) != true)
+{
+return false;
+}
+if(Check_Ipv6Value("Frm_MinAddress","Fnt_MinAddress")!=true || Check_Ipv6Value("Frm_MaxAddress", "Fnt_MaxAddress")!=true){
+return false;
+}
+var DnsRefreshTime = getValue("Frm_DnsRefreshTime");
+if(Check_IntegerRange(DnsRefreshTime, 60, 864000, "Frm_DnsRefreshTime", "Fnt_DnsRefreshTime") != true)
+{
+return false;
+}
+var DNSType = getValue("Frm_IPv6DNSConfigType");
+var v6DNS = "";
+var haveDNS = 0;
+if(DNSType == "Static")
+{
+for(var i=3;i<=5;i++)
+{
+v6DNS = getValue("Frm_SerIPv6Address"+i);
+if(v6DNS!="" )
+{
+if(false==checkIPV6Address(v6DNS))
+{
+msg = getmsg(1004);
+ShowErrorForCom("Frm_SerIPv6Address"+i, "Fnt_SerIPv6Address"+i, msg);
+return false;
+}
+haveDNS++;
+}
+}
+if(haveDNS == 0)
+{
+msg = getmsg(1003);
+ShowErrorForCom("Frm_SerIPv6Address3", null, msg);
+return false;
+}
+}
+return true;
+}
+function pageCancel()
+{
+jslDisable("Btn_Submit","Btn_Cancel");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+pageSetValue();
+setValue("IF_ACTION", "apply");
+var loginaddr = document.URL;
+var parts = loginaddr.split("/");
+if(true == checkIpAddress(parts[2],""))
+{
+setValue("IP_Protocol","IPv4");
+}
+else
+{
+setValue("IP_Protocol","IPv6");
+}
+setValue("IP_URL_IP",parts[2]);
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function Change_DNSType()
+{
+var DNSType = getValue("Frm_IPv6DNSConfigType");
+if(DNSType == "WANConnection")
+{
+jslDiDisplay("Tr_IPv6DNSServers1","Tr_IPv6DNSServers2","Tr_IPv6DNSServers3");
+jslEnDisplay("Tr_WANConnection");
+}
+else if(DNSType == "Static")
+{
+jslDiDisplay("Tr_WANConnection");
+jslEnDisplay("Tr_IPv6DNSServers1","Tr_IPv6DNSServers2","Tr_IPv6DNSServers3");
+}
+else
+{
+jslDiDisplay("Tr_WANConnection","Tr_IPv6DNSServers1","Tr_IPv6DNSServers2","Tr_IPv6DNSServers3");
+}
+}
+function SetIPv6MinMaxAddress()
+{
+var addr, tmp1, tmp2;
+addr = getValue("Frm_MinAddress");
+tmp1 = addr.substr(0, 1);
+tmp2 = addr.substr(1, 1);
+if( tmp1 != ":")
+{
+addr = "::"+addr;
+}
+else if( tmp2 != ":")
+{
+addr = ":"+addr;
+}
+setValue("MinAddress", addr);
+addr = getValue("Frm_MaxAddress");
+tmp1 = addr.substr(0, 1);
+tmp2 = addr.substr(1, 1);
+if( tmp1 != ":")
+{
+addr = "::"+addr;
+}
+else if( tmp2 != ":")
+{
+addr = ":"+addr;
+}
+setValue("MaxAddress", addr);
+}
+function GetIPv6MinMaxAddress()
+{
+var addr, tmp1, len;
+addr = getValue("MinAddress");
+if( addr.substr(0, 2) == "::")
+{
+tmp1 = addr.substr(2, (addr.length)).split(":");
+len = tmp1.length;
+if( len > 4)
+{
+addr = "::"+tmp1[len-4]+":"+tmp1[len-3]+":"+tmp1[len-2]+":"+tmp1[len-1];
+}
+}
+setValue("Frm_MinAddress", addr);
+addr = getValue("MaxAddress");
+if( addr.substr(0, 2) == "::")
+{
+tmp1 = addr.substr(2, (addr.length)).split(":");
+len = tmp1.length;
+if( len > 4)
+{
+addr = "::"+tmp1[len-4]+":"+tmp1[len-3]+":"+tmp1[len-2]+":"+tmp1[len-1];
+}
+}
+setValue("Frm_MaxAddress", addr);
+}
+</script>

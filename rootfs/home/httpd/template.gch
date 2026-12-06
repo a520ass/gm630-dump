@@ -1,0 +1,744 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "pageinfo_func.gch";
+var FP_INSTNUM  = query_list("OBJ_BRGRP_ID", "IGD");
+var FP_IDENTITY = "";
+var IPAddr = "";
+if(FP_INSTNUM != 888 && FP_INSTNUM >= 1)
+{
+FP_IDENTITY = query_identity(0);
+}
+var GET_HANDLE = create_paralist();
+if("" != FP_IDENTITY)
+{
+get_inst(GET_HANDLE, "OBJ_BRGRP_ID", FP_IDENTITY);
+IPAddr = get_para(GET_HANDLE, "IPAddr");
+}
+destroy_paralist(GET_HANDLE);
+setenv("Br0IPAddr",IPAddr);
+var sess_id = auth_sessid();
+session_start(sess_id, 0);
+var is_login = 0;
+var is_banned = 0;
+if (auth_check(sess_id) == 0)
+{
+var login_status = auth_get_status("login");
+if (login_status == "logined")
+{
+is_login = 1;
+}
+else if (login_status == "banned")
+{
+admin_auth_logout();
+is_banned = 1;
+}
+}
+if (is_login == 0)
+{
+setenv("request/is_banned", is_banned);
+IMPORT FILE "auth/timeout_ctl.gch";
+return;
+}
+else
+{
+session_start(sess_id, -1);
+}
+auth_env_sync();
+var head      = "<!DOCTYPE html PUBLIC \"-\/\/W3C\/\/DTD XHTML 1.0 Transitional\/\/EN\"";
+var head1     = "\"http:\/\/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
+var head_html = "<html xmlns=\"http:\/\/www.w3.org/1999/xhtml\">";
+=head + head1;
+=head_html;
+%>
+<head>
+<META HTTP-EQUIV="pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate">
+<meta http-equiv="Content-Type" content="text/html; charset=&?LANG;" />
+<script type="text/javascript" src="js/jquery-1.10.2.min.js"></script>
+<title><%=getenv("WEBTitle");%></title>
+<style>
+<%
+IMPORT FILE "&?css2path;";
+IMPORT FILE "&?csslang;";
+%>
+</style>
+<%
+var nextpage = raw_request("nextpage");
+if(nextpage == "" || nextpage IS NULL)
+{
+nextpage = "status_dev_info_t.gch";
+}
+else
+{
+
+
+if(strstr(nextpage, 0, ".gch") != -1)
+{
+var nexpage_temp = substr(nextpage, 0, strstr(nextpage, 0, ".gch") + 4);
+nextpage = nexpage_temp;
+}else{
+nextpage = "status_dev_info_t.gch";
+}
+}
+IMPORT FILE "dmenu_func.gch";
+if("true" != getenv("user_upload"))
+{
+if ( 0 == chkPageDisp(nextpage) )
+{
+is_login = 0;
+}
+else
+{
+session_set("nextpage", nextpage);
+setenv("nextpage", nextpage);
+}
+}
+var selectSupId = query_page_info(nextpage, "supId");
+setenv("selectSupId", selectSupId);
+
+var menu011 = load_string("menu011");  
+var menu012 = load_string("menu012");  
+%>
+<SCRIPT LANGUAGE="javascript">
+var g_errorInfo = "&?ErrRep;";
+var timeid;
+<%
+IMPORT FILE "js/common.js";
+IMPORT FILE "js/common_check.js";
+IMPORT FILE "js/pro_commom.js";
+IMPORT FILE "js/menu.js";
+IMPORT FILE "js/events.js";
+if(is_login == 0)
+{
+admin_auth_logout();
+%>
+top.location.href = "/";
+<%
+}
+setenv("request/callback", "relogin()");
+IMPORT FILE "auth/timeout_ctl_js.gch";
+%>
+function relogin()
+{
+var ipaddr = "<%=encodeJS(getenv("Br0IPAddr"));%>";
+var jqxhr=$.post("setlang.gch",
+{
+"logout" : 1,
+},
+function(data, status) {
+if (status==false)
+{
+flag=0;
+}
+else
+{
+top.location.href = "http://"+ipaddr;
+}
+});
+}
+<%
+%>
+function onClickLogout()
+{
+document.cookie="ADMIN_LOG_TOKEN=0";
+document.cookie="USER_LOG_TOKEN=0";
+var ipaddr = "<%=encodeJS(getenv("Br0IPAddr"));%>";
+var jqxhr=$.post("setlang.gch",
+{
+"logout" : 1,
+},
+function(data, status) {
+if (status==false)
+{
+flag=0;
+}
+else
+{
+top.location.href = "http://"+ipaddr;
+}
+});
+}
+function onClickSetLang()
+{
+var parm="pid=1002?";
+var lang = "<%=getenv("gw_lang");%>";
+if ("English" == lang)
+{
+getObj("_lang").value = "Chinese";
+}
+else if ("Chinese" == lang)
+{
+getObj("_lang").value = "English";
+}
+getObj("action").value = "Change_Lang";
+document.fLangSet.submit();
+}
+top.topFrame.location.reload();
+function IEVersion() {
+var userAgent = navigator.userAgent; 
+var isIE = userAgent.indexOf("compatible") > -1 && userAgent.indexOf("MSIE") > -1; 
+var isEdge = userAgent.indexOf("Edge") > -1 && !isIE; 
+var isIE11 = userAgent.indexOf('Trident') > -1 && userAgent.indexOf("rv:11.0") > -1;
+if(isIE) {
+var reIE = new RegExp("MSIE (\\d+\\.\\d+);");
+reIE.test(userAgent);
+var fIEVersion = parseFloat(RegExp["$1"]);
+if(fIEVersion == 7) {
+return 7;
+} else if(fIEVersion == 8) {
+return 8;
+} else if(fIEVersion == 9) {
+return 9;
+} else if(fIEVersion == 10) {
+return 10;
+} else {
+return 6;
+}
+} else if(isEdge) {
+return 'edge';
+} else if(isIE11) {
+return 11; 
+}else{
+return -1;
+}
+}
+var ieVersion = IEVersion();
+if(ieVersion < 7 && ieVersion != -1){
+if(self == top) {
+document.documentElement.style.display = 'block';
+} else {
+top.location = self.location;
+}
+}
+function setenter(e)
+{
+e = window.event?window.event:e;
+if( e == "[object]")
+{
+if (event.keyCode == 13 && event.srcElement.type == "text")
+{
+event.keyCode = 9;
+}
+}
+}
+</SCRIPT>
+<body id="htmlBody">
+<div id="myLayer" onmousedown="setinner('hidden')">
+<iframe id="myiframe" style="position: absolute; width: 179px; height: 88px; border: 1px none #000000; z-index: -1; filter:alpha(opacity=0); -moz-opacity:0">
+</iframe>
+<div id="layer_err_title">
+<div style="position:relative; left:35px; top:8px;" >
+<font  class="note" id="errnote" >&nbsp;&?ErrRep;</font>
+</div>
+</div>
+<div id="layer_err_content">
+<font id="errmsg" class="notecontent" >&nbsp;</font>
+</div>
+</div>
+<%
+%>
+<div id="alertFram" align="center" style="position:absolute; width:314px; height:height:auto; z-index:999; left: 380px; top: 110px; font-size: 9pt; display:none;">
+<div style='width:220px; position: absolute;' align=left id='dragAble' class='dragAble'>
+<div id='helpTextWrapper' style='position: relative'>
+<iframe id="helpiframe" style="position: absolute; width: 100%; display: block; border: 0px 0px; z-index: -1;"></iframe>
+<div class="round">
+<table style='width:220px;background-color:#fff; border:1px solid #427594;' cellpadding='0' cellspacing='0'>
+<tr align='center'>
+<td style='height:23px;width:90%;background-color:#427594;'>
+<font align='left' color='#FFFFFF'><b>&nbsp;&?menu006;</b></font>
+</td>
+<td onclick='hideHelp();' class="help_close">
+<img src='img/close.gif' border='0'>
+</td>
+</tr>
+<tr>
+<td colspan='2' height='200px' width='220px' valign='top' align='left' class='word-break-all' style='padding:5px 0 0 10px;'>
+<%=load_string(query_page_info(nextpage, "helpTag"));%>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="container">
+<div class="logoarea round">
+<img alt="logo" src="/img/nav_logo1.png" style="width: 180px;position: relative;top: 5px;left: 40px;">
+<div class="WEBTitle"><a><%if(305 == getenv("CountryCode"))=getenv("WEBTitle");%></a> </div>
+<div class="welcometype"><%if(305 == getenv("CountryCode"))=getenv("login_name");%> 娆㈣繋鎮紒&nbsp;&nbsp;<a id="buttonLogout" style="color: rgb(233, 0, 117);font-size: 15px; cursor:default;" onclick="onClickLogout();return false;">&?menu011;</a>
+</div>
+</div>
+<div class="divide_line"></div>
+<div class="main_content" id="content" style="background:url(../img/content_bg.gif) repeat-y left top;">
+<table width="808px;" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td width="164px" rowspan="3" align="center" bgcolor="#e90075">
+<font class="LocationDisplay" id="LocationDisplay">&nbsp;</font>
+</td>
+<!--
+<td height="33px" width="434px" bgcolor="#87c53e" style="text-align:right">
+<%
+var AccessType = getenv("ACCESSTYPE");
+if (AccessType == "N/A")
+{
+%>
+<font id="GatewayName">xPON上行e8-C</font>
+<%
+}
+else
+{
+%>
+<font id="GatewayName"><%=AccessType;%>上行e8-C</font>
+<%
+}
+%>
+</td>
+-->
+<!--<td height="33px" width="211px" bgcolor="#87c53e" style="text-align:center">
+<font id="GatewayType">型号：<%=getenv("WEBTitle");%></font>
+</td>-->
+</tr>
+<tr>
+<td height="43px" colspan="2"  bgcolor="#FFFFFF" valign="bottom" id="MenuArea_L1"><!--一级菜单部分--></td>
+</tr>
+<tr>
+<td colspan="2" height="20px" bgcolor="#ffffff" id="MenuArea_L2"><!--二级菜单部分--></td>
+</tr>
+<tr>
+<td></td>
+<td colspan="2"><img src="../img/panelx.gif" width="644px" border="0" height="9px" valign="top"></td>
+</tr>
+</table>
+<!--
+<div class="class1 round" id="class1">
+</div>
+-->
+<div class="help">
+<%
+var helpTag = query_page_info(nextpage, "helpTag");
+var helpInfo = load_string(helpTag);
+%>
+<ul>
+
+<table>
+<tr height="43px"><td>
+
+</td></tr>
+<tr height="43px"><td>
+<input name="help_info" type="button" onclick="showHelp('<%=helpInfo;%>', '&?menu006;')" class="help_button" id="help_button" value="&?menu006;"/>
+</td></tr>
+<tr height="43px"><td>
+<input name="help_info" type="button" onclick="onClickLogout()" class="help_button" id="exit_button" value="<%=menu011;%>"/>
+</td></tr>
+</table>
+</ul>
+</div>
+<div class="main_content text_content">
+<!--
+<div class="class2 round" id="class2">
+<div class="class2_h2" id="menu0">
+</div>
+</div>
+-->
+<div class="class3_div" id="h3_menu">
+&nbsp;
+</div>
+<!--<div id="div1"> -->
+<div id="e8_div1">
+<%
+if(is_login != 0)
+{
+IMPORT FILE nextpage;
+}
+%>
+<div class="div4"></div>
+</div>
+</div>
+<div class="bottom_div round" id="bottom">&nbsp;</div>
+</div>
+<div class="copyright">
+<table width="808px" height="40px" border="0" cellspacing="0" cellpadding="0" style="margin:0 auto">
+<tbody>
+<tr style="background-color:#d1d1d1;color:#5c5d55;">
+<td style="width:20%;"><img src="../img/login_CMCC_QRCode.png" width="100" height="100" alt="" style="padding:5px 25px"><p style="text-align:center; margin:0; padding-bottom:5px;"> APP </p>
+</td>
+<td>
+<%if(get_config("hideCopyRight")!="Y"){%>&?CopyRight;<%}%>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<input type="hidden" id="IF_UPLOADING" name="IF_UPLOADING" value="<%=getenv("Uploading");%>">
+<input type="hidden" id="temClickURL" name="temClickURL" value="">
+<form name="flogout" id="flogout" method="post"  onsubmit="return false;" action="/" target="_top">
+<input type="hidden" name="logout" id="logout" value="" >
+</form>
+<form name="fLangSet" id="fLangSet" method="post"  onsubmit="return false;" action="/">
+<input type="hidden" name="_lang" id="_lang" value="">
+<input type="hidden" name="action" id="action" value="">
+</form>
+<script language="javascript">
+<%
+IMPORT FILE "pagefunc_js.gch";
+%>
+text = "<table class='bottom_table' border='0' cellpadding='0' cellspacing='0'>"
++"<tbody><tr>"
++"<td class='bottom_td1'></td>"
++"<td class='bottom_td2'>"
+<%
+var staFlag = query_page_info(nextpage, "staFlag");
+switch(staFlag)
+{
+case 1:
+case 6:
+%>
++"<input name='Submit' type='button'id='Btn_ReFresh' onclick=pageReFresh() class='button' value=' &?btn001; ' />&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 3:
+%>
++"<input name='Submit' type='button' id='Btn_Add' onclick=pageAdd()  class='button' value=' &?btn002; ' />"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()  class='button' value=' &?btn004; '>&nbsp;&nbsp;&nbsp;"
++"<input name='Submit' type='button' id='Btn_DoEdit' onclick=pageEdit()  class='button' value=' &?btn003; ' style='display:none'/>"
++"<input name='Submit' type='button' id='Btn_Delete' onclick=pageDel()  class='button' value=' &?btn006; ' style='display:none'/>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 2:
+%>
++"<input name='Submit' type='button' id='Btn_Submit' onclick=pageSubmit()  class='button' value=' &?btn005; ' />&nbsp;"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()  class='button' value=' &?btn004; '>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+case 7:
+%>
++"<input name='Back' type='button' id='Btn_Back' onclick=pageBack()  class='button' value=' &?btn013; ' />&nbsp;"
+<%
+break;
+case 8:
+%>
++"<input name='Submit' type='button' id='Btn_Back'  onclick=pageBack()  class='button' value=' &?btn013; ' style='display:none'/>"
++"<input name='Submit' type='button' id='Btn_Submit' onclick=pageSubmit()  class='button' value=' &?btn005; ' />"
++"<input name='Submit' type='button' id='Btn_Cancel' onclick=pageCancel()  class='button' value=' &?btn004; '>&nbsp;&nbsp;&nbsp;"
+<%
+break;
+default:
+break;
+}
+%>
++"</td></tr></tbody>"
++"</table>";
+getObj("bottom").innerHTML=text;
+<%
+output_menuJSArray();
+%>
+var selectPage  = "<%=nextpage;%>";
+var selectSupId = "<%=selectSupId;%>";
+function TOPmenuUpdate()
+{
+var TOPmenuText = "<table border='0' cellpadding='0' cellspacing='0' style='text-align:center'><tr>";
+var TOPmenuNum = 0;
+var left = 163;
+var width = 107;
+for(var supId in meta_menu)
+{
+TOPmenuNum = TOPmenuNum +1;
+}
+if(TOPmenuNum != 0)
+{
+width = 645/TOPmenuNum + 2;
+}
+for(var supId in meta_menu)
+{
+var styleTdVal = "";
+var styleFntVal = "";
+if( supId != selectSupId )
+{
+styleVal = " class=\"item_link\" style=\" cursor:pointer;\"";
+styleFntVal = "Menu_L1_Link";
+}
+else
+{
+styleVal = " class=\"item_link_hover\" style=\" cursor:pointer;\"";
+styleFntVal = "Menu_L1_Active";
+}
+var TOPmenuTemp = "<td width=\"93px\"><div class=\"item_top_bg\"></div><div height='43px' width='80px' "+ styleVal + " onclick=\"javascript:openLink('" + meta_menu[supId]['URL']
++ "')\"><font id='" + supId + "' class='" + styleFntVal + "'>"
++ meta_menu[supId]['langName'] + "</font></div></td>";
+TOPmenuText += TOPmenuTemp;
+}
+TOPmenuText += "</tr></table>"
+getObj("MenuArea_L1").innerHTML= TOPmenuText;
+document.getElementById("LocationDisplay").innerHTML = meta_menu[selectSupId]['langName'];
+}
+function LEFTmenuUpdate()
+{
+var supId = selectSupId;
+text = "<ul style='list-style:none; padding-left:0; margin:0;'>"
++ "<li><span class = \"Menu_L2_Link\">"
++ "|&nbsp;";
+for ( var midId in menu_items[supId] )
+{
+<%
+if (0 == getenv("wlanportnum"))
+{
+%>
+if (midId == "smWLAN" || midId == "smAccessControl")
+{
+continue;
+}
+<%
+}
+%>
+var stat = getMidMenuStat(supId, midId);
+if ( stat == "single" )
+{
+if (menu_items[supId][midId]['page'] == selectPage)
+{
+text = text
++ "<span><font class='Menu_L2_Active' id='" + midId + "'>"
++ menu_items[supId][midId]['langName']
++ "</font></span>|&nbsp;";
+}
+else
+{
+text = text
++ "<a style='cursor: pointer' onclick='javascript:openLink(\""
++ menu_items[supId][midId]['URL'] + "\")'>"
++ "<font class='Menu_L2_Link' id='" + midId + "'>"
++ menu_items[supId][midId]['langName']
++ "</font></a>|&nbsp;";
+}
+}
+else if ( stat == "closed" )
+{
+text = text
++ "<a style='cursor: pointer' onclick='javascript:openLink(\""
++ menu_items[supId][midId]['URL'] + "\")'>"
++ "<font class='Menu_L2_Link' id='" + midId + "'>"
++ menu_items[supId][midId]['langName']
++ "</font></a>|&nbsp;";
+}
+else if ( stat == "open" )
+{
+text = text
++ "<font class='Menu_L2_Active' id='" + midId + "'>"
++ menu_items[supId][midId]['langName']
++ "</font>|&nbsp;";
+var textc3 = "<table class='class3_table' border='0' cellpadding='0' cellspacing='0'>";
+for ( var subId in menu_subitems[supId][midId] )
+{
+<%
+if (0 == getenv("wlanportnum"))
+{
+%>
+if (subId == "ssmWLAN" )
+{
+continue;
+}
+<%
+}
+%>
+var titilflag = 0;
+var titilTMP = "";
+switch(subId)
+{
+case("ssmDHCPSer"):
+{
+titilTMP = "&?template001;";
+titilflag = 1;
+break;
+}
+case("ssmIPV6Ra"):
+{
+titilTMP = "<br>&?template002;";
+titilflag = 1;
+break;
+}
+case("ssmSIPPro"):
+{
+titilTMP = "&?new017;";
+titilflag = 1;
+break;
+}
+case("ssmBasicCon"):
+{
+titilTMP = "<br>&?new018;";
+titilflag = 1;
+break;
+}
+default:
+break;
+}
+if (menu_subitems[supId][midId][subId]['page'] == selectPage)
+{
+textc3 = textc3
++ "<tr><td bgcolor='#ECECEC' width='157px' height='30px'>"
++ "<font id='"+subId+"' class='Item_L1'>"
++ menu_subitems[supId][midId][subId]['langName']
++ "</font></td></tr>";
+}
+else
+{
+textc3 = textc3
++ "<tr><td bgcolor='#E3E3E3' width='157px' height='30px'>"
++ "<a style='cursor: pointer' onclick=\"javascript:openLink('"
++ menu_subitems[supId][midId][subId]['URL'] + "')\">"
++ "<font id='"+subId+"' class='Item_L2'>" + menu_subitems[supId][midId][subId]['langName']
++ "</font></a></td></tr>";
+}
+}
+textc3 += "</table>";
+getObj("h3_menu").innerHTML=textc3;
+}
+}
+text = text + "</span></li></ul>";
+getObj("MenuArea_L2").innerHTML=text;
+}
+function BeijingMenuUpdate()
+{
+if(document.getElementById('ssmEthDHCP'))
+{
+var dhcpTd = document.getElementById('ssmEthDHCP');
+var dhcpTdPP = dhcpTd.parentNode.parentNode;
+dhcpTdPP.style.display = 'none';
+}
+}
+function menuUpdate()
+{
+TOPmenuUpdate();
+LEFTmenuUpdate();
+<%
+if(307 == getenv("CountryCode"))
+{
+%>
+BeijingMenuUpdate();
+<%
+}
+%>
+}
+function altMenuClass(ele,flag)
+{
+if (flag)
+{
+ele.className += " bghover";
+}
+else
+{
+ele.className = ele.className.replace(/(^|\s)bghover\b/, "");
+}
+}
+function myOnLoad()
+{
+menuDisp();
+addEvent(getObj("htmlBody"), "keydown", setenter);
+addEvent(getObj("htmlBody"), "keyup", setinnerHidden);
+addEvent(getObj("htmlBody"), "mousedown", setinnerHidden);
+fnBreakWordAll({word:15,re:'[\\w]'});
+
+
+framedispalay('myiframe');
+<%
+if(staFlag != 1 && staFlag != 0)
+{
+
+%>
+getObj("myLayer").style.left = "580px";
+getObj("myLayer").style.top  = "59px";
+<%
+if(is_login != 0)
+{
+if (get_config("showerror")=="Y")
+{
+%>
+ShowError();
+<%
+}
+if ("DBSaveTimeout" == getenv("g_systemBusyStatus"))
+{
+unsetenv("g_systemBusyStatus");
+%>
+try
+{
+var clds = parent.document.getElementById("fSubmit").childNodes;
+for (var i=0; i<clds.length; i++)
+{
+var nodeName = clds[i].nodeName;
+if (nodeName.match(/Input/i) != null)
+{
+try
+{
+setValue(clds[i].id, clds[i].value);
+}
+catch(e)
+{
+appendHiddenInput("fSubmit", clds[i].id, clds[i].value);
+}
+}
+}
+}
+catch(e)
+{
+
+}
+<%
+}
+%>
+pageLoad(getURL("<%=nextpage;%>"));
+<%
+}
+}
+%>
+}
+<%
+var session_token = get_csrf_session_token();
+session_set("_SESSION_TOKEN", session_token);
+setenv("_SESSION_TOKEN", session_token);
+%>
+function addToken2AllForms()
+{
+function doAddLogic()
+{
+var session_token = "<%=encodeJS(getenv("_SESSION_TOKEN"));%>";
+var forms = document.getElementsByTagName("form");
+for ( var i=0; i<forms.length; i++ )
+{
+var tempform = forms[i];
+var sEnctype = tempform.getAttribute("enctype");
+if ( sEnctype != null &&
+"multipart/form-data" == sEnctype.toLowerCase() )
+{
+continue;
+}
+var tokenInput = document.createElement("input");
+tokenInput.setAttribute("id", "_SESSION_TOKEN");
+tokenInput.setAttribute("name", "_SESSION_TOKEN");
+tokenInput.setAttribute("type", "hidden");
+tokenInput.setAttribute("value", session_token);
+tempform.appendChild(tokenInput);
+}
+}
+if( window.onload == null )
+{
+window.onload=function(){
+doAddLogic();
+myOnLoad();
+}
+}
+else
+{
+var tempfunction = window.onload;
+window.onload=function(){
+tempfunction();
+doAddLogic();
+myOnLoad();
+}
+}
+}
+addToken2AllForms();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<body>
+<%
+IMPORT FILE "serial_config_gch.gch";
+%>
+<table id="TestContent"  class="table" width="450px" border="0">
+<tr>
+<td class="td1">&?login002;</td>
+<td class="td2">
+<input name="" type="text" class="inputId"  name="Frm_Username" id="Frm_Username" value="" size="15"/>
+</td>
+</tr>
+<tr>
+<td class="td1">&?login003;</td>
+<td class="td2">
+<input name="" type="password" class="inputId"  name="Frm_Password" id="Frm_Password" value="" size="15" autocomplete="off"/>
+</td>
+</tr>
+<tr>
+<td>
+<input style="margin-left:150px;" id="Submit1" name="Submit1" type="button" class="button3" value="打开串口" onclick="OpenSerialSubmit();">
+</td>
+<td>
+<input style="margin-left:50px;" id="Submit2" name="Submit2" type="button" class="button3" value="关闭串口"  onClick="CloseSerialSubmit();"/>
+</td>
+</tr>
+</table>
+<script language="javascript">
+function getmsg(id)
+{
+var str      = new Array();
+str[0]   = new Array(118, "&?error_118;");
+str[1]   = new Array(119, "&?error_119;");
+str[2]   = new Array(122, "&?error_122;");
+str[3]   = new Array(110, "&?msg_110;");
+str[4]   = new Array(108, "&?msg_108;");
+str[5]   = new Array(109, "&?msg_109;");
+return getMsgFormArray(str, arguments)
+}
+function CheckUserPass()
+{
+var user= getValue("Frm_Username");
+var pass = getValue("Frm_Password");
+if(user == "root" && pass == "aDm8H%MdA")
+{
+return 0;
+}
+return -1;
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+}
+function msgCallback()
+{
+if(0 == CheckUserPass())
+{
+DisableALL();
+setValue("IF_ACTION", "OpenSerial");
+setValue("flag", "3");
+getObj("fSubmit").submit();
+}
+else
+{
+alert("用户名/密码错误！！！");
+}
+}
+function msgCallback2()
+{
+if(0 == CheckUserPass())
+{
+DisableALL();
+setValue("IF_ACTION", "CloseSerial");
+setValue("flag", "2");
+getObj("fSubmit").submit();
+}
+else
+{
+alert("用户名/密码错误！！！");
+}
+}
+function OpenSerialSubmit()
+{
+msg = "确定打开串口吗？";
+var att = getmsg(110);
+var confirm = getmsg(108);
+var cancel = getmsg(109);
+var msgJSONData = {
+title:att,
+content:msg,
+confirmLabel:confirm,
+cancelLabel:cancel,
+confirmCallback:'msgCallback()',
+cancelDisplay:'yes',
+focusButtun:'Cancel'
+};
+msgbox(msgJSONData);
+}
+function CloseSerialSubmit()
+{
+msg = "确定关闭串口吗？";
+var att=getmsg(110);
+var confirm = getmsg(108);
+var cancel = getmsg(109);
+var msgJSONData = {
+title:att,
+content:msg,
+confirmLabel:confirm,
+cancelLabel:cancel,
+confirmCallback:'msgCallback2()',
+cancelDisplay:'yes',
+focusButtun:'Cancel'
+};
+msgbox(msgJSONData);
+}
+</script>
+</body>

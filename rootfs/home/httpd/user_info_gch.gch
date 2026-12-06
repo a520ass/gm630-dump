@@ -1,0 +1,192 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_ACTION, FP_IDENTITY, FP_HANDLE, FP_INDEX, FP_OBJNAME, FP_ERRORSTR,FP_ERRORTYPE;
+var FP_INSTNUM, FP_PARANUM, FP_ERRORPARAM;
+var FP_MULTIDISPLAY;
+var PARA[5] =
+{
+"Type",
+"Enable",
+"Username",
+"Password",
+"Right"
+};
+var FP_RESULT = 0;
+FP_OBJNAME = "OBJ_USERINFO_ID";
+FP_PARANUM = 5;
+FP_IDENTITY = "";
+FP_INSTNUM = 1;
+FP_MULTIDISPLAY = 1;
+if(getenv("Right") == 2)
+{
+FP_MULTIDISPLAY = 0;
+}
+else
+{
+FP_MULTIDISPLAY = 1;
+}
+
+
+FP_INDEX = request("IF_INDEX");
+if (FP_INDEX IS NULL)
+{
+if(getenv("Right") == 2)
+{
+FP_INDEX = 1;
+}
+else
+{
+
+FP_INDEX = 1;
+}
+}
+FP_ACTION = request("IF_ACTION");
+
+
+
+FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+if(FP_INSTNUM != 888 && FP_INDEX >=0)
+{
+FP_IDENTITY = query_identity(FP_INDEX);
+}
+
+if (FP_ACTION == "apply")
+{
+var OldPassword = decrypt(request("OldPassword"));
+set_request("OldPassword", OldPassword);
+var Password = decrypt(request("Password"));
+set_request("Password", Password);
+if( (getenv("Right") == 1 && FP_INDEX != 1)
+|| (getenv("Right") == 2 && FP_INDEX == 1)
+)
+{
+FP_HANDLE = create_paralist();
+set_para(FP_HANDLE, "Type",        request("Type"));
+set_para(FP_HANDLE, "Enable",      request("Enable"));
+set_para(FP_HANDLE, "Username",    request("Username"));
+set_para(FP_HANDLE, "Password",    request("OldPassword"));
+set_para(FP_HANDLE, "Right",       request("Right"));
+FP_RESULT = login(FP_HANDLE, "OBJ_LOGIN_ID");
+}
+else
+{
+FP_RESULT = 0;
+}
+
+if(1==FP_INDEX && 1==getenv("Right"))
+{
+FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD.AU2");
+var OldPassUser = get_para(FP_HANDLE, "Password");
+destroy_paralist(FP_HANDLE);
+if(OldPassUser == request("Password"))
+{
+FP_RESULT = 3;
+}
+}
+
+if(FP_RESULT == 0)
+{
+if ( (1==FP_INDEX && 2==getenv("Right")) || 1==getenv("Right") || 4==getenv("Right"))
+{
+FP_HANDLE = create_paralist();
+for(var i=0; i< FP_PARANUM; i++)
+{
+setpara(FP_HANDLE, PARA[i]);
+}
+FP_IDENTITY = set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+}
+}
+else
+{
+FP_ERRORSTR = FP_RESULT;
+}
+}
+
+create_form_start("fSubmit", "");
+
+FP_HANDLE = create_paralist();
+
+if(FP_MULTIDISPLAY == 0  && FP_IDENTITY != "")
+{
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_sep("Type", get_para(FP_HANDLE, "Type"));
+create_hidden_sep("Enable", get_para(FP_HANDLE, "Enable"));
+create_hidden_sep("Username", get_para(FP_HANDLE, "Username"));
+create_hidden_sep("Password", "******");
+create_hidden_sep("Right", get_para(FP_HANDLE, "Right"));
+var name = get_para(FP_HANDLE, "Username");
+var pwd  = get_para(FP_HANDLE, "Password");
+session_set("login_name", name);
+session_set("login_pwd", pwd);
+setenv("login_name", name);
+setenv("login_pwd", pwd);
+}
+
+destroy_paralist(FP_HANDLE);
+var IsSimCard = 0;
+var IsCardStatus = 0;
+var IsCardUsed = 0;
+
+if(FP_MULTIDISPLAY  == 1)
+{
+create_hidden_sep("Type", "");
+create_hidden_sep("Enable", "");
+create_hidden_sep("Username", "");
+create_hidden_sep("Password", "******");
+create_hidden_sep("Right", "");
+var login_name = getenv("login_name");
+var name, pwd;
+for (var i=0; i<FP_INSTNUM; i++)
+{
+FP_HANDLE = create_paralist();
+FP_IDENTITY = query_identity(i);
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+create_hidden_sep("Type"+i, get_para(FP_HANDLE, "Type"));
+create_hidden_sep("Enable"+i, get_para(FP_HANDLE, "Enable"));
+create_hidden_sep("Username"+i, get_para(FP_HANDLE, "Username"));
+create_hidden_sep("Password"+i, "******");
+create_hidden_sep("Right"+i, get_para(FP_HANDLE, "Right"));
+name = get_para(FP_HANDLE, "Username");
+pwd  = get_para(FP_HANDLE, "Password");
+if( IsSimCard == 1 && ( IsCardStatus == 1 || IsCardUsed == 2) && getenv("Right")==1)
+{
+
+}
+else
+{
+if (login_name == name)
+{
+session_set("login_pwd", pwd);
+setenv("login_pwd", pwd);
+}
+}
+destroy_paralist(FP_HANDLE);
+}
+}
+create_hidden_sep("IF_ACTION",     FP_ACTION);
+create_hidden_sep("IF_ERRORSTR", "SUCC");
+create_hidden_sep("IF_ERRORPARAM", "SUCC");
+create_hidden_sep("IF_ERRORTYPE", -1);
+create_hidden_sep("IF_INDEX",      FP_INDEX);
+
+FP_ERRORSTR = get_cmret();
+if (FP_ERRORSTR != "SUCC")
+{
+if (FP_ERRORSTR != "FAIL")
+{
+var cmret = "cmret_"+FP_ERRORSTR;
+FP_ERRORSTR = load_string(cmret);
+}
+FP_ERRORPARAM = get_errorparam();
+FP_ERRORTYPE = get_cmret_type();
+set_hidden("IF_ERRORSTR", FP_ERRORSTR);
+set_hidden("IF_ERRORPARAM", FP_ERRORPARAM);
+set_hidden("IF_ERRORTYPE", FP_ERRORTYPE);
+}
+
+if(FP_RESULT == 3){
+set_hidden("IF_ERRORSTR", FP_RESULT);
+}
+create_form_end();
+%>

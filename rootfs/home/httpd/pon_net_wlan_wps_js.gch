@@ -1,0 +1,159 @@
+<script language="javascript">
+var PARA1 = new Array(
+"Enable",
+"WPSMode"
+);
+var PARA2 = new Array(
+"WpsPIN"
+);
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(114, "&?error_114;");
+str[3]   = new Array(233, "&?error_233;");
+str[4]   = new Array(234, "&?error_234;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr  = getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+moveErrLayer(595,93);
+pageGetValue();
+}
+function pageGetValue()
+{
+if( getValue("Enable") == 1)
+{
+setChecked("Frm_RadioStatus", true);
+}
+else
+{
+setChecked("Frm_RadioStatus", false);
+}
+if( getValue("WPSMode") == 0)
+{
+jslDiDisplay("SSID_SET","Frm_SSID_SET");
+setChecked("ASET_TEXT_wpsMode0", true);
+}
+else
+{
+setChecked("ASET_TEXT_wpsMode1", true);
+jslSetValue("Frm_SSID_SET","IF_VIEWID");
+jslSetValue("Frm_wpsCode","WpsPIN");
+}
+}
+function  WpsPinValidAtechkSum(pin)
+{
+var accum=0;
+accum +=3*(parseInt(pin/10000000)%10);  
+accum +=1*(parseInt(pin/1000000)%10);
+accum +=3*(parseInt(pin/100000)%10);
+accum +=1*(parseInt(pin/10000)%10);
+accum +=3*(parseInt(pin/1000)%10);
+accum +=1*(parseInt(pin/100)%10);
+accum +=3*(parseInt(pin/10)%10);
+accum +=1*(parseInt(pin/1)%10);
+if (0 == (accum % 10))
+{
+return  true;
+}
+else
+{
+return  false;
+}
+}
+function pageCheckValue()
+{
+if( getChecked("ASET_TEXT_wpsMode0") == true)
+{
+return true;
+}
+var value = getValue("Frm_wpsCode");
+var len = value.length;
+if(len == 4)
+{
+return true;
+}
+else if (len == 8)
+{
+var dPIN = parseInt(value);
+var check = WpsPinValidAtechkSum(dPIN);
+if (check == false)
+{
+msg = getmsg(233);
+ShowErrorForCom("Frm_wpsCode","Fnt_wpsCode",msg);
+return false;
+}
+return true;
+}
+else
+{
+msg = getmsg(234);
+ShowErrorForCom("Frm_wpsCode","Fnt_wpsCode",msg);
+return false;
+}
+return true;
+}
+function pageSetValue()
+{
+if( getChecked("Frm_RadioStatus") == true)
+{
+setValue("Enable", 1);
+}
+else
+{
+setValue("Enable", 0);
+}
+if( getChecked("ASET_TEXT_wpsMode0") == true)
+{
+setValue("WPSMode", 0);
+}
+else
+{
+setValue("WPSMode", 1);
+jslSetValue("WpsPIN","Frm_wpsCode");
+}
+}
+function onClickWpsMode(flag)
+{
+if(flag == 0)
+{
+jslDiDisplay("SSID_SET","Frm_SSID_SET");
+setValue("Frm_wpsCode","");
+}
+else
+{
+jslEnDisplay("SSID_SET","Frm_SSID_SET");
+jslSetValue("Frm_wpsCode","WpsPIN");
+}
+}
+function pageSubmit()
+{
+if(pageCheckValue() == true)
+{
+DisableALL();
+pageSetValue();
+setValue("IF_VIEWID", getValue("Frm_SSID_SET"));
+setValue("IF_ACTION", "apply");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+function ESSID_Choose()
+{
+setValue("WPSMode", 1);
+setValue("IF_VIEWID", getValue("Frm_SSID_SET"));
+setValue("IF_ACTION", "noaction");
+DisableALL();
+getObj("fSubmit").submit();
+}
+</SCRIPT>

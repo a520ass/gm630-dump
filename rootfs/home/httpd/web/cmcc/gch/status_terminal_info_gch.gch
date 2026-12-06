@@ -1,0 +1,37 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+IMPORT FILE "common_gch.gch";
+var xmlStr = "";
+var FP_OBJNAME = "OBJ_SgwDev_ID";
+var FP_INSTNUM = 1;
+var FP_HANDLE = create_paralist();
+get_inst(FP_HANDLE, FP_OBJNAME, "IGD");
+var num = get_para(FP_HANDLE, "sdevNum");
+for (var i=0; i<integer(num); i++)
+{
+var Frm_port = get_para(FP_HANDLE, "port"+i);
+var Frm_devName = get_para(FP_HANDLE, "devName"+i);
+var Frm_ipAddr = get_para(FP_HANDLE, "ipAddr"+i);
+var Frm_macAddr = get_para(FP_HANDLE, "macAddr"+i);
+var Frm_strus = get_para(FP_HANDLE, "strus"+i);
+var Frm_strds = get_para(FP_HANDLE, "strds"+i);
+
+var Frm_inet = get_para(FP_HANDLE, "InetAcc_dev"+i);
+var Frm_stg = get_para(FP_HANDLE, "StgAcc_dev"+i);
+xmlStr += getXMLNodeEntity("port"+i, Frm_port);
+xmlStr += getXMLNodeEntity("devName"+i, EscapSpecialChars(Frm_devName));
+xmlStr += getXMLNodeEntity("ipAddr"+i, Frm_ipAddr);
+xmlStr += getXMLNodeEntity("macAddr"+i, Frm_macAddr);
+xmlStr += getXMLNodeEntity("strus"+i, Frm_strus);
+xmlStr += getXMLNodeEntity("strds"+i, Frm_strds);
+
+xmlStr += getXMLNodeEntity("InetAcc_dev"+i, Frm_inet);
+xmlStr += getXMLNodeEntity("StgAcc_dev"+i, Frm_stg);
+}
+destroy_paralist(FP_HANDLE);
+xmlStr += getXMLNodeEntity("infonum", num);
+getXMLNodeEntity("ajax_response_xml_root", xmlStr);
+outputXML(xmlStr);
+return;
+%>

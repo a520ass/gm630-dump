@@ -1,0 +1,27 @@
+<%
+IMPORT FILE "common_gch.gch";
+function voip_protocal(FP_ACTION, FP_QUEUENUM)
+{
+var FP_OBJNAME = "OBJ_VOIPPROTOCAL_ID";
+var FP_INSTNUM = query_list(FP_OBJNAME, "IGD");
+var FP_IDENTITY = query_identity(0);
+
+var FP_HANDLE = create_paralist();
+if("apply" == FP_ACTION)
+{
+set_para(FP_HANDLE, "QueueNum", FP_QUEUENUM);
+set_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+}
+else
+{
+get_inst(FP_HANDLE, FP_OBJNAME, FP_IDENTITY);
+FP_QUEUENUM = get_para(FP_HANDLE, "QueueNum");
+destroy_paralist(FP_HANDLE);
+}
+if(FP_QUEUENUM IS NULL)
+{
+FP_QUEUENUM = "";
+}
+return FP_QUEUENUM;
+}
+%>

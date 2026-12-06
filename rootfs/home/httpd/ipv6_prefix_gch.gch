@@ -1,0 +1,13 @@
+<%
+IMPORT FILE "common_gch.gch";
+var FP_MULTIDISPLAY = 1;
+var FP_OBJNAME = "OBJ_IPV6PREFIX_ID";
+var FP_PARANUM = 3;
+var PARA[3] =
+{
+"Mode",
+"Prefix",
+"PrefixLen"
+};
+getPageGCH(FP_OBJNAME, FP_MULTIDISPLAY, PARA, FP_PARANUM);
+%>

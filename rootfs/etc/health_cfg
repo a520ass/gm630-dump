@@ -1,0 +1,63 @@
+<MonitorPoint>
+id:1
+description:"[TR069] wan connection"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:2
+description:"[TR069] wan connection ip"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:3
+description:"[TR069] acs url"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:4
+description:"[TR069] acs tcp connection"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:5
+description:"[TR069] reverse connection"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:6
+description:"[TR069] password state"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:7
+description:"[TR069] business state"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>
+
+<MonitorPoint>
+id:1024
+description:"[TR069] httpd memory"
+enabled:0
+strategy_id:0
+period:10
+</MonitorPoint>

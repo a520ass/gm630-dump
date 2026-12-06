@@ -1,0 +1,70 @@
+<%
+IMPORT FILE "global.gch";
+IMPORT FILE "auth/api.gch";
+var LOSINFO_HANDLE = create_paralist();
+get_inst(LOSINFO_HANDLE, "OBJ_SgwMemCpuRate_ID", "");
+var cpuPercent = get_para(LOSINFO_HANDLE, "CpuPer");
+var memPercent = get_para(LOSINFO_HANDLE, "MemPer");
+destroy_paralist(LOSINFO_HANDLE);
+%>
+<div id="status-cpu-mem" class="status-display" style="height:120px;">
+<div id="status-cpu-mem-block-bg" class="status-block-bg" style="height:120px;">
+<img id="cpu_mem_bg" src="/img/cpu_mem_bg.png" onload="imgLoadCpuMemBg">
+<div id="status_cpumem_show">
+<table id="cpumem_data_show">
+<tr>
+<td width="50%">
+<!--[if IE]>
+<div id="CPU_Rate" style="margin-left: 10%;">
+<![endif]-->
+<!--[if !IE]><!-->
+<div id="CPU_Rate" style="margin-left: 10%;">
+<!--<![endif]-->
+</div>
+<div id="cpu_rate_info" class="rate_info" style="width:150px">
+<div class="rate_info_icon">
+<p>
+<img src="/img/cpu_used.png"/>
+<font>
+<span><font color="#DDDDDD" size="smaller">已使用</font></span>
+&nbsp;&nbsp;&nbsp;&nbsp;<img src="/img/free.png"/>
+<span><font color="#DDDDDD" size="smaller">未使用</font></span>
+</font>
+<br>
+<font size="larger"><span>CPU占用率：</span><span id="cpuPercent"><%=cpuPercent;%></span><span>%</span></font>
+</p>
+</div>
+</div>
+<div class="clear"></div>
+</td>
+<td>
+<!--[if IE]>
+<div id="MEM_Rate" style="margin-left: 10%;">
+<![endif]-->
+<!--[if !IE]><!-->
+<div id="MEM_Rate" style="margin-left: 10%;">
+<!--<![endif]-->
+</div>
+<div id="mem_rate_info" class="rate_info" style="width:150px">
+<div class="rate_info_icon">
+<p style="margin: 0 auto; text-align: left; width: 98%;">
+<img src="/img/mem_used.png"/>
+<font>
+<span><font color="#DDDDDD" size="smaller">已使用</font></span>
+&nbsp;&nbsp;&nbsp;&nbsp;<img src="/img/free.png"/>
+<span><font color="#DDDDDD" size="smaller">未使用</font></span>
+</font>
+<br>
+<font size="larger"><span>内存占用率：</span><span id="memPercent"><%=memPercent;%></span><span>%</span></font>
+</p>
+</div>
+</div>
+<div class="clear"></div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="clear"></div>
+</div>
+<script type="text/javascript">ResizeCPUMemRegion();</script>

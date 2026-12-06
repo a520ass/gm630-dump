@@ -1,0 +1,18 @@
+<%
+function getRegisterLang(langID)
+{
+var lang = load_string(langID);
+var RegisterPageLangType = getenv("RegisterPageLangType");
+if ( RegisterPageLangType  != "DEF"
+&& RegisterPageLangType  != "N/A" )
+{
+langID += RegisterPageLangType;
+var langTemp = load_string(langID);
+if ( "Not Found" != langTemp )
+{
+lang = langTemp;
+}
+}
+return lang;
+}
+%>

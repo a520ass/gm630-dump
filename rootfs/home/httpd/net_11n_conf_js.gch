@@ -1,0 +1,764 @@
+<script language="javascript">
+var CONFIG_PARA = new Array(
+"Enable",
+"RadioStatus",
+"Standard",
+"BeaconInterval",
+"RtsCts",
+"Fragment",
+"DTIM",
+"TxPower",
+"CountryCode",
+"TxRate",
+"Channel",
+"ESSID",
+"ESSIDPrefix",
+"ACLPolicy",
+"BeaconType",
+"WEPAuthMode",
+"WEPEncryptionLevel",
+"WEPKeyIndex",
+"WPAAuthMode",
+"WPAEncryptType",
+"WPAGroupRekey",
+"WPAEAPServerIp",
+"RadiusPort",
+"RadiusServerPort",
+"WPAEAPSecret",
+"PossibleChannels",
+"BasicDataRates",
+"OpDataRates",
+"PossibleTxRates",
+"OOBAccessEnabled",
+"BeaconEnabled",
+"ESSIDHideEnable",
+"RegulatoryDomain",
+"WlanMode",
+"DistanceFromRoot",
+"PeerBSSID",
+"AuthServiceMode",
+"QosType",
+"Priority",
+"UAPSDEnabled",
+"AutoChannelEnabled",
+"ChannelsInUse",
+"11iAuthMode",
+"11iEncryptType",
+"MaxUserNum",
+"SSIDIsolationEnable",
+"VapIsolationEnable",
+"Band",
+"11nMode",
+"BandWidth",
+"SideBand",
+"11nRate",
+"SGIEnabled",
+"GreenField"
+);
+var b_rate = new Array(
+"1",
+"2",
+"5.5",
+"11"
+);
+var g_bg_rate = new Array(
+"6",
+"9",
+"12",
+"18",
+"24",
+"36",
+"48",
+"54"
+);
+var bg_bg_rate = new Array(
+"1",
+"2",
+"5.5",
+"11",
+"6",
+"9",
+"12",
+"18",
+"24",
+"36",
+"48",
+"54"
+);
+var VersionCode = "<%=getenv("CountryCode");%>";
+function getmsg(id)
+{
+var str  = new Array();
+str[0]   = new Array(101, "&?error_101;");
+str[1]   = new Array(102, "&?error_102;");
+str[2]   = new Array(103, "&?error_103;");
+str[3]   = new Array(113, "&?error_113;");
+str[4]   = new Array(115, "&?error_115;");
+str[5]   = new Array(116, "&?error_116;");
+str[6]   = new Array(117, "&?error_117;");
+str[7]   = new Array(118, "&?error_118;");
+str[8]   = new Array(119, "&?error_119;");
+str[9]   = new Array(122, "&?error_122;");
+return getMsgFormArray(str, arguments);
+}
+function Mode_switch()
+{
+if(getValue("Frm_CountryCode") == "brI")
+{
+setValue("Frm_DataRates", "b");
+}
+var datarates=getValue("Frm_DataRates");
+var i;
+var rateobj=getObj("Frm_TxRate");
+rateobj.options[0] = new Option("&?wan022;","Auto");
+if(datarates == "b")
+{
+rateobj.length = b_rate.length+1;
+for(i=0; i<b_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(b_rate[i]+"Mbps",b_rate[i]);
+}
+}
+if(datarates == "g")
+{
+rateobj.length = g_bg_rate.length+1;
+for(var i=0; i<g_bg_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(g_bg_rate[i]+"Mbps",g_bg_rate[i]);
+}
+}
+if(datarates == "b,g")
+{
+rateobj.length = bg_bg_rate.length+1;
+for(var i=0; i<bg_bg_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(bg_bg_rate[i]+"Mbps",bg_bg_rate[i]);
+}
+}
+if(datarates == "n")
+{
+rateobj.length =1;
+}
+if(datarates == "g,n")
+{
+rateobj.length =1;
+}
+if(datarates == "b,g,n")
+{
+rateobj.length =1;
+}
+var sidebandobj = getObj("Frm_SideBand");
+var channelobj = getObj("Frm_Channel");
+var userClass;
+var channel_list;
+var channel = getValue("Frm_Channel");
+if(getValue("Frm_CountryCode") == "caI" || getValue("Frm_CountryCode") == "usI")
+{
+channel_list = "1,2,3,4,5,6,7,8,9,10,11";
+}
+else
+{
+channel_list = "1,2,3,4,5,6,7,8,9,10,11,12,13";
+}
+var parts = channel_list.split(",");
+userClass = new Array;
+for (var i = 0; i < parts.length; i++)
+{
+userClass[i] = parts[i];
+}
+channelobj.length = parts.length+1;
+channelobj.options[0] = new Option("&?wan022;","Auto");
+for(var i=0; i<parts.length; i++)
+{
+channelobj.options[i+1] = new Option(userClass[i],userClass[i]);
+}
+if(channel == "")
+{
+if((getValue("AutoChannelEnabled") == "1") || (getValue("Channel") == "") || (getValue("Channel") == "0"))
+{
+setValue("Frm_Channel", "Auto");
+}
+else
+{
+jslSetValue("Frm_Channel","Channel");
+}
+}
+else
+{
+setValue("Frm_Channel", channel);
+}
+
+if (getValue("Frm_CountryCode") == "brI")
+{
+setValue("Frm_DataRates", "b");
+}
+var channel = getValue("Frm_Channel");
+var sideband = getValue("Frm_SideBand");
+if (getValue("Frm_CountryCode") == "caI" || getValue("Frm_CountryCode") == "usI")
+{
+if ((channel == "1") || (channel == "2") || (channel == "3") || (channel == "4"))
+{
+sidebandobj.length = 1;
+sidebandobj.options[0] = new Option("Upper","Upper");
+setValue("Frm_SideBand","Upper");
+}
+else if ((channel == "8") || (channel == "9") || (channel == "10") || (channel == "11"))
+{
+sidebandobj.length = 1;
+sidebandobj.options[0] = new Option("Lower","Lower");
+setValue("Frm_SideBand","Lower");
+}
+else if ((channel == "5") || (channel == "6") || (channel == "7"))
+{
+sidebandobj.length = 2;
+sidebandobj.options[0] = new Option("Lower","Lower");
+sidebandobj.options[1] = new Option("Upper","Upper");
+if (sideband == "")
+{
+jslSetValue("Frm_SideBand","SideBand");
+}
+else
+{
+setValue("Frm_SideBand",sideband);
+}
+}
+}
+else
+{
+if ((channel == "1") || (channel == "2") || (channel == "3") || (channel == "4"))
+{
+sidebandobj.length = 1;
+sidebandobj.options[0] = new Option("Upper","Upper");
+setValue("Frm_SideBand","Upper");
+}
+if ((channel == "10") || (channel == "11") || (channel == "12") || (channel == "13"))
+{
+sidebandobj.length = 1;
+sidebandobj.options[0] = new Option("Lower","Lower");
+setValue("Frm_SideBand","Lower");
+}
+if ((channel == "5") || (channel == "6") || (channel == "7") || (channel == "8") || (channel == "9"))
+{
+sidebandobj.length = 2;
+sidebandobj.options[0] = new Option("Lower","Lower");
+sidebandobj.options[1] = new Option("Upper","Upper");
+if (sideband == "")
+{
+jslSetValue("Frm_SideBand","SideBand");
+}
+else
+{
+setValue("Frm_SideBand",sideband);
+}
+}
+}
+if ((getValue("Frm_DataRates") == "n") || (getValue("Frm_DataRates") == "g,n")
+|| (getValue("Frm_DataRates") == "b,g,n"))
+{
+jslEnDisplay("11n_BandWidth", "11n_SGIEnabled");
+if (((getValue("Frm_BandWidth") == "40Mhz")||(getValue("Frm_BandWidth") == "Auto")) && (getValue("Frm_Channel") != "Auto"))
+{
+jslEnDisplay("11n_SideBand");
+}
+else
+{
+jslDiDisplay("11n_SideBand");
+}
+jslEnDisplay("TR_TxRate");
+}
+else
+{
+jslDiDisplay("11n_BandWidth", "11n_SideBand", "11n_SGIEnabled");
+jslEnDisplay("TR_TxRate");
+}
+}
+function UpdateMode()
+{
+var datarates=getValue("Frm_DataRates");
+var rateobj=getObj("Frm_TxRate");
+var i;
+rateobj.options[0] = new Option("&?wan022;","Auto");
+if(datarates == "b")
+{
+rateobj.length = b_rate.length+1;
+for(i=0; i<b_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(b_rate[i]+"Mbps",b_rate[i]);
+}
+jslSetValue("Frm_TxRate","TxRate");
+}
+if(datarates == "g")
+{
+rateobj.length = g_bg_rate.length+1;
+for(var i=0; i<g_bg_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(g_bg_rate[i]+"Mbps",g_bg_rate[i]);
+}
+jslSetValue("Frm_TxRate","TxRate");
+}
+if(datarates == "b,g")
+{
+rateobj.length = bg_bg_rate.length+1;
+for(var i=0; i<bg_bg_rate.length; i++)
+{
+rateobj.options[i+1] = new Option(bg_bg_rate[i]+"Mbps",bg_bg_rate[i]);
+}
+jslSetValue("Frm_TxRate","TxRate");
+}
+if(datarates == "n")
+{
+setValue("Frm_TxRate", "Auto");
+}
+if(datarates == "g,n")
+{
+setValue("Frm_TxRate", "Auto");
+}
+if(datarates == "b,g,n")
+{
+setValue("Frm_TxRate", "Auto");
+}
+if(getValue("Frm_TxRate") == "")
+{
+setValue("Frm_TxRate", "Auto");
+}
+}
+function Wireless_switch()
+{
+if(getChecked("Frm_RadioStatus")==false)
+{
+jslDisable("Frm_DataRates","Frm_CountryCode","Frm_Channel","Frm_BandWidth");
+jslDisable("Frm_SideBand","Frm_SGIEnabled","Frm_BeaconInterval","Frm_TxPower","Frm_TxRate");
+jslDisable("Frm_QosType","Frm_RtsCts","Frm_DTIM","Frm_Fragment", "Frm_SSIDIsolationEnable");
+jslDisable("Frm_Priority0","Frm_Priority1","Frm_Priority2","Frm_Priority3");
+}
+else
+{
+jslEnable("Frm_DataRates","Frm_CountryCode","Frm_Channel","Frm_BandWidth");
+jslEnable("Frm_SideBand","Frm_SGIEnabled","Frm_BeaconInterval","Frm_TxRate");
+jslEnable("Frm_QosType","Frm_RtsCts","Frm_DTIM","Frm_Fragment", "Frm_SSIDIsolationEnable");
+jslEnable("Frm_Priority0","Frm_Priority1","Frm_Priority2","Frm_Priority3");
+if(VersionCode != "208")
+{
+jslEnable("Frm_TxPower");
+}
+}
+}
+function Country_switch()
+{
+var country=getValue("Frm_CountryCode");
+var userClass;
+var channel_list;
+if(country == "caI" || country == "usI")
+{
+channel_list = "1,2,3,4,5,6,7,8,9,10,11";
+}
+else
+{
+channel_list = "1,2,3,4,5,6,7,8,9,10,11,12,13";
+}
+var parts = channel_list.split(",");
+userClass = new Array;
+for (var i = 0; i < parts.length; i++)
+{
+userClass[i] = parts[i];
+}
+var rateobj=getObj("Frm_Channel");
+rateobj.length = parts.length+1;
+rateobj.options[0] = new Option("&?wan022;","Auto");
+for(var i=0; i<parts.length; i++)
+{
+rateobj.options[i+1] = new Option(userClass[i],userClass[i]);
+}
+if((getValue("AutoChannelEnabled") == "1")
+|| (getValue("Channel") == "")
+|| (getValue("Channel") == "0"))
+{
+setValue("Frm_Channel", "Auto");
+}
+else
+{
+jslSetValue("Frm_Channel","Channel");
+}
+if(getValue("Frm_Channel") == "")
+{
+setValue("Frm_Channel", "Auto");
+}
+
+var temp_mode;
+temp_mode = getValue("Frm_DataRates");
+if(country == "brI")
+{
+setValue("Frm_DataRates", "b");
+UpdateMode();
+}
+else
+{
+setValue("Frm_DataRates", temp_mode);
+UpdateMode();
+}
+}
+function BeaconIntervalCheck()
+{
+var check;
+
+check = checkIntegerRange(getValue("Frm_BeaconInterval"), 100, 1000);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_BeaconInterval","Fnt_BeaconInterval",msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_BeaconInterval","Fnt_BeaconInterval",msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116,100,1000);
+ShowErrorForCom("Frm_BeaconInterval","Fnt_BeaconInterval",msg);
+return false;
+}
+return true;
+}
+function RtsCtsCheck()
+{
+var check;
+
+check = checkIntegerRange(getValue("Frm_RtsCts"), 0, 2347);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_RtsCts","Fnt_RtsCts",msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_RtsCts","Fnt_RtsCts",msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116,0,2347);
+ShowErrorForCom("Frm_RtsCts","Fnt_RtsCts",msg);
+return false;
+}
+return true;
+}
+function DTIMCheck()
+{
+var check;
+
+check = checkIntegerRange(getValue("Frm_DTIM"), 1, 5);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_DTIM","Fnt_DTIM",msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_DTIM","Fnt_DTIM",msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116,1,5);
+ShowErrorForCom("Frm_DTIM","Fnt_DTIM",msg);
+return false;
+}
+return true;
+}
+function FragmentCheck()
+{
+var check;
+
+check = checkIntegerRange(getValue("Frm_Fragment"), 256, 2346);
+if (check == -1)
+{
+msg = getmsg(101);
+ShowErrorForCom("Frm_Fragment","Fnt_Fragment",msg);
+return false;
+}
+if (check == -2)
+{
+msg = getmsg(115);
+ShowErrorForCom("Frm_Fragment","Fnt_Fragment",msg);
+return false;
+}
+if (check == -3)
+{
+msg = getmsg(116,256,2346);
+ShowErrorForCom("Frm_Fragment","Fnt_Fragment",msg);
+return false;
+}
+return true;
+}
+function AllCheck()
+{
+if (BeaconIntervalCheck() == false)
+{
+return false;
+}
+if (RtsCtsCheck() == false)
+{
+return false;
+}
+if (DTIMCheck() == false)
+{
+return false;
+}
+if (FragmentCheck() == false)
+{
+return false;
+}
+return true;
+}
+function pageLoad(url)
+{
+moveErrLayer(580,95);
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+if (errstr != "SUCC" && errpara != "SUCC")
+{
+if((errpara == "BasicDataRates") || (errpara == "OpDataRates"))
+{
+errpara = "DataRates";
+}
+if((errpara == "Channel") || (errpara == "AutoChannelEnabled"))
+{
+errpara = "Channel";
+}
+}
+ProcessRet(errstr, errpara);
+pageGetValue();
+if(VersionCode == "208")
+{
+jslDisable("Frm_TxPower");
+}
+}
+function ssidPriGet()
+{
+for(var i=0;i<4;i++)
+{
+var Priority =getValue("Priority"+i);
+if ("6" == Priority || "7" == Priority )
+{
+setValue("Frm_Priority"+i,"7");
+}
+else if ("4" == Priority || "5" == Priority )
+{
+setValue("Frm_Priority"+i,"5");
+}
+else if ("3" == Priority || "0" == Priority )
+{
+setValue("Frm_Priority"+i,"3");
+}
+else if("2" == Priority  || "1" == Priority)
+{
+setValue("Frm_Priority"+i,"1");
+}
+}
+}
+function ChangeType()
+{
+var type = getValue("Frm_QosType");
+ssidPriGet();
+if ("SSID" == type)
+{
+jslEnDisplay("TR_Priority1","TR_Priority2","TR_Priority3","TR_Priority0");
+}
+else
+{
+jslDiDisplay("TR_Priority1","TR_Priority2","TR_Priority3","TR_Priority0");
+}
+}
+function pageGetValue()
+{
+if(getValue("RadioStatus") == "1")
+{
+setChecked("Frm_RadioStatus", true);
+}
+else
+{
+setChecked("Frm_RadioStatus", false);
+}
+if(getValue("SSIDIsolationEnable") == "1")
+{
+setChecked("Frm_SSIDIsolationEnable", true);
+}
+else
+{
+setChecked("Frm_SSIDIsolationEnable", false);
+}
+jslSetValue("Frm_DataRates", "Standard");
+jslSetValue("Frm_BandWidth","BandWidth");
+jslSetValue("Frm_SideBand","SideBand");
+if(getValue("SGIEnabled") == "1")
+{
+setChecked("Frm_SGIEnabled", true);
+}
+else
+{
+setChecked("Frm_SGIEnabled", false);
+}
+if(getValue("CountryCode") == "")
+{
+setValue("Frm_CountryCode", "cnI");
+}
+else
+{
+jslSetValue("Frm_CountryCode","CountryCode");
+}
+jslSetValue("Frm_BeaconInterval","BeaconInterval");
+if(getValue("TxPower") == "")
+{
+setValue("Frm_TxPower", "100%");
+}
+else
+{
+jslSetValue("Frm_TxPower","TxPower");
+}
+if(getValue("QosType") == "")
+{
+setValue("Frm_QosType", "Disabled");
+}
+else
+{
+jslSetValue("Frm_QosType","QosType");
+}
+jslSetValue("Frm_RtsCts","RtsCts");
+jslSetValue("Frm_DTIM","DTIM");
+jslSetValue("Frm_Fragment","Fragment");
+Mode_switch();
+Country_switch();
+Wireless_switch();
+ChangeType();
+}
+function pageSetValue()
+{
+HiddenParaInit(CONFIG_PARA);
+if(getChecked("Frm_RadioStatus") == true)
+{
+setValue("RadioStatus", "1");
+}
+else
+{
+setValue("RadioStatus", "0");
+}
+if(getChecked("Frm_SSIDIsolationEnable") == true)
+{
+setValue("SSIDIsolationEnable", "1");
+}
+else
+{
+setValue("SSIDIsolationEnable", "0");
+}
+if(getValue("Frm_DataRates") == "b")
+{
+setValue("BasicDataRates", "1,2");
+setValue("OpDataRates", "1,2,5.5,11");
+setValue("11nMode", "0");
+}
+if(getValue("Frm_DataRates") == "g")
+{
+setValue("BasicDataRates", "1,2,5.5,11,6,9,12,18,24");
+setValue("OpDataRates", "1,2,5.5,11,6,9,12,18,24,36,48,54");
+setValue("11nMode", "0");
+}
+if(getValue("Frm_DataRates") == "b,g")
+{
+setValue("BasicDataRates", "1,2,5.5,11");
+setValue("OpDataRates", "1,2,5.5,11,6,9,12,18,24,36,48,54");
+setValue("11nMode", "0");
+}
+if(getValue("Frm_DataRates") == "n")
+{
+setValue("BasicDataRates", "1,2,5.5,11");
+setValue("OpDataRates", "1,2,5.5,11,6,9,12,18,24,36,48,54");
+setValue("11nMode", "1");
+setValue("GreenField", "1");
+}
+if(getValue("Frm_DataRates") == "g,n")
+{
+setValue("BasicDataRates", "1,2,5.5,11,6,9,12,18,24");
+setValue("OpDataRates", "1,2,5.5,11,6,9,12,18,24,36,48,54");
+setValue("11nMode", "1");
+setValue("GreenField", "0");
+}
+if(getValue("Frm_DataRates") == "b,g,n")
+{
+setValue("BasicDataRates", "1,2,5.5,11");
+setValue("OpDataRates", "1,2,5.5,11,6,9,12,18,24,36,48,54");
+setValue("11nMode", "1");
+setValue("GreenField", "0");
+}
+jslSetValue("CountryCode","Frm_CountryCode");
+if(getValue("Frm_Channel") == "Auto")
+{
+setValue("AutoChannelEnabled", "1");
+}
+else
+{
+jslSetValue("Channel", "Frm_Channel");
+setValue("AutoChannelEnabled", "0");
+}
+if ((getValue("Frm_DataRates") == "n") || (getValue("Frm_DataRates") == "g,n")
+|| (getValue("Frm_DataRates") == "b,g,n"))
+{
+jslSetValue("BandWidth", "Frm_BandWidth");
+if(getChecked("Frm_SGIEnabled") == true)
+{
+setValue("SGIEnabled", "1");
+}
+else
+{
+setValue("SGIEnabled", "0");
+}
+if (((getValue("Frm_BandWidth") == "40Mhz")||(getValue("Frm_BandWidth") == "Auto")) && (getValue("Frm_Channel") != "Auto"))
+{
+jslSetValue("SideBand", "Frm_SideBand");
+}
+}
+jslSetValue("BeaconInterval","Frm_BeaconInterval");
+jslSetValue("TxRate","Frm_TxRate");
+jslSetValue("TxPower","Frm_TxPower");
+jslSetValue("QosType","Frm_QosType");
+jslSetValue("RtsCts","Frm_RtsCts");
+jslSetValue("DTIM","Frm_DTIM");
+var qosType = getValue("Frm_QosType");
+if (qosType == "SSID")
+{
+jslSetValue("Priority0","Frm_Priority0");
+jslSetValue("Priority1","Frm_Priority1");
+jslSetValue("Priority2","Frm_Priority2");
+jslSetValue("Priority3","Frm_Priority3");
+}
+jslSetValue("Fragment","Frm_Fragment");
+}
+function pageSubmit()
+{
+if(AllCheck() == true)
+{
+
+ReSetValueRmZero("Frm_BeaconInterval");
+ReSetValueRmZero("Frm_RtsCts");
+ReSetValueRmZero("Frm_DTIM");
+ReSetValueRmZero("Frm_Fragment");
+DisableALL();
+pageSetValue();
+setValue("IF_ACTION", "apply");
+setValue("IF_CONFIGTAG", "Y");
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+DisableALL();
+getObj("fSubmit").submit();
+}
+</SCRIPT>

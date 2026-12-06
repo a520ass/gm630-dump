@@ -1,0 +1,417 @@
+<script language="javascript">
+var PPPOE_SET_PARA = new Array(
+"PPPOE_PortViewName",
+"PPPOE_AuthType",
+"PPPOE_PppoeUserName",
+"PPPOE_PppoePassWord",
+"PPPOE_RetryTimes"
+);
+var DHCP_SET_PARA = new Array(
+"DHCP_PortViewName",
+"DHCP_SimuMAC",
+"DHCP_OPTCode",
+"DHCP_OPT"
+,
+"DHCP_BNeedPing",
+"DHCP_BNeedRelease",
+"DHCP_PingDestIP",
+"DHCP_PingTimes",
+"DHCP_PingTimeOut"
+);
+function getmsg(id)
+{
+var str     = new Array();
+str[0]   = new Array(116, "&?error_116;");
+str[1]   = new Array(117, "&?error_117;");
+str[2]   = new Array(175, "&?error_175;");
+str[3]   = new Array(115, "&?error_115;");
+str[4]   = new Array(101, "&?error_101;");
+str[5]   = new Array(102, "&?error_102;");
+str[6]   = new Array(103, "&?error_103;");
+str[7]   = new Array(114, "&?error_114;");
+str[8]   = new Array(110, "&?error_110;");
+str[9]   = new Array(108, "&?error_108;");
+str[10]   = new Array(876, "&?error_876;");
+return getMsgFormArray(str, arguments);
+}
+function pageLoad(url)
+{
+getObj("fSubmit").action = url;
+var errstr= getValue("IF_ERRORSTR");
+var errpara = getValue("IF_ERRORPARAM");
+OldProcessRet(errstr, errpara);
+setValue("Btn_Submit", "&?Stimulate005;");
+setValue("Btn_Cancel", "&?Stimulate006;");
+pageGetValue();
+}
+function simulateTypeChange()
+{
+SimulationTypeAuxDisplay();
+jslSetValue("SimulationType", "Frm_SimulationType");
+DisableALL();
+getObj("fSubmit").submit();
+}
+function SimulationTypeAuxDisplay()
+{
+var simulationType = getValue("Frm_SimulationType");
+if ( "PPPoE" == simulationType )
+{
+jslEnDisplay("Tr_PppoeUserName","Tr_PppoePassWord",
+"Tr_AuthType","Tr_RetryTimes");
+jslDiDisplay("Tr_SimuMAC","Tr_OPT","Tr_OPTCode"
+,"Tr_PingDestIP","Tr_PingTimes","Tr_PingTimeOut","Tr_BNeedPing"
+);
+}
+else if ( "DHCP" == simulationType )
+{
+jslEnDisplay("Tr_SimuMAC","Tr_OPT"
+,"Tr_PingDestIP","Tr_PingTimes","Tr_PingTimeOut"
+);
+jslDiDisplay("Tr_PppoeUserName","Tr_PppoePassWord","Tr_OPTCode",
+"Tr_AuthType","Tr_RetryTimes"
+,"Tr_BNeedPing"
+);
+}
+}
+function refreshPage()
+{
+DisableALL();
+jslEnable("Btn_Cancel");
+getObj("fSubmit").submit();
+}
+function getTestParaValue(paraName)
+{
+var paraValue = "";
+var simulationType = getValue("Frm_SimulationType");
+if ( "PPPoE" == simulationType )
+{
+paraValue = getValue("PPPOE_GET_"+paraName+"0");
+}
+else if ( "DHCP" == simulationType )
+{
+paraValue = getValue("DHCP_GET_"+paraName+"0");
+}
+else
+{
+}
+return paraValue;
+}
+function isSimulated()
+{
+var portState = getTestParaValue("PortState");
+if ( "2" == portState || "3" == portState || "0" == portState )
+{
+return 1;
+}
+return 0;
+}
+function showTestResult()
+{
+var testResult = "";
+var portView = getTestParaValue("PortViewName");
+var sid = "Frm_PortViewName";
+var sobj = getObj(sid);
+var portIndex = getOptionIndexByValue(sid, portView);
+if ( -1 == portIndex )
+{
+return;
+}
+var portName = sobj.options[portIndex].text;
+testResult += "Port     : " + portName + "\r\n";
+var portState = getTestParaValue("PortState");
+if ("0" == portState)
+{
+portState = "None";
+}
+else if ("1" == portState)
+{
+portState = "Running";
+}
+else if ("2" == portState)
+{
+portState = "Stop";
+}
+else if ("3" == portState)
+{
+portState = "Complete";
+}
+else
+{
+}
+testResult += "PortState : " + portState + "\r\n";
+var issucceed = getTestParaValue("Issucceed");
+var simulationType = getTestParaValue("SimulationType");
+var PPPoEAuthType = getTestParaValue("AuthType");
+if ( "1" == simulationType || "3" == simulationType)
+{
+testResult += "Simulation Type : " + "PPPoE" + "\r\n";
+testResult += "RetryTimes      : "
++ getTestParaValue("RetryTimes") + "\r\n";
+if("0" == PPPoEAuthType)
+{
+testResult += "AuthType        : " + "AUTO" + "\r\n";
+}
+else if("1" == PPPoEAuthType)
+{
+testResult += "AuthType        : " + "CHAP" + "\r\n";
+}
+else if("2" == PPPoEAuthType)
+{
+testResult += "AuthType        : " + "PAP" + "\r\n";
+}
+else
+{
+}
+testResult += "UserName        : "
++ getTestParaValue("PPPOEUserName") + "\r\n";
+testResult += "PassWord        : "
++ getTestParaValue("PPPOEPassWord") + "\r\n";
+if ( "1" == issucceed )
+{
+testResult += "Result          : Succeeded!\r\n";
+testResult += "SimuGateWay     : "
++ getTestParaValue("SimuGateWay") + "\r\n";
+testResult += "IP Address      : "
++ getTestParaValue("SimuIp") + "\r\n";
+}
+else
+{
+testResult += "Result          : Failed!\r\n";
+testResult += "Failed Reason   : "
++ getTestParaValue("FailReason") + "\r\n";
+}
+testResult += "SessionID       : "
++ getTestParaValue("SessionID") + "\r\n";
+}
+else
+{
+testResult += "Simulation Type : " + "IPoE" + "\r\n";
+testResult += "SimuMAC         : "
++ getTestParaValue("SimuMAC") + "\r\n";
+testResult += "VendorClassID   : "
++ getTestParaValue("OPT") + "\r\n";
+if ( "1" == issucceed )
+{
+testResult += "Result          : Succeeded\r\n";
+testResult += "SimuGateWay     : "
++ getTestParaValue("SimuGateWay") + "\r\n";
+testResult += "IP Address      : "
++ getTestParaValue("SimuIp") + "\r\n";
+}
+else
+{
+testResult += "Result          : Failed\r\n";
+testResult += "Failed Reason   : "
++ getTestParaValue("FailReason") + "\r\n";
+}
+testResult += "PingDestIPAddress : "
++ getTestParaValue("PingDestIP") + "\r\n";
+testResult += "PingTimes   : "
++ getTestParaValue("PingTimes") + "\r\n";
+testResult += "PingTimeOut : "
++ getTestParaValue("PingTimeOut") + " ms"+"\r\n";
+testResult += "PingSuccessCount : "
++ getTestParaValue("PingSuccessCount") + "\r\n";
+testResult += "PingFailCount       : "
++ getTestParaValue("PingFailCount") + "\r\n";
+testResult += "MaximumResponseTime : "
++ getTestParaValue("PingResTimeMax") + " ms"+ "\r\n";
+testResult += "MinimumResponseTime : "
++ getTestParaValue("PingResTimeMin") + " ms"+ "\r\n";
+testResult += "AverageResponseTime : "
++ getTestParaValue("PingResTimeAver") + " ms"+ "\r\n";
+}
+setValue("textarea_Stimulate", testResult);
+}
+function pageGetValue()
+{
+deleteSelectOptions("Frm_PortViewName", "WLAN");
+deleteSelectOptions("Frm_PortViewName", "WDS");
+jslSetValue("Frm_SimulationType", "SimulationType");
+SimulationTypeAuxDisplay();
+if ( "1"==getValue("SimulationStarted")
+&& 0 == isSimulated()
+&& getValue("IF_ERRORSTR") == "SUCC" )
+{
+jslEnDisplay("Tbl_Stimulate_tip");
+jslDisable("Btn_Submit", "Frm_SimulationType");
+jslEnable("Btn_Cancel");
+setTimeout("refreshPage()", 3000);
+}
+else
+{
+showTestResult();
+setValue("SimulationStarted", "0");
+jslDisable("Btn_Cancel");
+jslEnable("Btn_Submit");
+}
+}
+function Check_StrLengthRange(value,min,max,Frm,Fnt)
+{
+var temp = checkStrLengthRange(value,min,max);
+if(temp==-1)
+{
+msg = getmsg(101);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+else if(temp==-3)
+{
+msg =  getmsg(102,min,max);
+ShowErrorForCom(Frm,Fnt,msg);
+return false;
+}
+return true;
+}
+function pageCheckValue()
+{
+var msg  = "";
+var simulationType = getValue("Frm_SimulationType");
+if ( "PPPoE" == simulationType )
+{
+var frmUserID = "Frm_PppoeUserName";
+var fntUserID = "Fnt_PppoeUserName";
+var username = getValue(frmUserID);
+if(checkGenStringForASC(username) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom(frmUserID, fntUserID, msg);
+return false;
+}
+if(Check_StrLengthRange(username, 1, 64, frmUserID, fntUserID) != true)
+{
+return false;
+}
+var frmPassID = "Frm_PppoePassWord";
+var fntPassID = "Fnt_PppoePassWord";
+var pass = getValue(frmPassID);
+if(checkGenStringForASC(pass) != true)
+{
+msg = getmsg(114);
+ShowErrorForCom(frmPassID, fntUserID, msg);
+return false;
+}
+var pass_range=checkStrLengthRange(pass, 0, 64);
+if(pass_range == -3)
+{
+msg =  getmsg(102, 0, 64);
+ShowErrorForCom(frmPassID, fntPassID, msg);
+return false;
+}
+var PPPoERetryTimes = getValue("Frm_RetryTimes");
+if(true != checkInteger(PPPoERetryTimes) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_RetryTimes", "Fnt_RetryTimes", msg);
+return false;
+}
+if(!(parseInt(PPPoERetryTimes,10) >= 0) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_RetryTimes", "Fnt_RetryTimes", msg);
+return false;
+}
+}
+if ( "DHCP" == simulationType )
+{
+if( true != checkMACAddress(getValue("Frm_SimuMAC")))
+{
+msg = getmsg(110);
+ShowErrorForCom("Frm_SimuMAC", "Fnt_SimuMAC", msg);
+return false;
+}
+if( true != checkIpAddress(getValue("Frm_PingDestIP")))
+{
+msg = getmsg(108);
+ShowErrorForCom("Frm_PingDestIP", "Fnt_PingDestIP", msg);
+return false;
+}
+var DHCPPingTimes = getValue("Frm_PingTimes");
+if(true != checkInteger(DHCPPingTimes) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_PingTimes", "Fnt_PingTimes", msg);
+return false;
+}
+else if(!(parseInt(DHCPPingTimes,10) > 0) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_PingTimes", "Fnt_PingTimes", msg);
+return false;
+}
+var DHCPPingTimeOut = getValue("Frm_PingTimeOut");
+if(true != checkInteger(DHCPPingTimeOut) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_PingTimeOut"," Fnt_PingTimeOut", msg);
+return false;
+}
+else if(!(parseInt(DHCPPingTimeOut,10) > 0) )
+{
+msg = getmsg(876);
+ShowErrorForCom("Frm_PingTimeOut", "Fnt_PingTimeOut", msg);
+return false;
+}
+}
+return true;
+}
+function pageSetValue()
+{
+HiddenParaInit(PPPOE_SET_PARA);
+HiddenParaInit(DHCP_SET_PARA);
+var simulationType = getValue("Frm_SimulationType");
+if ( "PPPoE" == simulationType )
+{
+jslSetValue("PPPOE_PortViewName", "Frm_PortViewName");
+jslSetValue("PPPOE_PppoeUserName", "Frm_PppoeUserName");
+jslSetValue("PPPOE_PppoePassWord", "Frm_PppoePassWord");
+jslSetValue("PPPOE_AuthType", "Frm_AuthType");
+jslSetValue("PPPOE_RetryTimes", "Frm_RetryTimes");
+setValue("PPPOE_IACTION", "apply");
+}
+else if ( "DHCP" == simulationType )
+{
+jslSetValue("DHCP_PortViewName", "Frm_PortViewName");
+jslSetValue("DHCP_OPT", "Frm_OPT");
+jslSetValue("DHCP_SimuMAC", "Frm_SimuMAC");
+jslSetValue("DHCP_OPTCode", "Frm_OPTCode");
+jslSetValue("DHCP_BNeedPing", "Frm_BNeedPing");
+setValue("DHCP_BNeedRelease", "1");
+jslSetValue("DHCP_PingTimes", "Frm_PingTimes");
+jslSetValue("DHCP_PingDestIP", "Frm_PingDestIP");
+jslSetValue("DHCP_PingTimeOut", "Frm_PingTimeOut");
+setValue("DHCP_IACTION", "apply");
+}
+else
+{
+}
+jslSetValue("SimulationType", "Frm_SimulationType");
+setValue("SimulationStarted", "1");
+}
+function pageSubmit()
+{
+if(pageCheckValue()==true)
+{
+pageSetValue();
+DisableALL();
+getObj("fSubmit").submit();
+}
+}
+function pageCancel()
+{
+var simulationType = getValue("Frm_SimulationType");
+if ( "PPPoE" == simulationType )
+{
+setValue("PPPOE_IACTION", "delete");
+}
+else if ( "DHCP" == simulationType )
+{
+setValue("DHCP_IACTION", "delete");
+}
+else
+{
+}
+DisableALL();
+getObj("fSubmit").submit();
+}
+</script>
